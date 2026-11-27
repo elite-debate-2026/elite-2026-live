@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": true,
-  "currentRoundCode": "QF",
-  "updatedAt": "2026-11-27T18:44:16.079Z",
-  "lastActionSummary": "Avance a Cuartos de Final (Top 8) con 0 conflictos de colegio y jueces.",
+  "currentRoundCode": "R1",
+  "updatedAt": "2026-11-27T18:47:02.952Z",
+  "lastActionSummary": "Torneo reiniciado a Fase de Grupos — Ronda 1 (0–0).",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -838,10 +838,8 @@
     "R1": {
       "code": "R1",
       "name": "Fase de Grupos — Ronda 1",
-      "shortName": "Ronda 1",
-      "stage": "group",
+      "shortName": "1. Ronda 1",
       "activeRoomCount": 8,
-      "generatedAt": "2026-11-27T16:12:29.069Z",
       "neutralReserveJudgeIds": [],
       "rooms": [
         {
@@ -850,9 +848,7 @@
           "name": "Sala 1",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 1",
-          "matchType": "group",
           "language": "EN",
-          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
           "defendingTeamId": "1A",
           "attackingTeamId": "2B",
           "judgeIds": [
@@ -876,11 +872,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 86,
-            "attackingScore": 78,
-            "winnerTeamId": "1A",
-            "recordedAt": "2026-11-27T18:44:02.663Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -889,9 +884,7 @@
           "name": "Sala 2",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 2",
-          "matchType": "group",
           "language": "ES",
-          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
           "defendingTeamId": "2A",
           "attackingTeamId": "3B",
           "judgeIds": [
@@ -915,11 +908,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 88,
-            "attackingScore": 92,
-            "winnerTeamId": "3B",
-            "recordedAt": "2026-11-27T18:44:02.663Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -928,9 +920,7 @@
           "name": "Sala 3",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 3",
-          "matchType": "group",
           "language": "EN",
-          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
           "defendingTeamId": "3A",
           "attackingTeamId": "4B",
           "judgeIds": [
@@ -954,11 +944,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 94,
-            "attackingScore": 88,
-            "winnerTeamId": "3A",
-            "recordedAt": "2026-11-27T18:44:02.663Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -967,9 +956,7 @@
           "name": "Sala 4",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 4",
-          "matchType": "group",
           "language": "ES",
-          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
           "defendingTeamId": "4A",
           "attackingTeamId": "5B",
           "judgeIds": [
@@ -993,11 +980,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 96,
-            "attackingScore": 85,
-            "winnerTeamId": "4A",
-            "recordedAt": "2026-11-27T18:44:02.663Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1006,9 +992,7 @@
           "name": "Sala 5",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 5",
-          "matchType": "group",
           "language": "EN",
-          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
           "defendingTeamId": "5A",
           "attackingTeamId": "6B",
           "judgeIds": [
@@ -1032,11 +1016,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 93,
-            "attackingScore": 86,
-            "winnerTeamId": "5A",
-            "recordedAt": "2026-11-27T18:44:02.663Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1045,9 +1028,7 @@
           "name": "Sala 6",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 6",
-          "matchType": "group",
           "language": "ES",
-          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
           "defendingTeamId": "6A",
           "attackingTeamId": "7B",
           "judgeIds": [
@@ -1071,11 +1052,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 97,
-            "attackingScore": 79,
-            "winnerTeamId": "6A",
-            "recordedAt": "2026-11-27T18:44:02.663Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1084,9 +1064,7 @@
           "name": "Sala 7",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 7",
-          "matchType": "group",
           "language": "EN",
-          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
           "defendingTeamId": "7A",
           "attackingTeamId": "8B",
           "judgeIds": [
@@ -1110,11 +1088,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 83,
-            "attackingScore": 95,
-            "winnerTeamId": "8B",
-            "recordedAt": "2026-11-27T18:44:02.663Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1123,9 +1100,7 @@
           "name": "Sala 8",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 8",
-          "matchType": "group",
           "language": "ES",
-          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
           "defendingTeamId": "8A",
           "attackingTeamId": "1B",
           "judgeIds": [
@@ -1149,904 +1124,11 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 79,
-            "attackingScore": 81,
-            "winnerTeamId": "1B",
-            "recordedAt": "2026-11-27T18:44:02.663Z"
-          }
-        }
-      ],
-      "audit": {
-        "valid": true,
-        "sameSchoolMatchupCount": 0,
-        "sameSchoolRooms": [],
-        "judgeConflictCount": 0,
-        "judgeConflictDetails": [],
-        "totalJudgesAssignedToRooms": 16,
-        "neutralReserveCount": 0,
-        "totalJudgesAccounted": 16,
-        "totalStaffAccounted": 24
-      }
-    },
-    "R2": {
-      "code": "R2",
-      "name": "Fase de Grupos — Ronda 2",
-      "shortName": "2. Ronda 2",
-      "activeRoomCount": 8,
-      "neutralReserveJudgeIds": [],
-      "rooms": [
-        {
-          "roomNumber": 1,
-          "roomId": "SALA-1",
-          "name": "Sala 1",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 1",
-          "language": "EN",
-          "defendingTeamId": "6A",
-          "attackingTeamId": "4A",
-          "judgeIds": [
-            "J1.1",
-            "J5.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S4"
-            ],
-            "defendingStaffIds": [
-              "S12"
-            ],
-            "attackingStaffIds": [
-              "S20"
-            ],
-            "allStaffIds": [
-              "S4",
-              "S12",
-              "S20"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 86,
-            "attackingScore": 89,
-            "winnerTeamId": "4A",
-            "recordedAt": "2026-11-27T18:44:14.445Z"
-          }
-        },
-        {
-          "roomNumber": 2,
-          "roomId": "SALA-2",
-          "name": "Sala 2",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 2",
-          "language": "ES",
-          "defendingTeamId": "8B",
-          "attackingTeamId": "3A",
-          "judgeIds": [
-            "J1.2",
-            "J5.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S5"
-            ],
-            "defendingStaffIds": [
-              "S13"
-            ],
-            "attackingStaffIds": [
-              "S21"
-            ],
-            "allStaffIds": [
-              "S5",
-              "S13",
-              "S21"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 89,
-            "attackingScore": 87,
-            "winnerTeamId": "8B",
-            "recordedAt": "2026-11-27T18:44:14.445Z"
-          }
-        },
-        {
-          "roomNumber": 3,
-          "roomId": "SALA-3",
-          "name": "Sala 3",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 3",
-          "language": "EN",
-          "defendingTeamId": "5A",
-          "attackingTeamId": "3B",
-          "judgeIds": [
-            "J2.1",
-            "J6.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S6"
-            ],
-            "defendingStaffIds": [
-              "S14"
-            ],
-            "attackingStaffIds": [
-              "S22"
-            ],
-            "allStaffIds": [
-              "S6",
-              "S14",
-              "S22"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 86,
-            "attackingScore": 88,
-            "winnerTeamId": "3B",
-            "recordedAt": "2026-11-27T18:44:14.445Z"
-          }
-        },
-        {
-          "roomNumber": 4,
-          "roomId": "SALA-4",
-          "name": "Sala 4",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 4",
-          "language": "ES",
-          "defendingTeamId": "1A",
-          "attackingTeamId": "2A",
-          "judgeIds": [
-            "J3.1",
-            "J7.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S7"
-            ],
-            "defendingStaffIds": [
-              "S15"
-            ],
-            "attackingStaffIds": [
-              "S23"
-            ],
-            "allStaffIds": [
-              "S7",
-              "S15",
-              "S23"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 82,
-            "attackingScore": 97,
-            "winnerTeamId": "2A",
-            "recordedAt": "2026-11-27T18:44:14.445Z"
-          }
-        },
-        {
-          "roomNumber": 5,
-          "roomId": "SALA-5",
-          "name": "Sala 5",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 5",
-          "language": "EN",
-          "defendingTeamId": "1B",
-          "attackingTeamId": "4B",
-          "judgeIds": [
-            "J2.2",
-            "J7.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S8"
-            ],
-            "defendingStaffIds": [
-              "S16"
-            ],
-            "attackingStaffIds": [
-              "S24"
-            ],
-            "allStaffIds": [
-              "S8",
-              "S16",
-              "S24"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 92,
-            "attackingScore": 79,
-            "winnerTeamId": "1B",
-            "recordedAt": "2026-11-27T18:44:14.445Z"
-          }
-        },
-        {
-          "roomNumber": 6,
-          "roomId": "SALA-6",
-          "name": "Sala 6",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 6",
-          "language": "ES",
-          "defendingTeamId": "6B",
-          "attackingTeamId": "5B",
-          "judgeIds": [
-            "J3.2",
-            "J8.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S9"
-            ],
-            "defendingStaffIds": [
-              "S17"
-            ],
-            "attackingStaffIds": [
-              "S1"
-            ],
-            "allStaffIds": [
-              "S9",
-              "S17",
-              "S1"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 90,
-            "attackingScore": 92,
-            "winnerTeamId": "5B",
-            "recordedAt": "2026-11-27T18:44:14.445Z"
-          }
-        },
-        {
-          "roomNumber": 7,
-          "roomId": "SALA-7",
-          "name": "Sala 7",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 7",
-          "language": "EN",
-          "defendingTeamId": "7A",
-          "attackingTeamId": "8A",
-          "judgeIds": [
-            "J4.1",
-            "J6.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S10"
-            ],
-            "defendingStaffIds": [
-              "S18"
-            ],
-            "attackingStaffIds": [
-              "S2"
-            ],
-            "allStaffIds": [
-              "S10",
-              "S18",
-              "S2"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 81,
-            "attackingScore": 95,
-            "winnerTeamId": "8A",
-            "recordedAt": "2026-11-27T18:44:14.445Z"
-          }
-        },
-        {
-          "roomNumber": 8,
-          "roomId": "SALA-8",
-          "name": "Sala 8",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 8",
-          "language": "ES",
-          "defendingTeamId": "7B",
-          "attackingTeamId": "2B",
-          "judgeIds": [
-            "J4.2",
-            "J8.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S11"
-            ],
-            "defendingStaffIds": [
-              "S19"
-            ],
-            "attackingStaffIds": [
-              "S3"
-            ],
-            "allStaffIds": [
-              "S11",
-              "S19",
-              "S3"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 95,
-            "attackingScore": 93,
-            "winnerTeamId": "7B",
-            "recordedAt": "2026-11-27T18:44:14.445Z"
-          }
-        }
-      ],
-      "audit": {
-        "judgeConflictCount": 0,
-        "totalJudgesAssignedToRooms": 16,
-        "neutralReserveCount": 0,
-        "totalJudgesAccounted": 16,
-        "totalStaffAccounted": 24
-      }
-    },
-    "R3": {
-      "code": "R3",
-      "name": "Fase de Grupos — Ronda 3",
-      "shortName": "3. Ronda 3",
-      "activeRoomCount": 8,
-      "neutralReserveJudgeIds": [],
-      "rooms": [
-        {
-          "roomNumber": 1,
-          "roomId": "SALA-1",
-          "name": "Sala 1",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 1",
-          "language": "EN",
-          "defendingTeamId": "4A",
-          "attackingTeamId": "8B",
-          "judgeIds": [
-            "J1.1",
-            "J5.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S7"
-            ],
-            "defendingStaffIds": [
-              "S15"
-            ],
-            "attackingStaffIds": [
-              "S23"
-            ],
-            "allStaffIds": [
-              "S7",
-              "S15",
-              "S23"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 95,
-            "attackingScore": 97,
-            "winnerTeamId": "8B",
-            "recordedAt": "2026-11-27T18:44:15.579Z"
-          }
-        },
-        {
-          "roomNumber": 2,
-          "roomId": "SALA-2",
-          "name": "Sala 2",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 2",
-          "language": "ES",
-          "defendingTeamId": "3B",
-          "attackingTeamId": "1B",
-          "judgeIds": [
-            "J2.1",
-            "J4.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S8"
-            ],
-            "defendingStaffIds": [
-              "S16"
-            ],
-            "attackingStaffIds": [
-              "S24"
-            ],
-            "allStaffIds": [
-              "S8",
-              "S16",
-              "S24"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 97,
-            "attackingScore": 94,
-            "winnerTeamId": "3B",
-            "recordedAt": "2026-11-27T18:44:15.579Z"
-          }
-        },
-        {
-          "roomNumber": 3,
-          "roomId": "SALA-3",
-          "name": "Sala 3",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 3",
-          "language": "EN",
-          "defendingTeamId": "2A",
-          "attackingTeamId": "6A",
-          "judgeIds": [
-            "J1.2",
-            "J7.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S9"
-            ],
-            "defendingStaffIds": [
-              "S17"
-            ],
-            "attackingStaffIds": [
-              "S1"
-            ],
-            "allStaffIds": [
-              "S9",
-              "S17",
-              "S1"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 81,
-            "attackingScore": 93,
-            "winnerTeamId": "6A",
-            "recordedAt": "2026-11-27T18:44:15.579Z"
-          }
-        },
-        {
-          "roomNumber": 4,
-          "roomId": "SALA-4",
-          "name": "Sala 4",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 4",
-          "language": "ES",
-          "defendingTeamId": "3A",
-          "attackingTeamId": "5A",
-          "judgeIds": [
-            "J2.2",
-            "J6.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S10"
-            ],
-            "defendingStaffIds": [
-              "S18"
-            ],
-            "attackingStaffIds": [
-              "S2"
-            ],
-            "allStaffIds": [
-              "S10",
-              "S18",
-              "S2"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 88,
-            "attackingScore": 80,
-            "winnerTeamId": "3A",
-            "recordedAt": "2026-11-27T18:44:15.579Z"
-          }
-        },
-        {
-          "roomNumber": 5,
-          "roomId": "SALA-5",
-          "name": "Sala 5",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 5",
-          "language": "EN",
-          "defendingTeamId": "5B",
-          "attackingTeamId": "8A",
-          "judgeIds": [
-            "J3.1",
-            "J6.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S11"
-            ],
-            "defendingStaffIds": [
-              "S19"
-            ],
-            "attackingStaffIds": [
-              "S3"
-            ],
-            "allStaffIds": [
-              "S11",
-              "S19",
-              "S3"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 83,
-            "attackingScore": 82,
-            "winnerTeamId": "5B",
-            "recordedAt": "2026-11-27T18:44:15.579Z"
-          }
-        },
-        {
-          "roomNumber": 6,
-          "roomId": "SALA-6",
-          "name": "Sala 6",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 6",
-          "language": "ES",
-          "defendingTeamId": "7B",
-          "attackingTeamId": "1A",
-          "judgeIds": [
-            "J3.2",
-            "J8.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S12"
-            ],
-            "defendingStaffIds": [
-              "S20"
-            ],
-            "attackingStaffIds": [
-              "S4"
-            ],
-            "allStaffIds": [
-              "S12",
-              "S20",
-              "S4"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 92,
-            "attackingScore": 82,
-            "winnerTeamId": "7B",
-            "recordedAt": "2026-11-27T18:44:15.579Z"
-          }
-        },
-        {
-          "roomNumber": 7,
-          "roomId": "SALA-7",
-          "name": "Sala 7",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 7",
-          "language": "EN",
-          "defendingTeamId": "6B",
-          "attackingTeamId": "2B",
-          "judgeIds": [
-            "J4.1",
-            "J7.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S13"
-            ],
-            "defendingStaffIds": [
-              "S21"
-            ],
-            "attackingStaffIds": [
-              "S5"
-            ],
-            "allStaffIds": [
-              "S13",
-              "S21",
-              "S5"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 86,
-            "attackingScore": 96,
-            "winnerTeamId": "2B",
-            "recordedAt": "2026-11-27T18:44:15.579Z"
-          }
-        },
-        {
-          "roomNumber": 8,
-          "roomId": "SALA-8",
-          "name": "Sala 8",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 8",
-          "language": "ES",
-          "defendingTeamId": "4B",
-          "attackingTeamId": "7A",
-          "judgeIds": [
-            "J5.1",
-            "J8.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S14"
-            ],
-            "defendingStaffIds": [
-              "S22"
-            ],
-            "attackingStaffIds": [
-              "S6"
-            ],
-            "allStaffIds": [
-              "S14",
-              "S22",
-              "S6"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 85,
-            "attackingScore": 90,
-            "winnerTeamId": "7A",
-            "recordedAt": "2026-11-27T18:44:15.579Z"
-          }
-        }
-      ],
-      "audit": {
-        "judgeConflictCount": 0,
-        "totalJudgesAssignedToRooms": 16,
-        "neutralReserveCount": 0,
-        "totalJudgesAccounted": 16,
-        "totalStaffAccounted": 24
-      }
-    },
-    "QF": {
-      "code": "QF",
-      "name": "Cuartos de Final (Top 8)",
-      "shortName": "4. Cuartos (Top 8)",
-      "activeRoomCount": 4,
-      "neutralReserveJudgeIds": [],
-      "rooms": [
-        {
-          "roomNumber": 1,
-          "roomId": "SALA-1",
-          "name": "Sala 1",
-          "active": true,
-          "matchLabel": "Cuartos #1 vs #8",
-          "language": "EN",
-          "defendingTeamId": "8B",
-          "attackingTeamId": "5B",
-          "judgeIds": [
-            "J3.1",
-            "J4.1",
-            "J6.1",
-            "J2.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S10",
-              "S14"
-            ],
-            "defendingStaffIds": [
-              "S18",
-              "S22"
-            ],
-            "attackingStaffIds": [
-              "S2",
-              "S6"
-            ],
-            "allStaffIds": [
-              "S10",
-              "S14",
-              "S18",
-              "S22",
-              "S2",
-              "S6"
-            ]
-          },
-          "result": {
             "completed": false,
             "defendingScore": null,
             "attackingScore": null,
             "winnerTeamId": null
           }
-        },
-        {
-          "roomNumber": 2,
-          "roomId": "SALA-2",
-          "name": "Sala 2",
-          "active": true,
-          "matchLabel": "Cuartos #4 vs #5",
-          "language": "ES",
-          "defendingTeamId": "6A",
-          "attackingTeamId": "3A",
-          "judgeIds": [
-            "J1.1",
-            "J4.2",
-            "J7.1",
-            "J8.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S11",
-              "S15"
-            ],
-            "defendingStaffIds": [
-              "S19",
-              "S23"
-            ],
-            "attackingStaffIds": [
-              "S3",
-              "S7"
-            ],
-            "allStaffIds": [
-              "S11",
-              "S15",
-              "S19",
-              "S23",
-              "S3",
-              "S7"
-            ]
-          },
-          "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
-          }
-        },
-        {
-          "roomNumber": 3,
-          "roomId": "SALA-3",
-          "name": "Sala 3",
-          "active": true,
-          "matchLabel": "Cuartos #2 vs #7",
-          "language": "EN",
-          "defendingTeamId": "3B",
-          "attackingTeamId": "7B",
-          "judgeIds": [
-            "J1.2",
-            "J5.1",
-            "J6.2",
-            "J8.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S12",
-              "S16"
-            ],
-            "defendingStaffIds": [
-              "S20",
-              "S24"
-            ],
-            "attackingStaffIds": [
-              "S4",
-              "S8"
-            ],
-            "allStaffIds": [
-              "S12",
-              "S16",
-              "S20",
-              "S24",
-              "S4",
-              "S8"
-            ]
-          },
-          "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
-          }
-        },
-        {
-          "roomNumber": 4,
-          "roomId": "SALA-4",
-          "name": "Sala 4",
-          "active": true,
-          "matchLabel": "Cuartos #3 vs #6",
-          "language": "ES",
-          "defendingTeamId": "4A",
-          "attackingTeamId": "1B",
-          "judgeIds": [
-            "J3.2",
-            "J5.2",
-            "J7.2",
-            "J2.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S13",
-              "S17"
-            ],
-            "defendingStaffIds": [
-              "S21",
-              "S1"
-            ],
-            "attackingStaffIds": [
-              "S5",
-              "S9"
-            ],
-            "allStaffIds": [
-              "S13",
-              "S17",
-              "S21",
-              "S1",
-              "S5",
-              "S9"
-            ]
-          },
-          "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
-          }
-        },
-        {
-          "roomNumber": 5,
-          "roomId": "SALA-5",
-          "name": "Sala 5",
-          "active": false,
-          "matchLabel": "Sala cerrada en esta fase",
-          "language": null,
-          "defendingTeamId": null,
-          "attackingTeamId": null,
-          "judgeIds": [],
-          "staffAllocation": {
-            "moderatorStaffIds": [],
-            "defendingStaffIds": [],
-            "attackingStaffIds": [],
-            "allStaffIds": []
-          },
-          "result": null
-        },
-        {
-          "roomNumber": 6,
-          "roomId": "SALA-6",
-          "name": "Sala 6",
-          "active": false,
-          "matchLabel": "Sala cerrada en esta fase",
-          "language": null,
-          "defendingTeamId": null,
-          "attackingTeamId": null,
-          "judgeIds": [],
-          "staffAllocation": {
-            "moderatorStaffIds": [],
-            "defendingStaffIds": [],
-            "attackingStaffIds": [],
-            "allStaffIds": []
-          },
-          "result": null
-        },
-        {
-          "roomNumber": 7,
-          "roomId": "SALA-7",
-          "name": "Sala 7",
-          "active": false,
-          "matchLabel": "Sala cerrada en esta fase",
-          "language": null,
-          "defendingTeamId": null,
-          "attackingTeamId": null,
-          "judgeIds": [],
-          "staffAllocation": {
-            "moderatorStaffIds": [],
-            "defendingStaffIds": [],
-            "attackingStaffIds": [],
-            "allStaffIds": []
-          },
-          "result": null
-        },
-        {
-          "roomNumber": 8,
-          "roomId": "SALA-8",
-          "name": "Sala 8",
-          "active": false,
-          "matchLabel": "Sala cerrada en esta fase",
-          "language": null,
-          "defendingTeamId": null,
-          "attackingTeamId": null,
-          "judgeIds": [],
-          "staffAllocation": {
-            "moderatorStaffIds": [],
-            "defendingStaffIds": [],
-            "attackingStaffIds": [],
-            "allStaffIds": []
-          },
-          "result": null
         }
       ],
       "audit": {
