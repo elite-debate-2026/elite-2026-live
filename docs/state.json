@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": true,
-  "currentRoundCode": "R2",
-  "updatedAt": "2026-11-27T20:27:40.423Z",
-  "lastActionSummary": "Avance a Fase de Grupos — Ronda 2 con 0 conflictos de colegio y jueces.",
+  "currentRoundCode": "R3",
+  "updatedAt": "2026-11-27T20:27:48.071Z",
+  "lastActionSummary": "Avance a Fase de Grupos — Ronda 3 con 0 conflictos de colegio y jueces.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -1184,10 +1184,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 78,
+            "attackingScore": 80,
+            "winnerTeamId": "3B",
+            "recordedAt": "2026-11-27T20:27:47.071Z"
           }
         },
         {
@@ -1220,10 +1221,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 82,
+            "attackingScore": 93,
+            "winnerTeamId": "4A",
+            "recordedAt": "2026-11-27T20:27:47.071Z"
           }
         },
         {
@@ -1256,10 +1258,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 93,
+            "attackingScore": 86,
+            "winnerTeamId": "6A",
+            "recordedAt": "2026-11-27T20:27:47.071Z"
           }
         },
         {
@@ -1292,10 +1295,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 94,
+            "attackingScore": 89,
+            "winnerTeamId": "8A",
+            "recordedAt": "2026-11-27T20:27:47.071Z"
           }
         },
         {
@@ -1328,10 +1332,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 88,
+            "attackingScore": 78,
+            "winnerTeamId": "2A",
+            "recordedAt": "2026-11-27T20:27:47.071Z"
           }
         },
         {
@@ -1364,10 +1369,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 94,
+            "attackingScore": 80,
+            "winnerTeamId": "5B",
+            "recordedAt": "2026-11-27T20:27:47.071Z"
           }
         },
         {
@@ -1400,10 +1406,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 82,
+            "attackingScore": 93,
+            "winnerTeamId": "3A",
+            "recordedAt": "2026-11-27T20:27:47.071Z"
           }
         },
         {
@@ -1433,6 +1440,311 @@
               "S11",
               "S19",
               "S3"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 85,
+            "attackingScore": 79,
+            "winnerTeamId": "5A",
+            "recordedAt": "2026-11-27T20:27:47.071Z"
+          }
+        }
+      ],
+      "audit": {
+        "judgeConflictCount": 0,
+        "totalJudgesAssignedToRooms": 16,
+        "neutralReserveCount": 0,
+        "totalJudgesAccounted": 16,
+        "totalStaffAccounted": 24
+      }
+    },
+    "R3": {
+      "code": "R3",
+      "name": "Fase de Grupos — Ronda 3",
+      "shortName": "3. Ronda 3",
+      "activeRoomCount": 8,
+      "neutralReserveJudgeIds": [],
+      "rooms": [
+        {
+          "roomNumber": 1,
+          "roomId": "SALA-1",
+          "name": "Sala 1",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 1",
+          "language": "EN",
+          "defendingTeamId": "8A",
+          "attackingTeamId": "4A",
+          "judgeIds": [
+            "J1.1",
+            "J5.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S7"
+            ],
+            "defendingStaffIds": [
+              "S15"
+            ],
+            "attackingStaffIds": [
+              "S23"
+            ],
+            "allStaffIds": [
+              "S7",
+              "S15",
+              "S23"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 2,
+          "roomId": "SALA-2",
+          "name": "Sala 2",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 2",
+          "language": "ES",
+          "defendingTeamId": "6A",
+          "attackingTeamId": "3B",
+          "judgeIds": [
+            "J1.2",
+            "J5.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S8"
+            ],
+            "defendingStaffIds": [
+              "S16"
+            ],
+            "attackingStaffIds": [
+              "S24"
+            ],
+            "allStaffIds": [
+              "S8",
+              "S16",
+              "S24"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 3,
+          "roomId": "SALA-3",
+          "name": "Sala 3",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 3",
+          "language": "EN",
+          "defendingTeamId": "5B",
+          "attackingTeamId": "7A",
+          "judgeIds": [
+            "J2.1",
+            "J6.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S9"
+            ],
+            "defendingStaffIds": [
+              "S17"
+            ],
+            "attackingStaffIds": [
+              "S1"
+            ],
+            "allStaffIds": [
+              "S9",
+              "S17",
+              "S1"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 4,
+          "roomId": "SALA-4",
+          "name": "Sala 4",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 4",
+          "language": "ES",
+          "defendingTeamId": "4B",
+          "attackingTeamId": "6B",
+          "judgeIds": [
+            "J2.2",
+            "J7.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S10"
+            ],
+            "defendingStaffIds": [
+              "S18"
+            ],
+            "attackingStaffIds": [
+              "S2"
+            ],
+            "allStaffIds": [
+              "S10",
+              "S18",
+              "S2"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 5,
+          "roomId": "SALA-5",
+          "name": "Sala 5",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 5",
+          "language": "EN",
+          "defendingTeamId": "2A",
+          "attackingTeamId": "3A",
+          "judgeIds": [
+            "J4.1",
+            "J6.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S11"
+            ],
+            "defendingStaffIds": [
+              "S19"
+            ],
+            "attackingStaffIds": [
+              "S3"
+            ],
+            "allStaffIds": [
+              "S11",
+              "S19",
+              "S3"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 6,
+          "roomId": "SALA-6",
+          "name": "Sala 6",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 6",
+          "language": "ES",
+          "defendingTeamId": "2B",
+          "attackingTeamId": "5A",
+          "judgeIds": [
+            "J3.1",
+            "J8.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S12"
+            ],
+            "defendingStaffIds": [
+              "S20"
+            ],
+            "attackingStaffIds": [
+              "S4"
+            ],
+            "allStaffIds": [
+              "S12",
+              "S20",
+              "S4"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 7,
+          "roomId": "SALA-7",
+          "name": "Sala 7",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 7",
+          "language": "EN",
+          "defendingTeamId": "8B",
+          "attackingTeamId": "1B",
+          "judgeIds": [
+            "J3.2",
+            "J7.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S13"
+            ],
+            "defendingStaffIds": [
+              "S21"
+            ],
+            "attackingStaffIds": [
+              "S5"
+            ],
+            "allStaffIds": [
+              "S13",
+              "S21",
+              "S5"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 8,
+          "roomId": "SALA-8",
+          "name": "Sala 8",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 8",
+          "language": "ES",
+          "defendingTeamId": "7B",
+          "attackingTeamId": "1A",
+          "judgeIds": [
+            "J4.2",
+            "J8.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S14"
+            ],
+            "defendingStaffIds": [
+              "S22"
+            ],
+            "attackingStaffIds": [
+              "S6"
+            ],
+            "allStaffIds": [
+              "S14",
+              "S22",
+              "S6"
             ]
           },
           "result": {
