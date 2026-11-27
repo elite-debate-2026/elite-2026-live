@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": true,
-  "currentRoundCode": "R3",
-  "updatedAt": "2026-11-27T18:44:15.579Z",
-  "lastActionSummary": "Resultados registrados para Fase de Grupos — Ronda 3.",
+  "currentRoundCode": "QF",
+  "updatedAt": "2026-11-27T18:44:16.079Z",
+  "lastActionSummary": "Avance a Cuartos de Final (Top 8) con 0 conflictos de colegio y jueces.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -1783,6 +1783,270 @@
             "winnerTeamId": "7A",
             "recordedAt": "2026-11-27T18:44:15.579Z"
           }
+        }
+      ],
+      "audit": {
+        "judgeConflictCount": 0,
+        "totalJudgesAssignedToRooms": 16,
+        "neutralReserveCount": 0,
+        "totalJudgesAccounted": 16,
+        "totalStaffAccounted": 24
+      }
+    },
+    "QF": {
+      "code": "QF",
+      "name": "Cuartos de Final (Top 8)",
+      "shortName": "4. Cuartos (Top 8)",
+      "activeRoomCount": 4,
+      "neutralReserveJudgeIds": [],
+      "rooms": [
+        {
+          "roomNumber": 1,
+          "roomId": "SALA-1",
+          "name": "Sala 1",
+          "active": true,
+          "matchLabel": "Cuartos #1 vs #8",
+          "language": "EN",
+          "defendingTeamId": "8B",
+          "attackingTeamId": "5B",
+          "judgeIds": [
+            "J3.1",
+            "J4.1",
+            "J6.1",
+            "J2.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S10",
+              "S14"
+            ],
+            "defendingStaffIds": [
+              "S18",
+              "S22"
+            ],
+            "attackingStaffIds": [
+              "S2",
+              "S6"
+            ],
+            "allStaffIds": [
+              "S10",
+              "S14",
+              "S18",
+              "S22",
+              "S2",
+              "S6"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 2,
+          "roomId": "SALA-2",
+          "name": "Sala 2",
+          "active": true,
+          "matchLabel": "Cuartos #4 vs #5",
+          "language": "ES",
+          "defendingTeamId": "6A",
+          "attackingTeamId": "3A",
+          "judgeIds": [
+            "J1.1",
+            "J4.2",
+            "J7.1",
+            "J8.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S11",
+              "S15"
+            ],
+            "defendingStaffIds": [
+              "S19",
+              "S23"
+            ],
+            "attackingStaffIds": [
+              "S3",
+              "S7"
+            ],
+            "allStaffIds": [
+              "S11",
+              "S15",
+              "S19",
+              "S23",
+              "S3",
+              "S7"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 3,
+          "roomId": "SALA-3",
+          "name": "Sala 3",
+          "active": true,
+          "matchLabel": "Cuartos #2 vs #7",
+          "language": "EN",
+          "defendingTeamId": "3B",
+          "attackingTeamId": "7B",
+          "judgeIds": [
+            "J1.2",
+            "J5.1",
+            "J6.2",
+            "J8.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S12",
+              "S16"
+            ],
+            "defendingStaffIds": [
+              "S20",
+              "S24"
+            ],
+            "attackingStaffIds": [
+              "S4",
+              "S8"
+            ],
+            "allStaffIds": [
+              "S12",
+              "S16",
+              "S20",
+              "S24",
+              "S4",
+              "S8"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 4,
+          "roomId": "SALA-4",
+          "name": "Sala 4",
+          "active": true,
+          "matchLabel": "Cuartos #3 vs #6",
+          "language": "ES",
+          "defendingTeamId": "4A",
+          "attackingTeamId": "1B",
+          "judgeIds": [
+            "J3.2",
+            "J5.2",
+            "J7.2",
+            "J2.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S13",
+              "S17"
+            ],
+            "defendingStaffIds": [
+              "S21",
+              "S1"
+            ],
+            "attackingStaffIds": [
+              "S5",
+              "S9"
+            ],
+            "allStaffIds": [
+              "S13",
+              "S17",
+              "S21",
+              "S1",
+              "S5",
+              "S9"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 5,
+          "roomId": "SALA-5",
+          "name": "Sala 5",
+          "active": false,
+          "matchLabel": "Sala cerrada en esta fase",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 6,
+          "roomId": "SALA-6",
+          "name": "Sala 6",
+          "active": false,
+          "matchLabel": "Sala cerrada en esta fase",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 7,
+          "roomId": "SALA-7",
+          "name": "Sala 7",
+          "active": false,
+          "matchLabel": "Sala cerrada en esta fase",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 8,
+          "roomId": "SALA-8",
+          "name": "Sala 8",
+          "active": false,
+          "matchLabel": "Sala cerrada en esta fase",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
         }
       ],
       "audit": {
