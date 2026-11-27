@@ -1,0 +1,1196 @@
+{
+  "version": 1,
+  "tournamentName": "E.L.I.T.E. First Edition 2026",
+  "organization": "Corporación Educativa American School",
+  "motto": "Where excellence speaks",
+  "pairingMode": "swiss_league",
+  "includeThirdPlace": true,
+  "currentRoundCode": "R1",
+  "updatedAt": "2026-11-27T16:12:29.050Z",
+  "lastActionSummary": "Torneo inicializado — Ronda 1 generada sin conflictos de colegio.",
+  "driveSync": {
+    "enabled": true,
+    "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
+    "docId": "1keLwSt_MlMb17Yh4A_ypL6o2cxvN3Phf3zLmo7PMtSY",
+    "docUrl": "https://docs.google.com/document/d/1keLwSt_MlMb17Yh4A_ypL6o2cxvN3Phf3zLmo7PMtSY/edit",
+    "stateFileId": "1lZmVPQ8Wbu_4_ci5sR_yiV0Nhr-EOvwX",
+    "lastSyncedAt": "2026-11-27T16:14:32.438Z",
+    "status": "synced",
+    "lastError": null
+  },
+  "schools": [
+    {
+      "id": 1,
+      "name": "Colegio 1",
+      "colorName": "Azul",
+      "teamColor": "#2563EB",
+      "teamLight": "#DBEAFE",
+      "judgeColor": "#172554",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
+      "id": 2,
+      "name": "Colegio 2",
+      "colorName": "Rojo",
+      "teamColor": "#EF4444",
+      "teamLight": "#FEE2E2",
+      "judgeColor": "#7F1D1D",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
+      "id": 3,
+      "name": "Colegio 3",
+      "colorName": "Verde",
+      "teamColor": "#10B981",
+      "teamLight": "#D1FAE5",
+      "judgeColor": "#064E3B",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
+      "id": 4,
+      "name": "Colegio 4",
+      "colorName": "Ámbar",
+      "teamColor": "#F59E0B",
+      "teamLight": "#FEF3C7",
+      "judgeColor": "#78350F",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
+      "id": 5,
+      "name": "Colegio 5",
+      "colorName": "Naranja",
+      "teamColor": "#F97316",
+      "teamLight": "#FFEDD5",
+      "judgeColor": "#7C2D12",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
+      "id": 6,
+      "name": "Colegio 6",
+      "colorName": "Turquesa",
+      "teamColor": "#06B6D4",
+      "teamLight": "#CFFAFE",
+      "judgeColor": "#164E63",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
+      "id": 7,
+      "name": "Colegio 7",
+      "colorName": "Magenta",
+      "teamColor": "#EC4899",
+      "teamLight": "#FCE7F3",
+      "judgeColor": "#831843",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
+      "id": 8,
+      "name": "Colegio 8",
+      "colorName": "Lima",
+      "teamColor": "#84CC16",
+      "teamLight": "#ECFCCB",
+      "judgeColor": "#365314",
+      "textOnTeam": "#FFFFFF"
+    }
+  ],
+  "teams": [
+    {
+      "id": "1A",
+      "name": "Equipo 1A",
+      "schoolId": 1,
+      "suffix": "A",
+      "group": "A",
+      "members": [
+        {
+          "id": "1A-1",
+          "name": "Debatiente 1A-1",
+          "teamId": "1A",
+          "schoolId": 1,
+          "speakerOrder": 1
+        },
+        {
+          "id": "1A-2",
+          "name": "Debatiente 1A-2",
+          "teamId": "1A",
+          "schoolId": 1,
+          "speakerOrder": 2
+        },
+        {
+          "id": "1A-3",
+          "name": "Debatiente 1A-3",
+          "teamId": "1A",
+          "schoolId": 1,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "1B",
+      "name": "Equipo 1B",
+      "schoolId": 1,
+      "suffix": "B",
+      "group": "C",
+      "members": [
+        {
+          "id": "1B-1",
+          "name": "Debatiente 1B-1",
+          "teamId": "1B",
+          "schoolId": 1,
+          "speakerOrder": 1
+        },
+        {
+          "id": "1B-2",
+          "name": "Debatiente 1B-2",
+          "teamId": "1B",
+          "schoolId": 1,
+          "speakerOrder": 2
+        },
+        {
+          "id": "1B-3",
+          "name": "Debatiente 1B-3",
+          "teamId": "1B",
+          "schoolId": 1,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "2A",
+      "name": "Equipo 2A",
+      "schoolId": 2,
+      "suffix": "A",
+      "group": "A",
+      "members": [
+        {
+          "id": "2A-1",
+          "name": "Debatiente 2A-1",
+          "teamId": "2A",
+          "schoolId": 2,
+          "speakerOrder": 1
+        },
+        {
+          "id": "2A-2",
+          "name": "Debatiente 2A-2",
+          "teamId": "2A",
+          "schoolId": 2,
+          "speakerOrder": 2
+        },
+        {
+          "id": "2A-3",
+          "name": "Debatiente 2A-3",
+          "teamId": "2A",
+          "schoolId": 2,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "2B",
+      "name": "Equipo 2B",
+      "schoolId": 2,
+      "suffix": "B",
+      "group": "C",
+      "members": [
+        {
+          "id": "2B-1",
+          "name": "Debatiente 2B-1",
+          "teamId": "2B",
+          "schoolId": 2,
+          "speakerOrder": 1
+        },
+        {
+          "id": "2B-2",
+          "name": "Debatiente 2B-2",
+          "teamId": "2B",
+          "schoolId": 2,
+          "speakerOrder": 2
+        },
+        {
+          "id": "2B-3",
+          "name": "Debatiente 2B-3",
+          "teamId": "2B",
+          "schoolId": 2,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "3A",
+      "name": "Equipo 3A",
+      "schoolId": 3,
+      "suffix": "A",
+      "group": "A",
+      "members": [
+        {
+          "id": "3A-1",
+          "name": "Debatiente 3A-1",
+          "teamId": "3A",
+          "schoolId": 3,
+          "speakerOrder": 1
+        },
+        {
+          "id": "3A-2",
+          "name": "Debatiente 3A-2",
+          "teamId": "3A",
+          "schoolId": 3,
+          "speakerOrder": 2
+        },
+        {
+          "id": "3A-3",
+          "name": "Debatiente 3A-3",
+          "teamId": "3A",
+          "schoolId": 3,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "3B",
+      "name": "Equipo 3B",
+      "schoolId": 3,
+      "suffix": "B",
+      "group": "D",
+      "members": [
+        {
+          "id": "3B-1",
+          "name": "Debatiente 3B-1",
+          "teamId": "3B",
+          "schoolId": 3,
+          "speakerOrder": 1
+        },
+        {
+          "id": "3B-2",
+          "name": "Debatiente 3B-2",
+          "teamId": "3B",
+          "schoolId": 3,
+          "speakerOrder": 2
+        },
+        {
+          "id": "3B-3",
+          "name": "Debatiente 3B-3",
+          "teamId": "3B",
+          "schoolId": 3,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "4A",
+      "name": "Equipo 4A",
+      "schoolId": 4,
+      "suffix": "A",
+      "group": "A",
+      "members": [
+        {
+          "id": "4A-1",
+          "name": "Debatiente 4A-1",
+          "teamId": "4A",
+          "schoolId": 4,
+          "speakerOrder": 1
+        },
+        {
+          "id": "4A-2",
+          "name": "Debatiente 4A-2",
+          "teamId": "4A",
+          "schoolId": 4,
+          "speakerOrder": 2
+        },
+        {
+          "id": "4A-3",
+          "name": "Debatiente 4A-3",
+          "teamId": "4A",
+          "schoolId": 4,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "4B",
+      "name": "Equipo 4B",
+      "schoolId": 4,
+      "suffix": "B",
+      "group": "D",
+      "members": [
+        {
+          "id": "4B-1",
+          "name": "Debatiente 4B-1",
+          "teamId": "4B",
+          "schoolId": 4,
+          "speakerOrder": 1
+        },
+        {
+          "id": "4B-2",
+          "name": "Debatiente 4B-2",
+          "teamId": "4B",
+          "schoolId": 4,
+          "speakerOrder": 2
+        },
+        {
+          "id": "4B-3",
+          "name": "Debatiente 4B-3",
+          "teamId": "4B",
+          "schoolId": 4,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "5A",
+      "name": "Equipo 5A",
+      "schoolId": 5,
+      "suffix": "A",
+      "group": "B",
+      "members": [
+        {
+          "id": "5A-1",
+          "name": "Debatiente 5A-1",
+          "teamId": "5A",
+          "schoolId": 5,
+          "speakerOrder": 1
+        },
+        {
+          "id": "5A-2",
+          "name": "Debatiente 5A-2",
+          "teamId": "5A",
+          "schoolId": 5,
+          "speakerOrder": 2
+        },
+        {
+          "id": "5A-3",
+          "name": "Debatiente 5A-3",
+          "teamId": "5A",
+          "schoolId": 5,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "5B",
+      "name": "Equipo 5B",
+      "schoolId": 5,
+      "suffix": "B",
+      "group": "C",
+      "members": [
+        {
+          "id": "5B-1",
+          "name": "Debatiente 5B-1",
+          "teamId": "5B",
+          "schoolId": 5,
+          "speakerOrder": 1
+        },
+        {
+          "id": "5B-2",
+          "name": "Debatiente 5B-2",
+          "teamId": "5B",
+          "schoolId": 5,
+          "speakerOrder": 2
+        },
+        {
+          "id": "5B-3",
+          "name": "Debatiente 5B-3",
+          "teamId": "5B",
+          "schoolId": 5,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "6A",
+      "name": "Equipo 6A",
+      "schoolId": 6,
+      "suffix": "A",
+      "group": "B",
+      "members": [
+        {
+          "id": "6A-1",
+          "name": "Debatiente 6A-1",
+          "teamId": "6A",
+          "schoolId": 6,
+          "speakerOrder": 1
+        },
+        {
+          "id": "6A-2",
+          "name": "Debatiente 6A-2",
+          "teamId": "6A",
+          "schoolId": 6,
+          "speakerOrder": 2
+        },
+        {
+          "id": "6A-3",
+          "name": "Debatiente 6A-3",
+          "teamId": "6A",
+          "schoolId": 6,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "6B",
+      "name": "Equipo 6B",
+      "schoolId": 6,
+      "suffix": "B",
+      "group": "C",
+      "members": [
+        {
+          "id": "6B-1",
+          "name": "Debatiente 6B-1",
+          "teamId": "6B",
+          "schoolId": 6,
+          "speakerOrder": 1
+        },
+        {
+          "id": "6B-2",
+          "name": "Debatiente 6B-2",
+          "teamId": "6B",
+          "schoolId": 6,
+          "speakerOrder": 2
+        },
+        {
+          "id": "6B-3",
+          "name": "Debatiente 6B-3",
+          "teamId": "6B",
+          "schoolId": 6,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "7A",
+      "name": "Equipo 7A",
+      "schoolId": 7,
+      "suffix": "A",
+      "group": "B",
+      "members": [
+        {
+          "id": "7A-1",
+          "name": "Debatiente 7A-1",
+          "teamId": "7A",
+          "schoolId": 7,
+          "speakerOrder": 1
+        },
+        {
+          "id": "7A-2",
+          "name": "Debatiente 7A-2",
+          "teamId": "7A",
+          "schoolId": 7,
+          "speakerOrder": 2
+        },
+        {
+          "id": "7A-3",
+          "name": "Debatiente 7A-3",
+          "teamId": "7A",
+          "schoolId": 7,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "7B",
+      "name": "Equipo 7B",
+      "schoolId": 7,
+      "suffix": "B",
+      "group": "D",
+      "members": [
+        {
+          "id": "7B-1",
+          "name": "Debatiente 7B-1",
+          "teamId": "7B",
+          "schoolId": 7,
+          "speakerOrder": 1
+        },
+        {
+          "id": "7B-2",
+          "name": "Debatiente 7B-2",
+          "teamId": "7B",
+          "schoolId": 7,
+          "speakerOrder": 2
+        },
+        {
+          "id": "7B-3",
+          "name": "Debatiente 7B-3",
+          "teamId": "7B",
+          "schoolId": 7,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "8A",
+      "name": "Equipo 8A",
+      "schoolId": 8,
+      "suffix": "A",
+      "group": "B",
+      "members": [
+        {
+          "id": "8A-1",
+          "name": "Debatiente 8A-1",
+          "teamId": "8A",
+          "schoolId": 8,
+          "speakerOrder": 1
+        },
+        {
+          "id": "8A-2",
+          "name": "Debatiente 8A-2",
+          "teamId": "8A",
+          "schoolId": 8,
+          "speakerOrder": 2
+        },
+        {
+          "id": "8A-3",
+          "name": "Debatiente 8A-3",
+          "teamId": "8A",
+          "schoolId": 8,
+          "speakerOrder": 3
+        }
+      ]
+    },
+    {
+      "id": "8B",
+      "name": "Equipo 8B",
+      "schoolId": 8,
+      "suffix": "B",
+      "group": "D",
+      "members": [
+        {
+          "id": "8B-1",
+          "name": "Debatiente 8B-1",
+          "teamId": "8B",
+          "schoolId": 8,
+          "speakerOrder": 1
+        },
+        {
+          "id": "8B-2",
+          "name": "Debatiente 8B-2",
+          "teamId": "8B",
+          "schoolId": 8,
+          "speakerOrder": 2
+        },
+        {
+          "id": "8B-3",
+          "name": "Debatiente 8B-3",
+          "teamId": "8B",
+          "schoolId": 8,
+          "speakerOrder": 3
+        }
+      ]
+    }
+  ],
+  "judges": [
+    {
+      "id": "J1.1",
+      "shortLabel": "1.1",
+      "name": "Juez 1.1 (Colegio 1)",
+      "schoolId": 1,
+      "index": 1
+    },
+    {
+      "id": "J1.2",
+      "shortLabel": "1.2",
+      "name": "Juez 1.2 (Colegio 1)",
+      "schoolId": 1,
+      "index": 2
+    },
+    {
+      "id": "J2.1",
+      "shortLabel": "2.1",
+      "name": "Juez 2.1 (Colegio 2)",
+      "schoolId": 2,
+      "index": 1
+    },
+    {
+      "id": "J2.2",
+      "shortLabel": "2.2",
+      "name": "Juez 2.2 (Colegio 2)",
+      "schoolId": 2,
+      "index": 2
+    },
+    {
+      "id": "J3.1",
+      "shortLabel": "3.1",
+      "name": "Juez 3.1 (Colegio 3)",
+      "schoolId": 3,
+      "index": 1
+    },
+    {
+      "id": "J3.2",
+      "shortLabel": "3.2",
+      "name": "Juez 3.2 (Colegio 3)",
+      "schoolId": 3,
+      "index": 2
+    },
+    {
+      "id": "J4.1",
+      "shortLabel": "4.1",
+      "name": "Juez 4.1 (Colegio 4)",
+      "schoolId": 4,
+      "index": 1
+    },
+    {
+      "id": "J4.2",
+      "shortLabel": "4.2",
+      "name": "Juez 4.2 (Colegio 4)",
+      "schoolId": 4,
+      "index": 2
+    },
+    {
+      "id": "J5.1",
+      "shortLabel": "5.1",
+      "name": "Juez 5.1 (Colegio 5)",
+      "schoolId": 5,
+      "index": 1
+    },
+    {
+      "id": "J5.2",
+      "shortLabel": "5.2",
+      "name": "Juez 5.2 (Colegio 5)",
+      "schoolId": 5,
+      "index": 2
+    },
+    {
+      "id": "J6.1",
+      "shortLabel": "6.1",
+      "name": "Juez 6.1 (Colegio 6)",
+      "schoolId": 6,
+      "index": 1
+    },
+    {
+      "id": "J6.2",
+      "shortLabel": "6.2",
+      "name": "Juez 6.2 (Colegio 6)",
+      "schoolId": 6,
+      "index": 2
+    },
+    {
+      "id": "J7.1",
+      "shortLabel": "7.1",
+      "name": "Juez 7.1 (Colegio 7)",
+      "schoolId": 7,
+      "index": 1
+    },
+    {
+      "id": "J7.2",
+      "shortLabel": "7.2",
+      "name": "Juez 7.2 (Colegio 7)",
+      "schoolId": 7,
+      "index": 2
+    },
+    {
+      "id": "J8.1",
+      "shortLabel": "8.1",
+      "name": "Juez 8.1 (Colegio 8)",
+      "schoolId": 8,
+      "index": 1
+    },
+    {
+      "id": "J8.2",
+      "shortLabel": "8.2",
+      "name": "Juez 8.2 (Colegio 8)",
+      "schoolId": 8,
+      "index": 2
+    }
+  ],
+  "staff": [
+    {
+      "id": "S1",
+      "shortLabel": "S1",
+      "name": "Staff 1",
+      "index": 1
+    },
+    {
+      "id": "S2",
+      "shortLabel": "S2",
+      "name": "Staff 2",
+      "index": 2
+    },
+    {
+      "id": "S3",
+      "shortLabel": "S3",
+      "name": "Staff 3",
+      "index": 3
+    },
+    {
+      "id": "S4",
+      "shortLabel": "S4",
+      "name": "Staff 4",
+      "index": 4
+    },
+    {
+      "id": "S5",
+      "shortLabel": "S5",
+      "name": "Staff 5",
+      "index": 5
+    },
+    {
+      "id": "S6",
+      "shortLabel": "S6",
+      "name": "Staff 6",
+      "index": 6
+    },
+    {
+      "id": "S7",
+      "shortLabel": "S7",
+      "name": "Staff 7",
+      "index": 7
+    },
+    {
+      "id": "S8",
+      "shortLabel": "S8",
+      "name": "Staff 8",
+      "index": 8
+    },
+    {
+      "id": "S9",
+      "shortLabel": "S9",
+      "name": "Staff 9",
+      "index": 9
+    },
+    {
+      "id": "S10",
+      "shortLabel": "S10",
+      "name": "Staff 10",
+      "index": 10
+    },
+    {
+      "id": "S11",
+      "shortLabel": "S11",
+      "name": "Staff 11",
+      "index": 11
+    },
+    {
+      "id": "S12",
+      "shortLabel": "S12",
+      "name": "Staff 12",
+      "index": 12
+    },
+    {
+      "id": "S13",
+      "shortLabel": "S13",
+      "name": "Staff 13",
+      "index": 13
+    },
+    {
+      "id": "S14",
+      "shortLabel": "S14",
+      "name": "Staff 14",
+      "index": 14
+    },
+    {
+      "id": "S15",
+      "shortLabel": "S15",
+      "name": "Staff 15",
+      "index": 15
+    },
+    {
+      "id": "S16",
+      "shortLabel": "S16",
+      "name": "Staff 16",
+      "index": 16
+    },
+    {
+      "id": "S17",
+      "shortLabel": "S17",
+      "name": "Staff 17",
+      "index": 17
+    },
+    {
+      "id": "S18",
+      "shortLabel": "S18",
+      "name": "Staff 18",
+      "index": 18
+    },
+    {
+      "id": "S19",
+      "shortLabel": "S19",
+      "name": "Staff 19",
+      "index": 19
+    },
+    {
+      "id": "S20",
+      "shortLabel": "S20",
+      "name": "Staff 20",
+      "index": 20
+    },
+    {
+      "id": "S21",
+      "shortLabel": "S21",
+      "name": "Staff 21",
+      "index": 21
+    },
+    {
+      "id": "S22",
+      "shortLabel": "S22",
+      "name": "Staff 22",
+      "index": 22
+    },
+    {
+      "id": "S23",
+      "shortLabel": "S23",
+      "name": "Staff 23",
+      "index": 23
+    },
+    {
+      "id": "S24",
+      "shortLabel": "S24",
+      "name": "Staff 24",
+      "index": 24
+    }
+  ],
+  "rounds": {
+    "R1": {
+      "code": "R1",
+      "name": "Fase de Grupos — Ronda 1",
+      "shortName": "Ronda 1",
+      "stage": "group",
+      "activeRoomCount": 8,
+      "generatedAt": "2026-11-27T16:12:29.069Z",
+      "neutralReserveJudgeIds": [],
+      "rooms": [
+        {
+          "roomNumber": 1,
+          "roomId": "SALA-1",
+          "name": "Sala 1",
+          "active": true,
+          "matchLabel": "Liga Ronda 1 · Debate 1",
+          "matchType": "group",
+          "language": "EN",
+          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
+          "defendingTeamId": "1A",
+          "attackingTeamId": "2B",
+          "judgeIds": [
+            "J3.1",
+            "J5.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S1"
+            ],
+            "defendingStaffIds": [
+              "S9"
+            ],
+            "attackingStaffIds": [
+              "S17"
+            ],
+            "allStaffIds": [
+              "S1",
+              "S9",
+              "S17"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null,
+            "notes": "",
+            "rubric": null,
+            "recordedAt": null
+          }
+        },
+        {
+          "roomNumber": 2,
+          "roomId": "SALA-2",
+          "name": "Sala 2",
+          "active": true,
+          "matchLabel": "Liga Ronda 1 · Debate 2",
+          "matchType": "group",
+          "language": "ES",
+          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
+          "defendingTeamId": "2A",
+          "attackingTeamId": "3B",
+          "judgeIds": [
+            "J1.1",
+            "J5.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S2"
+            ],
+            "defendingStaffIds": [
+              "S10"
+            ],
+            "attackingStaffIds": [
+              "S18"
+            ],
+            "allStaffIds": [
+              "S2",
+              "S10",
+              "S18"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null,
+            "notes": "",
+            "rubric": null,
+            "recordedAt": null
+          }
+        },
+        {
+          "roomNumber": 3,
+          "roomId": "SALA-3",
+          "name": "Sala 3",
+          "active": true,
+          "matchLabel": "Liga Ronda 1 · Debate 3",
+          "matchType": "group",
+          "language": "EN",
+          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
+          "defendingTeamId": "3A",
+          "attackingTeamId": "4B",
+          "judgeIds": [
+            "J1.2",
+            "J6.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S3"
+            ],
+            "defendingStaffIds": [
+              "S11"
+            ],
+            "attackingStaffIds": [
+              "S19"
+            ],
+            "allStaffIds": [
+              "S3",
+              "S11",
+              "S19"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null,
+            "notes": "",
+            "rubric": null,
+            "recordedAt": null
+          }
+        },
+        {
+          "roomNumber": 4,
+          "roomId": "SALA-4",
+          "name": "Sala 4",
+          "active": true,
+          "matchLabel": "Liga Ronda 1 · Debate 4",
+          "matchType": "group",
+          "language": "ES",
+          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
+          "defendingTeamId": "4A",
+          "attackingTeamId": "5B",
+          "judgeIds": [
+            "J2.1",
+            "J7.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S4"
+            ],
+            "defendingStaffIds": [
+              "S12"
+            ],
+            "attackingStaffIds": [
+              "S20"
+            ],
+            "allStaffIds": [
+              "S4",
+              "S12",
+              "S20"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null,
+            "notes": "",
+            "rubric": null,
+            "recordedAt": null
+          }
+        },
+        {
+          "roomNumber": 5,
+          "roomId": "SALA-5",
+          "name": "Sala 5",
+          "active": true,
+          "matchLabel": "Liga Ronda 1 · Debate 5",
+          "matchType": "group",
+          "language": "EN",
+          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
+          "defendingTeamId": "5A",
+          "attackingTeamId": "6B",
+          "judgeIds": [
+            "J2.2",
+            "J8.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S5"
+            ],
+            "defendingStaffIds": [
+              "S13"
+            ],
+            "attackingStaffIds": [
+              "S21"
+            ],
+            "allStaffIds": [
+              "S5",
+              "S13",
+              "S21"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null,
+            "notes": "",
+            "rubric": null,
+            "recordedAt": null
+          }
+        },
+        {
+          "roomNumber": 6,
+          "roomId": "SALA-6",
+          "name": "Sala 6",
+          "active": true,
+          "matchLabel": "Liga Ronda 1 · Debate 6",
+          "matchType": "group",
+          "language": "ES",
+          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
+          "defendingTeamId": "6A",
+          "attackingTeamId": "7B",
+          "judgeIds": [
+            "J3.2",
+            "J8.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S6"
+            ],
+            "defendingStaffIds": [
+              "S14"
+            ],
+            "attackingStaffIds": [
+              "S22"
+            ],
+            "allStaffIds": [
+              "S6",
+              "S14",
+              "S22"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null,
+            "notes": "",
+            "rubric": null,
+            "recordedAt": null
+          }
+        },
+        {
+          "roomNumber": 7,
+          "roomId": "SALA-7",
+          "name": "Sala 7",
+          "active": true,
+          "matchLabel": "Liga Ronda 1 · Debate 7",
+          "matchType": "group",
+          "language": "EN",
+          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
+          "defendingTeamId": "7A",
+          "attackingTeamId": "8B",
+          "judgeIds": [
+            "J4.1",
+            "J6.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S7"
+            ],
+            "defendingStaffIds": [
+              "S15"
+            ],
+            "attackingStaffIds": [
+              "S23"
+            ],
+            "allStaffIds": [
+              "S7",
+              "S15",
+              "S23"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null,
+            "notes": "",
+            "rubric": null,
+            "recordedAt": null
+          }
+        },
+        {
+          "roomNumber": 8,
+          "roomId": "SALA-8",
+          "name": "Sala 8",
+          "active": true,
+          "matchLabel": "Liga Ronda 1 · Debate 8",
+          "matchType": "group",
+          "language": "ES",
+          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
+          "defendingTeamId": "8A",
+          "attackingTeamId": "1B",
+          "judgeIds": [
+            "J4.2",
+            "J7.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S8"
+            ],
+            "defendingStaffIds": [
+              "S16"
+            ],
+            "attackingStaffIds": [
+              "S24"
+            ],
+            "allStaffIds": [
+              "S8",
+              "S16",
+              "S24"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null,
+            "notes": "",
+            "rubric": null,
+            "recordedAt": null
+          }
+        }
+      ],
+      "audit": {
+        "valid": true,
+        "sameSchoolMatchupCount": 0,
+        "sameSchoolRooms": [],
+        "judgeConflictCount": 0,
+        "judgeConflictDetails": [],
+        "totalJudgesAssignedToRooms": 16,
+        "neutralReserveCount": 0,
+        "totalJudgesAccounted": 16,
+        "totalStaffAccounted": 24
+      }
+    }
+  },
+  "movementLog": [
+    {
+      "timestamp": "2026-11-27T16:12:29.050Z",
+      "roundCode": "R1",
+      "summary": "Distribución inicial de Ronda 1: 16 equipos en 8 salas, 2 jueces neutrales por sala y 3 staff por debate (24 total)."
+    }
+  ]
+}

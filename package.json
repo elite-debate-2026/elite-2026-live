@@ -1,0 +1,15 @@
+{
+  "name": "elite-2026-live-continuity",
+  "version": "1.0.0",
+  "description": "Sistema en vivo de continuidad, emparejamiento objetivo, salas y rúbrica oficial para E.L.I.T.E First Edition (16 equipos, 8 colegios, 8 salas, 16 jueces, 24 staff)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test/engine.test.js",
+    "cli": "node cli.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,1099 @@
+/* ==========================================================================
+   E.L.I.T.E. First Edition 2026 — Official Design System
+   Corporación Educativa American School · "Where excellence speaks"
+   Aesthetic: Parliamentary Academic Prestige (Oxford Navy, Antique Brass & Warm Parchment)
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-page: #F5F3EC;
+  --bg-paper: #FDFCF9;
+  --bg-chamber: #FAF8F2;
+  --bg-chamber-inactive: #ECEAE2;
+  --bg-navy: #0B192C;
+  --bg-navy-elevated: #132640;
+  --bg-subtle: #EFECE3;
+
+  /* Typography & Ink */
+  --ink-primary: #141C26;
+  --ink-secondary: #495464;
+  --ink-muted: #6E7A8A;
+  --ink-on-navy: #F8F6F0;
+  --ink-on-navy-muted: #B8C4D4;
+
+  /* Institutional Accents (from official E.L.I.T.E. 2026 Crest) */
+  --gold-primary: #B68D2C;
+  --gold-bright: #D4AF37;
+  --gold-soft: #F7F0DC;
+  --navy-accent: #1B365D;
+
+  /* Semantic Status */
+  --status-ok: #0F6E4B;
+  --status-ok-bg: #E3F5ED;
+  --status-warn: #9A5B13;
+  --status-warn-bg: #FDF1E1;
+  --status-err: #A62626;
+  --status-err-bg: #FCEAEA;
+
+  /* Furniture inside Debate Chambers */
+  --wood-judges: #5C4328;
+  --wood-judges-stroke: #3B2916;
+  --wood-team: #7A5C3C;
+  --wood-team-stroke: #4E3923;
+
+  /* Borders & Elevation */
+  --border-hairline: #DED9CA;
+  --border-strong: #C6BFA9;
+  --shadow-sm: 0 1px 3px rgba(11, 25, 44, 0.06);
+  --shadow-md: 0 6px 18px rgba(11, 25, 44, 0.08);
+  --shadow-lg: 0 18px 42px rgba(11, 25, 44, 0.16);
+
+  /* Fonts */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Institutional Top Header */
+.top-banner {
+  background-color: var(--bg-navy);
+  color: var(--ink-on-navy);
+  border-bottom: 2px solid var(--gold-primary);
+  padding: 0.85rem 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 4px 14px rgba(11, 25, 44, 0.22);
+}
+
+.top-banner-inner {
+  max-width: 1560px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.brand-crest {
+  width: 44px;
+  height: 62px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+.brand-titles h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #F7E7B4;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-on-navy-muted);
+  letter-spacing: 0.02em;
+}
+
+.brand-motto {
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
+.header-status-cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.live-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-on-navy);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+}
+
+.status-dot.disconnected {
+  background: #EF4444;
+}
+
+.drive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-navy-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ink-on-navy);
+  font-size: 0.76rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.drive-badge:hover {
+  background: #1D3557;
+  border-color: var(--gold-bright);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-gold {
+  background-color: var(--gold-primary);
+  color: #FFFFFF;
+  border-color: #9A741F;
+}
+
+.btn-gold:hover:not(:disabled) {
+  background-color: #9E7822;
+}
+
+.btn-navy {
+  background-color: var(--navy-accent);
+  color: #FFFFFF;
+}
+
+.btn-navy:hover:not(:disabled) {
+  background-color: #122644;
+}
+
+.btn-outline-light {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink-on-navy);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.btn-outline-light:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+}
+
+.btn-sm {
+  padding: 0.3rem 0.62rem;
+  font-size: 0.74rem;
+}
+
+/* Main Workspace Container */
+.workspace {
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 1.15rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+/* Phase Stepper & Continuity Audit Strip */
+.continuity-bar {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.phase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.round-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.round-tab {
+  padding: 0.42rem 0.82rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.round-tab.available:hover {
+  border-color: var(--navy-accent);
+  color: var(--ink-primary);
+}
+
+.round-tab.active {
+  background: var(--bg-navy);
+  color: #F7E7B4;
+  border-color: var(--bg-navy);
+}
+
+.round-tab.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.phase-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Audit Strip & Telemetry */
+.audit-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.8rem;
+}
+
+.audit-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.audit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.audit-pill.ok {
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+}
+
+.audit-pill.warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+}
+
+.last-action-text {
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+}
+
+/* Dictation / Gemini Command Bar */
+.dictation-panel {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.dictation-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dictation-label {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--navy-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dictation-input {
+  flex: 1 1 360px;
+  padding: 0.52rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  color: var(--ink-primary);
+}
+
+.dictation-input:focus {
+  outline: none;
+  border-color: var(--navy-accent);
+  box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.14);
+}
+
+.dictation-feedback {
+  margin-top: 0.45rem;
+  font-size: 0.77rem;
+  color: var(--ink-secondary);
+}
+
+/* Interactive School Color Legend (8 Schools + Staff) */
+.legend-bar {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.legend-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.legend-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+}
+
+.legend-hint {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+}
+
+.legend-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-chamber);
+  cursor: pointer;
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  transition: all 0.14s ease;
+}
+
+.legend-chip:hover {
+  border-color: var(--border-strong);
+  background: #FFFFFF;
+}
+
+.legend-chip.selected {
+  background: var(--bg-navy);
+  color: #FFFFFF;
+  border-color: var(--bg-navy);
+}
+
+.swatch-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.circle-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+/* Section Navigation Tabs (Salas + Tabla | Matriz Completa | Árbol & Premios | Cronómetro & Manual) */
+.view-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.view-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.view-tab {
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.view-tab.active {
+  background: var(--navy-accent);
+  color: #FFFFFF;
+  border-color: var(--navy-accent);
+}
+
+/* Primary Split Grid: 8 Debate Chambers + 16-Team Standings Table */
+.primary-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(390px, 1fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+
+@media (max-width: 1220px) {
+  .primary-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-card {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.section-card-header {
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #FAF8F3;
+}
+
+.section-card-header h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--bg-navy);
+  letter-spacing: 0.01em;
+}
+
+.section-meta {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* 8 Debate Rooms Grid */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 0.95rem;
+}
+
+@media (max-width: 720px) {
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.room-card {
+  background: var(--bg-chamber);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.room-card.active-room:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--navy-accent);
+}
+
+.room-card.inactive-room {
+  background: var(--bg-chamber-inactive);
+  border-style: dashed;
+  opacity: 0.76;
+}
+
+.room-card.completed-room {
+  border-color: #84B59F;
+}
+
+.room-card-top {
+  padding: 0.5rem 0.75rem;
+  background: #F1EDE1;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.room-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.room-number-badge {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.76rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  background: var(--bg-navy);
+  color: #F7E7B4;
+}
+
+.lang-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.12rem 0.38rem;
+  border-radius: 3px;
+  background: #E2E8F0;
+  color: #1E293B;
+}
+
+.room-match-label {
+  font-size: 0.73rem;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.room-svg-wrapper {
+  width: 100%;
+  padding: 0.35rem 0.5rem 0.2rem;
+  cursor: pointer;
+}
+
+.room-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Dimming when a school filter is selected in Legend */
+.person-node {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.person-node.dimmed {
+  opacity: 0.16;
+}
+
+.person-node.highlighted circle {
+  stroke: #FFD700;
+  stroke-width: 3px;
+}
+
+.room-card-footer {
+  padding: 0.48rem 0.75rem;
+  border-top: 1px solid var(--border-hairline);
+  background: #FDFCF9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+}
+
+.score-summary {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.winner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  font-weight: 700;
+  font-size: 0.73rem;
+}
+
+/* Neutral Objectivity Reserve Banner (when active rooms all contain a judge's school) */
+.reserve-box {
+  margin: 0 0.95rem 0.95rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--status-warn-bg);
+  border: 1px solid #E6C79C;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+}
+
+.reserve-judges-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.judge-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.52rem;
+  border-radius: 999px;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* 16-Team League Standings Table */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.79rem;
+}
+
+.standings-table th {
+  text-align: left;
+  padding: 0.58rem 0.55rem;
+  background: #F3EFE4;
+  color: var(--ink-secondary);
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1.5px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.standings-table td {
+  padding: 0.52rem 0.55rem;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: middle;
+}
+
+.standings-table tr.qualified-row {
+  background: rgba(16, 185, 129, 0.045);
+}
+
+.standings-table tr.cutoff-row td {
+  border-bottom: 2px solid var(--gold-primary);
+}
+
+.standings-table tr:hover td {
+  background: rgba(27, 54, 93, 0.04);
+}
+
+.rank-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  display: inline-block;
+  min-width: 24px;
+}
+
+.rank-top8 {
+  color: var(--status-ok);
+}
+
+.team-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+
+.team-badge-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.round-mini-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.r-chip {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.r-chip.win {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.r-chip.loss {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.r-chip.pending {
+  background: #E5E7EB;
+  color: #6B7280;
+}
+
+.num-col {
+  font-family: var(--font-mono);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Elimination Bracket & Awards Panel */
+.bracket-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+@media (max-width: 900px) {
+  .bracket-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bracket-col h3 {
+  margin: 0 0 0.65rem;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--navy-accent);
+  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 0.35rem;
+}
+
+.bracket-match {
+  background: var(--bg-chamber);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.7rem;
+  margin-bottom: 0.6rem;
+  font-size: 0.79rem;
+}
+
+.bracket-match-head {
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.35rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.bracket-team-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.22rem 0;
+}
+
+.bracket-team-line.winner {
+  font-weight: 700;
+  color: var(--status-ok);
+}
+
+/* Parliamentary Debate Timer & Handbook Quick Reference */
+.timer-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(300px, 1.3fr);
+  gap: 1.15rem;
+  padding: 1.1rem;
+}
+
+@media (max-width: 860px) {
+  .timer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.timer-box {
+  background: var(--bg-navy);
+  color: var(--ink-on-navy);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.timer-stage-label {
+  font-size: 0.82rem;
+  color: var(--gold-bright);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.timer-clock {
+  font-family: var(--font-mono);
+  font-size: 3.3rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0.4rem 0 0.85rem;
+}
+
+.speaker-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.speaker-step-btn {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-chamber);
+  cursor: pointer;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.speaker-step-btn.active {
+  background: var(--gold-soft);
+  border-color: var(--gold-primary);
+  font-weight: 700;
+}
+
+/* Modal System (Scoring Rubric & School Settings) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 25, 44, 0.58);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 90;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-dialog {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 920px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 0.95rem 1.25rem;
+  background: var(--bg-navy);
+  color: var(--ink-on-navy);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: #F7E7B4;
+}
+
+.modal-body {
+  padding: 1.15rem 1.25rem;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  background: #FAF8F3;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.rubric-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 760px) {
+  .rubric-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rubric-team-box {
+  background: var(--bg-chamber);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+}
+
+.quick-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.score-number-input {
+  width: 96px;
+  padding: 0.45rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  text-align: center;
+}
+
+.criteria-grid {
+  display: grid;
+  grid-template-columns: 1fr 62px;
+  gap: 0.3rem 0.5rem;
+  align-items: center;
+  font-size: 0.76rem;
+  margin-top: 0.4rem;
+}
+
+.criteria-grid input {
+  padding: 0.22rem 0.35rem;
+  font-family: var(--font-mono);
+  text-align: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+}
+
+/* Floating Tooltip for Circles */
+.person-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--bg-navy);
+  color: #FFFFFF;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--gold-primary);
+  z-index: 120;
+  display: none;
+  max-width: 260px;
+}
+
+.hidden {
+  display: none !important;
+}

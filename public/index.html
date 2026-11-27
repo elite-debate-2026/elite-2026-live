@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E.L.I.T.E. 2026 — Sistema en Vivo de Continuidad, Salas y Clasificación</title>
+  <meta name="description" content="Plataforma oficial en tiempo real para la continuidad del torneo de debate E.L.I.T.E. First Edition: 16 equipos, 8 colegios, 8 salas interactivas, 16 jueces neutrales y 24 staff sincronizados con Google Drive y Gemini." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top-banner">
+    <div class="top-banner-inner">
+      <div class="brand-block">
+        <img src="/elite-crest.png" alt="Escudo oficial E.L.I.T.E. 2026" class="brand-crest" />
+        <div class="brand-titles">
+          <h1>E.L.I.T.E. 2026 — CONTINUIDAD EN VIVO</h1>
+          <p class="brand-subtitle">
+            Corporación Educativa American School · <span class="brand-motto">“Where excellence speaks”</span> · 8 Colegios · 16 Equipos · 16 Jueces · 24 Staff
+          </p>
+        </div>
+      </div>
+
+      <div class="header-status-cluster">
+        <div class="live-indicator" id="sse-status-badge" title="Conexión en tiempo real mediante Server-Sent Events">
+          <span class="status-dot" id="sse-dot"></span>
+          <span id="sse-text">EN VIVO · Conectado</span>
+        </div>
+
+        <a href="#" target="_blank" rel="noopener" class="drive-badge" id="drive-doc-link" title="Abrir Tablero Oficial sincronizado en Google Docs">
+          <span id="drive-status-text">Google Drive: Sincronizando…</span>
+        </a>
+
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-sync-drive">
+          Sincronizar Drive
+        </button>
+
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-open-settings">
+          Colegios y Formato
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Phase Navigation & Integrity Audit -->
+    <section class="continuity-bar" aria-label="Control de rondas y auditoría de objetividad">
+      <div class="phase-row">
+        <div class="round-tabs" id="round-tabs-container" role="tablist"></div>
+
+        <div class="phase-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-simulate-round" title="Completa automáticamente los debates pendientes de esta ronda con puntajes de prueba para ensayar el flujo">
+            Simular Resultados de Ronda
+          </button>
+          <button type="button" class="btn btn-gold" id="btn-advance-round">
+            Generar Siguiente Ronda →
+          </button>
+        </div>
+      </div>
+
+      <div class="audit-strip">
+        <div class="audit-pills" id="audit-pills-container"></div>
+        <div class="last-action-text" id="last-action-summary">Cargando estado del evento…</div>
+      </div>
+    </section>
+
+    <!-- Smart Dictation Bar (Connected to Gemini / Natural Language Parser) -->
+    <section class="dictation-panel" aria-label="Dictado rápido de resultados">
+      <form class="dictation-form" id="dictation-form">
+        <label for="dictation-input" class="dictation-label">
+          Dictado Rápido / Comando:
+        </label>
+        <input
+          type="text"
+          id="dictation-input"
+          class="dictation-input"
+          placeholder="Ej: Sala 1 ganó 1A 98 a 91; Sala 2 ganó 3B 102-95 (o díctaselo directamente a Gemini en el chat)"
+          autocomplete="off"
+        />
+        <label style="font-size:0.77rem; display:inline-flex; align-items:center; gap:0.35rem; color:var(--ink-secondary); cursor:pointer;">
+          <input type="checkbox" id="dictation-autoadvance" checked />
+          Auto-avanzar al completar ronda
+        </label>
+        <button type="submit" class="btn btn-navy" id="btn-apply-dictation">
+          Aplicar Resultados
+        </button>
+      </form>
+      <div class="dictation-feedback" id="dictation-feedback">
+        Puedes hacer clic en cualquier sala para usar la Rúbrica Oficial E.L.I.T.E., escribir resultados aquí, o dictarlos directamente en el chat de Gemini para actualizar el sitio web y Google Drive en vivo.
+      </div>
+    </section>
+
+    <!-- Interactive Color Legend for 8 Schools + Judges + Staff -->
+    <section class="legend-bar" aria-label="Código cromático por colegio">
+      <div class="legend-header">
+        <span class="legend-title">Código de Colores (Debatientes = Tono Vivo · Jueces = Tono Oscuro · Staff = Negro)</span>
+        <span class="legend-hint">Haz clic en un colegio para resaltar sus 6 debatientes y 2 jueces y comprobar 0 conflictos de sala</span>
+      </div>
+      <div class="legend-items" id="school-legend-container"></div>
+    </section>
+
+    <!-- View Mode Switcher -->
+    <div class="view-switcher">
+      <div class="view-tabs">
+        <button type="button" class="view-tab active" data-view="main" id="vtab-main">
+          Mapa de 8 Salas + Tabla de 16 Equipos
+        </button>
+        <button type="button" class="view-tab" data-view="bracket" id="vtab-bracket">
+          Clasificatorias, Movimientos y Premios
+        </button>
+        <button type="button" class="view-tab" data-view="timer" id="vtab-timer">
+          Cronómetro Oficial E.L.I.T.E. y Reglas
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: 8 Debate Chambers + 16-Team League Table -->
+    <div id="view-main" class="primary-layout">
+      <section class="section-card" aria-labelledby="rooms-heading">
+        <div class="section-card-header">
+          <div>
+            <h2 id="rooms-heading">Disposición en Vivo de las 8 Salas de Debate</h2>
+            <div class="section-meta" id="rooms-subtitle">
+              Cuadrado superior = Mesa de Jueces · Rectángulos laterales orientados por su lado más largo hacia los jueces = Equipos Defensor y Atacante
+            </div>
+          </div>
+        </div>
+
+        <div class="rooms-grid" id="rooms-grid-container"></div>
+        <div id="neutral-reserve-container"></div>
+      </section>
+
+      <section class="section-card" aria-labelledby="standings-heading">
+        <div class="section-card-header">
+          <div>
+            <h2 id="standings-heading">Tabla General de Liga (16 Equipos)</h2>
+            <div class="section-meta" id="standings-subtitle">
+              3 debates garantizados en Fase de Grupos · Los primeros 8 clasifican a Cuartos de Final
+            </div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="standings-table" id="standings-table">
+            <thead>
+              <tr>
+                <th>Pos</th>
+                <th>Equipo</th>
+                <th>Colegio</th>
+                <th>Rondas (G1–G3)</th>
+                <th class="num-col">PJ</th>
+                <th class="num-col">PG</th>
+                <th class="num-col">PP</th>
+                <th class="num-col">Pts</th>
+                <th class="num-col">Dif</th>
+              </tr>
+            </thead>
+            <tbody id="standings-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: Elimination Bracket, Movement Log & Individual Awards -->
+    <div id="view-bracket" class="hidden" style="display:flex; flex-direction:column; gap:1.15rem;">
+      <section class="section-card">
+        <div class="section-card-header">
+          <h2>Cuadro de Clasificatorias (Top 8 → Cuartos → Semifinales → Gran Final)</h2>
+          <span class="section-meta">Redistribución íntegra de los 16 jueces (0 conflictos de colegio) y 24 miembros de staff</span>
+        </div>
+        <div class="bracket-grid" id="bracket-container"></div>
+      </section>
+
+      <div class="primary-layout">
+        <section class="section-card">
+          <div class="section-card-header">
+            <h2>Bitácora de Continuidad y Movimientos de Salas</h2>
+            <span class="section-meta">Trazabilidad automática de equipos y rotación imparcial de jueces</span>
+          </div>
+          <div style="padding:1rem;" id="movement-log-container"></div>
+        </section>
+
+        <section class="section-card">
+          <div class="section-card-header">
+            <h2>Ranking Individual — Best &amp; Outstanding Delegate</h2>
+            <span class="section-meta">Calculado automáticamente al evaluar con la Rúbrica Oficial E.L.I.T.E. (Sección 4.1)</span>
+          </div>
+          <div class="table-scroll">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th>Pos</th>
+                  <th>Debatiente</th>
+                  <th>Equipo</th>
+                  <th class="num-col">Discursos</th>
+                  <th class="num-col">Promedio (/30)</th>
+                  <th class="num-col">Total</th>
+                </tr>
+              </thead>
+              <tbody id="delegates-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- VIEW 3: Official E.L.I.T.E. Parliamentary Timer & Protocol -->
+    <div id="view-timer" class="hidden">
+      <section class="section-card">
+        <div class="section-card-header">
+          <h2>Cronómetro Reglamentario E.L.I.T.E. (Handbook Secciones 3.2 y 3.4)</h2>
+          <span class="section-meta">5 min de preparación + 6 discursos alternados de 2 min + ronda de pregunta obligatoria</span>
+        </div>
+        <div class="timer-grid">
+          <div class="timer-box">
+            <div class="timer-stage-label" id="timer-stage-title">Tiempo de Preparación (5:00)</div>
+            <div class="timer-clock" id="timer-display">05:00</div>
+            <div style="display:flex; justify-content:center; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold" id="btn-timer-start">Iniciar / Pausar</button>
+              <button type="button" class="btn btn-outline-light" id="btn-timer-reset">Reiniciar Etapa</button>
+              <button type="button" class="btn btn-outline-light" id="btn-timer-qa">Pregunta (0:45)</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin:0 0 0.6rem; font-size:0.9rem; color:var(--bg-navy);">Orden Oficial de Intervenciones (Alternancia E.L.I.T.E.)</h3>
+            <div class="speaker-steps" id="timer-steps-container"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Room Result & Official E.L.I.T.E. Rubric Modal -->
+  <div class="modal-backdrop" id="room-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="room-modal-title">
+      <div class="modal-header">
+        <h3 id="room-modal-title">Sala de Debate</h3>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-room-modal">Cerrar ✕</button>
+      </div>
+      <div class="modal-body" id="room-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-room-modal">Cancelar</button>
+        <button type="button" class="btn btn-gold" id="btn-save-room-result">Guardar Veredicto en Vivo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & School Names Modal -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-header">
+        <h3 id="settings-modal-title">Configuración de los 8 Colegios y Reglas de Fase</h3>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-settings-modal">Cerrar ✕</button>
+      </div>
+      <div class="modal-body" id="settings-modal-body"></div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="btn btn-secondary" id="btn-reset-tournament" style="color:var(--status-err); border-color:#E5B4B4;">
+          Reiniciar Torneo a Ronda 1 (0–0)
+        </button>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-settings">Cancelar</button>
+          <button type="button" class="btn btn-navy" id="btn-save-settings">Guardar Cambios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="person-tooltip" id="person-tooltip"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
