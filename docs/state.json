@@ -6,8 +6,8 @@
   "pairingMode": "swiss_league",
   "includeThirdPlace": true,
   "currentRoundCode": "R1",
-  "updatedAt": "2026-11-27T16:12:29.050Z",
-  "lastActionSummary": "Torneo inicializado — Ronda 1 generada sin conflictos de colegio.",
+  "updatedAt": "2026-11-27T18:43:08.746Z",
+  "lastActionSummary": "Resultados registrados para Fase de Grupos — Ronda 1.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -838,10 +838,8 @@
     "R1": {
       "code": "R1",
       "name": "Fase de Grupos — Ronda 1",
-      "shortName": "Ronda 1",
-      "stage": "group",
+      "shortName": "1. Ronda 1",
       "activeRoomCount": 8,
-      "generatedAt": "2026-11-27T16:12:29.069Z",
       "neutralReserveJudgeIds": [],
       "rooms": [
         {
@@ -850,9 +848,7 @@
           "name": "Sala 1",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 1",
-          "matchType": "group",
           "language": "EN",
-          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
           "defendingTeamId": "1A",
           "attackingTeamId": "2B",
           "judgeIds": [
@@ -876,13 +872,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null,
-            "notes": "",
-            "rubric": null,
-            "recordedAt": null
+            "completed": true,
+            "defendingScore": 89,
+            "attackingScore": 87,
+            "winnerTeamId": "1A",
+            "recordedAt": "2026-11-27T18:43:08.746Z"
           }
         },
         {
@@ -891,9 +885,7 @@
           "name": "Sala 2",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 2",
-          "matchType": "group",
           "language": "ES",
-          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
           "defendingTeamId": "2A",
           "attackingTeamId": "3B",
           "judgeIds": [
@@ -917,13 +909,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null,
-            "notes": "",
-            "rubric": null,
-            "recordedAt": null
+            "completed": true,
+            "defendingScore": 85,
+            "attackingScore": 90,
+            "winnerTeamId": "3B",
+            "recordedAt": "2026-11-27T18:43:08.746Z"
           }
         },
         {
@@ -932,9 +922,7 @@
           "name": "Sala 3",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 3",
-          "matchType": "group",
           "language": "EN",
-          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
           "defendingTeamId": "3A",
           "attackingTeamId": "4B",
           "judgeIds": [
@@ -958,13 +946,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null,
-            "notes": "",
-            "rubric": null,
-            "recordedAt": null
+            "completed": true,
+            "defendingScore": 85,
+            "attackingScore": 82,
+            "winnerTeamId": "3A",
+            "recordedAt": "2026-11-27T18:43:08.746Z"
           }
         },
         {
@@ -973,9 +959,7 @@
           "name": "Sala 4",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 4",
-          "matchType": "group",
           "language": "ES",
-          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
           "defendingTeamId": "4A",
           "attackingTeamId": "5B",
           "judgeIds": [
@@ -999,13 +983,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null,
-            "notes": "",
-            "rubric": null,
-            "recordedAt": null
+            "completed": true,
+            "defendingScore": 79,
+            "attackingScore": 87,
+            "winnerTeamId": "5B",
+            "recordedAt": "2026-11-27T18:43:08.746Z"
           }
         },
         {
@@ -1014,9 +996,7 @@
           "name": "Sala 5",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 5",
-          "matchType": "group",
           "language": "EN",
-          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
           "defendingTeamId": "5A",
           "attackingTeamId": "6B",
           "judgeIds": [
@@ -1040,13 +1020,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null,
-            "notes": "",
-            "rubric": null,
-            "recordedAt": null
+            "completed": true,
+            "defendingScore": 79,
+            "attackingScore": 87,
+            "winnerTeamId": "6B",
+            "recordedAt": "2026-11-27T18:43:08.746Z"
           }
         },
         {
@@ -1055,9 +1033,7 @@
           "name": "Sala 6",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 6",
-          "matchType": "group",
           "language": "ES",
-          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
           "defendingTeamId": "6A",
           "attackingTeamId": "7B",
           "judgeIds": [
@@ -1081,13 +1057,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null,
-            "notes": "",
-            "rubric": null,
-            "recordedAt": null
+            "completed": true,
+            "defendingScore": 92,
+            "attackingScore": 90,
+            "winnerTeamId": "6A",
+            "recordedAt": "2026-11-27T18:43:08.746Z"
           }
         },
         {
@@ -1096,9 +1070,7 @@
           "name": "Sala 7",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 7",
-          "matchType": "group",
           "language": "EN",
-          "motion": "This House believes that artificial intelligence poses a greater risk than benefit to academic integrity.",
           "defendingTeamId": "7A",
           "attackingTeamId": "8B",
           "judgeIds": [
@@ -1122,13 +1094,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null,
-            "notes": "",
-            "rubric": null,
-            "recordedAt": null
+            "completed": true,
+            "defendingScore": 87,
+            "attackingScore": 90,
+            "winnerTeamId": "8B",
+            "recordedAt": "2026-11-27T18:43:08.746Z"
           }
         },
         {
@@ -1137,9 +1107,7 @@
           "name": "Sala 8",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 8",
-          "matchType": "group",
           "language": "ES",
-          "motion": "Esta Cámara considera que el crecimiento económico debe subordinarse estrictamente a los límites planetarios.",
           "defendingTeamId": "8A",
           "attackingTeamId": "1B",
           "judgeIds": [
@@ -1163,22 +1131,16 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null,
-            "notes": "",
-            "rubric": null,
-            "recordedAt": null
+            "completed": true,
+            "defendingScore": 92,
+            "attackingScore": 86,
+            "winnerTeamId": "8A",
+            "recordedAt": "2026-11-27T18:43:08.746Z"
           }
         }
       ],
       "audit": {
-        "valid": true,
-        "sameSchoolMatchupCount": 0,
-        "sameSchoolRooms": [],
         "judgeConflictCount": 0,
-        "judgeConflictDetails": [],
         "totalJudgesAssignedToRooms": 16,
         "neutralReserveCount": 0,
         "totalJudgesAccounted": 16,
