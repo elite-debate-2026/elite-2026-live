@@ -6,8 +6,8 @@
   "pairingMode": "swiss_league",
   "includeThirdPlace": true,
   "currentRoundCode": "R1",
-  "updatedAt": "2026-11-27T19:38:30.677Z",
-  "lastActionSummary": "R1 · Sala 5: Victoria de Equipo 6B (67–93).",
+  "updatedAt": "2026-11-27T19:38:47.827Z",
+  "lastActionSummary": "R1 · Sala 4: Victoria de Equipo 4A (92–86).",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -983,10 +983,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 92,
+            "attackingScore": 86,
+            "winnerTeamId": "4A",
+            "recordedAt": "2026-11-27T19:38:47.827Z"
           }
         },
         {
