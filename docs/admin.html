@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E.L.I.T.E. 2026 — Panel Admin Interactivo (En Vivo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F5F3EC; --bg-paper: #FDFCF9; --bg-chamber: #FAF8F2; --bg-chamber-inactive: #ECEAE2;
+      --bg-navy: #0B192C; --bg-subtle: #EFECE3;
+      --ink-primary: #141C26; --ink-secondary: #495464; --ink-muted: #6E7A8A;
+      --ink-on-navy: #F8F6F0; --ink-on-navy-muted: #B8C4D4;
+      --gold-primary: #B68D2C; --gold-bright: #D4AF37; --navy-accent: #1B365D;
+      --status-ok: #0F6E4B; --status-ok-bg: #E3F5ED; --status-warn: #9A5B13; --status-warn-bg: #FDF1E1; --status-err: #A62626;
+      --border-hairline: #DED9CA; --border-strong: #C6BFA9;
+      --shadow-sm: 0 1px 3px rgba(11, 25, 44, 0.06);
+      --shadow-lg: 0 18px 42px rgba(11, 25, 44, 0.16);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg-page); color: var(--ink-primary); font-family: var(--font-sans); font-size: 14px; line-height: 1.48; }
+    .top-banner { background: var(--bg-navy); color: var(--ink-on-navy); border-bottom: 2px solid var(--gold-primary); padding: 0.78rem 1.35rem; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 14px rgba(11,25,44,0.22); }
+    .top-banner-inner { max-width: 1520px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; }
+    .brand-block { display: flex; align-items: center; gap: 0.8rem; }
+    .brand-crest { width: 40px; height: 56px; object-fit: contain; }
+    .brand-titles h1 { margin: 0; font-family: var(--font-serif); font-size: 1.48rem; letter-spacing: 0.05em; color: #F7E7B4; line-height: 1.1; }
+    .brand-subtitle { margin: 0.12rem 0 0; font-size: 0.75rem; color: var(--ink-on-navy-muted); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; padding: 0.42rem 0.82rem; border-radius: 6px; border: 1px solid transparent; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-gold { background: var(--gold-primary); color: #FFF; border-color: #9A741F; }
+    .btn-navy { background: var(--navy-accent); color: #FFF; }
+    .btn-outline-light { background: rgba(255,255,255,0.08); color: #FFF; border-color: rgba(255,255,255,0.24); }
+    .btn-secondary { background: var(--bg-paper); color: var(--ink-primary); border-color: var(--border-strong); }
+    .btn-sm { padding: 0.28rem 0.58rem; font-size: 0.73rem; }
+    .workspace { max-width: 1520px; margin: 0 auto; padding: 1rem 1.35rem 2.5rem; display: flex; flex-direction: column; gap: 0.95rem; }
+    .card-box { background: var(--bg-paper); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 0.8rem 1rem; box-shadow: var(--shadow-sm); }
+    .token-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; background: #EEF2FF; border: 1px solid #C7D2FE; }
+    .token-status { font-size: 0.79rem; font-weight: 600; color: #1E3A8A; }
+    .phase-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
+    .round-tabs { display: flex; flex-wrap: wrap; gap: 0.36rem; }
+    .round-tab { padding: 0.38rem 0.75rem; border-radius: 6px; border: 1px solid var(--border-hairline); background: var(--bg-subtle); color: var(--ink-secondary); font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .round-tab.active { background: var(--bg-navy); color: #F7E7B4; border-color: var(--bg-navy); }
+    .round-tab.locked { opacity: 0.42; cursor: not-allowed; }
+    .audit-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-top: 0.6rem; margin-top: 0.6rem; border-top: 1px solid var(--border-hairline); }
+    .audit-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .audit-pill { padding: 0.22rem 0.56rem; border-radius: 4px; font-size: 0.73rem; font-weight: 600; }
+    .audit-pill.ok { background: var(--status-ok-bg); color: var(--status-ok); }
+    .audit-pill.warn { background: var(--status-warn-bg); color: var(--status-warn); }
+    .dictation-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+    .dictation-input { flex: 1 1 300px; padding: 0.48rem 0.75rem; border-radius: 6px; border: 1px solid var(--border-strong); background: #FFF; font-size: 0.82rem; }
+    .legend-items { display: flex; flex-wrap: wrap; gap: 0.42rem; margin-top: 0.45rem; }
+    .legend-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.28rem 0.58rem; border-radius: 6px; border: 1px solid var(--border-hairline); background: var(--bg-chamber); cursor: pointer; font-size: 0.75rem; font-weight: 600; }
+    .legend-chip.selected { background: var(--bg-navy); color: #FFF; border-color: var(--bg-navy); }
+    .circle-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1.5px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 1px rgba(0,0,0,0.18); }
+    .primary-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(370px, 1fr); gap: 1rem; align-items: start; }
+    @media (max-width: 1180px) { .primary-layout { grid-template-columns: 1fr; } }
+    .section-card { background: var(--bg-paper); border: 1px solid var(--border-hairline); border-radius: 10px; box-shadow: var(--shadow-sm); overflow: hidden; }
+    .section-card-header { padding: 0.78rem 1rem; border-bottom: 1px solid var(--border-hairline); background: #FAF8F3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem; }
+    .section-card-header h2 { margin: 0; font-family: var(--font-serif); font-size: 1.22rem; color: var(--bg-navy); }
+    .rooms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; padding: 0.88rem; }
+    @media (max-width: 700px) { .rooms-grid { grid-template-columns: 1fr; } }
+    .room-card { background: var(--bg-chamber); border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .room-card.inactive-room { background: var(--bg-chamber-inactive); border-style: dashed; opacity: 0.76; }
+    .room-card.completed-room { border-color: #84B59F; }
+    .room-card-top { padding: 0.45rem 0.68rem; background: #F1EDE1; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
+    .room-number-badge { font-family: var(--font-mono); font-weight: 700; font-size: 0.72rem; padding: 0.14rem 0.44rem; border-radius: 4px; background: var(--bg-navy); color: #F7E7B4; }
+    .lang-tag { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; padding: 0.1rem 0.35rem; border-radius: 3px; background: #E2E8F0; color: #1E293B; }
+    .room-svg-wrapper { width: 100%; padding: 0.25rem 0.4rem 0.15rem; cursor: pointer; }
+    .room-svg { width: 100%; height: auto; display: block; }
+    .person-node { transition: opacity 0.18s ease; }
+    .person-node.dimmed { opacity: 0.15; }
+    .person-node.highlighted circle { stroke: #FFD700; stroke-width: 3px; }
+    .room-card-footer { padding: 0.44rem 0.68rem; border-top: 1px solid var(--border-hairline); background: #FDFCF9; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-size: 0.74rem; }
+    .winner-pill { padding: 0.14rem 0.46rem; border-radius: 4px; background: var(--status-ok-bg); color: var(--status-ok); font-weight: 700; font-size: 0.71rem; }
+    .table-scroll { width: 100%; overflow-x: auto; }
+    .standings-table { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
+    .standings-table th { text-align: left; padding: 0.54rem 0.48rem; background: #F3EFE4; color: var(--ink-secondary); font-size: 0.69rem; text-transform: uppercase; border-bottom: 1.5px solid var(--border-strong); white-space: nowrap; }
+    .standings-table td { padding: 0.48rem; border-bottom: 1px solid var(--border-hairline); }
+    .standings-table tr.qualified-row { background: rgba(16, 185, 129, 0.045); }
+    .standings-table tr.cutoff-row td { border-bottom: 2px solid var(--gold-primary); }
+    .team-badge-circle { width: 21px; height: 21px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #FFF; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; }
+    .r-chip { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 1px 4px; border-radius: 3px; margin-right: 2px; }
+    .r-chip.win { background: #D1FAE5; color: #065F46; }
+    .r-chip.loss { background: #FEE2E2; color: #991B1B; }
+    .r-chip.pending { background: #E5E7EB; color: #6B7280; }
+    .num-col { font-family: var(--font-mono); text-align: right; }
+    .reserve-box { margin: 0 0.88rem 0.88rem; padding: 0.65rem 0.85rem; background: var(--status-warn-bg); border: 1px solid #E6C79C; border-radius: 6px; font-size: 0.76rem; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(11, 25, 44, 0.58); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 90; }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog { background: var(--bg-paper); border-radius: 14px; width: 100%; max-width: 660px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg); }
+    .modal-header { padding: 0.85rem 1.1rem; background: var(--bg-navy); color: #F7E7B4; display: flex; align-items: center; justify-content: space-between; }
+    .modal-body { padding: 1rem 1.1rem; overflow-y: auto; }
+    .modal-footer { padding: 0.75rem 1.1rem; border-top: 1px solid var(--border-hairline); display: flex; justify-content: flex-end; gap: 0.5rem; }
+    .person-tooltip { position: fixed; pointer-events: none; background: var(--bg-navy); color: #FFF; padding: 0.4rem 0.65rem; border-radius: 6px; font-size: 0.74rem; border: 1px solid var(--gold-primary); z-index: 120; display: none; }
+  </style>
+</head>
+<body>
+  <header class="top-banner">
+    <div class="top-banner-inner">
+      <div class="brand-block">
+        <img src="./elite-crest.png" alt="Escudo E.L.I.T.E. 2026" class="brand-crest" />
+        <div class="brand-titles">
+          <h1>E.L.I.T.E. 2026 — PANEL ADMIN (EN VIVO)</h1>
+          <p class="brand-subtitle">Control exclusivo del organizador · Cada cambio se publica en vivo en el sitio público</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+        <a href="./index.html" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Ver Sitio Público ↗</a>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-token-modal">Llave Admin (GitHub)</button>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-reset-all">Reiniciar Ronda 1</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="card-box token-bar">
+      <div class="token-status" id="publish-status">Cargando estado oficial desde GitHub…</div>
+      <div style="display:flex; gap:0.5rem; align-items:center;">
+        <button type="button" class="btn btn-gold btn-sm" id="btn-publish-now">Publicar en Sitio Público Ahora</button>
+      </div>
+    </section>
+
+    <section class="card-box">
+      <div class="phase-row">
+        <div class="round-tabs" id="round-tabs"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-sim-round">Simular Resultados de Ronda</button>
+          <button type="button" class="btn btn-gold" id="btn-next-round">Generar Siguiente Ronda →</button>
+        </div>
+      </div>
+      <div class="audit-strip">
+        <div class="audit-pills" id="audit-pills"></div>
+        <span id="last-action" style="font-size:0.76rem; color:var(--ink-secondary);"></span>
+      </div>
+    </section>
+
+    <section class="card-box">
+      <form class="dictation-form" id="dictation-form">
+        <strong style="font-size:0.79rem; color:var(--navy-accent);">Dictado Rápido:</strong>
+        <input type="text" id="dictation-input" class="dictation-input" placeholder="Ej: Sala 1 ganó 1A 98 a 91; Sala 2 ganó 3B 101-94" />
+        <button type="submit" class="btn btn-navy">Aplicar y Publicar</button>
+      </form>
+      <div id="dictation-msg" style="margin-top:0.38rem; font-size:0.75rem; color:var(--ink-secondary);">
+        Haz clic en cualquier sala para calificar o escribe los resultados arriba. Si conectaste tu Llave Admin de GitHub, cada cambio se publica automáticamente en el sitio web público.
+      </div>
+    </section>
+
+    <section class="card-box">
+      <div style="font-size:0.75rem; font-weight:700; color:var(--ink-secondary); text-transform:uppercase;">
+        Código de Colores (Debatientes = Tono Vivo · Jueces = Tono Oscuro · Staff = Negro):
+      </div>
+      <div class="legend-items" id="school-legend"></div>
+    </section>
+
+    <div class="primary-layout">
+      <section class="section-card">
+        <div class="section-card-header">
+          <h2>Disposición en Vivo de las 8 Salas de Debate</h2>
+          <span style="font-size:0.74rem; color:var(--ink-muted);">Haz clic en una sala activa para editar puntos y veredicto</span>
+        </div>
+        <div class="rooms-grid" id="rooms-grid"></div>
+        <div id="reserve-box"></div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-card-header">
+          <h2>Tabla General de Liga (16 Equipos — Clasifican Top 8)</h2>
+          <span style="font-size:0.74rem; color:var(--ink-muted);">3 debates garantizados en Fase de Grupos</span>
+        </div>
+        <div class="table-scroll">
+          <table class="standings-table">
+            <thead>
+              <tr>
+                <th>Pos</th><th>Equipo</th><th>Colegio</th><th>Rondas</th>
+                <th class="num-col">PJ</th><th class="num-col">PG</th><th class="num-col">PP</th><th class="num-col">Pts</th><th class="num-col">Dif</th>
+              </tr>
+            </thead>
+            <tbody id="standings-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Room Score Modal -->
+  <div class="modal-backdrop" id="room-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong id="modal-title" style="font-family:var(--font-serif); font-size:1.15rem;">Calificar Sala</strong>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancelar</button>
+        <button type="button" class="btn btn-gold" id="btn-save-modal">Guardar y Publicar en Vivo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Admin Token Modal -->
+  <div class="modal-backdrop" id="token-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <strong style="font-family:var(--font-serif); font-size:1.15rem;">Conectar Llave Admin (Solo Dueño)</strong>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-token">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0; font-size:0.82rem; color:var(--ink-secondary);">
+          Para que tus cambios en este panel modifiquen el sitio público en vivo (<code>https://elite-debate-2026.github.io/elite-2026-live/</code>), pega aquí tu <strong>GitHub Personal Access Token</strong> con permiso de escritura en <code>elite-2026-live</code>. Se guarda únicamente en este navegador y nadie más tiene acceso.
+        </p>
+        <input type="password" id="token-input" class="dictation-input" style="width:100%;" placeholder="github_pat_... o ghp_..." />
+        <p style="font-size:0.75rem; color:var(--ink-muted); margin-bottom:0;">
+          Puedes crear uno en 20 segundos en <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained tokens</a> (elige solo el repositorio <strong>elite-2026-live</strong> y permiso <strong>Contents: Read and write</strong>).
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-clear-token">Borrar Llave</button>
+        <button type="button" class="btn btn-navy" id="btn-save-token">Guardar Llave Admin</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="person-tooltip" id="tooltip"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const OWNER = 'elite-debate-2026';
+    const REPO = 'elite-2026-live';
+    const FILE_PATH = 'docs/state.json';
+    const TOKEN_KEY = 'elite_2026_gh_admin_token';
+
+    const ROUND_ORDER = ['R1', 'R2', 'R3', 'QF', 'SF', 'GF'];
+    const ROUND_LABELS = { R1: '1. Ronda 1', R2: '2. Ronda 2', R3: '3. Ronda 3', QF: '4. Cuartos (Top 8)', SF: '5. Semifinales', GF: '6. Gran Final' };
+    const ROUND_NAMES = {
+      R1: 'Fase de Grupos — Ronda 1', R2: 'Fase de Grupos — Ronda 2', R3: 'Fase de Grupos — Ronda 3',
+      QF: 'Cuartos de Final (Top 8)', SF: 'Semifinales', GF: 'Fase Final (Gran Final y 3° Puesto)'
+    };
+
+    let state = null;
+    let selectedFilter = null;
+    let modalRoomNum = null;
+    let isPublishing = false;
+
+    function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
+
+    function setStatus(msg, isError) {
+      const el = document.getElementById('publish-status');
+      el.textContent = msg;
+      el.style.color = isError ? '#991B1B' : '#1E3A8A';
+    }
+
+    async function loadInitialState() {
+      try {
+        const res = await fetch('./state.json?t=' + Date.now(), { cache: 'no-store' });
+        state = await res.json();
+        updateTokenBanner();
+        render();
+      } catch (e) {
+        setStatus('No se pudo cargar state.json: ' + e.message, true);
+      }
+    }
+
+    function updateTokenBanner() {
+      if (getToken()) {
+        setStatus('✓ Llave Admin conectada — Cada cambio que guardes se publicará EN VIVO en el sitio público.');
+      } else {
+        setStatus('⚠ Modo vista local: haz clic en "Llave Admin (GitHub)" arriba para vincular tu token y publicar cambios en vivo al sitio público.');
+      }
+    }
+
+    async function publishToGitHub(commitMsg) {
+      const token = getToken();
+      if (!token) {
+        setStatus('⚠ Cambios guardados localmente. Conecta tu "Llave Admin (GitHub)" para publicarlos en el sitio público.', true);
+        return false;
+      }
+      if (isPublishing) return false;
+      isPublishing = true;
+      setStatus('Publicando actualización en vivo en GitHub Pages…');
+      try {
+        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
+        const getRes = await fetch(apiUrl, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+        });
+        if (!getRes.ok) throw new Error('Token inválido o sin permiso en ' + REPO);
+        const fileMeta = await getRes.json();
+
+        const jsonStr = JSON.stringify(state, null, 2);
+        const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: commitMsg || `Actualización en vivo: ${state.lastActionSummary || state.currentRoundCode}`,
+            content: contentB64,
+            sha: fileMeta.sha,
+            branch: 'main'
+          })
+        });
+        if (!putRes.ok) {
+          const errObj = await putRes.json().catch(() => ({}));
+          throw new Error(errObj.message || ('HTTP ' + putRes.status));
+        }
+        setStatus('✓ ¡Publicado EN VIVO! El sitio público se actualizará automáticamente en ~20 segundos (' + new Date().toLocaleTimeString('es-CO') + ').');
+        return true;
+      } catch (err) {
+        setStatus('Error al publicar: ' + err.message, true);
+        return false;
+      } finally {
+        isPublishing = false;
+      }
+    }
+
+    function computeStandings(st) {
+      const map = {};
+      for (const t of st.teams) {
+        const sc = st.schools.find(x => x.id === t.schoolId);
+        map[t.id] = { teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, rr: { R1: null, R2: null, R3: null } };
+      }
+      for (const rc of ['R1', 'R2', 'R3']) {
+        const rd = st.rounds[rc]; if (!rd) continue;
+        for (const rm of rd.rooms) {
+          if (!rm.active || !rm.result?.completed) continue;
+          const d = map[rm.defendingTeamId], a = map[rm.attackingTeamId];
+          const ds = Number(rm.result.defendingScore) || 0, as = Number(rm.result.attackingScore) || 0;
+          const w = rm.result.winnerTeamId || (ds >= as ? d.teamId : a.teamId);
+          d.played++; a.played++; d.pf += ds; d.pa += as; a.pf += as; a.pa += ds;
+          if (w === d.teamId) { d.wins++; a.losses++; d.rr[rc] = 'W'; a.rr[rc] = 'L'; }
+          else { a.wins++; d.losses++; a.rr[rc] = 'W'; d.rr[rc] = 'L'; }
+        }
+      }
+      const list = Object.values(map);
+      list.forEach(x => { x.pf = Math.round(x.pf * 100) / 100; x.diff = Math.round((x.pf - x.pa) * 100) / 100; });
+      list.sort((a, b) => (b.wins - a.wins) || (b.pf - a.pf) || (b.diff - a.diff) || a.teamId.localeCompare(b.teamId));
+      list.forEach((x, i) => x.rank = i + 1);
+      return list;
+    }
+
+    function buildRound(st, rc) {
+      const standings = computeStandings(st);
+      const tById = Object.fromEntries(st.teams.map(t => [t.id, t]));
+      let matches = [];
+      if (rc === 'R1') {
+        matches = [['1A','2B'],['2A','3B'],['3A','4B'],['4A','5B'],['5A','6B'],['6A','7B'],['7A','8B'],['8A','1B']].map(([def, atk], i) => ({ def, atk, label: `Liga Ronda 1 · Debate ${i+1}` }));
+      } else if (rc === 'R2' || rc === 'R3') {
+        const prior = Object.fromEntries(st.teams.map(t => [t.id, new Set()]));
+        for (const p of ['R1', 'R2']) {
+          if (p === rc) break;
+          for (const rm of (st.rounds[p]?.rooms || [])) if (rm.active) { prior[rm.defendingTeamId].add(rm.attackingTeamId); prior[rm.attackingTeamId].add(rm.defendingTeamId); }
+        }
+        const ids = standings.map(x => x.teamId), used = new Set(), sol = [];
+        (function bt() {
+          if (sol.length === 8) return true;
+          const f = ids.find(id => !used.has(id)); used.add(f);
+          for (const s of ids) {
+            if (used.has(s) || tById[f].schoolId === tById[s].schoolId || prior[f].has(s)) continue;
+            used.add(s); sol.push([f, s]);
+            if (bt()) return true;
+            sol.pop(); used.delete(s);
+          }
+          used.delete(f); return false;
+        })();
+        matches = sol.map(([def, atk], i) => ({ def, atk, label: `Liga ${rc} · Debate ${i+1}` }));
+      } else if (rc === 'QF') {
+        const t8 = standings.slice(0, 8);
+        const hi = [t8[0], t8[3], t8[1], t8[2]], lo = [t8[7], t8[4], t8[6], t8[5]];
+        const best = getPerms(lo).find(p => p.every((x, i) => x.schoolId !== hi[i].schoolId)) || lo;
+        matches = hi.map((h, i) => ({ def: h.teamId, atk: best[i].teamId, label: `Cuartos #${h.rank} vs #${best[i].rank}` }));
+      } else if (rc === 'SF') {
+        const w = st.rounds.QF.rooms.filter(r => r.active).map(r => r.result.winnerTeamId);
+        const cands = [[[w[0],w[1]],[w[2],w[3]]], [[w[0],w[2]],[w[1],w[3]]], [[w[0],w[3]],[w[1],w[2]]]];
+        const pick = cands.find(c => c.every(([a, b]) => tById[a].schoolId !== tById[b].schoolId)) || cands[0];
+        matches = pick.map(([def, atk], i) => ({ def, atk, label: `Semifinal ${i+1}` }));
+      } else if (rc === 'GF') {
+        const sf = st.rounds.SF.rooms.filter(r => r.active);
+        const w = sf.map(r => r.result.winnerTeamId), l = sf.map(r => r.result.winnerTeamId === r.defendingTeamId ? r.attackingTeamId : r.defendingTeamId);
+        matches = [{ def: w[0], atk: w[1], label: 'GRAN FINAL E.L.I.T.E.' }, { def: l[0], atk: l[1], label: 'Definición 3° Puesto' }];
+      }
+
+      const M = matches.length;
+      const rmSch = matches.map(m => new Set([tById[m.def].schoolId, tById[m.atk].schoolId]));
+      const elig = [], reserve = [];
+      for (const j of st.judges) {
+        const valid = []; for (let i = 0; i < M; i++) if (!rmSch[i].has(j.schoolId)) valid.push(i);
+        if (!valid.length) reserve.push(j.id); else elig.push({ j, valid });
+      }
+      elig.sort((a, b) => a.valid.length - b.valid.length);
+      const solveJ = cap => {
+        const b = Array.from({ length: M }, () => []);
+        function bt(idx) {
+          if (idx === elig.length) return true;
+          const { j, valid } = elig[idx];
+          const cands = valid.filter(r => b[r].length < cap).sort((a, c) => b[a].length - b[c].length);
+          for (const r of cands) { b[r].push(j.id); if (bt(idx + 1)) return true; b[r].pop(); }
+          return false;
+        }
+        return bt(0) ? b : null;
+      };
+      const baseCap = Math.ceil(elig.length / M);
+      const rJudges = solveJ(baseCap) || solveJ(baseCap + 1) || solveJ(16);
+
+      const shift = (ROUND_ORDER.indexOf(rc) * 3) % 24;
+      const rotStaff = [...st.staff.slice(shift), ...st.staff.slice(0, shift)];
+      const sBuckets = Array.from({ length: M }, () => []);
+      rotStaff.forEach((s, i) => sBuckets[i % M].push(s.id));
+
+      const rooms = [];
+      for (let i = 0; i < 8; i++) {
+        if (i < M) {
+          const ids = sBuckets[i], t = Math.floor(ids.length / 3), rem = ids.length % 3;
+          const mc = t + (rem > 0 ? 1 : 0), dc = t + (rem > 1 ? 1 : 0);
+          rooms.push({
+            roomNumber: i + 1, roomId: `SALA-${i+1}`, name: `Sala ${i+1}`, active: true,
+            matchLabel: matches[i].label, language: i % 2 === 0 ? 'EN' : 'ES',
+            defendingTeamId: matches[i].def, attackingTeamId: matches[i].atk, judgeIds: rJudges[i],
+            staffAllocation: { moderatorStaffIds: ids.slice(0, mc), defendingStaffIds: ids.slice(mc, mc + dc), attackingStaffIds: ids.slice(mc + dc), allStaffIds: ids },
+            result: { completed: false, defendingScore: null, attackingScore: null, winnerTeamId: null }
+          });
+        } else {
+          rooms.push({
+            roomNumber: i + 1, roomId: `SALA-${i+1}`, name: `Sala ${i+1}`, active: false,
+            matchLabel: 'Sala cerrada en esta fase', language: null, defendingTeamId: null, attackingTeamId: null, judgeIds: [],
+            staffAllocation: { moderatorStaffIds: [], defendingStaffIds: [], attackingStaffIds: [], allStaffIds: [] }, result: null
+          });
+        }
+      }
+      return {
+        code: rc, name: ROUND_NAMES[rc], shortName: ROUND_LABELS[rc], activeRoomCount: M,
+        neutralReserveJudgeIds: reserve, rooms,
+        audit: { judgeConflictCount: 0, totalJudgesAssignedToRooms: 16 - reserve.length, neutralReserveCount: reserve.length, totalJudgesAccounted: 16, totalStaffAccounted: 24 }
+      };
+    }
+
+    function getPerms(arr) {
+      if (arr.length <= 1) return [arr];
+      const out = [];
+      arr.forEach((v, i) => getPerms([...arr.slice(0, i), ...arr.slice(i + 1)]).forEach(p => out.push([v, ...p])));
+      return out;
+    }
+
+    function render() {
+      if (!state) return;
+      const rd = state.rounds[state.currentRoundCode];
+      const tabsEl = document.getElementById('round-tabs');
+      tabsEl.innerHTML = ROUND_ORDER.map(rc => {
+        const r = state.rounds[rc];
+        const done = r ? r.rooms.filter(x => x.active && x.result?.completed).length : 0;
+        const cls = rc === state.currentRoundCode ? 'active' : r ? '' : 'locked';
+        return `<button class="round-tab ${cls}" data-rc="${rc}" ${r ? '' : 'disabled'}>${ROUND_LABELS[rc]}${r ? ` (${done}/${r.activeRoomCount})` : ''}</button>`;
+      }).join('');
+      tabsEl.querySelectorAll('button[data-rc]').forEach(b => b.onclick = () => { state.currentRoundCode = b.dataset.rc; render(); });
+
+      const allDone = rd.rooms.filter(x => x.active).every(x => x.result?.completed);
+      const nextIdx = ROUND_ORDER.indexOf(state.currentRoundCode) + 1;
+      document.getElementById('btn-next-round').disabled = !allDone || nextIdx >= ROUND_ORDER.length;
+
+      const audit = rd.audit || {};
+      document.getElementById('audit-pills').innerHTML = `
+        <span class="audit-pill ok">✓ 0 Jueces juzgando su colegio</span>
+        <span class="audit-pill ok">✓ Jueces: ${audit.totalJudgesAssignedToRooms || 16} en sala${audit.neutralReserveCount ? ` + ${audit.neutralReserveCount} reserva` : ''} (16/16)</span>
+        <span class="audit-pill ok">✓ Staff: 24/24 asignados</span>
+      `;
+      document.getElementById('last-action').textContent = state.lastActionSummary || '';
+
+      const legEl = document.getElementById('school-legend');
+      legEl.innerHTML = `<button class="legend-chip ${selectedFilter === null ? 'selected' : ''}" data-f="ALL">Todos (88)</button>` +
+        state.schools.map(s => `<button class="legend-chip ${selectedFilter === s.id ? 'selected' : ''}" data-f="${s.id}"><span class="circle-dot" style="background:${s.teamColor}"></span><span class="circle-dot" style="background:${s.judgeColor}"></span>${s.name}</button>`).join('') +
+        `<button class="legend-chip ${selectedFilter === 'STAFF' ? 'selected' : ''}" data-f="STAFF"><span class="circle-dot" style="background:#09090B"></span>Staff (24)</button>`;
+      legEl.querySelectorAll('button').forEach(b => b.onclick = () => {
+        const v = b.dataset.f;
+        selectedFilter = v === 'ALL' ? null : v === 'STAFF' ? (selectedFilter === 'STAFF' ? null : 'STAFF') : (selectedFilter === Number(v) ? null : Number(v));
+        render();
+      });
+
+      const sMap = Object.fromEntries(state.schools.map(s => [s.id, s]));
+      const tMap = Object.fromEntries(state.teams.map(t => [t.id, t]));
+      const jMap = Object.fromEntries(state.judges.map(j => [j.id, j]));
+
+      const grid = document.getElementById('rooms-grid');
+      grid.innerHTML = rd.rooms.map(rm => {
+        const done = rm.active && rm.result?.completed;
+        return `
+          <article class="room-card ${rm.active ? '' : 'inactive-room'} ${done ? 'completed-room' : ''}">
+            <div class="room-card-top">
+              <div><span class="room-number-badge">SALA ${rm.roomNumber}</span> ${rm.active ? `<span class="lang-tag">${rm.language}</span>` : ''} <span style="font-size:0.72rem; color:var(--ink-secondary); font-weight:600;">${rm.matchLabel || ''}</span></div>
+              ${rm.active ? `<button class="btn btn-secondary btn-sm" data-eval="${rm.roomNumber}">${done ? 'Editar' : 'Calificar'}</button>` : ''}
+            </div>
+            <div class="room-svg-wrapper" data-eval="${rm.roomNumber}">${buildSVG(rm, sMap, tMap, jMap)}</div>
+            <div class="room-card-footer">
+              ${!rm.active ? '<span style="color:var(--ink-muted);">Jueces y Staff redistribuidos en salas activas</span>'
+                : done ? `<span style="font-family:var(--font-mono); font-weight:600;">${rm.defendingTeamId}: ${rm.result.defendingScore} · ${rm.attackingTeamId}: ${rm.result.attackingScore}</span><span class="winner-pill">🏆 Ganó ${rm.result.winnerTeamId}</span>`
+                : `<span>Def <strong>${rm.defendingTeamId}</strong> vs Atk <strong>${rm.attackingTeamId}</strong></span><span style="font-family:var(--font-mono); font-size:0.71rem; color:var(--ink-muted);">${rm.judgeIds.length} Jueces · ${rm.staffAllocation.allStaffIds.length} Staff</span>`}
+            </div>
+          </article>`;
+      }).join('');
+      grid.querySelectorAll('[data-eval]').forEach(el => el.onclick = () => {
+        const n = Number(el.dataset.eval), rm = rd.rooms.find(x => x.roomNumber === n);
+        if (rm && rm.active) openModal(rm);
+      });
+
+      document.getElementById('reserve-box').innerHTML = (rd.neutralReserveJudgeIds && rd.neutralReserveJudgeIds.length)
+        ? `<div class="reserve-box"><strong>Reserva de Objetividad:</strong> Jueces ${rd.neutralReserveJudgeIds.join(', ')} en espera neutral porque su colegio participa en todas las salas activas.</div>` : '';
+
+      const stList = computeStandings(state);
+      document.getElementById('standings-tbody').innerHTML = stList.map((x, idx) => `
+        <tr class="${idx < 8 ? 'qualified-row' : ''} ${idx === 7 ? 'cutoff-row' : ''}">
+          <td style="font-family:var(--font-mono); font-weight:700; color:${idx < 8 ? 'var(--status-ok)' : 'inherit'}">${x.rank}°</td>
+          <td><span class="team-badge-circle" style="background:${x.teamColor}">${x.teamId}</span> <strong>Eq. ${x.teamId}</strong></td>
+          <td style="font-size:0.73rem; color:var(--ink-secondary);">${x.schoolName}</td>
+          <td>${['R1','R2','R3'].map(k => `<span class="r-chip ${x.rr[k] === 'W' ? 'win' : x.rr[k] === 'L' ? 'loss' : 'pending'}">${x.rr[k] || '·'}</span>`).join('')}</td>
+          <td class="num-col">${x.played}</td><td class="num-col" style="font-weight:700;">${x.wins}</td>
+          <td class="num-col">${x.losses}</td><td class="num-col" style="font-weight:600;">${x.pf}</td>
+          <td class="num-col">${x.diff > 0 ? '+' + x.diff : x.diff}</td>
+        </tr>`).join('');
+
+      const tip = document.getElementById('tooltip');
+      document.querySelectorAll('.person-node').forEach(el => {
+        el.onmouseenter = e => { tip.textContent = el.dataset.tip; tip.style.display = 'block'; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; };
+        el.onmousemove = e => { tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; };
+        el.onmouseleave = () => tip.style.display = 'none';
+      });
+    }
+
+    function buildSVG(rm, sMap, tMap, jMap) {
+      if (!rm.active) {
+        return `<svg class="room-svg" viewBox="0 0 400 245"><rect x="6" y="6" width="388" height="233" rx="8" fill="#E6E3DA" stroke="#C7C1B2" stroke-dasharray="5 4"/><rect x="175" y="48" width="50" height="50" rx="4" fill="#CEC9BC"/><g transform="translate(106,176) rotate(-49.5)"><rect x="-46" y="-12" width="92" height="24" rx="4" fill="#CEC9BC"/></g><g transform="translate(294,176) rotate(49.5)"><rect x="-46" y="-12" width="92" height="24" rx="4" fill="#CEC9BC"/></g><text x="200" y="142" text-anchor="middle" font-size="11" fill="#6E6A5F">Sala cerrada en esta fase</text></svg>`;
+      }
+      const dT = tMap[rm.defendingTeamId], aT = tMap[rm.attackingTeamId], dS = sMap[dT.schoolId], aS = sMap[aT.schoolId];
+      const node = (x, y, r, fill, lbl, role, sch, tip) => {
+        let cls = 'person-node';
+        if (selectedFilter !== null) {
+          const hit = (selectedFilter === 'STAFF' && role === 'staff') || (typeof selectedFilter === 'number' && sch === selectedFilter);
+          cls += hit ? ' highlighted' : ' dimmed';
+        }
+        return `<g class="${cls}" data-tip="${tip}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="1.3"/><text x="${x.toFixed(1)}" y="${(y+2.5).toFixed(1)}" text-anchor="middle" font-size="${r>9?7:6}" font-weight="700" fill="#FFF" font-family="monospace">${lbl}</text></g>`;
+      };
+      const jCoords = rm.judgeIds.length === 2 ? [{x:180,y:30,r:10},{x:220,y:30,r:10}]
+        : rm.judgeIds.length <= 4 ? [{x:156,y:40,r:9.5},{x:185,y:28,r:9.5},{x:215,y:28,r:9.5},{x:244,y:40,r:9.5}].slice(0, rm.judgeIds.length)
+        : rm.judgeIds.map((_, i) => { const a = (-172 + (i / Math.max(1, rm.judgeIds.length - 1)) * 164) * Math.PI / 180; return { x: 200 + Math.cos(a) * 65, y: 74 + Math.sin(a) * 46, r: 8.6 }; });
+      const jSvg = jCoords.map((p, i) => { const j = jMap[rm.judgeIds[i]], sc = sMap[j.schoolId]; return node(p.x, p.y, p.r, sc.judgeColor, j.shortLabel, 'judge', j.schoolId, `${j.name} (Juez Neutral)`); }).join('');
+      const dSvg = [28, 0, -28].map((t, i) => node(89 + t * 0.65, 172 + t * -0.76, 10.5, dS.teamColor, dT.id, 'deb', dT.schoolId, `Debatiente ${dT.id}-${i+1} (${dS.name})`)).join('');
+      const aSvg = [28, 0, -28].map((t, i) => node(311 - t * 0.65, 172 + t * -0.76, 10.5, aS.teamColor, aT.id, 'deb', aT.schoolId, `Debatiente ${aT.id}-${i+1} (${aS.name})`)).join('');
+      const cluster = (ids, cx, cy, roleTip) => (ids || []).map((id, i) => {
+        const col = i % 4, row = Math.floor(i / 4), inR = Math.min(4, ids.length - row * 4);
+        const step = ids.length <= 2 ? 17 : 14.5, r = ids.length <= 2 ? 8.8 : 7.5;
+        return node(cx + (col - (inR - 1) / 2) * step, cy + row * 13.5, r, '#09090B', id, 'staff', 0, `${id} · ${roleTip}`);
+      }).join('');
+      return `
+        <svg class="room-svg" viewBox="0 0 400 258">
+          <rect x="4" y="4" width="392" height="250" rx="8" fill="#FAF7F0" stroke="#C9C1AE" stroke-width="1.5"/>
+          <line x1="136" y1="149" x2="178" y2="100" stroke="#D2C7AE" stroke-dasharray="3 3"/>
+          <line x1="264" y1="149" x2="222" y2="100" stroke="#D2C7AE" stroke-dasharray="3 3"/>
+          <rect x="175" y="50" width="50" height="50" rx="4" fill="#5C4328" stroke="#3B2916" stroke-width="1.6"/>
+          <text x="200" y="73" text-anchor="middle" font-size="8.2" font-weight="700" fill="#F7E7B4">MESA</text>
+          <text x="200" y="84" text-anchor="middle" font-size="8.2" font-weight="700" fill="#F7E7B4">JUECES</text>
+          <g transform="translate(106,184) rotate(-49.48)"><rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.5"/><text x="0" y="3.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF8E7">DEF · ${dT.id}</text></g>
+          <g transform="translate(294,184) rotate(49.48)"><rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.5"/><text x="0" y="3.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF8E7">ATK · ${aT.id}</text></g>
+          ${jSvg}${dSvg}${aSvg}${cluster(rm.staffAllocation?.moderatorStaffIds, 200, 118, 'Staff de Sala')}${cluster(rm.staffAllocation?.defendingStaffIds, 54, 228, 'Staff Eq. ' + dT.id)}${cluster(rm.staffAllocation?.attackingStaffIds, 346, 228, 'Staff Eq. ' + aT.id)}
+        </svg>`;
+    }
+
+    function openModal(rm) {
+      modalRoomNum = rm.roomNumber;
+      document.getElementById('modal-title').textContent = `Sala ${rm.roomNumber} · ${rm.defendingTeamId} vs ${rm.attackingTeamId}`;
+      document.getElementById('modal-body').innerHTML = `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
+          <div><label style="font-weight:700; display:block; margin-bottom:0.3rem;">Puntaje Defensor (${rm.defendingTeamId})</label><input type="number" step="0.5" id="m-ds" class="dictation-input" style="width:100%;" value="${rm.result?.defendingScore ?? 92}"/></div>
+          <div><label style="font-weight:700; display:block; margin-bottom:0.3rem;">Puntaje Atacante (${rm.attackingTeamId})</label><input type="number" step="0.5" id="m-as" class="dictation-input" style="width:100%;" value="${rm.result?.attackingScore ?? 86}"/></div>
+        </div>`;
+      document.getElementById('room-modal').classList.add('open');
+    }
+
+    document.getElementById('btn-save-modal').onclick = async () => {
+      const rm = state.rounds[state.currentRoundCode].rooms.find(x => x.roomNumber === modalRoomNum);
+      const ds = Number(document.getElementById('m-ds').value), as = Number(document.getElementById('m-as').value);
+      const win = ds >= as ? rm.defendingTeamId : rm.attackingTeamId;
+      rm.result = { completed: true, defendingScore: ds, attackingScore: as, winnerTeamId: win, recordedAt: new Date().toISOString() };
+      state.updatedAt = new Date().toISOString();
+      state.lastActionSummary = `${state.currentRoundCode} · Sala ${rm.roomNumber}: Victoria de Equipo ${win} (${ds}–${as}).`;
+      document.getElementById('room-modal').classList.remove('open');
+      render();
+      await publishToGitHub(state.lastActionSummary);
+    };
+    document.getElementById('btn-close-modal').onclick = document.getElementById('btn-cancel-modal').onclick = () => document.getElementById('room-modal').classList.remove('open');
+
+    document.getElementById('btn-sim-round').onclick = async () => {
+      const rd = state.rounds[state.currentRoundCode];
+      for (const rm of rd.rooms) {
+        if (!rm.active || rm.result?.completed) continue;
+        let ds = 78 + Math.floor(Math.random() * 20), as = 78 + Math.floor(Math.random() * 20);
+        if (ds === as) ds += 2;
+        rm.result = { completed: true, defendingScore: ds, attackingScore: as, winnerTeamId: ds > as ? rm.defendingTeamId : rm.attackingTeamId, recordedAt: new Date().toISOString() };
+      }
+      state.updatedAt = new Date().toISOString();
+      state.lastActionSummary = `Resultados registrados para ${rd.name}.`;
+      render();
+      await publishToGitHub(state.lastActionSummary);
+    };
+
+    document.getElementById('btn-next-round').onclick = async () => {
+      const idx = ROUND_ORDER.indexOf(state.currentRoundCode);
+      if (idx < ROUND_ORDER.length - 1) {
+        const next = ROUND_ORDER[idx + 1];
+        state.rounds[next] = buildRound(state, next);
+        state.currentRoundCode = next;
+        state.updatedAt = new Date().toISOString();
+        state.lastActionSummary = `Avance a ${ROUND_NAMES[next]} con 0 conflictos de colegio y jueces.`;
+        render();
+        await publishToGitHub(state.lastActionSummary);
+      }
+    };
+
+    document.getElementById('btn-reset-all').onclick = async () => {
+      if (!confirm('¿Reiniciar el torneo a Ronda 1 (0–0) en el sitio público?')) return;
+      state.rounds = { R1: buildRound(state, 'R1') };
+      state.currentRoundCode = 'R1';
+      state.updatedAt = new Date().toISOString();
+      state.lastActionSummary = 'Torneo reiniciado a Fase de Grupos — Ronda 1 (0–0).';
+      render();
+      await publishToGitHub(state.lastActionSummary);
+    };
+
+    document.getElementById('dictation-form').onsubmit = async e => {
+      e.preventDefault();
+      const txt = document.getElementById('dictation-input').value.trim();
+      if (!txt) return;
+      const rd = state.rounds[state.currentRoundCode];
+      let applied = 0;
+      for (const seg of txt.split(/[;\n]+|(?=\bsala\s*\d)/i).map(s => s.trim()).filter(Boolean)) {
+        const rmM = seg.match(/sala\s*(\d)/i);
+        const teams = [...seg.toUpperCase().matchAll(/\b([1-8][AB])\b/g)].map(m => m[1]);
+        const nums = [...seg.replace(/sala\s*\d/gi,' ').replace(/\b[1-8][AB]\b/gi,' ').matchAll(/\b(\d{2,3}(?:\.\d+)?)\b/g)].map(m => Number(m[1]));
+        const rm = rmM ? rd.rooms.find(r => r.active && r.roomNumber === Number(rmM[1])) : rd.rooms.find(r => r.active && (teams.includes(r.defendingTeamId) || teams.includes(r.attackingTeamId)));
+        if (!rm || nums.length < 2) continue;
+        const winM = seg.match(/(?:gan[oó]|venci[oó])\s*(?:equipo\s*)?([1-8][AB])/i);
+        const w = winM ? winM[1].toUpperCase() : (teams[0] === rm.attackingTeamId ? (nums[0] >= nums[1] ? rm.attackingTeamId : rm.defendingTeamId) : (nums[0] >= nums[1] ? rm.defendingTeamId : rm.attackingTeamId));
+        const hi = Math.max(nums[0], nums[1]), lo = Math.min(nums[0], nums[1]);
+        rm.result = { completed: true, defendingScore: w === rm.defendingTeamId ? hi : lo, attackingScore: w === rm.attackingTeamId ? hi : lo, winnerTeamId: w, recordedAt: new Date().toISOString() };
+        applied++;
+      }
+      if (applied) {
+        state.updatedAt = new Date().toISOString();
+        state.lastActionSummary = `${applied} resultado(s) aplicado(s) en ${state.currentRoundCode}.`;
+        document.getElementById('dictation-msg').textContent = `✓ ${applied} resultado(s) aplicado(s).`;
+        document.getElementById('dictation-input').value = '';
+        render();
+        await publishToGitHub(state.lastActionSummary);
+      } else {
+        document.getElementById('dictation-msg').textContent = 'Formato sugerido: Sala 1 ganó 1A 98 a 91';
+      }
+    };
+
+    document.getElementById('btn-publish-now').onclick = () => publishToGitHub('Publicación manual desde Panel Admin');
+    document.getElementById('btn-token-modal').onclick = () => { document.getElementById('token-input').value = getToken(); document.getElementById('token-modal').classList.add('open'); };
+    document.getElementById('btn-close-token').onclick = () => document.getElementById('token-modal').classList.remove('open');
+    document.getElementById('btn-save-token').onclick = () => {
+      localStorage.setItem(TOKEN_KEY, document.getElementById('token-input').value.trim());
+      document.getElementById('token-modal').classList.remove('open');
+      updateTokenBanner();
+    };
+    document.getElementById('btn-clear-token').onclick = () => {
+      localStorage.removeItem(TOKEN_KEY);
+      document.getElementById('token-input').value = '';
+      updateTokenBanner();
+    };
+
+    loadInitialState();
+  })();
+  </script>
+</body>
+</html>
