@@ -6,8 +6,8 @@
   "pairingMode": "swiss_league",
   "includeThirdPlace": true,
   "currentRoundCode": "R1",
-  "updatedAt": "2026-11-27T18:47:02.952Z",
-  "lastActionSummary": "Torneo reiniciado a Fase de Grupos — Ronda 1 (0–0).",
+  "updatedAt": "2026-11-27T19:37:57.371Z",
+  "lastActionSummary": "R1 · Sala 1: Victoria de Equipo 1A (96.5–84.5).",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -872,10 +872,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 96.5,
+            "attackingScore": 84.5,
+            "winnerTeamId": "1A",
+            "recordedAt": "2026-11-27T19:37:57.371Z"
           }
         },
         {
