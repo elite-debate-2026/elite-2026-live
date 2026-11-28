@@ -29,6 +29,17 @@ const SCHOOL_PALETTES = [
   { id: 8, name: 'Colegio 8', colorName: 'Lima',      teamColor: '#84CC16', teamLight: '#ECFCCB', judgeColor: '#365314', textOnTeam: '#FFFFFF' },
 ];
 
+const COLISEUM_ROOMS = [
+  { roomNumber: 1, roman: 'I',    name: 'Coliseo de Roma',        subtitle: 'Anfiteatro Flavio', keyword: 'roma|coliseo|flavio' },
+  { roomNumber: 2, roman: 'II',   name: 'Arena de Verona',        subtitle: 'Italia',            keyword: 'verona' },
+  { roomNumber: 3, roman: 'III',  name: 'Anfiteatro de El Djem',  subtitle: 'Túnez',             keyword: 'djem|el djem' },
+  { roomNumber: 4, roman: 'IV',   name: 'Arena de Nîmes',         subtitle: 'Francia',           keyword: 'nimes|nîmes' },
+  { roomNumber: 5, roman: 'V',    name: 'Anfiteatro de Pula',     subtitle: 'Croacia',           keyword: 'pula' },
+  { roomNumber: 6, roman: 'VI',   name: 'Anfiteatro de Pompeya',  subtitle: 'Italia',            keyword: 'pompeya|pompeii' },
+  { roomNumber: 7, roman: 'VII',  name: 'Arena de Arlés',         subtitle: 'Francia',           keyword: 'arles|arlés' },
+  { roomNumber: 8, roman: 'VIII', name: 'Anfiteatro de Capua',    subtitle: 'Italia',            keyword: 'capua' }
+];
+
 const ROUND_ORDER = ['R1', 'R2', 'R3', 'QF', 'SF', 'GF'];
 
 const ROUND_META = {
@@ -37,7 +48,7 @@ const ROUND_META = {
   R3: { code: 'R3', name: 'Fase de Grupos — Ronda 3', shortName: 'Ronda 3', stage: 'group', activeRooms: 8, defaultLangPattern: 'alternating' },
   QF: { code: 'QF', name: 'Cuartos de Final (Top 8)', shortName: 'Cuartos', stage: 'elimination', activeRooms: 4, defaultLangPattern: 'alternating' },
   SF: { code: 'SF', name: 'Semifinales',              shortName: 'Semifinales', stage: 'elimination', activeRooms: 2, defaultLangPattern: 'alternating' },
-  GF: { code: 'GF', name: 'Fase Final (Gran Final y 3° Puesto)', shortName: 'Gran Final', stage: 'elimination', activeRooms: 2, defaultLangPattern: 'bilingual' },
+  GF: { code: 'GF', name: 'Gran Final E.L.I.T.E.',    shortName: 'Gran Final', stage: 'elimination', activeRooms: 1, defaultLangPattern: 'bilingual' },
 };
 
 const DEFAULT_MOTIONS = {
@@ -125,7 +136,12 @@ function createInitialState(options = {}) {
     organization: 'Corporación Educativa American School',
     motto: 'Where excellence speaks',
     pairingMode: options.pairingMode || 'swiss_league', // 'swiss_league' (16-team Liga) or 'handbook_groups' (4 groups of 4, unified 16-team table)
-    includeThirdPlace: options.includeThirdPlace !== undefined ? options.includeThirdPlace : true,
+    includeThirdPlace: options.includeThirdPlace !== undefined ? options.includeThirdPlace : false,
+    scheduleControl: {
+      mode: 'auto',
+      offsetMinutes: 0,
+      manualBlockId: null
+    },
     currentRoundCode: 'R1',
     updatedAt: new Date().toISOString(),
     lastActionSummary: 'Torneo inicializado — Ronda 1 generada sin conflictos de colegio.',
@@ -428,18 +444,20 @@ function generateRound(state, roundCode) {
   const roundIdx = ROUND_ORDER.indexOf(roundCode);
   const roomStaffAllocations = assignStaffAcrossRooms(state.staff, activeCount, roundIdx);
 
-  // Build all 8 rooms (Salas 1..8)
+  // Build all 8 rooms (Coliseos I..VIII)
   const rooms = [];
   for (let i = 0; i < 8; i++) {
     const roomNumber = i + 1;
+    const coliseum = COLISEUM_ROOMS[i];
     if (i < activeCount) {
       const m = matchups[i];
       const lang = pickRoomLanguage(roundCode, i, m, statsById);
       const motion = (DEFAULT_MOTIONS[roundCode] && DEFAULT_MOTIONS[roundCode][lang]) || '';
       rooms.push({
         roomNumber,
+        roman: coliseum.roman,
         roomId: `SALA-${roomNumber}`,
-        name: `Sala ${roomNumber}`,
+        name: coliseum.name,
         active: true,
         matchLabel: m.matchLabel || `${meta.shortName} · Debate ${roomNumber}`,
         matchType: m.matchType || meta.stage,
@@ -462,10 +480,11 @@ function generateRound(state, roundCode) {
     } else {
       rooms.push({
         roomNumber,
+        roman: coliseum.roman,
         roomId: `SALA-${roomNumber}`,
-        name: `Sala ${roomNumber}`,
+        name: coliseum.name,
         active: false,
-        matchLabel: 'Sala cerrada en esta fase',
+        matchLabel: 'Coliseo cerrado en esta fase',
         matchType: 'inactive',
         language: null,
         motion: '',
@@ -1232,13 +1251,114 @@ function round2(n) {
   return Math.round(n * 100) / 100;
 }
 
+/**
+ * Compute Top 16 Awards & General Final Ranking Table:
+ * - 1°: Premio E.L.I.T.E. (Campeón — ganador de la Gran Final)
+ * - 2°: Finalista (Subcampeón de la Gran Final)
+ * - 3°–4°: Semifinalistas (ordenados por puntos acumulados)
+ * - 5°–8°: Cuartofinalistas (ordenados por puntos acumulados)
+ * - 9°–16°: Fase de Grupos (ordenados por puntos acumulados)
+ */
+function computeTop16Awards(state) {
+  const map = {};
+  for (const t of state.teams) {
+    const sc = state.schools.find(s => s.id === t.schoolId);
+    map[t.id] = {
+      teamId: t.id,
+      schoolId: t.schoolId,
+      schoolName: sc ? sc.name : `Colegio ${t.schoolId}`,
+      teamColor: sc ? sc.teamColor : '#2563EB',
+      totalPlayed: 0,
+      totalWins: 0,
+      totalLosses: 0,
+      totalPointsFor: 0,
+      totalPointsAgainst: 0,
+      totalDiff: 0,
+      tier: 1, // 1=Grupos, 2=QF, 3=SF, 4=Finalista pendiente, 5=Finalista (2°), 6=E.L.I.T.E. (1°)
+      awardLabel: 'Fase de Grupos',
+      awardCode: 'group'
+    };
+  }
+
+  for (const rc of ROUND_ORDER) {
+    const rd = state.rounds[rc];
+    if (!rd) continue;
+    for (const rm of rd.rooms) {
+      if (!rm.active || !rm.defendingTeamId || !rm.attackingTeamId) continue;
+      const d = map[rm.defendingTeamId];
+      const a = map[rm.attackingTeamId];
+      if (!d || !a) continue;
+
+      if (rc === 'QF') {
+        d.tier = Math.max(d.tier, 2);
+        a.tier = Math.max(a.tier, 2);
+      } else if (rc === 'SF') {
+        d.tier = Math.max(d.tier, 3);
+        a.tier = Math.max(a.tier, 3);
+      } else if (rc === 'GF' && rm.matchType !== 'third_place') {
+        d.tier = Math.max(d.tier, 4);
+        a.tier = Math.max(a.tier, 4);
+      }
+
+      if (rm.result && rm.result.completed) {
+        const ds = Number(rm.result.defendingScore) || 0;
+        const as = Number(rm.result.attackingScore) || 0;
+        const w = rm.result.winnerTeamId || (ds >= as ? d.teamId : a.teamId);
+        const l = w === d.teamId ? a.teamId : d.teamId;
+
+        d.totalPlayed += 1;
+        a.totalPlayed += 1;
+        d.totalPointsFor = round2(d.totalPointsFor + ds);
+        d.totalPointsAgainst = round2(d.totalPointsAgainst + as);
+        a.totalPointsFor = round2(a.totalPointsFor + as);
+        a.totalPointsAgainst = round2(a.totalPointsAgainst + ds);
+        if (w === d.teamId) { d.totalWins += 1; a.totalLosses += 1; }
+        else { a.totalWins += 1; d.totalLosses += 1; }
+
+        if (rc === 'QF') {
+          map[w].tier = Math.max(map[w].tier, 3);
+        } else if (rc === 'SF') {
+          map[w].tier = Math.max(map[w].tier, 4);
+        } else if (rc === 'GF' && rm.matchType !== 'third_place') {
+          map[w].tier = 6;
+          map[l].tier = 5;
+        }
+      }
+    }
+  }
+
+  const list = Object.values(map);
+  for (const x of list) {
+    x.totalDiff = round2(x.totalPointsFor - x.totalPointsAgainst);
+    if (x.tier === 6) { x.awardLabel = 'Premio E.L.I.T.E.'; x.awardCode = 'elite'; }
+    else if (x.tier === 5) { x.awardLabel = 'Finalista'; x.awardCode = 'finalist'; }
+    else if (x.tier === 4) { x.awardLabel = 'Finalista (En Final)'; x.awardCode = 'finalist'; }
+    else if (x.tier === 3) { x.awardLabel = 'Semifinalista'; x.awardCode = 'semifinalist'; }
+    else if (x.tier === 2) { x.awardLabel = 'Cuartofinalista'; x.awardCode = 'quarterfinalist'; }
+    else { x.awardLabel = 'Fase de Grupos'; x.awardCode = 'group'; }
+  }
+
+  list.sort((a, b) => {
+    if (b.tier !== a.tier) return b.tier - a.tier;
+    if (b.totalPointsFor !== a.totalPointsFor) return b.totalPointsFor - a.totalPointsFor;
+    if (b.totalDiff !== a.totalDiff) return b.totalDiff - a.totalDiff;
+    if (b.totalWins !== a.totalWins) return b.totalWins - a.totalWins;
+    return a.teamId.localeCompare(b.teamId, undefined, { numeric: true });
+  });
+
+  list.forEach((x, idx) => { x.finalRank = idx + 1; });
+  return list;
+}
+
 module.exports = {
   SCHOOL_PALETTES,
+  COLISEUM_ROOMS,
   ROUND_ORDER,
   ROUND_META,
   DEFAULT_MOTIONS,
   createInitialState,
   computeStandings,
+  computeTop16Awards,
   isRoundCompleted,
   generateRound,
   auditRoundConstraints,

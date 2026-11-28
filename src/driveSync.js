@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
-const { computeStandings } = require('./engine');
+const { computeStandings, computeTop16Awards, COLISEUM_ROOMS } = require('./engine');
 
 function runCmd(bin, args) {
   return new Promise((resolve, reject) => {
@@ -162,7 +162,7 @@ function buildLiveDocBatchOps(state) {
   );
 
   const standingRows = [
-    ['Pos', 'Equipo', 'Colegio (Color)', 'PJ', 'PG', 'PP', 'Pts Favor', 'Pts Contra', 'Dif', 'Estado en el Torneo']
+    ['Pos', 'Equipo', 'Colegio (Color)', 'DJ', 'DG', 'DP', 'Pts Favor', 'Pts Contra', 'Dif', 'Estado en el Torneo']
   ];
 
   for (const st of standings) {
@@ -193,9 +193,46 @@ function buildLiveDocBatchOps(state) {
     runs: [
       { text: 'Zona de Clasificación (1°–8°): ', bold: true, text_color: '#065F46' },
       { text: 'Avanzan directamente a Cuartos de Final.   ', text_color: '#202124' },
-      { text: 'Criterio de Desempate: ', bold: true, text_color: '#1E3A8A' },
-      { text: 'Victorias (PG) → Puntos de Rúbrica a Favor → Diferencia de Puntos.', text_color: '#202124' }
+      { text: 'Siglas: ', bold: true, text_color: '#1E3A8A' },
+      { text: 'DJ (Debates Jugados) · DG (Debates Ganados) · DP (Debates Perdidos).', text_color: '#202124' }
     ]
+  });
+
+  // Top 16 Awards Table
+  const top16 = computeTop16Awards(state);
+  ops.push(
+    {
+      op: 'heading',
+      text: '3. Tabla Top 16 — Clasificación Final y Premios E.L.I.T.E.',
+      level: '2',
+      font_size: 16,
+      text_color: '#0B192C'
+    },
+    {
+      op: 'append',
+      text: 'Esta tabla ordena a los 16 equipos para definir los premios oficiales del evento: 1° Premio E.L.I.T.E. (Campeón), 2° Finalista, 3° y 4° Semifinalistas (definidos por puntos acumulados), 5° al 8° Cuartofinalistas y 9° al 16° Fase de Grupos ordenados por puntaje acumulado.'
+    }
+  );
+  const top16Rows = [
+    ['Pos', 'Equipo', 'Colegio', 'Distinción / Fase', 'DJ', 'DG', 'DP', 'Pts Acum.', 'Dif']
+  ];
+  for (const x of top16) {
+    top16Rows.push([
+      `${x.finalRank}°`,
+      `Equipo ${x.teamId}`,
+      x.schoolName,
+      x.awardLabel,
+      String(x.totalPlayed),
+      String(x.totalWins),
+      String(x.totalLosses),
+      String(x.totalPointsFor),
+      x.totalDiff >= 0 ? `+${x.totalDiff}` : String(x.totalDiff)
+    ]);
+  }
+  ops.push({
+    op: 'insert-table',
+    table_data: top16Rows,
+    table_header_bold: true
   });
 
   // Academic & Best Delegate summary + Color Palette Reference

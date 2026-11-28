@@ -4,91 +4,551 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>E.L.I.T.E. 2026 — Sitio Oficial en Vivo</title>
-  <meta name="description" content="Tablero en vivo del torneo intercolegial de debate E.L.I.T.E. First Edition 2026: 8 colegios, 16 equipos, 8 salas, 16 jueces neutrales y 24 staff." />
+  <meta name="description" content="Tablero oficial en vivo de E.L.I.T.E. First Edition 2026: 8 Coliseos históricos, 16 equipos, 16 jueces neutrales, 24 staff, tabla de liga, Top 16 de premios y horario en tiempo real." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #F5F3EC; --bg-paper: #FDFCF9; --bg-chamber: #FAF8F2; --bg-chamber-inactive: #ECEAE2;
-      --bg-navy: #0B192C; --bg-subtle: #EFECE3;
-      --ink-primary: #141C26; --ink-secondary: #495464; --ink-muted: #6E7A8A;
-      --ink-on-navy: #F8F6F0; --ink-on-navy-muted: #B8C4D4;
-      --gold-primary: #B68D2C; --gold-bright: #D4AF37; --navy-accent: #1B365D;
-      --status-ok: #0F6E4B; --status-ok-bg: #E3F5ED; --status-warn: #9A5B13; --status-warn-bg: #FDF1E1;
-      --border-hairline: #DED9CA; --border-strong: #C6BFA9;
+      --bg-page: #F5F3EC;
+      --bg-paper: #FDFCF9;
+      --bg-chamber: #FAF8F2;
+      --bg-chamber-inactive: #ECEAE2;
+      --bg-navy: #0B192C;
+      --bg-navy-mid: #10233C;
+      --bg-subtle: #EFECE3;
+      --ink-primary: #141C26;
+      --ink-secondary: #495464;
+      --ink-muted: #6E7A8A;
+      --ink-on-navy: #F8F6F0;
+      --ink-on-navy-muted: #B8C4D4;
+      --gold-primary: #B68D2C;
+      --gold-bright: #D4AF37;
+      --gold-soft: #FDF5DF;
+      --navy-accent: #1B365D;
+      --status-ok: #0F6E4B;
+      --status-ok-bg: #E3F5ED;
+      --status-warn: #9A5B13;
+      --status-warn-bg: #FDF1E1;
+      --border-hairline: #DED9CA;
+      --border-strong: #C6BFA9;
       --shadow-sm: 0 1px 3px rgba(11, 25, 44, 0.06);
+      --shadow-md: 0 8px 22px rgba(11, 25, 44, 0.12);
+      --shadow-lg: 0 20px 48px rgba(11, 25, 44, 0.22);
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
+
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; background: var(--bg-page); color: var(--ink-primary); font-family: var(--font-sans); font-size: 14px; line-height: 1.48; }
-    .top-banner { background: var(--bg-navy); color: var(--ink-on-navy); border-bottom: 2px solid var(--gold-primary); padding: 0.8rem 1.4rem; position: sticky; top: 0; z-index: 40; box-shadow: 0 4px 14px rgba(11,25,44,0.22); }
-    .top-banner-inner { max-width: 1520px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.9rem; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Header + Subtle Persistent Phase Banner */
+    .top-banner {
+      background: var(--bg-navy);
+      color: var(--ink-on-navy);
+      border-bottom: 2px solid var(--gold-primary);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 16px rgba(11, 25, 44, 0.24);
+    }
+
+    .top-banner-main {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 0.7rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
     .brand-block { display: flex; align-items: center; gap: 0.85rem; }
-    .brand-crest { width: 42px; height: 60px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
-    .brand-titles h1 { margin: 0; font-family: var(--font-serif); font-size: 1.55rem; letter-spacing: 0.05em; color: #F7E7B4; line-height: 1.1; }
-    .brand-subtitle { margin: 0.15rem 0 0; font-size: 0.77rem; color: var(--ink-on-navy-muted); }
-    .live-pill { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.32rem 0.7rem; border-radius: 6px; background: rgba(255,255,255,0.08); border: 1px solid rgba(212,175,55,0.35); font-size: 0.75rem; font-weight: 600; color: #FFF; }
+    .brand-crest { width: 40px; height: 56px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
+    .brand-titles h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      letter-spacing: 0.055em;
+      color: #F7E7B4;
+      line-height: 1.1;
+    }
+    .brand-subtitle { margin: 0.14rem 0 0; font-size: 0.75rem; color: var(--ink-on-navy-muted); }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 0.42rem;
+      padding: 0.34rem 0.68rem; border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(212,175,55,0.34);
+      font-size: 0.74rem; font-weight: 600; color: #FFF;
+    }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; }
-    .btn { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.77rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid transparent; cursor: pointer; text-decoration: none; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem;
+      font-family: var(--font-sans); font-size: 0.77rem; font-weight: 600;
+      padding: 0.4rem 0.82rem; border-radius: 6px;
+      border: 1px solid transparent; cursor: pointer; text-decoration: none; white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
     .btn-outline-light { background: rgba(255,255,255,0.08); color: #FFF; border-color: rgba(255,255,255,0.24); }
-    .workspace { max-width: 1520px; margin: 0 auto; padding: 1.1rem 1.4rem 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
-    .card-box { background: var(--bg-paper); border: 1px solid var(--border-hairline); border-radius: 10px; padding: 0.8rem 1rem; box-shadow: var(--shadow-sm); }
+    .btn-outline-light:hover { background: rgba(255,255,255,0.16); border-color: var(--gold-bright); }
+    .btn-gold-outline { background: rgba(212,175,55,0.14); color: #F7E7B4; border-color: rgba(212,175,55,0.55); }
+    .btn-gold-outline:hover { background: rgba(212,175,55,0.24); }
+    .btn-secondary { background: var(--bg-paper); color: var(--ink-primary); border-color: var(--border-strong); }
+    .btn-sm { padding: 0.28rem 0.58rem; font-size: 0.73rem; }
+
+    /* Persistent Subtle Phase Ribbon (Always visible on scroll) */
+    .phase-ribbon {
+      background: var(--bg-navy-mid);
+      border-top: 1px solid rgba(212, 175, 55, 0.28);
+    }
+    .phase-ribbon-inner {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 0.48rem 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .phase-ribbon-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .phase-tag-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .phase-name-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.24rem 0.72rem;
+      border-radius: 5px;
+      background: rgba(212, 175, 55, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.48);
+      color: #FDF6DF;
+      font-size: 0.87rem;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+    }
+    .phase-progress-meta {
+      font-size: 0.76rem;
+      color: var(--ink-on-navy-muted);
+      font-family: var(--font-mono);
+    }
+    .phase-ribbon-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .schedule-mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E8EEF6;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .schedule-mini-chip:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+    .history-back-btn {
+      padding: 0.2rem 0.56rem;
+      border-radius: 4px;
+      background: #B68D2C;
+      color: #FFF;
+      border: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 1.1rem 1.4rem 5.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .card-box {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 0.82rem 1.05rem;
+      box-shadow: var(--shadow-sm);
+    }
+
     .phase-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; }
     .round-tabs { display: flex; flex-wrap: wrap; gap: 0.38rem; }
-    .round-tab { padding: 0.38rem 0.78rem; border-radius: 6px; border: 1px solid var(--border-hairline); background: var(--bg-subtle); color: var(--ink-secondary); font-size: 0.77rem; font-weight: 600; cursor: pointer; }
+    .round-tab {
+      padding: 0.38rem 0.78rem; border-radius: 6px;
+      border: 1px solid var(--border-hairline); background: var(--bg-subtle);
+      color: var(--ink-secondary); font-size: 0.77rem; font-weight: 600; cursor: pointer;
+    }
     .round-tab.active { background: var(--bg-navy); color: #F7E7B4; border-color: var(--bg-navy); }
     .round-tab.locked { opacity: 0.42; cursor: not-allowed; }
-    .audit-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; padding-top: 0.6rem; margin-top: 0.6rem; border-top: 1px solid var(--border-hairline); }
+
+    .audit-strip {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 0.6rem; padding-top: 0.6rem; margin-top: 0.6rem; border-top: 1px solid var(--border-hairline);
+    }
     .audit-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .audit-pill { padding: 0.22rem 0.58rem; border-radius: 4px; font-size: 0.74rem; font-weight: 600; }
     .audit-pill.ok { background: var(--status-ok-bg); color: var(--status-ok); }
     .audit-pill.warn { background: var(--status-warn-bg); color: var(--status-warn); }
-    .legend-items { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.48rem; }
-    .legend-chip { display: inline-flex; align-items: center; gap: 0.42rem; padding: 0.28rem 0.62rem; border-radius: 6px; border: 1px solid var(--border-hairline); background: var(--bg-chamber); cursor: pointer; font-size: 0.75rem; font-weight: 600; }
+
+    /* School Legend */
+    .legend-items { display: flex; flex-wrap: wrap; gap: 0.44rem; margin-top: 0.48rem; }
+    .legend-chip {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.28rem 0.62rem; border-radius: 6px;
+      border: 1px solid var(--border-hairline); background: var(--bg-chamber);
+      cursor: pointer; font-size: 0.75rem; font-weight: 600; color: var(--ink-primary);
+    }
     .legend-chip.selected { background: var(--bg-navy); color: #FFF; border-color: var(--bg-navy); }
-    .circle-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1.5px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 1px rgba(0,0,0,0.18); }
-    .primary-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(370px, 1fr); gap: 1rem; align-items: start; }
+    .circle-dot {
+      width: 12px; height: 12px; border-radius: 50%; display: inline-block;
+      border: 1.5px solid rgba(255,255,255,0.85); box-shadow: 0 0 0 1px rgba(0,0,0,0.18);
+    }
+
+    /* Primary Grid */
+    .primary-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(380px, 1fr);
+      gap: 1.05rem;
+      align-items: start;
+    }
     @media (max-width: 1180px) { .primary-layout { grid-template-columns: 1fr; } }
-    .section-card { background: var(--bg-paper); border: 1px solid var(--border-hairline); border-radius: 10px; box-shadow: var(--shadow-sm); overflow: hidden; }
-    .section-card-header { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border-hairline); background: #FAF8F3; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem; }
-    .section-card-header h2 { margin: 0; font-family: var(--font-serif); font-size: 1.25rem; color: var(--bg-navy); }
-    .rooms-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; padding: 0.9rem; }
+
+    .section-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .section-card-header {
+      padding: 0.82rem 1.05rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #FAF8F3;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.45rem;
+    }
+    .section-card-header h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      color: var(--bg-navy);
+      letter-spacing: 0.01em;
+    }
+    .section-sub { font-size: 0.75rem; color: var(--ink-muted); }
+
+    /* 8 Historic Coliseums Grid */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.82rem;
+      padding: 0.92rem;
+    }
     @media (max-width: 700px) { .rooms-grid { grid-template-columns: 1fr; } }
-    .room-card { background: var(--bg-chamber); border: 1.5px solid var(--border-strong); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-    .room-card.inactive-room { background: var(--bg-chamber-inactive); border-style: dashed; opacity: 0.76; }
+
+    .room-card {
+      background: var(--bg-chamber);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .room-card.inactive-room { background: var(--bg-chamber-inactive); border-style: dashed; opacity: 0.74; }
     .room-card.completed-room { border-color: #84B59F; }
-    .room-card-top { padding: 0.46rem 0.7rem; background: #F1EDE1; border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; }
-    .room-number-badge { font-family: var(--font-mono); font-weight: 700; font-size: 0.73rem; padding: 0.14rem 0.44rem; border-radius: 4px; background: var(--bg-navy); color: #F7E7B4; }
-    .lang-tag { font-family: var(--font-mono); font-size: 0.69rem; font-weight: 700; padding: 0.1rem 0.36rem; border-radius: 3px; background: #E2E8F0; color: #1E293B; }
+
+    .room-card-top {
+      padding: 0.48rem 0.72rem;
+      background: #F1EDE1;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .room-title-wrap { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+    .coliseum-badge {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      padding: 0.14rem 0.5rem;
+      border-radius: 4px;
+      background: var(--bg-navy);
+      color: #F7E7B4;
+    }
+    .lang-tag {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      padding: 0.12rem 0.36rem; border-radius: 3px; background: #E2E8F0; color: #1E293B;
+    }
     .room-svg-wrapper { width: 100%; padding: 0.28rem 0.42rem 0.16rem; }
     .room-svg { width: 100%; height: auto; display: block; }
     .person-node { transition: opacity 0.18s ease; }
     .person-node.dimmed { opacity: 0.15; }
     .person-node.highlighted circle { stroke: #FFD700; stroke-width: 3px; }
-    .room-card-footer { padding: 0.45rem 0.7rem; border-top: 1px solid var(--border-hairline); background: #FDFCF9; display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-size: 0.75rem; }
+    .room-card-footer {
+      padding: 0.46rem 0.72rem;
+      border-top: 1px solid var(--border-hairline);
+      background: #FDFCF9;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; font-size: 0.75rem;
+    }
     .winner-pill { padding: 0.15rem 0.48rem; border-radius: 4px; background: var(--status-ok-bg); color: var(--status-ok); font-weight: 700; font-size: 0.72rem; }
+    .reserve-box {
+      margin: 0 0.92rem 0.92rem;
+      padding: 0.68rem 0.88rem;
+      background: var(--status-warn-bg);
+      border: 1px solid #E6C79C;
+      border-radius: 6px;
+      font-size: 0.77rem;
+    }
+
+    /* Tables (League Table + Top 16 Awards Table) */
     .table-scroll { width: 100%; overflow-x: auto; }
     .standings-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
-    .standings-table th { text-align: left; padding: 0.55rem 0.5rem; background: #F3EFE4; color: var(--ink-secondary); font-size: 0.7rem; text-transform: uppercase; border-bottom: 1.5px solid var(--border-strong); white-space: nowrap; }
-    .standings-table td { padding: 0.5rem; border-bottom: 1px solid var(--border-hairline); }
+    .standings-table th {
+      text-align: left; padding: 0.56rem 0.52rem;
+      background: #F3EFE4; color: var(--ink-secondary);
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.03em;
+      border-bottom: 1.5px solid var(--border-strong); white-space: nowrap;
+    }
+    .standings-table td { padding: 0.5rem 0.52rem; border-bottom: 1px solid var(--border-hairline); vertical-align: middle; }
     .standings-table tr.qualified-row { background: rgba(16, 185, 129, 0.045); }
     .standings-table tr.cutoff-row td { border-bottom: 2px solid var(--gold-primary); }
-    .team-badge-circle { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #FFF; font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; }
+    .standings-table tr.award-elite-row { background: rgba(212, 175, 55, 0.12); }
+    .standings-table tr.award-finalist-row { background: rgba(27, 54, 93, 0.055); }
+    .standings-table tr.award-semi-row { background: rgba(182, 141, 44, 0.055); }
+
+    .team-badge-circle {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #FFF; font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700; flex-shrink: 0;
+    }
     .r-chip { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 1px 5px; border-radius: 3px; margin-right: 2px; }
     .r-chip.win { background: #D1FAE5; color: #065F46; }
     .r-chip.loss { background: #FEE2E2; color: #991B1B; }
     .r-chip.pending { background: #E5E7EB; color: #6B7280; }
-    .num-col { font-family: var(--font-mono); text-align: right; }
-    .reserve-box { margin: 0 0.9rem 0.9rem; padding: 0.68rem 0.88rem; background: var(--status-warn-bg); border: 1px solid #E6C79C; border-radius: 6px; font-size: 0.77rem; }
-    .person-tooltip { position: fixed; pointer-events: none; background: var(--bg-navy); color: #FFF; padding: 0.42rem 0.68rem; border-radius: 6px; font-size: 0.75rem; border: 1px solid var(--gold-primary); z-index: 120; display: none; }
+    .num-col { font-family: var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+    .table-footnote {
+      padding: 0.55rem 0.85rem;
+      background: #FAF8F3;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* Awards Badges in Top 16 Table */
+    .awards-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.72rem 1.05rem;
+      background: #FBF9F2;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 0.75rem;
+    }
+    .award-pill {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.2rem 0.58rem; border-radius: 999px;
+      font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+    .award-pill.elite { background: #FDF0C4; color: #7C580B; border: 1px solid #D4AF37; }
+    .award-pill.finalist { background: #E4ECF7; color: #1B365D; border: 1px solid #9CB4D8; }
+    .award-pill.semifinalist { background: #F7E8DB; color: #8A4614; border: 1px solid #DCAC84; }
+    .award-pill.quarterfinalist { background: #EFECE3; color: #495464; border: 1px solid #CFC8B6; }
+    .award-pill.group { background: transparent; color: var(--ink-muted); font-weight: 500; padding-left: 0; }
+
+    /* Floating Schedule Medallion Button (Always visible on screen) */
+    .schedule-fab {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 65;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--bg-navy);
+      color: #F7E7B4;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 10px 26px rgba(11, 25, 44, 0.34);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+    .schedule-fab:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: #132A48;
+      box-shadow: 0 14px 32px rgba(11, 25, 44, 0.42);
+    }
+    .schedule-fab-label {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    /* Modals (Table of Contents & Live Schedule) */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(11, 25, 44, 0.62);
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem; z-index: 95;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-header {
+      padding: 0.9rem 1.2rem;
+      background: var(--bg-navy);
+      color: #F7E7B4;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+      border-bottom: 2px solid var(--gold-primary);
+    }
+    .modal-header h3 { margin: 0; font-family: var(--font-serif); font-size: 1.32rem; }
+    .modal-body { padding: 1.1rem 1.2rem; overflow-y: auto; }
+    .modal-footer {
+      padding: 0.72rem 1.2rem;
+      border-top: 1px solid var(--border-hairline);
+      background: #FAF8F3;
+      display: flex; justify-content: flex-end; gap: 0.5rem;
+    }
+
+    /* Table of Contents Guide Table */
+    .toc-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .toc-table th {
+      text-align: left; padding: 0.55rem 0.65rem;
+      background: #F3EFE4; color: var(--bg-navy);
+      font-size: 0.72rem; text-transform: uppercase;
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+    .toc-table td {
+      padding: 0.58rem 0.65rem;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+    .toc-table td:first-child { font-weight: 700; color: var(--bg-navy); width: 32%; }
+
+    /* Live Schedule Progress Bar & Timeline */
+    .schedule-now-card {
+      background: var(--bg-navy);
+      color: var(--ink-on-navy);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    .schedule-now-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem;
+    }
+    .schedule-now-title { font-family: var(--font-serif); font-size: 1.32rem; color: #F7E7B4; font-weight: 700; margin: 0.18rem 0; }
+    .schedule-clock { font-family: var(--font-mono); font-size: 0.82rem; color: var(--gold-bright); font-weight: 700; }
+
+    .day-progress-wrap { margin-top: 0.75rem; }
+    .day-progress-track {
+      width: 100%; height: 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .day-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #B68D2C, #E6C76B);
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+    .day-progress-ticks {
+      display: flex; justify-content: space-between;
+      margin-top: 0.3rem; font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-on-navy-muted);
+    }
+
+    .timeline-list { display: flex; flex-direction: column; gap: 0.45rem; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 118px 1fr auto;
+      gap: 0.65rem;
+      align-items: center;
+      padding: 0.56rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-chamber);
+      font-size: 0.79rem;
+    }
+    @media (max-width: 560px) {
+      .timeline-item { grid-template-columns: 1fr; gap: 0.25rem; }
+    }
+    .timeline-item.past { opacity: 0.62; background: #F1EFE8; }
+    .timeline-item.active {
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 2px 10px rgba(182, 141, 44, 0.16);
+    }
+    .timeline-time { font-family: var(--font-mono); font-weight: 700; font-size: 0.74rem; color: var(--navy-accent); }
+    .timeline-title { font-weight: 700; color: var(--bg-navy); }
+    .timeline-desc { font-size: 0.73rem; color: var(--ink-secondary); margin-top: 0.12rem; }
+    .timeline-badge {
+      font-size: 0.69rem; font-weight: 700; padding: 0.16rem 0.48rem; border-radius: 4px; white-space: nowrap;
+    }
+    .timeline-badge.now { background: var(--bg-navy); color: #F7E7B4; }
+    .timeline-badge.done { background: var(--status-ok-bg); color: var(--status-ok); }
+    .timeline-badge.next { background: #E9E5D8; color: var(--ink-secondary); }
+
+    .person-tooltip {
+      position: fixed; pointer-events: none; background: var(--bg-navy); color: #FFF;
+      padding: 0.42rem 0.68rem; border-radius: 6px; font-size: 0.75rem;
+      border: 1px solid var(--gold-primary); z-index: 120; display: none;
+    }
   </style>
 </head>
 <body>
   <header class="top-banner">
-    <div class="top-banner-inner">
+    <div class="top-banner-main">
       <div class="brand-block">
         <img src="./elite-crest.png" alt="Escudo E.L.I.T.E. 2026" class="brand-crest" />
         <div class="brand-titles">
@@ -96,9 +556,31 @@
           <p class="brand-subtitle">Corporación Educativa American School · “Where excellence speaks” · 8 Colegios · 16 Equipos · 16 Jueces · 24 Staff</p>
         </div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
-        <span class="live-pill"><span class="live-dot"></span><span id="sync-label">EN VIVO · Actualización automática</span></span>
-        <a id="drive-link" href="https://docs.google.com/document/d/1keLwSt_MlMb17Yh4A_ypL6o2cxvN3Phf3zLmo7PMtSY/edit" target="_blank" rel="noopener" class="btn btn-outline-light">Google Docs Oficial ↗</a>
+      <div class="header-actions">
+        <button type="button" class="btn btn-gold-outline" id="btn-open-toc">
+          Tabla de Contenido
+        </button>
+        <span class="live-pill"><span class="live-dot"></span><span id="sync-label">EN VIVO</span></span>
+        <a id="drive-link" href="https://docs.google.com/document/d/1keLwSt_MlMb17Yh4A_ypL6o2cxvN3Phf3zLmo7PMtSY/edit" target="_blank" rel="noopener" class="btn btn-outline-light">Google Docs ↗</a>
+      </div>
+    </div>
+
+    <!-- Subtle Persistent Phase Announcement Bar (stays visible while scrolling) -->
+    <div class="phase-ribbon" aria-live="polite">
+      <div class="phase-ribbon-inner">
+        <div class="phase-ribbon-left">
+          <span class="phase-tag-label">Fase Actual</span>
+          <span class="phase-name-box" id="sticky-phase-name">Cargando fase…</span>
+          <span class="phase-progress-meta" id="sticky-phase-meta"></span>
+        </div>
+        <div class="phase-ribbon-right">
+          <button type="button" class="history-back-btn" id="btn-return-current" style="display:none;">
+            Volver a fase actual →
+          </button>
+          <button type="button" class="schedule-mini-chip" id="btn-ribbon-schedule" title="Abrir Horario Oficial en Vivo">
+            <span id="ribbon-schedule-text">🕒 Horario en vivo…</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -122,11 +604,14 @@
       <div class="legend-items" id="school-legend"></div>
     </section>
 
+    <!-- Primary Split: 8 Historic Coliseums + League Table -->
     <div class="primary-layout">
       <section class="section-card">
         <div class="section-card-header">
-          <h2>Disposición en Vivo de las 8 Salas de Debate</h2>
-          <span style="font-size:0.74rem; color:var(--ink-muted);">Cuadrado superior = Mesa de Jueces · Mesas laterales apuntando por su lado más largo a los jueces</span>
+          <div>
+            <h2>Disposición en Vivo de los 8 Coliseos de Debate</h2>
+            <div class="section-sub">Cuadrado superior = Mesa de Jueces · Mesas laterales orientadas por su lado más largo hacia los jueces</div>
+          </div>
         </div>
         <div class="rooms-grid" id="rooms-grid"></div>
         <div id="reserve-box"></div>
@@ -134,34 +619,369 @@
 
       <section class="section-card">
         <div class="section-card-header">
-          <h2>Tabla General de Liga (16 Equipos — Clasifican Top 8)</h2>
-          <span style="font-size:0.74rem; color:var(--ink-muted);">3 debates garantizados en Fase de Grupos</span>
+          <div>
+            <h2>Tabla de Liga — Fase de Grupos</h2>
+            <div class="section-sub">3 debates garantizados · Los primeros 8 equipos clasifican a Cuartos de Final</div>
+          </div>
         </div>
         <div class="table-scroll">
           <table class="standings-table">
             <thead>
               <tr>
-                <th>Pos</th><th>Equipo</th><th>Colegio</th><th>Rondas</th>
-                <th class="num-col">PJ</th><th class="num-col">PG</th><th class="num-col">PP</th><th class="num-col">Pts</th><th class="num-col">Dif</th>
+                <th>Pos</th>
+                <th>Equipo</th>
+                <th>Colegio</th>
+                <th>Rondas</th>
+                <th class="num-col" title="Debates Jugados">DJ</th>
+                <th class="num-col" title="Debates Ganados">DG</th>
+                <th class="num-col" title="Debates Perdidos">DP</th>
+                <th class="num-col" title="Puntos a favor en Fase de Grupos">Pts</th>
+                <th class="num-col" title="Diferencia de puntos">Dif</th>
               </tr>
             </thead>
             <tbody id="standings-tbody"></tbody>
           </table>
         </div>
+        <div class="table-footnote">
+          <strong>DJ:</strong> Debates Jugados · <strong>DG:</strong> Debates Ganados · <strong>DP:</strong> Debates Perdidos · <strong>Pts:</strong> Puntos acumulados en Liga · <strong>Dif:</strong> Diferencia de puntos.
+        </div>
       </section>
     </div>
+
+    <!-- Additional Table: Top 16 General Points & Official E.L.I.T.E. Awards Ranking -->
+    <section class="section-card" aria-labelledby="top16-heading">
+      <div class="section-card-header">
+        <div>
+          <h2 id="top16-heading">Tabla Top 16 — Clasificación General y Premios E.L.I.T.E.</h2>
+          <div class="section-sub">Definición oficial de premios y posiciones del 1° al 16° según fase alcanzada y puntos acumulados totales</div>
+        </div>
+      </div>
+      <div class="awards-summary-strip">
+        <span class="award-pill elite">1° · 🏆 Premio E.L.I.T.E. (Campeón)</span>
+        <span class="award-pill finalist">2° · 🥈 Finalista</span>
+        <span class="award-pill semifinalist">3° y 4° · 🥉 Semifinalistas (por puntos)</span>
+        <span class="award-pill quarterfinalist">5° al 8° · Cuartofinalistas (por puntos)</span>
+        <span class="award-pill group">9° al 16° · Fase de Grupos (por puntos)</span>
+      </div>
+      <div class="table-scroll">
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>Pos</th>
+              <th>Equipo</th>
+              <th>Colegio</th>
+              <th>Distinción / Fase</th>
+              <th class="num-col" title="Debates Jugados en el Torneo">DJ</th>
+              <th class="num-col" title="Debates Ganados en el Torneo">DG</th>
+              <th class="num-col" title="Debates Perdidos en el Torneo">DP</th>
+              <th class="num-col" title="Puntos Totales Acumulados">Pts Acum.</th>
+              <th class="num-col" title="Diferencia Total de Puntos">Dif</th>
+            </tr>
+          </thead>
+          <tbody id="top16-tbody"></tbody>
+        </table>
+      </div>
+      <div class="table-footnote">
+        El <strong>1° puesto</strong> obtiene el <strong>Premio E.L.I.T.E.</strong> (los 3 integrantes del equipo campeón), el <strong>2° puesto</strong> recibe la distinción de <strong>Finalista</strong>, y el <strong>3° y 4° puesto (Semifinalistas)</strong>, así como los puestos <strong>5° al 8°</strong> y <strong>9° al 16°</strong>, se definen por <strong>puntos totales acumulados</strong>.
+      </div>
+    </section>
   </main>
+
+  <!-- Always-Visible Floating Schedule Circle Button -->
+  <button type="button" class="schedule-fab" id="btn-open-schedule" aria-label="Abrir Horario Oficial en Vivo" title="Ver Horario Oficial y Progreso del Día">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <polyline points="12 7 12 12 15.5 14"></polyline>
+    </svg>
+    <span class="schedule-fab-label">Horario</span>
+  </button>
+
+  <!-- Modal: Tabla de Contenido (Guía rápida para participantes) -->
+  <div class="modal-backdrop" id="toc-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="toc-title">
+      <div class="modal-header">
+        <h3 id="toc-title">Tabla de Contenido — Guía del Sitio E.L.I.T.E.</h3>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-toc">Cerrar ✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-top:0; font-size:0.82rem; color:var(--ink-secondary);">
+          Resumen rápido de cada elemento del sitio oficial en vivo para participantes, jueces, colegios y acompañantes:
+        </p>
+        <table class="toc-table">
+          <thead>
+            <tr>
+              <th>Elemento en el Sitio</th>
+              <th>Qué es y para qué sirve</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Barra Superior de Fase Actual</td>
+              <td>Permanece visible aunque deslices hacia abajo. Indica exactamente en qué ronda del torneo estamos (Ronda 1, 2, 3, Cuartos, Semifinales o Gran Final) y el bloque actual del horario.</td>
+            </tr>
+            <tr>
+              <td>Los 8 Rectángulos (Coliseos Históricos)</td>
+              <td>Representan las <strong>8 salas de debate</strong>: <em>Coliseo de Roma, Arena de Verona, Anfiteatro de El Djem, Arena de Nîmes, Anfiteatro de Pula, Anfiteatro de Pompeya, Arena de Arlés y Anfiteatro de Capua</em>.</td>
+            </tr>
+            <tr>
+              <td>Cuadrado y Mesas dentro de cada Sala</td>
+              <td>El <strong>cuadrado superior</strong> es la <strong>Mesa de los Jueces</strong>. Las <strong>dos mesas rectangulares</strong> inclinadas (cuyo lado más largo apunta hacia los jueces) corresponden al <strong>Equipo Defensor (Proposición)</strong> y al <strong>Equipo Atacante (Oposición)</strong>.</td>
+            </tr>
+            <tr>
+              <td>Círculos y Código de Colores</td>
+              <td>Cada persona está representada como un círculo: cada uno de los 8 colegios tiene un <strong>color vivo</strong> para sus 6 debatientes (2 equipos de 3), ese <strong>mismo color en tono oscuro</strong> para sus 2 jueces (quienes nunca juzgan a su propio colegio), y los 24 integrantes del <strong>Staff</strong> aparecen en <strong>negro</strong>.</td>
+            </tr>
+            <tr>
+              <td>Total de Debates (31 en total)</td>
+              <td><strong>24 debates</strong> en Fase de Grupos (3 rondas garantizadas × 8 coliseos, sin cruces del mismo colegio), <strong>4 debates</strong> en Cuartos de Final, <strong>2 debates</strong> en Semifinales y <strong>1 Gran Final</strong> en el Coliseo de Roma = <strong>31 debates totales</strong>.</td>
+            </tr>
+            <tr>
+              <td>Tabla de Liga (Fase de Grupos)</td>
+              <td>Muestra el rendimiento de los 16 equipos durante sus 3 debates garantizados: <strong>DJ</strong> (Debates Jugados), <strong>DG</strong> (Debates Ganados), <strong>DP</strong> (Debates Perdidos), <strong>Pts</strong> (Puntos) y <strong>Dif</strong> (Diferencia). Los <strong>8 primeros</strong> clasifican a Cuartos de Final.</td>
+            </tr>
+            <tr>
+              <td>Tabla Top 16 y Premios E.L.I.T.E.</td>
+              <td>Define la clasificación final del <strong>1° al 16° puesto</strong> y los premios oficiales: <strong>1° Premio E.L.I.T.E.</strong> (los 3 campeones), <strong>2° Finalista</strong>, <strong>3° y 4° Semifinalistas</strong> (definidos por puntos acumulados), <strong>5°–8° Cuartofinalistas</strong> y <strong>9°–16°</strong> ordenados por puntos.</td>
+            </tr>
+            <tr>
+              <td>Botón Circular de Horario (abajo a la derecha)</td>
+              <td>Despliega el cronograma completo de la jornada (<strong>7:15 AM – 4:00 PM</strong>) con una barra de progreso en vivo que muestra exactamente en qué momento del evento estamos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-ok-toc">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Live Schedule & Progress Bar -->
+  <div class="modal-backdrop" id="schedule-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="schedule-title">
+      <div class="modal-header">
+        <h3 id="schedule-title">Horario Oficial E.L.I.T.E. (7:15 AM – 4:00 PM)</h3>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-schedule">Cerrar ✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="schedule-now-card">
+          <div class="schedule-now-top">
+            <span style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold-bright); font-weight:700;" id="schedule-status-eyebrow">Progreso de la Jornada</span>
+            <span class="schedule-clock" id="schedule-live-clock">--:--</span>
+          </div>
+          <div class="schedule-now-title" id="schedule-now-title">Calculando bloque actual…</div>
+          <div style="font-size:0.78rem; color:var(--ink-on-navy-muted);" id="schedule-now-desc"></div>
+          <div class="day-progress-wrap">
+            <div class="day-progress-track">
+              <div class="day-progress-fill" id="day-progress-fill" style="width:0%;"></div>
+            </div>
+            <div class="day-progress-ticks">
+              <span>7:15 AM</span><span>8:30</span><span>10:30</span><span>12:30 PM</span><span>2:00</span><span>4:00 PM</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-list" id="schedule-timeline"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-ok-schedule">Cerrar</button>
+      </div>
+    </div>
+  </div>
 
   <div class="person-tooltip" id="tooltip"></div>
 
   <script>
   (function () {
     'use strict';
+
+    const COLISEUMS = [
+      { num: 1, roman: 'I',    name: 'Coliseo de Roma',       sub: 'Anfiteatro Flavio' },
+      { num: 2, roman: 'II',   name: 'Arena de Verona',       sub: 'Italia' },
+      { num: 3, roman: 'III',  name: 'Anfiteatro de El Djem', sub: 'Túnez' },
+      { num: 4, roman: 'IV',   name: 'Arena de Nîmes',        sub: 'Francia' },
+      { num: 5, roman: 'V',    name: 'Anfiteatro de Pula',    sub: 'Croacia' },
+      { num: 6, roman: 'VI',   name: 'Anfiteatro de Pompeya', sub: 'Italia' },
+      { num: 7, roman: 'VII',  name: 'Arena de Arlés',        sub: 'Francia' },
+      { num: 8, roman: 'VIII', name: 'Anfiteatro de Capua',   sub: 'Italia' }
+    ];
+
     const ROUND_ORDER = ['R1', 'R2', 'R3', 'QF', 'SF', 'GF'];
-    const ROUND_LABELS = { R1: '1. Ronda 1', R2: '2. Ronda 2', R3: '3. Ronda 3', QF: '4. Cuartos (Top 8)', SF: '5. Semifinales', GF: '6. Gran Final' };
+    const ROUND_LABELS = {
+      R1: '1. Ronda 1',
+      R2: '2. Ronda 2',
+      R3: '3. Ronda 3',
+      QF: '4. Cuartos (Top 8)',
+      SF: '5. Semifinales',
+      GF: '6. Gran Final'
+    };
+    const ROUND_FULL_NAMES = {
+      R1: 'Fase de Grupos — Ronda 1',
+      R2: 'Fase de Grupos — Ronda 2',
+      R3: 'Fase de Grupos — Ronda 3',
+      QF: 'Cuartos de Final (Top 8)',
+      SF: 'Semifinales',
+      GF: 'Gran Final E.L.I.T.E.'
+    };
+
+    // Official Event Schedule (7:15 AM = 435 min to 4:00 PM = 960 min)
+    // Public version preserves the Grand Final format surprise until the 1:40 PM reveal!
+    const SCHEDULE_BLOCKS = [
+      { id: 'arrival',   start: 435, end: 450, range: '7:15 – 7:30 AM',   title: 'Llegada y Registro',                  desc: 'Recepción de los 8 colegios, jueces y equipo de staff.' },
+      { id: 'opening',   start: 450, end: 495, range: '7:30 – 8:15 AM',   title: 'Ceremonia de Apertura',               desc: 'Acto inaugural oficial de E.L.I.T.E. First Edition.' },
+      { id: 'transit1',  start: 495, end: 510, range: '8:15 – 8:30 AM',   title: 'Traslado e Ingreso a Coliseos',       desc: 'Desplazamiento y ubicación de delegaciones en las 8 salas.' },
+      { id: 'r1',        start: 510, end: 550, range: '8:30 – 9:10 AM',   title: 'Fase de Grupos — Ronda 1',            desc: 'Primer debate garantizado en los 8 coliseos (40 min).' },
+      { id: 'r2',        start: 550, end: 590, range: '9:10 – 9:50 AM',   title: 'Fase de Grupos — Ronda 2',            desc: 'Segundo debate garantizado en los 8 coliseos (40 min).' },
+      { id: 'r3',        start: 590, end: 630, range: '9:50 – 10:30 AM',  title: 'Fase de Grupos — Ronda 3',            desc: 'Tercer debate garantizado y definición del Top 8 (40 min).' },
+      { id: 'coffee',    start: 630, end: 660, range: '10:30 – 11:00 AM', title: 'Coffee Break',                        desc: 'Receso de descanso y publicación oficial de clasificados.' },
+      { id: 'qf',        start: 660, end: 700, range: '11:00 – 11:40 AM', title: 'Cuartos de Final',                    desc: 'Los 8 mejores equipos compiten en 4 coliseos activos (40 min).' },
+      { id: 'sf',        start: 700, end: 750, range: '11:40 – 12:30 PM', title: 'Semifinales',                         desc: '4 equipos en 2 coliseos con panel ampliado de jueces neutrales (50 min).' },
+      { id: 'lunch',     start: 750, end: 810, range: '12:30 – 1:30 PM',  title: 'Lunch',                               desc: 'Receso oficial de almuerzo para todos los participantes.' },
+      { id: 'transit2',  start: 810, end: 820, range: '1:30 – 1:40 PM',   title: 'Regreso al Auditorio',                desc: 'Ingreso y acomodación de colegios para la jornada final.' },
+      { id: 'anthems',   start: 820, end: 840, range: '1:40 – 2:00 PM',   title: 'Himnos y Presentación de la Final',   desc: 'Himnos oficiales y anuncio del idioma y tema de la Gran Final.' },
+      { id: 'final',     start: 840, end: 910, range: '2:00 – 3:10 PM',   title: 'Gran Final E.L.I.T.E.',               desc: 'Debate decisivo en el Coliseo de Roma por el Premio E.L.I.T.E.' },
+      { id: 'prep_awd',  start: 910, end: 915, range: '3:10 – 3:15 PM',   title: 'Acomodación y Preparación de Premios', desc: 'Regreso de finalistas a sus puestos y organización de premiación (5 min).' },
+      { id: 'awards',    start: 915, end: 960, range: '3:15 – 4:00 PM',   title: 'Entrega de Premios y Clausura',       desc: 'Ceremonia de premiación (Semifinalistas, Finalista y Premio E.L.I.T.E.) y cierre.' }
+    ];
+
+    const DAY_START = 435; // 7:15 AM
+    const DAY_END = 960;   // 4:00 PM
+
     let state = null;
     let viewingRoundCode = null;
     let selectedFilter = null;
+
+    function getColiseum(num) {
+      return COLISEUMS[Number(num) - 1] || { num, roman: String(num), name: 'Sala ' + num, sub: '' };
+    }
+
+    function getColombiaMinutesNow() {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/Bogota',
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit'
+      }).formatToParts(now);
+      const h = Number(parts.find(p => p.type === 'hour')?.value || 0) % 24;
+      const m = Number(parts.find(p => p.type === 'minute')?.value || 0);
+      return { totalMin: h * 60 + m, h, m };
+    }
+
+    function format12h(totalMin) {
+      const clamped = ((totalMin % 1440) + 1440) % 1440;
+      const h24 = Math.floor(clamped / 60);
+      const m = clamped % 60;
+      const suffix = h24 >= 12 ? 'PM' : 'AM';
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+    }
+
+    function evaluateSchedule() {
+      const ctrl = (state && state.scheduleControl) || { mode: 'auto', offsetMinutes: 0, manualBlockId: null };
+      const colNow = getColombiaMinutesNow();
+
+      if (ctrl.mode === 'manual' && ctrl.manualBlockId) {
+        const blk = SCHEDULE_BLOCKS.find(b => b.id === ctrl.manualBlockId);
+        if (blk) {
+          const mid = Math.round((blk.start + blk.end) / 2);
+          const pct = Math.max(0, Math.min(100, ((mid - DAY_START) / (DAY_END - DAY_START)) * 100));
+          return {
+            status: 'active',
+            modeLabel: 'Controlado en vivo por Dirección',
+            clockText: `${format12h(colNow.totalMin)} (Colombia)`,
+            activeBlock: blk,
+            effectiveMin: mid,
+            dayPct: pct
+          };
+        }
+      }
+
+      const offset = Number(ctrl.offsetMinutes) || 0;
+      const effMin = colNow.totalMin + offset;
+      const offsetNote = offset !== 0 ? ` (ajuste ${offset > 0 ? '+' : ''}${offset} min)` : '';
+
+      if (effMin < DAY_START) {
+        return {
+          status: 'before',
+          modeLabel: 'Hora Colombia' + offsetNote,
+          clockText: `${format12h(colNow.totalMin)} (Colombia)`,
+          activeBlock: null,
+          effectiveMin: effMin,
+          dayPct: 0
+        };
+      }
+      if (effMin >= DAY_END) {
+        return {
+          status: 'after',
+          modeLabel: 'Hora Colombia' + offsetNote,
+          clockText: `${format12h(colNow.totalMin)} (Colombia)`,
+          activeBlock: null,
+          effectiveMin: effMin,
+          dayPct: 100
+        };
+      }
+      const blk = SCHEDULE_BLOCKS.find(b => effMin >= b.start && effMin < b.end) || SCHEDULE_BLOCKS[SCHEDULE_BLOCKS.length - 1];
+      const pct = Math.max(0, Math.min(100, ((effMin - DAY_START) / (DAY_END - DAY_START)) * 100));
+      return {
+        status: 'active',
+        modeLabel: 'Hora Colombia' + offsetNote,
+        clockText: `${format12h(colNow.totalMin)} (Colombia)`,
+        activeBlock: blk,
+        effectiveMin: effMin,
+        dayPct: pct
+      };
+    }
+
+    function renderSchedule() {
+      const info = evaluateSchedule();
+      const ribbonText = document.getElementById('ribbon-schedule-text');
+      if (info.status === 'active' && info.activeBlock) {
+        ribbonText.textContent = `🕒 Ahora: ${info.activeBlock.title} (${info.activeBlock.range})`;
+      } else if (info.status === 'before') {
+        ribbonText.textContent = `🕒 Inicio jornada: 7:15 AM · Ver horario`;
+      } else {
+        ribbonText.textContent = `🕒 Jornada completada (4:00 PM) · Ver horario`;
+      }
+
+      // Modal contents
+      document.getElementById('schedule-live-clock').textContent = info.clockText;
+      document.getElementById('schedule-status-eyebrow').textContent = `Progreso del Día · ${info.modeLabel} · ${Math.round(info.dayPct)}%`;
+      document.getElementById('day-progress-fill').style.width = `${info.dayPct.toFixed(1)}%`;
+
+      const nowTitle = document.getElementById('schedule-now-title');
+      const nowDesc = document.getElementById('schedule-now-desc');
+      if (info.status === 'active' && info.activeBlock) {
+        nowTitle.textContent = `${info.activeBlock.title} (${info.activeBlock.range})`;
+        nowDesc.textContent = info.activeBlock.desc;
+      } else if (info.status === 'before') {
+        nowTitle.textContent = 'Jornada próxima a iniciar (7:15 AM)';
+        nowDesc.textContent = 'La llegada y registro oficial comienza a las 7:15 AM. La barra avanzará automáticamente durante todo el evento.';
+      } else {
+        nowTitle.textContent = 'Jornada Finalizada (4:00 PM)';
+        nowDesc.textContent = '¡Gracias por ser parte de E.L.I.T.E. First Edition 2026!';
+      }
+
+      const timeline = document.getElementById('schedule-timeline');
+      timeline.innerHTML = SCHEDULE_BLOCKS.map(b => {
+        let cls = '', badgeHtml = '<span class="timeline-badge next">Próximo</span>';
+        if (info.status === 'after' || (info.status === 'active' && info.activeBlock && b.end <= info.activeBlock.start)) {
+          cls = 'past';
+          badgeHtml = '<span class="timeline-badge done">✓ Completado</span>';
+        } else if (info.status === 'active' && info.activeBlock && b.id === info.activeBlock.id) {
+          cls = 'active';
+          badgeHtml = '<span class="timeline-badge now">● EN CURSO</span>';
+        }
+        return `
+          <div class="timeline-item ${cls}">
+            <div class="timeline-time">${b.range}</div>
+            <div>
+              <div class="timeline-title">${b.title}</div>
+              <div class="timeline-desc">${b.desc}</div>
+            </div>
+            <div>${badgeHtml}</div>
+          </div>`;
+      }).join('');
+    }
 
     async function fetchLiveState() {
       try {
@@ -176,11 +996,11 @@
         }
         render();
       } catch (e) {
-        document.getElementById('sync-label').textContent = 'Reconectando datos en vivo…';
+        document.getElementById('sync-label').textContent = 'Reconectando…';
       }
     }
 
-    function computeStandings(st) {
+    function computeLeagueStandings(st) {
       const map = {};
       for (const t of st.teams) {
         const sc = st.schools.find(x => x.id === t.schoolId);
@@ -205,14 +1025,78 @@
       return list;
     }
 
+    function computeTop16Awards(st) {
+      const map = {};
+      for (const t of st.teams) {
+        const sc = st.schools.find(x => x.id === t.schoolId);
+        map[t.id] = {
+          teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor,
+          played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0,
+          tier: 1 // 1=Grupos, 2=QF, 3=SF, 4=Finalista (pendiente), 5=Finalista (2°), 6=Premio E.L.I.T.E. (1°)
+        };
+      }
+      for (const rc of ROUND_ORDER) {
+        const rd = st.rounds[rc]; if (!rd) continue;
+        for (const rm of rd.rooms) {
+          if (!rm.active || !rm.defendingTeamId || !rm.attackingTeamId) continue;
+          const d = map[rm.defendingTeamId], a = map[rm.attackingTeamId];
+          if (!d || !a) continue;
+          if (rc === 'QF') { d.tier = Math.max(d.tier, 2); a.tier = Math.max(a.tier, 2); }
+          else if (rc === 'SF') { d.tier = Math.max(d.tier, 3); a.tier = Math.max(a.tier, 3); }
+          else if (rc === 'GF' && rm.matchType !== 'third_place') { d.tier = Math.max(d.tier, 4); a.tier = Math.max(a.tier, 4); }
+
+          if (rm.result?.completed) {
+            const ds = Number(rm.result.defendingScore) || 0, as = Number(rm.result.attackingScore) || 0;
+            const w = rm.result.winnerTeamId || (ds >= as ? d.teamId : a.teamId);
+            const l = w === d.teamId ? a.teamId : d.teamId;
+            d.played++; a.played++; d.pf += ds; d.pa += as; a.pf += as; a.pa += ds;
+            if (w === d.teamId) { d.wins++; a.losses++; } else { a.wins++; d.losses++; }
+
+            if (rc === 'QF') map[w].tier = Math.max(map[w].tier, 3);
+            else if (rc === 'SF') map[w].tier = Math.max(map[w].tier, 4);
+            else if (rc === 'GF' && rm.matchType !== 'third_place') { map[w].tier = 6; map[l].tier = 5; }
+          }
+        }
+      }
+      const list = Object.values(map);
+      list.forEach(x => {
+        x.pf = Math.round(x.pf * 100) / 100;
+        x.diff = Math.round((x.pf - x.pa) * 100) / 100;
+        if (x.tier === 6) { x.awardText = '🏆 Premio E.L.I.T.E.'; x.awardClass = 'elite'; x.rowClass = 'award-elite-row'; }
+        else if (x.tier === 5) { x.awardText = '🥈 Finalista'; x.awardClass = 'finalist'; x.rowClass = 'award-finalist-row'; }
+        else if (x.tier === 4) { x.awardText = '🥈 Finalista (En Final)'; x.awardClass = 'finalist'; x.rowClass = 'award-finalist-row'; }
+        else if (x.tier === 3) { x.awardText = '🥉 Semifinalista'; x.awardClass = 'semifinalist'; x.rowClass = 'award-semi-row'; }
+        else if (x.tier === 2) { x.awardText = 'Cuartofinalista'; x.awardClass = 'quarterfinalist'; x.rowClass = ''; }
+        else { x.awardText = 'Fase de Grupos'; x.awardClass = 'group'; x.rowClass = ''; }
+      });
+      list.sort((a, b) => (b.tier - a.tier) || (b.pf - a.pf) || (b.diff - a.diff) || (b.wins - a.wins) || a.teamId.localeCompare(b.teamId));
+      list.forEach((x, i) => x.finalRank = i + 1);
+      return list;
+    }
+
     function render() {
       if (!state) return;
       if (state.driveSync?.docUrl) document.getElementById('drive-link').href = state.driveSync.docUrl;
-      document.getElementById('sync-label').textContent = 'EN VIVO · Sincronizado';
+      document.getElementById('sync-label').textContent = 'EN VIVO';
       document.getElementById('updated-time').textContent = 'Actualizado: ' + new Date(state.updatedAt).toLocaleTimeString('es-CO');
       document.getElementById('last-action').textContent = state.lastActionSummary || '';
 
-      const rd = state.rounds[viewingRoundCode] || state.rounds[state.currentRoundCode];
+      // Persistent Sticky Phase Ribbon (always shows official active tournament phase!)
+      const activeRound = state.rounds[state.currentRoundCode];
+      const activeDone = activeRound ? activeRound.rooms.filter(x => x.active && x.result?.completed).length : 0;
+      const activeTotal = activeRound ? activeRound.activeRoomCount : 0;
+      document.getElementById('sticky-phase-name').textContent = ROUND_FULL_NAMES[state.currentRoundCode] || state.currentRoundCode;
+      document.getElementById('sticky-phase-meta').textContent = `${activeTotal} ${activeTotal === 1 ? 'Coliseo activo' : 'Coliseos activos'} · ${activeDone}/${activeTotal} debates completados`;
+
+      const backBtn = document.getElementById('btn-return-current');
+      if (viewingRoundCode && viewingRoundCode !== state.currentRoundCode) {
+        backBtn.style.display = 'inline-flex';
+        backBtn.textContent = `Viendo ${ROUND_LABELS[viewingRoundCode]} · Volver a fase actual →`;
+      } else {
+        backBtn.style.display = 'none';
+      }
+
+      const rd = state.rounds[viewingRoundCode] || activeRound;
       const tabsEl = document.getElementById('round-tabs');
       tabsEl.innerHTML = ROUND_ORDER.map(rc => {
         const r = state.rounds[rc];
@@ -225,7 +1109,7 @@
       const audit = rd.audit || {};
       document.getElementById('audit-pills').innerHTML = `
         <span class="audit-pill ${audit.judgeConflictCount === 0 ? 'ok' : 'warn'}">✓ ${audit.judgeConflictCount || 0} conflictos de colegio en jueces</span>
-        <span class="audit-pill ok">✓ Jueces: ${audit.totalJudgesAssignedToRooms || 16} en sala${audit.neutralReserveCount ? ` + ${audit.neutralReserveCount} reserva` : ''} (16/16)</span>
+        <span class="audit-pill ok">✓ Jueces: ${audit.totalJudgesAssignedToRooms ?? 16} en coliseos${audit.neutralReserveCount ? ` + ${audit.neutralReserveCount} reserva` : ''} (16/16)</span>
         <span class="audit-pill ok">✓ Staff: ${audit.totalStaffAccounted || 24}/24 asignados</span>
       `;
 
@@ -244,15 +1128,20 @@
       const jMap = Object.fromEntries(state.judges.map(j => [j.id, j]));
 
       document.getElementById('rooms-grid').innerHTML = rd.rooms.map(rm => {
+        const col = getColiseum(rm.roomNumber);
         const done = rm.active && rm.result?.completed;
         return `
           <article class="room-card ${rm.active ? '' : 'inactive-room'} ${done ? 'completed-room' : ''}">
             <div class="room-card-top">
-              <div><span class="room-number-badge">SALA ${rm.roomNumber}</span> ${rm.active ? `<span class="lang-tag">${rm.language}</span>` : ''} <span style="font-size:0.73rem; color:var(--ink-secondary); font-weight:600;">${rm.matchLabel || ''}</span></div>
+              <div class="room-title-wrap">
+                <span class="coliseum-badge">${col.roman} · ${col.name}</span>
+                ${rm.active ? `<span class="lang-tag">${rm.language}</span>` : ''}
+              </div>
+              <span style="font-size:0.72rem; color:var(--ink-secondary); font-weight:600;">${rm.active ? (rm.matchLabel || '') : 'Sin debate en esta fase'}</span>
             </div>
-            <div class="room-svg-wrapper">${buildSVG(rm, sMap, tMap, jMap)}</div>
+            <div class="room-svg-wrapper">${buildSVG(rm, col, sMap, tMap, jMap)}</div>
             <div class="room-card-footer">
-              ${!rm.active ? '<span style="color:var(--ink-muted);">Jueces y Staff redistribuidos en salas activas</span>'
+              ${!rm.active ? '<span style="color:var(--ink-muted);">Jueces y Staff redistribuidos en coliseos activos</span>'
                 : done ? `<span style="font-family:var(--font-mono); font-weight:600;">Def ${rm.defendingTeamId}: ${rm.result.defendingScore} · Atk ${rm.attackingTeamId}: ${rm.result.attackingScore}</span><span class="winner-pill">🏆 Ganó ${rm.result.winnerTeamId}</span>`
                 : `<span>Defensor <strong>Eq. ${rm.defendingTeamId}</strong> vs Atacante <strong>Eq. ${rm.attackingTeamId}</strong></span><span style="font-family:var(--font-mono); font-size:0.71rem; color:var(--ink-muted);">${rm.judgeIds.length} Jueces · ${rm.staffAllocation.allStaffIds.length} Staff</span>`}
             </div>
@@ -260,32 +1149,75 @@
       }).join('');
 
       document.getElementById('reserve-box').innerHTML = (rd.neutralReserveJudgeIds && rd.neutralReserveJudgeIds.length)
-        ? `<div class="reserve-box"><strong>Zona de Reserva por Objetividad:</strong> Jueces ${rd.neutralReserveJudgeIds.join(', ')} en espera neutral porque su colegio participa en todas las salas activas.</div>` : '';
+        ? `<div class="reserve-box"><strong>Zona de Reserva por Objetividad (${rd.neutralReserveJudgeIds.length} Jueces):</strong> ${rd.neutralReserveJudgeIds.join(', ')} permanecen en espera neutral porque su colegio participa en todos los coliseos activos de esta fase.</div>` : '';
 
-      const stList = computeStandings(state);
+      // 1. League Standings Table (DJ, DG, DP)
+      const stList = computeLeagueStandings(state);
       document.getElementById('standings-tbody').innerHTML = stList.map((x, idx) => `
         <tr class="${idx < 8 ? 'qualified-row' : ''} ${idx === 7 ? 'cutoff-row' : ''}">
           <td style="font-family:var(--font-mono); font-weight:700; color:${idx < 8 ? 'var(--status-ok)' : 'inherit'}">${x.rank}°</td>
           <td><span class="team-badge-circle" style="background:${x.teamColor}">${x.teamId}</span> <strong>Eq. ${x.teamId}</strong></td>
           <td style="font-size:0.74rem; color:var(--ink-secondary);">${x.schoolName}</td>
           <td>${['R1','R2','R3'].map(k => `<span class="r-chip ${x.rr[k] === 'W' ? 'win' : x.rr[k] === 'L' ? 'loss' : 'pending'}">${x.rr[k] || '·'}</span>`).join('')}</td>
-          <td class="num-col">${x.played}</td><td class="num-col" style="font-weight:700;">${x.wins}</td>
-          <td class="num-col">${x.losses}</td><td class="num-col" style="font-weight:600;">${x.pf}</td>
+          <td class="num-col">${x.played}</td>
+          <td class="num-col" style="font-weight:700;">${x.wins}</td>
+          <td class="num-col">${x.losses}</td>
+          <td class="num-col" style="font-weight:600;">${x.pf}</td>
           <td class="num-col">${x.diff > 0 ? '+' + x.diff : x.diff}</td>
-        </tr>
-      `).join('');
+        </tr>`).join('');
 
+      // 2. Top 16 Awards Ranking Table (DJ, DG, DP, Pts Acum.)
+      const top16 = computeTop16Awards(state);
+      document.getElementById('top16-tbody').innerHTML = top16.map(x => `
+        <tr class="${x.rowClass}">
+          <td style="font-family:var(--font-mono); font-weight:700;">${x.finalRank}°</td>
+          <td><span class="team-badge-circle" style="background:${x.teamColor}">${x.teamId}</span> <strong>Equipo ${x.teamId}</strong></td>
+          <td style="font-size:0.76rem; color:var(--ink-secondary);">${x.schoolName}</td>
+          <td><span class="award-pill ${x.awardClass}">${x.awardText}</span></td>
+          <td class="num-col">${x.played}</td>
+          <td class="num-col" style="font-weight:700;">${x.wins}</td>
+          <td class="num-col">${x.losses}</td>
+          <td class="num-col" style="font-weight:700; color:var(--bg-navy);">${x.pf}</td>
+          <td class="num-col">${x.diff > 0 ? '+' + x.diff : x.diff}</td>
+        </tr>`).join('');
+
+      // Hover tooltips on circles
       const tip = document.getElementById('tooltip');
       document.querySelectorAll('.person-node').forEach(el => {
         el.onmouseenter = e => { tip.textContent = el.dataset.tip; tip.style.display = 'block'; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; };
         el.onmousemove = e => { tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY + 12) + 'px'; };
         el.onmouseleave = () => tip.style.display = 'none';
       });
+
+      renderSchedule();
     }
 
-    function buildSVG(rm, sMap, tMap, jMap) {
+    function computeJudgeCoords(count) {
+      if (count <= 0) return [];
+      if (count === 2) return [{ x: 180, y: 30, r: 10 }, { x: 220, y: 30, r: 10 }];
+      if (count <= 4) return [{ x: 156, y: 40, r: 9.5 }, { x: 185, y: 28, r: 9.5 }, { x: 215, y: 28, r: 9.5 }, { x: 244, y: 40, r: 9.5 }].slice(0, count);
+      if (count <= 8) {
+        return Array.from({ length: count }, (_, i) => {
+          const a = (-172 + (i / Math.max(1, count - 1)) * 164) * Math.PI / 180;
+          return { x: 200 + Math.cos(a) * 65, y: 74 + Math.sin(a) * 46, r: 8.6 };
+        });
+      }
+      // 9..16 judges (Grand Final single coliseum): two clean concentric arcs!
+      const inner = Math.ceil(count / 2), outer = count - inner, res = [];
+      for (let i = 0; i < inner; i++) {
+        const a = (-170 + (i / Math.max(1, inner - 1)) * 160) * Math.PI / 180;
+        res.push({ x: 200 + Math.cos(a) * 58, y: 76 + Math.sin(a) * 42, r: 8.0 });
+      }
+      for (let i = 0; i < outer; i++) {
+        const a = (-166 + (i / Math.max(1, outer - 1)) * 152) * Math.PI / 180;
+        res.push({ x: 200 + Math.cos(a) * 86, y: 76 + Math.sin(a) * 58, r: 8.0 });
+      }
+      return res;
+    }
+
+    function buildSVG(rm, col, sMap, tMap, jMap) {
       if (!rm.active) {
-        return `<svg class="room-svg" viewBox="0 0 400 245"><rect x="6" y="6" width="388" height="233" rx="8" fill="#E6E3DA" stroke="#C7C1B2" stroke-dasharray="5 4"/><rect x="175" y="48" width="50" height="50" rx="4" fill="#CEC9BC"/><g transform="translate(106,176) rotate(-49.5)"><rect x="-46" y="-12" width="92" height="24" rx="4" fill="#CEC9BC"/></g><g transform="translate(294,176) rotate(49.5)"><rect x="-46" y="-12" width="92" height="24" rx="4" fill="#CEC9BC"/></g><text x="200" y="142" text-anchor="middle" font-size="11" fill="#6E6A5F">Sala cerrada en esta fase</text></svg>`;
+        return `<svg class="room-svg" viewBox="0 0 400 248"><rect x="6" y="6" width="388" height="236" rx="8" fill="#E6E3DA" stroke="#C7C1B2" stroke-dasharray="5 4"/><rect x="175" y="48" width="50" height="50" rx="4" fill="#CEC9BC"/><g transform="translate(106,178) rotate(-49.5)"><rect x="-46" y="-12" width="92" height="24" rx="4" fill="#CEC9BC"/></g><g transform="translate(294,178) rotate(49.5)"><rect x="-46" y="-12" width="92" height="24" rx="4" fill="#CEC9BC"/></g><text x="200" y="144" text-anchor="middle" font-size="11" fill="#6E6A5F">${col.name} — sin debate activo</text></svg>`;
       }
       const dT = tMap[rm.defendingTeamId], aT = tMap[rm.attackingTeamId], dS = sMap[dT.schoolId], aS = sMap[aT.schoolId];
       const node = (x, y, r, fill, lbl, role, sch, tip) => {
@@ -294,35 +1226,51 @@
           const hit = (selectedFilter === 'STAFF' && role === 'staff') || (typeof selectedFilter === 'number' && sch === selectedFilter);
           cls += hit ? ' highlighted' : ' dimmed';
         }
-        return `<g class="${cls}" data-tip="${tip}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="1.3"/><text x="${x.toFixed(1)}" y="${(y+2.5).toFixed(1)}" text-anchor="middle" font-size="${r>9?7:6}" font-weight="700" fill="#FFF" font-family="monospace">${lbl}</text></g>`;
+        return `<g class="${cls}" data-tip="${tip}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="1.3"/><text x="${x.toFixed(1)}" y="${(y+2.4).toFixed(1)}" text-anchor="middle" font-size="${r>9?7:r>7.8?6:5.4}" font-weight="700" fill="#FFF" font-family="monospace">${lbl}</text></g>`;
       };
-      const jCoords = rm.judgeIds.length === 2 ? [{x:180,y:30,r:10},{x:220,y:30,r:10}]
-        : rm.judgeIds.length <= 4 ? [{x:156,y:40,r:9.5},{x:185,y:28,r:9.5},{x:215,y:28,r:9.5},{x:244,y:40,r:9.5}].slice(0, rm.judgeIds.length)
-        : rm.judgeIds.map((_, i) => { const a = (-172 + (i / Math.max(1, rm.judgeIds.length - 1)) * 164) * Math.PI / 180; return { x: 200 + Math.cos(a) * 65, y: 74 + Math.sin(a) * 46, r: 8.6 }; });
-      const jSvg = jCoords.map((p, i) => { const j = jMap[rm.judgeIds[i]], sc = sMap[j.schoolId]; return node(p.x, p.y, p.r, sc.judgeColor, j.shortLabel, 'judge', j.schoolId, `${j.name} (Juez Neutral)`); }).join('');
-      const dSvg = [28, 0, -28].map((t, i) => node(89 + t * 0.65, 172 + t * -0.76, 10.5, dS.teamColor, dT.id, 'deb', dT.schoolId, `Debatiente ${dT.id}-${i+1} (${dS.name})`)).join('');
-      const aSvg = [28, 0, -28].map((t, i) => node(311 - t * 0.65, 172 + t * -0.76, 10.5, aS.teamColor, aT.id, 'deb', aT.schoolId, `Debatiente ${aT.id}-${i+1} (${aS.name})`)).join('');
+      const jSvg = computeJudgeCoords(rm.judgeIds.length).map((p, i) => {
+        const j = jMap[rm.judgeIds[i]], sc = sMap[j.schoolId];
+        return node(p.x, p.y, p.r, sc.judgeColor, j.shortLabel, 'judge', j.schoolId, `${j.name} (Juez Neutral · ${col.name})`);
+      }).join('');
+      const dSvg = [28, 0, -28].map((t, i) => node(89 + t * 0.65, 174 + t * -0.76, 10.5, dS.teamColor, dT.id, 'deb', dT.schoolId, `Debatiente ${dT.id}-${i+1} (${dS.name})`)).join('');
+      const aSvg = [28, 0, -28].map((t, i) => node(311 - t * 0.65, 174 + t * -0.76, 10.5, aS.teamColor, aT.id, 'deb', aT.schoolId, `Debatiente ${aT.id}-${i+1} (${aS.name})`)).join('');
       const cluster = (ids, cx, cy, roleTip) => (ids || []).map((id, i) => {
-        const col = i % 4, row = Math.floor(i / 4), inR = Math.min(4, ids.length - row * 4);
-        const step = ids.length <= 2 ? 17 : 14.5, r = ids.length <= 2 ? 8.8 : 7.5;
-        return node(cx + (col - (inR - 1) / 2) * step, cy + row * 13.5, r, '#09090B', id, 'staff', 0, `${id} · ${roleTip}`);
+        const colIdx = i % 4, rowIdx = Math.floor(i / 4), inR = Math.min(4, ids.length - rowIdx * 4);
+        const step = ids.length <= 2 ? 17 : ids.length <= 4 ? 15 : 14.2;
+        const r = ids.length <= 2 ? 8.8 : ids.length <= 4 ? 7.6 : 6.9;
+        return node(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#09090B', id, 'staff', 0, `${id} · ${roleTip}`);
       }).join('');
       return `
-        <svg class="room-svg" viewBox="0 0 400 258">
-          <rect x="4" y="4" width="392" height="250" rx="8" fill="#FAF7F0" stroke="#C9C1AE" stroke-width="1.5"/>
-          <line x1="136" y1="149" x2="178" y2="100" stroke="#D2C7AE" stroke-dasharray="3 3"/>
-          <line x1="264" y1="149" x2="222" y2="100" stroke="#D2C7AE" stroke-dasharray="3 3"/>
-          <rect x="175" y="50" width="50" height="50" rx="4" fill="#5C4328" stroke="#3B2916" stroke-width="1.6"/>
-          <text x="200" y="73" text-anchor="middle" font-size="8.2" font-weight="700" fill="#F7E7B4">MESA</text>
-          <text x="200" y="84" text-anchor="middle" font-size="8.2" font-weight="700" fill="#F7E7B4">JUECES</text>
-          <g transform="translate(106,184) rotate(-49.48)"><rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.5"/><text x="0" y="3.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF8E7">DEF · ${dT.id}</text></g>
-          <g transform="translate(294,184) rotate(49.48)"><rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.5"/><text x="0" y="3.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF8E7">ATK · ${aT.id}</text></g>
-          ${jSvg}${dSvg}${aSvg}${cluster(rm.staffAllocation?.moderatorStaffIds, 200, 118, 'Staff de Sala')}${cluster(rm.staffAllocation?.defendingStaffIds, 54, 228, 'Staff Eq. ' + dT.id)}${cluster(rm.staffAllocation?.attackingStaffIds, 346, 228, 'Staff Eq. ' + aT.id)}
+        <svg class="room-svg" viewBox="0 0 400 264">
+          <rect x="4" y="4" width="392" height="256" rx="8" fill="#FAF7F0" stroke="#C9C1AE" stroke-width="1.5"/>
+          <line x1="136" y1="151" x2="178" y2="102" stroke="#D2C7AE" stroke-dasharray="3 3"/>
+          <line x1="264" y1="151" x2="222" y2="102" stroke="#D2C7AE" stroke-dasharray="3 3"/>
+          <rect x="175" y="52" width="50" height="50" rx="4" fill="#5C4328" stroke="#3B2916" stroke-width="1.6"/>
+          <text x="200" y="75" text-anchor="middle" font-size="8.2" font-weight="700" fill="#F7E7B4">MESA</text>
+          <text x="200" y="86" text-anchor="middle" font-size="8.2" font-weight="700" fill="#F7E7B4">JUECES</text>
+          <g transform="translate(106,186) rotate(-49.48)"><rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.5"/><text x="0" y="3.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF8E7">DEF · ${dT.id}</text></g>
+          <g transform="translate(294,186) rotate(49.48)"><rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.5"/><text x="0" y="3.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF8E7">ATK · ${aT.id}</text></g>
+          ${jSvg}${dSvg}${aSvg}${cluster(rm.staffAllocation?.moderatorStaffIds, 200, 120, 'Staff de Sala · ' + col.name)}${cluster(rm.staffAllocation?.defendingStaffIds, 54, 232, 'Staff Eq. ' + dT.id)}${cluster(rm.staffAllocation?.attackingStaffIds, 346, 232, 'Staff Eq. ' + aT.id)}
         </svg>`;
     }
 
+    // Modal & Navigation Bindings
+    const tocModal = document.getElementById('toc-modal');
+    const schModal = document.getElementById('schedule-modal');
+    document.getElementById('btn-open-toc').onclick = () => tocModal.classList.add('open');
+    document.getElementById('btn-close-toc').onclick = document.getElementById('btn-ok-toc').onclick = () => tocModal.classList.remove('open');
+    document.getElementById('btn-open-schedule').onclick = document.getElementById('btn-ribbon-schedule').onclick = () => { renderSchedule(); schModal.classList.add('open'); };
+    document.getElementById('btn-close-schedule').onclick = document.getElementById('btn-ok-schedule').onclick = () => schModal.classList.remove('open');
+    [tocModal, schModal].forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+    document.getElementById('btn-return-current').onclick = () => {
+      if (state) { viewingRoundCode = state.currentRoundCode; render(); }
+    };
+
+    renderSchedule();
     fetchLiveState();
     setInterval(fetchLiveState, 12000);
+    setInterval(renderSchedule, 20000);
   })();
   </script>
 </body>
