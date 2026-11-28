@@ -544,6 +544,80 @@
       padding: 0.42rem 0.68rem; border-radius: 6px; font-size: 0.75rem;
       border: 1px solid var(--gold-primary); z-index: 120; display: none;
     }
+
+    /* Official E.L.I.T.E. Institutional Acronym Footer */
+    .elite-footer {
+      background: var(--bg-navy);
+      color: var(--ink-on-navy);
+      border-top: 2px solid var(--gold-primary);
+      margin-top: 1.5rem;
+      padding: 2rem 1.4rem 2.4rem;
+    }
+    .elite-footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .elite-footer-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 0.9rem;
+    }
+    .elite-acronym-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(110px, 1fr));
+      gap: 0.75rem;
+      margin: 0 auto 1.25rem;
+    }
+    @media (max-width: 720px) {
+      .elite-acronym-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .elite-acronym-card:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+    .elite-acronym-card {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 8px;
+      padding: 0.85rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.18rem;
+    }
+    .elite-letter {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: #F7E7B4;
+      letter-spacing: 0.04em;
+    }
+    .elite-word-en {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.02em;
+    }
+    .elite-word-es {
+      font-size: 0.72rem;
+      color: var(--ink-on-navy-muted);
+    }
+    .elite-footer-meta {
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.77rem;
+      color: var(--ink-on-navy-muted);
+      line-height: 1.6;
+    }
+    .elite-footer-meta strong {
+      color: #F7E7B4;
+    }
   </style>
 </head>
 <body>
@@ -686,6 +760,44 @@
       </div>
     </section>
   </main>
+
+  <!-- Official E.L.I.T.E. Acronym Footer (from Official Handbook Section 1.4) -->
+  <footer class="elite-footer" aria-label="Significado oficial de E.L.I.T.E.">
+    <div class="elite-footer-inner">
+      <div class="elite-footer-eyebrow">Significado Oficial · E.L.I.T.E. First Edition Handbook</div>
+      <div class="elite-acronym-grid">
+        <div class="elite-acronym-card">
+          <span class="elite-letter">E.</span>
+          <span class="elite-word-en">Excellence</span>
+          <span class="elite-word-es">Excelencia</span>
+        </div>
+        <div class="elite-acronym-card">
+          <span class="elite-letter">L.</span>
+          <span class="elite-word-en">Logic</span>
+          <span class="elite-word-es">Lógica</span>
+        </div>
+        <div class="elite-acronym-card">
+          <span class="elite-letter">I.</span>
+          <span class="elite-word-en">Intelligence</span>
+          <span class="elite-word-es">Inteligencia</span>
+        </div>
+        <div class="elite-acronym-card">
+          <span class="elite-letter">T.</span>
+          <span class="elite-word-en">Thought</span>
+          <span class="elite-word-es">Pensamiento</span>
+        </div>
+        <div class="elite-acronym-card">
+          <span class="elite-letter">E.</span>
+          <span class="elite-word-en">Expression</span>
+          <span class="elite-word-es">Expresión</span>
+        </div>
+      </div>
+      <div class="elite-footer-meta">
+        <strong>E.L.I.T.E.</strong> — <em>Excellence in Logic, Intelligence, Thought, and Expression</em><br />
+        Corporación Educativa American School · <em>“Where excellence speaks”</em>
+      </div>
+    </div>
+  </footer>
 
   <!-- Always-Visible Floating Schedule Circle Button -->
   <button type="button" class="schedule-fab" id="btn-open-schedule" aria-label="Abrir Horario Oficial en Vivo" title="Ver Horario Oficial y Progreso del Día">
@@ -1216,8 +1328,24 @@
     }
 
     function buildSVG(rm, col, sMap, tMap, jMap) {
+      const uid = rm.roomNumber;
       if (!rm.active) {
-        return `<svg class="room-svg" viewBox="0 0 400 248"><rect x="6" y="6" width="388" height="236" rx="8" fill="#E6E3DA" stroke="#C7C1B2" stroke-dasharray="5 4"/><rect x="175" y="48" width="50" height="50" rx="4" fill="#CEC9BC"/><g transform="translate(106,178) rotate(-49.5)"><rect x="-46" y="-12" width="92" height="24" rx="4" fill="#CEC9BC"/></g><g transform="translate(294,178) rotate(49.5)"><rect x="-46" y="-12" width="92" height="24" rx="4" fill="#CEC9BC"/></g><text x="200" y="144" text-anchor="middle" font-size="11" fill="#6E6A5F">${col.name} — sin debate activo</text></svg>`;
+        return `
+          <svg class="room-svg" viewBox="0 0 400 248">
+            <rect x="6" y="6" width="388" height="236" rx="8" fill="#E6E3DA" stroke="#C7C1B2" stroke-dasharray="5 4"/>
+            <rect x="12" y="12" width="376" height="224" rx="5" fill="none" stroke="#D7D2C5" stroke-width="0.9"/>
+            <rect x="175" y="48" width="50" height="50" rx="4.5" fill="#CEC9BC" stroke="#B6B0A1" stroke-width="1.2"/>
+            <rect x="179.5" y="52.5" width="41" height="41" rx="2.5" fill="none" stroke="#E2DDD1" stroke-width="0.8"/>
+            <g transform="translate(106,178) rotate(-49.5)">
+              <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#CEC9BC" stroke="#B6B0A1" stroke-width="1.2"/>
+              <rect x="-42" y="-8.5" width="84" height="17" rx="2" fill="none" stroke="#E2DDD1" stroke-width="0.8"/>
+            </g>
+            <g transform="translate(294,178) rotate(49.5)">
+              <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#CEC9BC" stroke="#B6B0A1" stroke-width="1.2"/>
+              <rect x="-42" y="-8.5" width="84" height="17" rx="2" fill="none" stroke="#E2DDD1" stroke-width="0.8"/>
+            </g>
+            <text x="200" y="144" text-anchor="middle" font-size="11" fill="#6E6A5F">${col.name} — sin debate activo</text>
+          </svg>`;
       }
       const dT = tMap[rm.defendingTeamId], aT = tMap[rm.attackingTeamId], dS = sMap[dT.schoolId], aS = sMap[aT.schoolId];
       const node = (x, y, r, fill, lbl, role, sch, tip) => {
@@ -1226,7 +1354,7 @@
           const hit = (selectedFilter === 'STAFF' && role === 'staff') || (typeof selectedFilter === 'number' && sch === selectedFilter);
           cls += hit ? ' highlighted' : ' dimmed';
         }
-        return `<g class="${cls}" data-tip="${tip}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="1.3"/><text x="${x.toFixed(1)}" y="${(y+2.4).toFixed(1)}" text-anchor="middle" font-size="${r>9?7:r>7.8?6:5.4}" font-weight="700" fill="#FFF" font-family="monospace">${lbl}</text></g>`;
+        return `<g class="${cls}" data-tip="${tip}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="1.35"/><text x="${x.toFixed(1)}" y="${(y+2.4).toFixed(1)}" text-anchor="middle" font-size="${r>9?7:r>7.8?6:5.4}" font-weight="700" fill="#FFF" font-family="monospace">${lbl}</text></g>`;
       };
       const jSvg = computeJudgeCoords(rm.judgeIds.length).map((p, i) => {
         const j = jMap[rm.judgeIds[i]], sc = sMap[j.schoolId];
@@ -1242,14 +1370,68 @@
       }).join('');
       return `
         <svg class="room-svg" viewBox="0 0 400 264">
-          <rect x="4" y="4" width="392" height="256" rx="8" fill="#FAF7F0" stroke="#C9C1AE" stroke-width="1.5"/>
-          <line x1="136" y1="151" x2="178" y2="102" stroke="#D2C7AE" stroke-dasharray="3 3"/>
-          <line x1="264" y1="151" x2="222" y2="102" stroke="#D2C7AE" stroke-dasharray="3 3"/>
-          <rect x="175" y="52" width="50" height="50" rx="4" fill="#5C4328" stroke="#3B2916" stroke-width="1.6"/>
-          <text x="200" y="75" text-anchor="middle" font-size="8.2" font-weight="700" fill="#F7E7B4">MESA</text>
-          <text x="200" y="86" text-anchor="middle" font-size="8.2" font-weight="700" fill="#F7E7B4">JUECES</text>
-          <g transform="translate(106,186) rotate(-49.48)"><rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.5"/><text x="0" y="3.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF8E7">DEF · ${dT.id}</text></g>
-          <g transform="translate(294,186) rotate(49.48)"><rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.5"/><text x="0" y="3.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#FFF8E7">ATK · ${aT.id}</text></g>
+          <defs>
+            <radialGradient id="floor-g-${uid}" cx="50%" cy="46%" r="65%">
+              <stop offset="0%" stop-color="#FDFBF5"/>
+              <stop offset="100%" stop-color="#F3EEE0"/>
+            </radialGradient>
+            <linearGradient id="wood-j-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#6F5234"/>
+              <stop offset="100%" stop-color="#48311B"/>
+            </linearGradient>
+            <linearGradient id="wood-t-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#8B6A46"/>
+              <stop offset="100%" stop-color="#61462B"/>
+            </linearGradient>
+            <filter id="tbl-sh-${uid}" x="-15%" y="-15%" width="130%" height="135%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2.1" flood-color="#1E160D" flood-opacity="0.22"/>
+            </filter>
+          </defs>
+
+          <!-- Coliseum Chamber Floor -->
+          <rect x="4" y="4" width="392" height="256" rx="8" fill="url(#floor-g-${uid})" stroke="#C6BDA8" stroke-width="1.5"/>
+          <rect x="10" y="10" width="380" height="244" rx="5" fill="none" stroke="#E4DEC9" stroke-width="0.95"/>
+
+          <!-- Sightlines from Team Tables to Judges' Table -->
+          <line x1="136" y1="151" x2="177" y2="103" stroke="#CFC3A6" stroke-width="1.15" stroke-dasharray="3 3"/>
+          <line x1="264" y1="151" x2="223" y2="103" stroke="#CFC3A6" stroke-width="1.15" stroke-dasharray="3 3"/>
+
+          <!-- Judges' Square Table (Crafted Walnut + Subtle Gold Inlay) -->
+          <g filter="url(#tbl-sh-${uid})">
+            <rect x="175" y="52" width="50" height="50" rx="4.5" fill="url(#wood-j-${uid})" stroke="#352413" stroke-width="1.6"/>
+            <rect x="179.5" y="56.5" width="41" height="41" rx="2.5" fill="none" stroke="#D4AF37" stroke-opacity="0.46" stroke-width="0.9"/>
+            <circle cx="182" cy="59" r="1" fill="#E8C96D" opacity="0.65"/>
+            <circle cx="218" cy="59" r="1" fill="#E8C96D" opacity="0.65"/>
+            <circle cx="182" cy="95" r="1" fill="#E8C96D" opacity="0.65"/>
+            <circle cx="218" cy="95" r="1" fill="#E8C96D" opacity="0.65"/>
+            <text x="200" y="75" text-anchor="middle" font-size="8" font-weight="700" fill="#F7E7B4" letter-spacing="0.5">MESA</text>
+            <text x="200" y="86" text-anchor="middle" font-size="8" font-weight="700" fill="#F7E7B4" letter-spacing="0.5">JUECES</text>
+          </g>
+
+          <!-- Defending Team Table (Longest Side Pointing Directly to Judges' Square) -->
+          <g transform="translate(106,186) rotate(-49.48)" filter="url(#tbl-sh-${uid})">
+            <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="url(#wood-t-${uid})" stroke="#44301C" stroke-width="1.5"/>
+            <rect x="-42" y="-8.5" width="84" height="17" rx="2" fill="none" stroke="#EAD6A4" stroke-opacity="0.36" stroke-width="0.8"/>
+            <rect x="-44.5" y="-11.6" width="89" height="2.6" rx="1.2" fill="${dS.teamColor}" opacity="0.92"/>
+            <rect x="23" y="-8" width="10" height="3.8" rx="0.8" fill="#FAF6EA" opacity="0.72"/>
+            <rect x="-5" y="-8" width="10" height="3.8" rx="0.8" fill="#FAF6EA" opacity="0.72"/>
+            <rect x="-33" y="-8" width="10" height="3.8" rx="0.8" fill="#FAF6EA" opacity="0.72"/>
+            <polygon points="43,0 38,-3 38,3" fill="#E8C96D" opacity="0.9"/>
+            <text x="-2" y="5.5" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF8E7" letter-spacing="0.35">DEF · ${dT.id}</text>
+          </g>
+
+          <!-- Attacking Team Table (Longest Side Pointing Directly to Judges' Square) -->
+          <g transform="translate(294,186) rotate(49.48)" filter="url(#tbl-sh-${uid})">
+            <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="url(#wood-t-${uid})" stroke="#44301C" stroke-width="1.5"/>
+            <rect x="-42" y="-8.5" width="84" height="17" rx="2" fill="none" stroke="#EAD6A4" stroke-opacity="0.36" stroke-width="0.8"/>
+            <rect x="-44.5" y="-11.6" width="89" height="2.6" rx="1.2" fill="${aS.teamColor}" opacity="0.92"/>
+            <rect x="-33" y="-8" width="10" height="3.8" rx="0.8" fill="#FAF6EA" opacity="0.72"/>
+            <rect x="-5" y="-8" width="10" height="3.8" rx="0.8" fill="#FAF6EA" opacity="0.72"/>
+            <rect x="23" y="-8" width="10" height="3.8" rx="0.8" fill="#FAF6EA" opacity="0.72"/>
+            <polygon points="-43,0 -38,-3 -38,3" fill="#E8C96D" opacity="0.9"/>
+            <text x="2" y="5.5" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF8E7" letter-spacing="0.35">ATK · ${aT.id}</text>
+          </g>
+
           ${jSvg}${dSvg}${aSvg}${cluster(rm.staffAllocation?.moderatorStaffIds, 200, 120, 'Staff de Sala · ' + col.name)}${cluster(rm.staffAllocation?.defendingStaffIds, 54, 232, 'Staff Eq. ' + dT.id)}${cluster(rm.staffAllocation?.attackingStaffIds, 346, 232, 'Staff Eq. ' + aT.id)}
         </svg>`;
     }
