@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
-  "currentRoundCode": "R3",
-  "updatedAt": "2026-11-28T22:56:25.899Z",
-  "lastActionSummary": "Avance a Fase de Grupos — Ronda 3 con 0 conflictos de colegio y jueces.",
+  "currentRoundCode": "QF",
+  "updatedAt": "2026-11-28T22:56:27.849Z",
+  "lastActionSummary": "Resultados registrados para Cuartos de Final (Top 8).",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -1530,10 +1530,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 78,
+            "attackingScore": 93,
+            "winnerTeamId": "6B",
+            "recordedAt": "2026-11-28T22:56:26.432Z"
           }
         },
         {
@@ -1568,10 +1569,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 82,
+            "attackingScore": 88,
+            "winnerTeamId": "2A",
+            "recordedAt": "2026-11-28T22:56:26.432Z"
           }
         },
         {
@@ -1606,10 +1608,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 83,
+            "attackingScore": 80,
+            "winnerTeamId": "7B",
+            "recordedAt": "2026-11-28T22:56:26.432Z"
           }
         },
         {
@@ -1644,10 +1647,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 97,
+            "attackingScore": 95,
+            "winnerTeamId": "3B",
+            "recordedAt": "2026-11-28T22:56:26.432Z"
           }
         },
         {
@@ -1682,10 +1686,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 91,
+            "attackingScore": 78,
+            "winnerTeamId": "4B",
+            "recordedAt": "2026-11-28T22:56:26.432Z"
           }
         },
         {
@@ -1720,10 +1725,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 92,
+            "attackingScore": 78,
+            "winnerTeamId": "3A",
+            "recordedAt": "2026-11-28T22:56:26.432Z"
           }
         },
         {
@@ -1758,10 +1764,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 82,
+            "attackingScore": 87,
+            "winnerTeamId": "5B",
+            "recordedAt": "2026-11-28T22:56:26.432Z"
           }
         },
         {
@@ -1796,11 +1803,296 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 94,
+            "attackingScore": 93,
+            "winnerTeamId": "8A",
+            "recordedAt": "2026-11-28T22:56:26.432Z"
           }
+        }
+      ],
+      "audit": {
+        "judgeConflictCount": 0,
+        "totalJudgesAssignedToRooms": 16,
+        "neutralReserveCount": 0,
+        "totalJudgesAccounted": 16,
+        "totalStaffAccounted": 24
+      }
+    },
+    "QF": {
+      "code": "QF",
+      "name": "Cuartos de Final (Top 8)",
+      "shortName": "4. Cuartos (Top 8)",
+      "activeRoomCount": 4,
+      "neutralReserveJudgeIds": [],
+      "rooms": [
+        {
+          "roomNumber": 1,
+          "roman": "I",
+          "roomId": "SALA-1",
+          "name": "Coliseo de Roma",
+          "active": true,
+          "matchLabel": "Cuartos #1 vs #8",
+          "matchType": "quarterfinal",
+          "language": "EN",
+          "defendingTeamId": "6B",
+          "attackingTeamId": "4B",
+          "judgeIds": [
+            "J3.1",
+            "J7.2",
+            "J2.2",
+            "J5.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S10",
+              "S14"
+            ],
+            "defendingStaffIds": [
+              "S18",
+              "S22"
+            ],
+            "attackingStaffIds": [
+              "S2",
+              "S6"
+            ],
+            "allStaffIds": [
+              "S10",
+              "S14",
+              "S18",
+              "S22",
+              "S2",
+              "S6"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 80,
+            "attackingScore": 78,
+            "winnerTeamId": "6B",
+            "recordedAt": "2026-11-28T22:56:27.849Z"
+          }
+        },
+        {
+          "roomNumber": 2,
+          "roman": "II",
+          "roomId": "SALA-2",
+          "name": "Arena de Verona",
+          "active": true,
+          "matchLabel": "Cuartos #4 vs #5",
+          "matchType": "quarterfinal",
+          "language": "ES",
+          "defendingTeamId": "7A",
+          "attackingTeamId": "1B",
+          "judgeIds": [
+            "J3.2",
+            "J2.1",
+            "J4.2",
+            "J5.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S11",
+              "S15"
+            ],
+            "defendingStaffIds": [
+              "S19",
+              "S23"
+            ],
+            "attackingStaffIds": [
+              "S3",
+              "S7"
+            ],
+            "allStaffIds": [
+              "S11",
+              "S15",
+              "S19",
+              "S23",
+              "S3",
+              "S7"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 85,
+            "attackingScore": 93,
+            "winnerTeamId": "1B",
+            "recordedAt": "2026-11-28T22:56:27.849Z"
+          }
+        },
+        {
+          "roomNumber": 3,
+          "roman": "III",
+          "roomId": "SALA-3",
+          "name": "Anfiteatro de El Djem",
+          "active": true,
+          "matchLabel": "Cuartos #2 vs #7",
+          "matchType": "quarterfinal",
+          "language": "EN",
+          "defendingTeamId": "7B",
+          "attackingTeamId": "3A",
+          "judgeIds": [
+            "J1.1",
+            "J1.2",
+            "J6.1",
+            "J8.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S12",
+              "S16"
+            ],
+            "defendingStaffIds": [
+              "S20",
+              "S24"
+            ],
+            "attackingStaffIds": [
+              "S4",
+              "S8"
+            ],
+            "allStaffIds": [
+              "S12",
+              "S16",
+              "S20",
+              "S24",
+              "S4",
+              "S8"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 94,
+            "attackingScore": 82,
+            "winnerTeamId": "7B",
+            "recordedAt": "2026-11-28T22:56:27.849Z"
+          }
+        },
+        {
+          "roomNumber": 4,
+          "roman": "IV",
+          "roomId": "SALA-4",
+          "name": "Arena de Nîmes",
+          "active": true,
+          "matchLabel": "Cuartos #3 vs #6",
+          "matchType": "quarterfinal",
+          "language": "ES",
+          "defendingTeamId": "3B",
+          "attackingTeamId": "2A",
+          "judgeIds": [
+            "J7.1",
+            "J4.1",
+            "J6.2",
+            "J8.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S13",
+              "S17"
+            ],
+            "defendingStaffIds": [
+              "S21",
+              "S1"
+            ],
+            "attackingStaffIds": [
+              "S5",
+              "S9"
+            ],
+            "allStaffIds": [
+              "S13",
+              "S17",
+              "S21",
+              "S1",
+              "S5",
+              "S9"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 93,
+            "attackingScore": 92,
+            "winnerTeamId": "3B",
+            "recordedAt": "2026-11-28T22:56:27.849Z"
+          }
+        },
+        {
+          "roomNumber": 5,
+          "roman": "V",
+          "roomId": "SALA-5",
+          "name": "Anfiteatro de Pula",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 6,
+          "roman": "VI",
+          "roomId": "SALA-6",
+          "name": "Anfiteatro de Pompeya",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 7,
+          "roman": "VII",
+          "roomId": "SALA-7",
+          "name": "Arena de Arlés",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 8,
+          "roman": "VIII",
+          "roomId": "SALA-8",
+          "name": "Anfiteatro de Capua",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
         }
       ],
       "audit": {
