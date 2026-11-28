@@ -40,6 +40,14 @@ function buildLiveDocBatchOps(state) {
     },
     {
       op: 'rich-text',
+      font_size: 11,
+      text_color: '#8A6414',
+      runs: [
+        { text: 'E.L.I.T.E. (Excellence League for Intelligence, Thought, and Expression)', bold: true, text_color: '#8A6414' }
+      ]
+    },
+    {
+      op: 'rich-text',
       font_size: 10,
       text_color: '#5F6368',
       runs: [
