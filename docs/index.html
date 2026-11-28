@@ -46,8 +46,7 @@
       margin: 0; padding: 0;
       min-height: 100%;
       background-color: var(--bg-page);
-      background-image: radial-gradient(ellipse at 50% 0%, #132B50 0%, #0B1B34 52%, #071224 100%);
-      background-attachment: fixed;
+      background-image: linear-gradient(180deg, #112648 0%, #0B1B34 45%, #071224 100%);
       color: var(--ink-primary);
       font-family: var(--font-sans);
       font-size: 14px;
@@ -63,7 +62,8 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 6px 22px rgba(3, 9, 20, 0.45);
+      transform: translateZ(0);
+      box-shadow: 0 4px 14px rgba(3, 9, 20, 0.38);
     }
 
     .top-banner-main {
@@ -78,7 +78,7 @@
     }
 
     .brand-block { display: flex; align-items: center; gap: 0.85rem; }
-    .brand-crest { width: 40px; height: 56px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45)); }
+    .brand-crest { width: 40px; height: 56px; object-fit: contain; }
     .brand-titles h1 {
       margin: 0;
       font-family: var(--font-serif);
@@ -217,7 +217,8 @@
       border: 1.5px solid var(--gold-frame);
       border-radius: 10px;
       padding: 0.92rem 1.25rem;
-      box-shadow: var(--shadow-sm), 0 0 0 1px rgba(212, 175, 55, 0.18), inset 0 0 0 3px var(--bg-paper), inset 0 0 0 4px rgba(198, 156, 59, 0.28);
+      box-shadow: 0 6px 18px rgba(3, 9, 20, 0.34);
+      contain: layout style;
     }
 
     .card-box::after,
@@ -284,8 +285,9 @@
       background: var(--bg-paper);
       border: 1.5px solid var(--gold-frame);
       border-radius: 10px;
-      box-shadow: var(--shadow-sm), 0 0 0 1px rgba(212, 175, 55, 0.18);
+      box-shadow: 0 6px 18px rgba(3, 9, 20, 0.34);
       overflow: hidden;
+      contain: layout style;
     }
     .section-card-header {
       padding: 0.9rem 1.25rem;
@@ -1126,11 +1128,15 @@
       }).join('');
     }
 
+    let lastStateRaw = null;
     async function fetchLiveState() {
       try {
         const res = await fetch('./state.json?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const fresh = await res.json();
+        const raw = await res.text();
+        if (raw === lastStateRaw) return;
+        lastStateRaw = raw;
+        const fresh = JSON.parse(raw);
         const isFirst = !state;
         const roundChanged = state && state.currentRoundCode !== fresh.currentRoundCode;
         state = fresh;
@@ -1402,10 +1408,6 @@
       return `
         <svg class="room-svg" viewBox="0 0 400 264">
           <defs>
-            <radialGradient id="floor-g-${uid}" cx="50%" cy="46%" r="65%">
-              <stop offset="0%" stop-color="#FDFBF5"/>
-              <stop offset="100%" stop-color="#F3EEE0"/>
-            </radialGradient>
             <linearGradient id="wood-j-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
               <stop offset="0%" stop-color="#6F5234"/>
               <stop offset="100%" stop-color="#48311B"/>
@@ -1414,21 +1416,19 @@
               <stop offset="0%" stop-color="#8B6A46"/>
               <stop offset="100%" stop-color="#61462B"/>
             </linearGradient>
-            <filter id="tbl-sh-${uid}" x="-15%" y="-15%" width="130%" height="135%">
-              <feDropShadow dx="0" dy="2" stdDeviation="2.1" flood-color="#1E160D" flood-opacity="0.22"/>
-            </filter>
           </defs>
 
           <!-- Coliseum Chamber Floor -->
-          <rect x="4" y="4" width="392" height="256" rx="8" fill="url(#floor-g-${uid})" stroke="#C6BDA8" stroke-width="1.5"/>
+          <rect x="4" y="4" width="392" height="256" rx="8" fill="#FAF7EF" stroke="#C6BDA8" stroke-width="1.5"/>
           <rect x="10" y="10" width="380" height="244" rx="5" fill="none" stroke="#E4DEC9" stroke-width="0.95"/>
 
           <!-- Sightlines from Team Tables to Judges' Table -->
           <line x1="136" y1="151" x2="177" y2="103" stroke="#CFC3A6" stroke-width="1.15" stroke-dasharray="3 3"/>
           <line x1="264" y1="151" x2="223" y2="103" stroke="#CFC3A6" stroke-width="1.15" stroke-dasharray="3 3"/>
 
-          <!-- Judges' Square Table (Crafted Walnut + Subtle Gold Inlay) -->
-          <g filter="url(#tbl-sh-${uid})">
+          <!-- Judges' Square Table (Crafted Walnut + Subtle Gold Inlay + Fast Vector Shadow) -->
+          <rect x="176.5" y="54.5" width="50" height="50" rx="4.5" fill="rgba(26,18,10,0.16)"/>
+          <g>
             <rect x="175" y="52" width="50" height="50" rx="4.5" fill="url(#wood-j-${uid})" stroke="#352413" stroke-width="1.6"/>
             <rect x="179.5" y="56.5" width="41" height="41" rx="2.5" fill="none" stroke="#D4AF37" stroke-opacity="0.46" stroke-width="0.9"/>
             <circle cx="182" cy="59" r="1" fill="#E8C96D" opacity="0.65"/>
@@ -1440,7 +1440,10 @@
           </g>
 
           <!-- Defending Team Table (Longest Side Pointing Directly to Judges' Square) -->
-          <g transform="translate(106,186) rotate(-49.48)" filter="url(#tbl-sh-${uid})">
+          <g transform="translate(107.5,188.5) rotate(-49.48)">
+            <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="rgba(26,18,10,0.15)"/>
+          </g>
+          <g transform="translate(106,186) rotate(-49.48)">
             <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="url(#wood-t-${uid})" stroke="#44301C" stroke-width="1.5"/>
             <rect x="-42" y="-8.5" width="84" height="17" rx="2" fill="none" stroke="#EAD6A4" stroke-opacity="0.36" stroke-width="0.8"/>
             <rect x="-44.5" y="-11.6" width="89" height="2.6" rx="1.2" fill="${dS.teamColor}" opacity="0.92"/>
@@ -1452,7 +1455,10 @@
           </g>
 
           <!-- Attacking Team Table (Longest Side Pointing Directly to Judges' Square) -->
-          <g transform="translate(294,186) rotate(49.48)" filter="url(#tbl-sh-${uid})">
+          <g transform="translate(295.5,188.5) rotate(49.48)">
+            <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="rgba(26,18,10,0.15)"/>
+          </g>
+          <g transform="translate(294,186) rotate(49.48)">
             <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="url(#wood-t-${uid})" stroke="#44301C" stroke-width="1.5"/>
             <rect x="-42" y="-8.5" width="84" height="17" rx="2" fill="none" stroke="#EAD6A4" stroke-opacity="0.36" stroke-width="0.8"/>
             <rect x="-44.5" y="-11.6" width="89" height="2.6" rx="1.2" fill="${aS.teamColor}" opacity="0.92"/>
