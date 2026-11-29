@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
-  "currentRoundCode": "R1",
-  "updatedAt": "2026-11-29T15:50:54.128Z",
-  "lastActionSummary": "Resultados registrados para Fase de Grupos — Ronda 1.",
+  "currentRoundCode": "R2",
+  "updatedAt": "2026-11-29T15:51:00.345Z",
+  "lastActionSummary": "Avance a Fase de Grupos — Ronda 2 con 0 conflictos de colegio y jueces.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -1152,6 +1152,326 @@
             "attackingScore": 90,
             "winnerTeamId": "8A",
             "recordedAt": "2026-11-29T15:50:54.128Z"
+          }
+        }
+      ],
+      "audit": {
+        "judgeConflictCount": 0,
+        "totalJudgesAssignedToRooms": 16,
+        "neutralReserveCount": 0,
+        "totalJudgesAccounted": 16,
+        "totalStaffAccounted": 24
+      }
+    },
+    "R2": {
+      "code": "R2",
+      "name": "Fase de Grupos — Ronda 2",
+      "shortName": "2. Ronda 2",
+      "activeRoomCount": 8,
+      "neutralReserveJudgeIds": [],
+      "rooms": [
+        {
+          "roomNumber": 1,
+          "roman": "I",
+          "roomId": "SALA-1",
+          "name": "Coliseo de Roma",
+          "active": true,
+          "matchLabel": "Liga R2 · Debate 1",
+          "matchType": "group",
+          "language": "EN",
+          "defendingTeamId": "5A",
+          "attackingTeamId": "2A",
+          "judgeIds": [
+            "J1.1",
+            "J6.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S4"
+            ],
+            "defendingStaffIds": [
+              "S12"
+            ],
+            "attackingStaffIds": [
+              "S20"
+            ],
+            "allStaffIds": [
+              "S4",
+              "S12",
+              "S20"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 2,
+          "roman": "II",
+          "roomId": "SALA-2",
+          "name": "Arena de Verona",
+          "active": true,
+          "matchLabel": "Liga R2 · Debate 2",
+          "matchType": "group",
+          "language": "ES",
+          "defendingTeamId": "5B",
+          "attackingTeamId": "7A",
+          "judgeIds": [
+            "J1.2",
+            "J6.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S5"
+            ],
+            "defendingStaffIds": [
+              "S13"
+            ],
+            "attackingStaffIds": [
+              "S21"
+            ],
+            "allStaffIds": [
+              "S5",
+              "S13",
+              "S21"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 3,
+          "roman": "III",
+          "roomId": "SALA-3",
+          "name": "Anfiteatro de El Djem",
+          "active": true,
+          "matchLabel": "Liga R2 · Debate 3",
+          "matchType": "group",
+          "language": "EN",
+          "defendingTeamId": "7B",
+          "attackingTeamId": "8A",
+          "judgeIds": [
+            "J2.1",
+            "J5.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S6"
+            ],
+            "defendingStaffIds": [
+              "S14"
+            ],
+            "attackingStaffIds": [
+              "S22"
+            ],
+            "allStaffIds": [
+              "S6",
+              "S14",
+              "S22"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 4,
+          "roman": "IV",
+          "roomId": "SALA-4",
+          "name": "Arena de Nîmes",
+          "active": true,
+          "matchLabel": "Liga R2 · Debate 4",
+          "matchType": "group",
+          "language": "ES",
+          "defendingTeamId": "2B",
+          "attackingTeamId": "4B",
+          "judgeIds": [
+            "J3.1",
+            "J5.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S7"
+            ],
+            "defendingStaffIds": [
+              "S15"
+            ],
+            "attackingStaffIds": [
+              "S23"
+            ],
+            "allStaffIds": [
+              "S7",
+              "S15",
+              "S23"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 5,
+          "roman": "V",
+          "roomId": "SALA-5",
+          "name": "Anfiteatro de Pula",
+          "active": true,
+          "matchLabel": "Liga R2 · Debate 5",
+          "matchType": "group",
+          "language": "EN",
+          "defendingTeamId": "4A",
+          "attackingTeamId": "6A",
+          "judgeIds": [
+            "J2.2",
+            "J7.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S8"
+            ],
+            "defendingStaffIds": [
+              "S16"
+            ],
+            "attackingStaffIds": [
+              "S24"
+            ],
+            "allStaffIds": [
+              "S8",
+              "S16",
+              "S24"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 6,
+          "roman": "VI",
+          "roomId": "SALA-6",
+          "name": "Anfiteatro de Pompeya",
+          "active": true,
+          "matchLabel": "Liga R2 · Debate 6",
+          "matchType": "group",
+          "language": "ES",
+          "defendingTeamId": "1B",
+          "attackingTeamId": "3B",
+          "judgeIds": [
+            "J4.1",
+            "J8.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S9"
+            ],
+            "defendingStaffIds": [
+              "S17"
+            ],
+            "attackingStaffIds": [
+              "S1"
+            ],
+            "allStaffIds": [
+              "S9",
+              "S17",
+              "S1"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 7,
+          "roman": "VII",
+          "roomId": "SALA-7",
+          "name": "Arena de Arlés",
+          "active": true,
+          "matchLabel": "Liga R2 · Debate 7",
+          "matchType": "group",
+          "language": "EN",
+          "defendingTeamId": "6B",
+          "attackingTeamId": "3A",
+          "judgeIds": [
+            "J4.2",
+            "J8.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S10"
+            ],
+            "defendingStaffIds": [
+              "S18"
+            ],
+            "attackingStaffIds": [
+              "S2"
+            ],
+            "allStaffIds": [
+              "S10",
+              "S18",
+              "S2"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 8,
+          "roman": "VIII",
+          "roomId": "SALA-8",
+          "name": "Anfiteatro de Capua",
+          "active": true,
+          "matchLabel": "Liga R2 · Debate 8",
+          "matchType": "group",
+          "language": "ES",
+          "defendingTeamId": "1A",
+          "attackingTeamId": "8B",
+          "judgeIds": [
+            "J3.2",
+            "J7.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S11"
+            ],
+            "defendingStaffIds": [
+              "S19"
+            ],
+            "attackingStaffIds": [
+              "S3"
+            ],
+            "allStaffIds": [
+              "S11",
+              "S19",
+              "S3"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         }
       ],
