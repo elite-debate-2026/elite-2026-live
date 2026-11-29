@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
-  "currentRoundCode": "R2",
-  "updatedAt": "2026-11-29T15:51:08.712Z",
-  "lastActionSummary": "Resultados registrados para Fase de Grupos — Ronda 2.",
+  "currentRoundCode": "R3",
+  "updatedAt": "2026-11-29T15:51:10.478Z",
+  "lastActionSummary": "Resultados registrados para Fase de Grupos — Ronda 3.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -1480,6 +1480,334 @@
             "attackingScore": 80,
             "winnerTeamId": "1A",
             "recordedAt": "2026-11-29T15:51:01.178Z"
+          }
+        }
+      ],
+      "audit": {
+        "judgeConflictCount": 0,
+        "totalJudgesAssignedToRooms": 16,
+        "neutralReserveCount": 0,
+        "totalJudgesAccounted": 16,
+        "totalStaffAccounted": 24
+      }
+    },
+    "R3": {
+      "code": "R3",
+      "name": "Fase de Grupos — Ronda 3",
+      "shortName": "3. Ronda 3",
+      "activeRoomCount": 8,
+      "neutralReserveJudgeIds": [],
+      "rooms": [
+        {
+          "roomNumber": 1,
+          "roman": "I",
+          "roomId": "SALA-1",
+          "name": "Coliseo de Roma",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 1",
+          "matchType": "group",
+          "language": "EN",
+          "defendingTeamId": "5B",
+          "attackingTeamId": "8A",
+          "judgeIds": [
+            "J1.1",
+            "J6.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S7"
+            ],
+            "defendingStaffIds": [
+              "S15"
+            ],
+            "attackingStaffIds": [
+              "S23"
+            ],
+            "allStaffIds": [
+              "S7",
+              "S15",
+              "S23"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 87,
+            "attackingScore": 93,
+            "winnerTeamId": "8A",
+            "recordedAt": "2026-11-29T15:51:10.478Z"
+          }
+        },
+        {
+          "roomNumber": 2,
+          "roman": "II",
+          "roomId": "SALA-2",
+          "name": "Arena de Verona",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 2",
+          "matchType": "group",
+          "language": "ES",
+          "defendingTeamId": "5A",
+          "attackingTeamId": "2B",
+          "judgeIds": [
+            "J1.2",
+            "J6.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S8"
+            ],
+            "defendingStaffIds": [
+              "S16"
+            ],
+            "attackingStaffIds": [
+              "S24"
+            ],
+            "allStaffIds": [
+              "S8",
+              "S16",
+              "S24"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 78,
+            "attackingScore": 90,
+            "winnerTeamId": "2B",
+            "recordedAt": "2026-11-29T15:51:10.478Z"
+          }
+        },
+        {
+          "roomNumber": 3,
+          "roman": "III",
+          "roomId": "SALA-3",
+          "name": "Anfiteatro de El Djem",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 3",
+          "matchType": "group",
+          "language": "EN",
+          "defendingTeamId": "4A",
+          "attackingTeamId": "7A",
+          "judgeIds": [
+            "J2.1",
+            "J5.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S9"
+            ],
+            "defendingStaffIds": [
+              "S17"
+            ],
+            "attackingStaffIds": [
+              "S1"
+            ],
+            "allStaffIds": [
+              "S9",
+              "S17",
+              "S1"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 90,
+            "attackingScore": 91,
+            "winnerTeamId": "7A",
+            "recordedAt": "2026-11-29T15:51:10.478Z"
+          }
+        },
+        {
+          "roomNumber": 4,
+          "roman": "IV",
+          "roomId": "SALA-4",
+          "name": "Arena de Nîmes",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 4",
+          "matchType": "group",
+          "language": "ES",
+          "defendingTeamId": "2A",
+          "attackingTeamId": "3A",
+          "judgeIds": [
+            "J4.1",
+            "J5.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S10"
+            ],
+            "defendingStaffIds": [
+              "S18"
+            ],
+            "attackingStaffIds": [
+              "S2"
+            ],
+            "allStaffIds": [
+              "S10",
+              "S18",
+              "S2"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 95,
+            "attackingScore": 82,
+            "winnerTeamId": "2A",
+            "recordedAt": "2026-11-29T15:51:10.478Z"
+          }
+        },
+        {
+          "roomNumber": 5,
+          "roman": "V",
+          "roomId": "SALA-5",
+          "name": "Anfiteatro de Pula",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 5",
+          "matchType": "group",
+          "language": "EN",
+          "defendingTeamId": "3B",
+          "attackingTeamId": "7B",
+          "judgeIds": [
+            "J2.2",
+            "J8.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S11"
+            ],
+            "defendingStaffIds": [
+              "S19"
+            ],
+            "attackingStaffIds": [
+              "S3"
+            ],
+            "allStaffIds": [
+              "S11",
+              "S19",
+              "S3"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 92,
+            "attackingScore": 84,
+            "winnerTeamId": "3B",
+            "recordedAt": "2026-11-29T15:51:10.478Z"
+          }
+        },
+        {
+          "roomNumber": 6,
+          "roman": "VI",
+          "roomId": "SALA-6",
+          "name": "Anfiteatro de Pompeya",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 6",
+          "matchType": "group",
+          "language": "ES",
+          "defendingTeamId": "1A",
+          "attackingTeamId": "4B",
+          "judgeIds": [
+            "J3.1",
+            "J7.1"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S12"
+            ],
+            "defendingStaffIds": [
+              "S20"
+            ],
+            "attackingStaffIds": [
+              "S4"
+            ],
+            "allStaffIds": [
+              "S12",
+              "S20",
+              "S4"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 95,
+            "attackingScore": 86,
+            "winnerTeamId": "1A",
+            "recordedAt": "2026-11-29T15:51:10.478Z"
+          }
+        },
+        {
+          "roomNumber": 7,
+          "roman": "VII",
+          "roomId": "SALA-7",
+          "name": "Arena de Arlés",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 7",
+          "matchType": "group",
+          "language": "EN",
+          "defendingTeamId": "1B",
+          "attackingTeamId": "6B",
+          "judgeIds": [
+            "J3.2",
+            "J8.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S13"
+            ],
+            "defendingStaffIds": [
+              "S21"
+            ],
+            "attackingStaffIds": [
+              "S5"
+            ],
+            "allStaffIds": [
+              "S13",
+              "S21",
+              "S5"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 80,
+            "attackingScore": 91,
+            "winnerTeamId": "6B",
+            "recordedAt": "2026-11-29T15:51:10.478Z"
+          }
+        },
+        {
+          "roomNumber": 8,
+          "roman": "VIII",
+          "roomId": "SALA-8",
+          "name": "Anfiteatro de Capua",
+          "active": true,
+          "matchLabel": "Liga R3 · Debate 8",
+          "matchType": "group",
+          "language": "ES",
+          "defendingTeamId": "6A",
+          "attackingTeamId": "8B",
+          "judgeIds": [
+            "J4.2",
+            "J7.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S14"
+            ],
+            "defendingStaffIds": [
+              "S22"
+            ],
+            "attackingStaffIds": [
+              "S6"
+            ],
+            "allStaffIds": [
+              "S14",
+              "S22",
+              "S6"
+            ]
+          },
+          "result": {
+            "completed": true,
+            "defendingScore": 89,
+            "attackingScore": 96,
+            "winnerTeamId": "8B",
+            "recordedAt": "2026-11-29T15:51:10.478Z"
           }
         }
       ],
