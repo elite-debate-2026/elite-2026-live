@@ -6,8 +6,8 @@
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
   "currentRoundCode": "GF",
-  "updatedAt": "2026-11-29T15:48:14.747Z",
-  "lastActionSummary": "Avance a Gran Final E.L.I.T.E. con 0 conflictos de colegio y jueces.",
+  "updatedAt": "2026-11-29T15:48:16.413Z",
+  "lastActionSummary": "Resultados registrados para Gran Final E.L.I.T.E..",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -2462,10 +2462,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 81,
+            "attackingScore": 89,
+            "winnerTeamId": "5B",
+            "recordedAt": "2026-11-29T15:48:15.097Z"
           }
         },
         {
