@@ -6,7 +6,7 @@
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
   "currentRoundCode": "R1",
-  "updatedAt": "2026-11-29T15:04:06.726Z",
+  "updatedAt": "2026-11-29T15:04:08.842Z",
   "lastActionSummary": "Torneo reiniciado a Fase de Grupos — Ronda 1 (0–0).",
   "driveSync": {
     "enabled": true,
@@ -1165,7 +1165,7 @@
   ],
   "scheduleControl": {
     "mode": "auto",
-    "offsetMinutes": -5,
+    "offsetMinutes": -10,
     "manualBlockId": null
   }
 }
