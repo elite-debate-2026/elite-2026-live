@@ -6,8 +6,8 @@
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
   "currentRoundCode": "R2",
-  "updatedAt": "2026-11-29T15:51:00.345Z",
-  "lastActionSummary": "Avance a Fase de Grupos — Ronda 2 con 0 conflictos de colegio y jueces.",
+  "updatedAt": "2026-11-29T15:51:08.712Z",
+  "lastActionSummary": "Resultados registrados para Fase de Grupos — Ronda 2.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -1202,10 +1202,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 88,
+            "attackingScore": 86,
+            "winnerTeamId": "5A",
+            "recordedAt": "2026-11-29T15:51:01.178Z"
           }
         },
         {
@@ -1240,10 +1241,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 91,
+            "attackingScore": 89,
+            "winnerTeamId": "5B",
+            "recordedAt": "2026-11-29T15:51:01.178Z"
           }
         },
         {
@@ -1278,10 +1280,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 78,
+            "attackingScore": 95,
+            "winnerTeamId": "8A",
+            "recordedAt": "2026-11-29T15:51:01.178Z"
           }
         },
         {
@@ -1316,10 +1319,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 81,
+            "attackingScore": 79,
+            "winnerTeamId": "2B",
+            "recordedAt": "2026-11-29T15:51:01.178Z"
           }
         },
         {
@@ -1354,10 +1358,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 95,
+            "attackingScore": 82,
+            "winnerTeamId": "4A",
+            "recordedAt": "2026-11-29T15:51:01.178Z"
           }
         },
         {
@@ -1392,10 +1397,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 91,
+            "attackingScore": 93,
+            "winnerTeamId": "3B",
+            "recordedAt": "2026-11-29T15:51:01.178Z"
           }
         },
         {
@@ -1430,10 +1436,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 88,
+            "attackingScore": 96,
+            "winnerTeamId": "3A",
+            "recordedAt": "2026-11-29T15:51:01.178Z"
           }
         },
         {
@@ -1468,10 +1475,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 82,
+            "attackingScore": 80,
+            "winnerTeamId": "1A",
+            "recordedAt": "2026-11-29T15:51:01.178Z"
           }
         }
       ],
