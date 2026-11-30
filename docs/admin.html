@@ -404,6 +404,341 @@
       padding: 0.4rem 0.65rem; border-radius: 6px; font-size: 0.74rem;
       border: 1px solid var(--gold-primary); z-index: 120; display: none;
     }
+
+    /* 3+3 Individual Room Grading Modal */
+    .score-sides-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    @media (max-width: 620px) {
+      .score-sides-grid { grid-template-columns: 1fr; }
+    }
+    .score-side-card {
+      background: var(--bg-chamber);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .score-side-card.leading {
+      border-color: var(--status-ok);
+      box-shadow: 0 0 0 2px rgba(15, 110, 75, 0.14);
+    }
+    .score-side-accent { height: 5px; width: 100%; }
+    .score-side-head {
+      padding: 0.65rem 0.8rem 0.55rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background: #F4F0E5;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .score-side-title { font-weight: 700; font-size: 0.85rem; color: var(--bg-navy); line-height: 1.2; }
+    .score-side-school { font-size: 0.72rem; color: var(--ink-secondary); }
+    .score-members-list {
+      padding: 0.68rem 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+    }
+    .member-score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+    .member-score-label {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    .member-score-name {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .member-score-meta {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+    }
+    .member-score-input {
+      width: 78px;
+      flex: 0 0 78px;
+      padding: 0.42rem 0.5rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFF;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--bg-navy);
+    }
+    .member-score-input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(182, 141, 44, 0.2);
+    }
+    .member-score-input.invalid {
+      border-color: var(--status-err);
+      background: #FEF2F2;
+    }
+    .score-total-box {
+      margin-top: auto;
+      padding: 0.62rem 0.8rem;
+      background: #EFECE2;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .score-total-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+    }
+    .score-total-val {
+      font-family: var(--font-mono);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--bg-navy);
+    }
+    .score-verdict-bar {
+      margin-top: 0.85rem;
+      padding: 0.68rem 0.88rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: #F6F3EA;
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+    .score-verdict-bar.win {
+      background: var(--status-ok-bg);
+      border-color: #86C5AC;
+      color: var(--status-ok);
+    }
+    .score-verdict-bar.tie {
+      background: var(--status-warn-bg);
+      border-color: #E2B87D;
+      color: var(--status-warn);
+    }
+    .score-verdict-bar.err {
+      background: #FEE2E2;
+      border-color: #F87171;
+      color: #991B1B;
+    }
+    .tie-pick-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .tie-pick-btn {
+      padding: 0.3rem 0.68rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFF;
+      color: var(--ink-primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tie-pick-btn.selected {
+      background: var(--bg-navy);
+      color: #F7E7B4;
+      border-color: var(--gold-primary);
+    }
+    .score-privacy-note {
+      margin-top: 0.65rem;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+    }
+
+    /* Private 48-Debater Points Table (Admin Only) */
+    .private-lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      background: var(--bg-navy);
+      color: #F7E7B4;
+      border: 1px solid var(--gold-bright);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .private-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.68rem 1.15rem;
+      background: #F6F3EA;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .sort-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .sort-pill {
+      padding: 0.28rem 0.64rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #FFF;
+      color: var(--ink-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sort-pill.active {
+      background: var(--bg-navy);
+      color: #F7E7B4;
+      border-color: var(--bg-navy);
+    }
+    .private-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .private-select, .private-search {
+      padding: 0.32rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #FFF;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--ink-primary);
+    }
+    .private-search { min-width: 195px; }
+    .debater-round-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #EFECE3;
+      color: var(--navy-accent);
+      margin-right: 3px;
+      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+    .debater-sub-tag {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .standings-table tr.podium-1 { background: rgba(212, 175, 55, 0.13); }
+    .standings-table tr.podium-2 { background: rgba(148, 163, 184, 0.13); }
+    .standings-table tr.podium-3 { background: rgba(180, 83, 9, 0.08); }
+
+    /* Members Editor & School Color Editor Modals */
+    .members-school-card {
+      background: var(--bg-chamber);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .members-school-head {
+      padding: 0.5rem 0.78rem;
+      background: #F1EDE1;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--bg-navy);
+    }
+    .members-teams-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+      padding: 0.68rem 0.78rem;
+    }
+    @media (max-width: 620px) {
+      .members-teams-grid { grid-template-columns: 1fr; }
+    }
+    .members-team-col h4 {
+      margin: 0 0 0.45rem;
+      font-size: 0.75rem;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .member-name-field {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 0.38rem;
+    }
+    .member-name-field span {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      width: 24px;
+      flex: 0 0 24px;
+    }
+    .member-name-field input {
+      flex: 1 1 auto;
+      padding: 0.34rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      font-size: 0.77rem;
+      background: #FFF;
+    }
+    .school-edit-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 0.6rem 0.72rem;
+      background: var(--bg-chamber);
+      border: 1px solid var(--border-hairline);
+      border-radius: 8px;
+    }
+    .school-color-pickers {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.71rem;
+      color: var(--ink-secondary);
+    }
+    .school-color-pickers label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      cursor: pointer;
+    }
+    .school-color-pickers input[type="color"] {
+      width: 24px;
+      height: 20px;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: none;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -420,6 +755,7 @@
       <div style="display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center;">
         <a href="./index.html" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">Ver Sitio Público ↗</a>
         <button type="button" class="btn btn-outline-light btn-sm" id="btn-schools-modal">Colegios</button>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-members-modal">🔒 Delegados (48)</button>
         <button type="button" class="btn btn-gold-outline btn-sm" id="btn-token-modal">Llave Admin (GitHub)</button>
         <button type="button" class="btn btn-outline-light btn-sm" id="btn-reset-all">Reiniciar Ronda 1</button>
       </div>
@@ -465,11 +801,11 @@
     <section class="card-box">
       <form class="dictation-form" id="dictation-form">
         <strong style="font-size:0.79rem; color:var(--navy-accent);">Dictado Rápido:</strong>
-        <input type="text" id="dictation-input" class="dictation-input" placeholder="Ej: Coliseo de Roma ganó 1A 98 a 91; Arena de Verona ganó 3B 101-94 (también acepta Sala 1, Sala 2…)" />
+        <input type="text" id="dictation-input" class="dictation-input" placeholder="Ej: Coliseo de Roma 1A 31 32 30 vs 2B 28 29 30 (6 puntajes individuales) o Coliseo de Roma ganó 1A 93 a 87" />
         <button type="submit" class="btn btn-navy">Aplicar y Publicar</button>
       </form>
       <div id="dictation-msg" style="margin-top:0.38rem; font-size:0.75rem; color:var(--ink-secondary);">
-        Haz clic en cualquier coliseo para calificar o dicta los resultados arriba. Cada cambio se publica en vivo en el sitio de participantes.
+        Haz clic en cualquier coliseo para calificar a los 3 integrantes de cada equipo (la suma define el puntaje y ganador). En el sitio público solo se muestran totales por equipo.
       </div>
     </section>
 
@@ -486,7 +822,7 @@
         <div class="section-card-header">
           <div>
             <h2>Disposición en Vivo de los 8 Coliseos de Debate</h2>
-            <div class="section-sub">Haz clic en cualquier coliseo activo para editar puntos y veredicto</div>
+            <div class="section-sub">Haz clic en cualquier coliseo activo para ingresar los 3 + 3 puntajes individuales y definir el ganador</div>
           </div>
         </div>
         <div class="rooms-grid" id="rooms-grid"></div>
@@ -561,6 +897,60 @@
         Sin partido de 3° puesto (31 debates en total: 24 Liga + 4 Cuartos + 2 Semis + 1 Gran Final en el Coliseo de Roma). El 3°, 4° y del 5° al 16° se ordenan automáticamente por puntos acumulados.
       </div>
     </section>
+
+    <!-- ADMIN-ONLY PRIVATE TABLE: Individual Points per Debater (48 Delegates) -->
+    <section class="section-card" id="private-leaderboard-section" aria-labelledby="private-lb-heading">
+      <div class="section-card-header">
+        <div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem;">
+            <h2 id="private-lb-heading">Tabla Privada de Puntos por Persona (48 Delegados)</h2>
+            <span class="private-lock-badge">🔒 Solo Admin · No visible para delegados</span>
+          </div>
+          <div class="section-sub">Ranking individual acumulado automáticamente a partir de los 3 + 3 puntajes de cada sala · Respaldo cifrado con AES-256-GCM</div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+          <button type="button" class="btn btn-navy btn-sm" id="btn-edit-members-table">✏️ Editar Nombres de Delegados</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-export-private-csv">⬇ Exportar CSV Privado</button>
+        </div>
+      </div>
+
+      <div class="private-controls-bar">
+        <div class="sort-pills" role="group" aria-label="Ordenar ranking individual">
+          <span style="font-size:0.72rem; font-weight:700; color:var(--ink-secondary); margin-right:0.2rem;">Ordenar por:</span>
+          <button type="button" class="sort-pill active" data-psort="total">Pts Total</button>
+          <button type="button" class="sort-pill" data-psort="group">Pts Fase de Grupos</button>
+          <button type="button" class="sort-pill" data-psort="avg">Promedio / Debate</button>
+        </div>
+        <div class="private-filters">
+          <select id="private-school-filter" class="private-select" aria-label="Filtrar por colegio">
+            <option value="ALL">Todos los colegios (48)</option>
+          </select>
+          <input type="search" id="private-search-input" class="private-search" placeholder="Buscar delegado o equipo (ej. 1B)…" />
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>Pos</th>
+              <th>Delegado</th>
+              <th>Equipo</th>
+              <th>Colegio</th>
+              <th>Desglose por Ronda</th>
+              <th class="num-col" title="Debates con puntaje registrado">DJ</th>
+              <th class="num-col" title="Puntos individuales en Rondas 1–3">Pts Grupos</th>
+              <th class="num-col" title="Puntos individuales totales en todo el torneo">Pts Total</th>
+              <th class="num-col" title="Promedio de puntos por debate">Promedio</th>
+            </tr>
+          </thead>
+          <tbody id="private-leaderboard-tbody"></tbody>
+        </table>
+      </div>
+      <div class="table-footnote" id="private-leaderboard-footnote">
+        <strong>Privacidad garantizada:</strong> Ni el sitio público de participantes ni el archivo público <code>state.json</code> contienen puntajes individuales ni nombres reales de estudiantes. Todo se guarda cifrado en <code>admin_private.json</code> usando tu Llave Admin.
+      </div>
+    </section>
   </main>
 
   <!-- Floating Always-Visible Schedule Circle Button -->
@@ -572,7 +962,7 @@
     <span class="schedule-fab-label">Horario</span>
   </button>
 
-  <!-- Room Score Modal -->
+  <!-- Room Score Modal (3 + 3 Individual Scores) -->
   <div class="modal-backdrop" id="room-modal">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -596,7 +986,7 @@
       </div>
       <div class="modal-body">
         <p style="margin-top:0; font-size:0.82rem; color:var(--ink-secondary);">
-          Tu llave se guarda únicamente en este navegador y te permite publicar cambios en vivo en <code>https://elite-debate-2026.github.io/elite-2026-live/</code>.
+          Tu llave se guarda únicamente en este navegador y te permite publicar totales en vivo en <code>https://elite-debate-2026.github.io/elite-2026-live/</code> y sincronizar cifrados tus puntajes individuales privados.
         </p>
         <input type="password" id="token-input" class="dictation-input" style="width:100%;" placeholder="github_pat_... o ghp_..." />
       </div>
@@ -607,17 +997,33 @@
     </div>
   </div>
 
-  <!-- Rename Schools Modal -->
+  <!-- Rename & Recolor Schools Modal -->
   <div class="modal-backdrop" id="schools-modal">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3>Nombres de los 8 Colegios</h3>
+        <h3>Nombres y Colores de los 8 Colegios</h3>
         <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-schools">✕</button>
       </div>
       <div class="modal-body" id="schools-modal-body"></div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" id="btn-cancel-schools">Cancelar</button>
         <button type="button" class="btn btn-gold" id="btn-save-schools">Guardar y Publicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Private Debater Names Editor Modal (48 Delegates — Admin Only) -->
+  <div class="modal-backdrop" id="members-modal">
+    <div class="modal-dialog" style="max-width:820px;">
+      <div class="modal-header">
+        <h3>🔒 Nombres de los 48 Delegados (Solo Admin)</h3>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-members">✕</button>
+      </div>
+      <div class="modal-body" id="members-modal-body"></div>
+      <div class="modal-footer">
+        <span style="margin-right:auto; font-size:0.72rem; color:var(--ink-muted);">Los nombres vacíos muestran la etiqueta genérica automáticamente. Nunca se publican en el sitio público.</span>
+        <button type="button" class="btn btn-secondary" id="btn-cancel-members">Cancelar</button>
+        <button type="button" class="btn btn-gold" id="btn-save-members">Guardar Privadamente</button>
       </div>
     </div>
   </div>
@@ -681,7 +1087,9 @@
     const OWNER = 'elite-debate-2026';
     const REPO = 'elite-2026-live';
     const FILE_PATH = 'docs/state.json';
+    const PRIVATE_FILE_PATH = 'docs/admin_private.json';
     const TOKEN_KEY = 'elite_2026_gh_admin_token';
+    const PRIVATE_CACHE_KEY = 'elite_2026_admin_private_cache';
 
     const COLISEUMS = [
       { num: 1, roman: 'I',    name: 'Coliseo de Roma',       sub: 'Anfiteatro Flavio', rx: /coliseo\s+de\s+roma|\broma\b|\bflavio\b/i },
@@ -727,9 +1135,36 @@
     const DAY_END = 960;
 
     let state = null;
+    let privateStore = createEmptyPrivateStore();
     let selectedFilter = null;
     let modalRoomNum = null;
+    let modalTieWinner = null;
     let isPublishing = false;
+    let privateSortBy = 'total'; // 'total' | 'group' | 'avg'
+    let privateFilterSchool = 'ALL';
+    let privateSearchQuery = '';
+    let membersModalSchoolFilter = 'ALL';
+
+    function createEmptyPrivateStore() {
+      return { version: 1, updatedAt: null, memberNames: {}, roomMemberScores: {} };
+    }
+
+    function escHtml(v) {
+      return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getContrastText(hex, explicit) {
+      if (explicit) return explicit;
+      const m = String(hex || '').replace('#', '');
+      if (m.length !== 6) return '#FFFFFF';
+      const r = parseInt(m.slice(0, 2), 16), g = parseInt(m.slice(2, 4), 16), b = parseInt(m.slice(4, 6), 16);
+      const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+      return yiq >= 158 ? '#141C26' : '#FFFFFF';
+    }
+
+    function computeContrastOnly(hex) {
+      return getContrastText(hex, null);
+    }
 
     function getColiseum(num) {
       return COLISEUMS[Number(num) - 1] || { num, roman: String(num), name: 'Sala ' + num, sub: '' };
@@ -743,12 +1178,230 @@
       el.style.color = isError ? '#991B1B' : '#1E3A8A';
     }
 
+    function defaultMemberLabel(member, team, school) {
+      return `Delegado ${member.speakerOrder} del Equipo ${team.suffix} · ${school.name}`;
+    }
+
+    function getCustomMemberName(memberId) {
+      const raw = privateStore && privateStore.memberNames ? privateStore.memberNames[memberId] : '';
+      return typeof raw === 'string' ? raw.trim() : '';
+    }
+
+    function getDisplayMemberName(member, team, school) {
+      const custom = getCustomMemberName(member.id);
+      return custom || defaultMemberLabel(member, team, school);
+    }
+
+    function splitIntegerEvenly(total, parts = 3) {
+      const n = Math.max(0, Math.round(Number(total) || 0));
+      const base = Math.floor(n / parts);
+      const rem = n % parts;
+      return Array.from({ length: parts }, (_, i) => base + (i < rem ? 1 : 0));
+    }
+
+    function parseStrictInt(raw) {
+      const s = String(raw ?? '').trim();
+      if (!s || !/^\d+$/.test(s)) return null;
+      const n = Number(s);
+      return Number.isSafeInteger(n) && n >= 0 ? n : null;
+    }
+
+    // Strict sanitizer guaranteeing ZERO individual scores or student names EVER enter public docs/state.json
+    function sanitizePublicState(st) {
+      const clean = JSON.parse(JSON.stringify(st));
+      delete clean.privateStore;
+      delete clean.memberNames;
+      delete clean.roomMemberScores;
+      const sById = Object.fromEntries((clean.schools || []).map(s => [s.id, s]));
+      for (const t of (clean.teams || [])) {
+        const sc = sById[t.schoolId] || { name: `Colegio ${t.schoolId}` };
+        t.members = (t.members || []).map((m, i) => ({
+          id: m.id,
+          name: `Delegado ${m.speakerOrder || (i + 1)} del Equipo ${t.suffix} · ${sc.name}`,
+          teamId: t.id,
+          schoolId: t.schoolId,
+          speakerOrder: m.speakerOrder || (i + 1)
+        }));
+      }
+      for (const rc of Object.keys(clean.rounds || {})) {
+        const rd = clean.rounds[rc];
+        if (!rd || !Array.isArray(rd.rooms)) continue;
+        for (const rm of rd.rooms) {
+          if (rm.result && typeof rm.result === 'object') {
+            rm.result = {
+              completed: Boolean(rm.result.completed),
+              defendingScore: rm.result.completed ? Math.round(Number(rm.result.defendingScore) || 0) : null,
+              attackingScore: rm.result.completed ? Math.round(Number(rm.result.attackingScore) || 0) : null,
+              winnerTeamId: rm.result.completed ? (rm.result.winnerTeamId || null) : null,
+              ...(rm.result.recordedAt ? { recordedAt: rm.result.recordedAt } : {})
+            };
+          }
+        }
+      }
+      return clean;
+    }
+
+    // --- Web Crypto AES-256-GCM Private Storage Helpers ---
+    function bytesToB64(bytes) {
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(bin);
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function utf8ToB64(str) {
+      return bytesToB64(new TextEncoder().encode(str));
+    }
+
+    function b64ToUtf8(b64) {
+      return new TextDecoder().decode(b64ToBytes(b64));
+    }
+
+    async function deriveAdminKey(token) {
+      const enc = new TextEncoder().encode(token + ':elite-2026-private-v1');
+      const digest = await window.crypto.subtle.digest('SHA-256', enc);
+      return window.crypto.subtle.importKey('raw', digest, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+    }
+
+    async function encryptPrivateStore(storeObj, token) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('Web Crypto no está disponible en este contexto; usa HTTPS o localhost.');
+      }
+      const key = await deriveAdminKey(token);
+      const iv = window.crypto.getRandomValues(new Uint8Array(12));
+      const plaintext = new TextEncoder().encode(JSON.stringify(storeObj));
+      const cipherBuf = await window.crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plaintext);
+      return {
+        v: 1,
+        alg: 'AES-256-GCM',
+        iv: bytesToB64(iv),
+        ct: bytesToB64(new Uint8Array(cipherBuf)),
+        updatedAt: storeObj.updatedAt || new Date().toISOString()
+      };
+    }
+
+    async function decryptPrivateStore(envelope, token) {
+      if (!envelope || envelope.alg !== 'AES-256-GCM' || !envelope.iv || !envelope.ct) return null;
+      if (!window.crypto || !window.crypto.subtle) return null;
+      try {
+        const key = await deriveAdminKey(token);
+        const iv = b64ToBytes(envelope.iv);
+        const ct = b64ToBytes(envelope.ct);
+        const plainBuf = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct);
+        const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
+        if (parsed && typeof parsed === 'object') {
+          return {
+            version: 1,
+            updatedAt: parsed.updatedAt || envelope.updatedAt || null,
+            memberNames: parsed.memberNames && typeof parsed.memberNames === 'object' ? parsed.memberNames : {},
+            roomMemberScores: parsed.roomMemberScores && typeof parsed.roomMemberScores === 'object' ? parsed.roomMemberScores : {}
+          };
+        }
+        return null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function savePrivateLocal() {
+      try {
+        localStorage.setItem(PRIVATE_CACHE_KEY, JSON.stringify(privateStore));
+      } catch (_) {}
+    }
+
+    function loadPrivateLocal() {
+      try {
+        const raw = localStorage.getItem(PRIVATE_CACHE_KEY);
+        if (!raw) return createEmptyPrivateStore();
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          return {
+            version: 1,
+            updatedAt: parsed.updatedAt || null,
+            memberNames: parsed.memberNames && typeof parsed.memberNames === 'object' ? parsed.memberNames : {},
+            roomMemberScores: parsed.roomMemberScores && typeof parsed.roomMemberScores === 'object' ? parsed.roomMemberScores : {}
+          };
+        }
+      } catch (_) {}
+      return createEmptyPrivateStore();
+    }
+
+    async function loadPrivateFromCloud() {
+      privateStore = loadPrivateLocal();
+      const token = getToken();
+      if (!token || !window.crypto || !window.crypto.subtle) return false;
+      let env = null;
+      try {
+        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${PRIVATE_FILE_PATH}`;
+        const res = await fetch(apiUrl, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+        });
+        if (res.ok) {
+          const meta = await res.json();
+          if (meta && meta.content) {
+            env = JSON.parse(b64ToUtf8(meta.content));
+          }
+        } else if (res.status !== 404) {
+          const fallback = await fetch('./admin_private.json?t=' + Date.now(), { cache: 'no-store' });
+          if (fallback.ok) env = await fallback.json();
+        }
+      } catch (_) {
+        try {
+          const fallback = await fetch('./admin_private.json?t=' + Date.now(), { cache: 'no-store' });
+          if (fallback.ok) env = await fallback.json();
+        } catch (__) {}
+      }
+      if (!env) return false;
+      const decrypted = await decryptPrivateStore(env, token);
+      if (!decrypted) return false;
+      const localTs = privateStore.updatedAt ? Date.parse(privateStore.updatedAt) : 0;
+      const cloudTs = decrypted.updatedAt ? Date.parse(decrypted.updatedAt) : 0;
+      if (!localTs || cloudTs >= localTs) {
+        privateStore = decrypted;
+        savePrivateLocal();
+        return true;
+      }
+      return false;
+    }
+
+    function setRoomMemberScores(roundCode, roomNumber, defendingTeamId, attackingTeamId, defArr, atkArr, recordedAt) {
+      if (!privateStore.roomMemberScores) privateStore.roomMemberScores = {};
+      if (!privateStore.roomMemberScores[roundCode]) privateStore.roomMemberScores[roundCode] = {};
+      privateStore.roomMemberScores[roundCode][String(roomNumber)] = {
+        defendingTeamId,
+        attackingTeamId,
+        defending: defArr.map(n => Math.round(Number(n) || 0)),
+        attacking: atkArr.map(n => Math.round(Number(n) || 0)),
+        recordedAt: recordedAt || new Date().toISOString()
+      };
+      privateStore.updatedAt = new Date().toISOString();
+      savePrivateLocal();
+    }
+
+    function getRoomMemberScores(roundCode, rm) {
+      const entry = privateStore?.roomMemberScores?.[roundCode]?.[String(rm.roomNumber)];
+      if (!entry) return null;
+      if (entry.defendingTeamId !== rm.defendingTeamId || entry.attackingTeamId !== rm.attackingTeamId) return null;
+      if (!Array.isArray(entry.defending) || entry.defending.length !== 3 || !Array.isArray(entry.attacking) || entry.attacking.length !== 3) return null;
+      return entry;
+    }
+
     async function loadInitialState() {
       try {
         const res = await fetch('./state.json?t=' + Date.now(), { cache: 'no-store' });
         state = await res.json();
         state.includeThirdPlace = false;
         if (!state.scheduleControl) state.scheduleControl = { mode: 'auto', offsetMinutes: 0, manualBlockId: null };
+        await loadPrivateFromCloud();
         updateTokenBanner();
         render();
       } catch (e) {
@@ -758,51 +1411,88 @@
 
     function updateTokenBanner() {
       if (getToken()) {
-        setStatus('✓ Llave Admin conectada — Cada cambio que guardes se publicará EN VIVO en el sitio público.');
+        setStatus('✓ Llave Admin conectada — Totales en vivo en sitio público · Puntajes individuales y nombres cifrados en tu respaldo privado.');
       } else {
         setStatus('⚠ Modo vista local: haz clic en "Llave Admin (GitHub)" arriba para vincular tu token y publicar cambios en vivo.');
       }
     }
 
-    async function publishToGitHub(commitMsg) {
+    async function putGitHubFile(filePath, contentStr, commitMsg, token) {
+      const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${filePath}`;
+      const getRes = await fetch(apiUrl, {
+        headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
+      });
+      let sha = undefined;
+      if (getRes.ok) {
+        const fileMeta = await getRes.json();
+        sha = fileMeta.sha;
+      } else if (getRes.status !== 404) {
+        throw new Error('Token inválido o sin permiso en ' + REPO);
+      }
+
+      const payload = {
+        message: commitMsg,
+        content: utf8ToB64(contentStr),
+        branch: 'main'
+      };
+      if (sha) payload.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      if (!putRes.ok) {
+        const errObj = await putRes.json().catch(() => ({}));
+        throw new Error(errObj.message || ('HTTP ' + putRes.status));
+      }
+    }
+
+    async function publishToGitHub(commitMsg, opts = {}) {
+      savePrivateLocal();
       const token = getToken();
       if (!token) {
-        setStatus('⚠ Cambios guardados localmente. Conecta tu "Llave Admin (GitHub)" para publicarlos en el sitio público.', true);
+        setStatus('⚠ Cambios guardados localmente en este navegador. Conecta tu "Llave Admin (GitHub)" para publicarlos en vivo.', true);
         return false;
       }
       if (isPublishing) return false;
       isPublishing = true;
-      setStatus('Publicando actualización en vivo en GitHub Pages…');
+      const privateOnly = Boolean(opts.privateOnly);
+      const includePrivate = opts.includePrivate !== false;
+      setStatus(privateOnly ? 'Guardando respaldo privado cifrado en GitHub…' : 'Publicando actualización en vivo en GitHub Pages…');
       try {
-        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE_PATH}`;
-        const getRes = await fetch(apiUrl, {
-          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' }
-        });
-        if (!getRes.ok) throw new Error('Token inválido o sin permiso en ' + REPO);
-        const fileMeta = await getRes.json();
-
-        const jsonStr = JSON.stringify(state, null, 2);
-        const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
-
-        const putRes = await fetch(apiUrl, {
-          method: 'PUT',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            message: commitMsg || `Actualización en vivo: ${state.lastActionSummary || state.currentRoundCode}`,
-            content: contentB64,
-            sha: fileMeta.sha,
-            branch: 'main'
-          })
-        });
-        if (!putRes.ok) {
-          const errObj = await putRes.json().catch(() => ({}));
-          throw new Error(errObj.message || ('HTTP ' + putRes.status));
+        if (!privateOnly) {
+          const publicPayload = sanitizePublicState(state);
+          const jsonStr = JSON.stringify(publicPayload, null, 2) + '\n';
+          await putGitHubFile(
+            FILE_PATH,
+            jsonStr,
+            commitMsg || `Actualización en vivo: ${state.lastActionSummary || state.currentRoundCode}`,
+            token
+          );
         }
-        setStatus('✓ ¡Publicado EN VIVO! El sitio público se actualizará automáticamente en ~20 segundos (' + new Date().toLocaleTimeString('es-CO') + ').');
+        if (includePrivate) {
+          if (!privateStore.updatedAt) privateStore.updatedAt = new Date().toISOString();
+          savePrivateLocal();
+          const encryptedEnvelope = await encryptPrivateStore(privateStore, token);
+          const privStr = JSON.stringify(encryptedEnvelope, null, 2) + '\n';
+          await putGitHubFile(
+            PRIVATE_FILE_PATH,
+            privStr,
+            privateOnly ? (commitMsg || 'Actualización privada cifrada (delegados)') : 'Sync privado cifrado de puntajes individuales',
+            token
+          );
+        }
+        const t = new Date().toLocaleTimeString('es-CO');
+        if (privateOnly) {
+          setStatus(`✓ ¡Guardado privadamente y cifrado! Sin cambios en el sitio público (${t}).`);
+        } else {
+          setStatus(`✓ ¡Publicado EN VIVO! Totales en sitio público (~20 s) y puntajes individuales cifrados en tu respaldo privado (${t}).`);
+        }
         return true;
       } catch (err) {
         setStatus('Error al publicar: ' + err.message, true);
@@ -915,7 +1605,7 @@
           state.scheduleControl = { mode: 'manual', offsetMinutes: 0, manualBlockId: btn.dataset.pinBlock };
           state.updatedAt = new Date().toISOString();
           renderSchedule();
-          await publishToGitHub('Horario actualizado en vivo desde Admin');
+          await publishToGitHub('Horario actualizado en vivo desde Admin', { includePrivate: false });
         };
       });
     }
@@ -924,7 +1614,7 @@
       const map = {};
       for (const t of st.teams) {
         const sc = st.schools.find(x => x.id === t.schoolId);
-        map[t.id] = { teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, rr: { R1: null, R2: null, R3: null } };
+        map[t.id] = { teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, textOnTeam: getContrastText(sc.teamColor, sc.textOnTeam), played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, rr: { R1: null, R2: null, R3: null } };
       }
       for (const rc of ['R1', 'R2', 'R3']) {
         const rd = st.rounds[rc]; if (!rd) continue;
@@ -949,7 +1639,7 @@
       const map = {};
       for (const t of st.teams) {
         const sc = st.schools.find(x => x.id === t.schoolId);
-        map[t.id] = { teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, tier: 1 };
+        map[t.id] = { teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, textOnTeam: getContrastText(sc.teamColor, sc.textOnTeam), played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, tier: 1 };
       }
       for (const rc of ROUND_ORDER) {
         const rd = st.rounds[rc]; if (!rd) continue;
@@ -986,6 +1676,146 @@
       list.sort((a, b) => (b.tier - a.tier) || (b.pf - a.pf) || (b.diff - a.diff) || (b.wins - a.wins) || a.teamId.localeCompare(b.teamId));
       list.forEach((x, i) => x.finalRank = i + 1);
       return list;
+    }
+
+    function computeIndividualLeaderboard(st) {
+      const sMap = Object.fromEntries(st.schools.map(s => [s.id, s]));
+      const tMap = Object.fromEntries(st.teams.map(t => [t.id, t]));
+      const mMap = {};
+      for (const t of st.teams) {
+        const sc = sMap[t.schoolId];
+        for (const m of t.members) {
+          const custom = getCustomMemberName(m.id);
+          const generic = defaultMemberLabel(m, t, sc);
+          mMap[m.id] = {
+            memberId: m.id,
+            speakerOrder: m.speakerOrder,
+            teamId: t.id,
+            suffix: t.suffix,
+            schoolId: sc.id,
+            schoolName: sc.name,
+            teamColor: sc.teamColor,
+            textOnTeam: getContrastText(sc.teamColor, sc.textOnTeam),
+            displayName: custom || generic,
+            genericLabel: generic,
+            hasCustomName: Boolean(custom),
+            played: 0,
+            groupPts: 0,
+            totalPts: 0,
+            avg: 0,
+            byRound: {}
+          };
+        }
+      }
+
+      for (const rc of ROUND_ORDER) {
+        const rd = st.rounds[rc];
+        if (!rd) continue;
+        const isGroup = rc === 'R1' || rc === 'R2' || rc === 'R3';
+        for (const rm of rd.rooms) {
+          if (!rm.active || !rm.result?.completed) continue;
+          const entry = getRoomMemberScores(rc, rm);
+          if (!entry) continue;
+          const dTeam = tMap[rm.defendingTeamId];
+          const aTeam = tMap[rm.attackingTeamId];
+          if (dTeam) {
+            dTeam.members.forEach((m, i) => {
+              const pts = Math.round(Number(entry.defending[i]) || 0);
+              const rec = mMap[m.id];
+              if (!rec) return;
+              rec.played += 1;
+              rec.totalPts += pts;
+              if (isGroup) rec.groupPts += pts;
+              rec.byRound[rc] = pts;
+            });
+          }
+          if (aTeam) {
+            aTeam.members.forEach((m, i) => {
+              const pts = Math.round(Number(entry.attacking[i]) || 0);
+              const rec = mMap[m.id];
+              if (!rec) return;
+              rec.played += 1;
+              rec.totalPts += pts;
+              if (isGroup) rec.groupPts += pts;
+              rec.byRound[rc] = pts;
+            });
+          }
+        }
+      }
+
+      const list = Object.values(mMap);
+      list.forEach(x => {
+        x.avg = x.played > 0 ? Math.round((x.totalPts / x.played) * 10) / 10 : 0;
+      });
+      list.sort((a, b) => {
+        if (privateSortBy === 'group') {
+          return (b.groupPts - a.groupPts) || (b.totalPts - a.totalPts) || (b.avg - a.avg) || a.teamId.localeCompare(b.teamId) || (a.speakerOrder - b.speakerOrder);
+        }
+        if (privateSortBy === 'avg') {
+          return (b.avg - a.avg) || (b.totalPts - a.totalPts) || (b.played - a.played) || a.teamId.localeCompare(b.teamId) || (a.speakerOrder - b.speakerOrder);
+        }
+        return (b.totalPts - a.totalPts) || (b.groupPts - a.groupPts) || (b.avg - a.avg) || a.teamId.localeCompare(b.teamId) || (a.speakerOrder - b.speakerOrder);
+      });
+      list.forEach((x, i) => { x.rank = i + 1; });
+      return list;
+    }
+
+    function renderPrivateLeaderboard() {
+      if (!state) return;
+      const filterSel = document.getElementById('private-school-filter');
+      if (filterSel) {
+        const optsHtml = `<option value="ALL">Todos los colegios (48)</option>` +
+          state.schools.map(s => `<option value="${s.id}">${escHtml(s.name)} (6)</option>`).join('');
+        if (filterSel.innerHTML !== optsHtml) {
+          filterSel.innerHTML = optsHtml;
+        }
+        filterSel.value = privateFilterSchool;
+      }
+
+      document.querySelectorAll('.sort-pill[data-psort]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.psort === privateSortBy);
+      });
+
+      const fullList = computeIndividualLeaderboard(state);
+      const q = privateSearchQuery.trim().toLowerCase();
+      const filtered = fullList.filter(x => {
+        if (privateFilterSchool !== 'ALL' && x.schoolId !== Number(privateFilterSchool)) return false;
+        if (q) {
+          const hay = `${x.displayName} ${x.genericLabel} ${x.teamId} ${x.schoolName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tbody = document.getElementById('private-leaderboard-tbody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:1.2rem; color:var(--ink-muted);">No hay delegados que coincidan con el filtro actual.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(x => {
+        const podiumCls = x.played > 0 && x.rank === 1 ? 'podium-1' : x.played > 0 && x.rank === 2 ? 'podium-2' : x.played > 0 && x.rank === 3 ? 'podium-3' : '';
+        const medal = x.played > 0 && x.rank === 1 ? '🥇 ' : x.played > 0 && x.rank === 2 ? '🥈 ' : x.played > 0 && x.rank === 3 ? '🥉 ' : '';
+        const chips = ROUND_ORDER
+          .filter(rc => x.byRound[rc] !== undefined)
+          .map(rc => `<span class="debater-round-chip">${rc}: ${x.byRound[rc]}</span>`)
+          .join('') || '<span style="font-size:0.71rem; color:var(--ink-muted);">Sin puntajes aún</span>';
+        const nameCell = x.hasCustomName
+          ? `<strong>${escHtml(x.displayName)}</strong><span class="debater-sub-tag">Delegado ${x.speakerOrder} · Equipo ${x.suffix}</span>`
+          : `<span>${escHtml(x.displayName)}</span>`;
+        return `
+          <tr class="${podiumCls}">
+            <td style="font-family:var(--font-mono); font-weight:700; white-space:nowrap;">${medal}${x.rank}°</td>
+            <td>${nameCell}</td>
+            <td style="white-space:nowrap;"><span class="team-badge-circle" style="background:${x.teamColor}; color:${x.textOnTeam}">${x.teamId}</span> <strong>Eq. ${x.teamId}</strong></td>
+            <td style="font-size:0.75rem; color:var(--ink-secondary);">${escHtml(x.schoolName)}</td>
+            <td>${chips}</td>
+            <td class="num-col">${x.played}</td>
+            <td class="num-col" style="font-weight:600;">${x.groupPts}</td>
+            <td class="num-col" style="font-weight:700; color:var(--bg-navy);">${x.totalPts}</td>
+            <td class="num-col">${x.played > 0 ? x.avg.toFixed(1) : '—'}</td>
+          </tr>`;
+      }).join('');
     }
 
     function buildRound(st, rc) {
@@ -1124,7 +1954,7 @@
 
       const legEl = document.getElementById('school-legend');
       legEl.innerHTML = `<button class="legend-chip ${selectedFilter === null ? 'selected' : ''}" data-f="ALL">Todos (88)</button>` +
-        state.schools.map(s => `<button class="legend-chip ${selectedFilter === s.id ? 'selected' : ''}" data-f="${s.id}"><span class="circle-dot" style="background:${s.teamColor}"></span><span class="circle-dot" style="background:${s.judgeColor}"></span>${s.name}</button>`).join('') +
+        state.schools.map(s => `<button class="legend-chip ${selectedFilter === s.id ? 'selected' : ''}" data-f="${s.id}"><span class="circle-dot" style="background:${s.teamColor}"></span><span class="circle-dot" style="background:${s.judgeColor}"></span>${escHtml(s.name)} (${s.id}A/${s.id}B)</button>`).join('') +
         `<button class="legend-chip ${selectedFilter === 'STAFF' ? 'selected' : ''}" data-f="STAFF"><span class="circle-dot" style="background:#09090B"></span>Staff (24)</button>`;
       legEl.querySelectorAll('button').forEach(b => b.onclick = () => {
         const v = b.dataset.f;
@@ -1149,7 +1979,7 @@
               </div>
               ${rm.active ? `<button class="btn btn-secondary btn-sm" data-eval="${rm.roomNumber}">${done ? 'Editar' : 'Calificar'}</button>` : '<span style="font-size:0.71rem; color:var(--ink-muted);">Cerrado</span>'}
             </div>
-            <div class="room-svg-wrapper" data-eval="${rm.roomNumber}">${buildSVG(rm, col, sMap, tMap, jMap)}</div>
+            <div class="room-svg-wrapper" data-eval="${rm.roomNumber}">${buildSVG(rm, col, sMap, tMap, jMap, rd.code)}</div>
             <div class="room-card-footer">
               ${!rm.active ? '<span style="color:var(--ink-muted);">Jueces y Staff redistribuidos en coliseos activos</span>'
                 : done ? `<span style="font-family:var(--font-mono); font-weight:600;">${rm.defendingTeamId}: ${rm.result.defendingScore} · ${rm.attackingTeamId}: ${rm.result.attackingScore}</span><span class="winner-pill">🏆 Ganó ${rm.result.winnerTeamId}</span>`
@@ -1170,8 +2000,8 @@
       document.getElementById('standings-tbody').innerHTML = stList.map((x, idx) => `
         <tr class="${idx < 8 ? 'qualified-row' : ''} ${idx === 7 ? 'cutoff-row' : ''}">
           <td style="font-family:var(--font-mono); font-weight:700; color:${idx < 8 ? 'var(--status-ok)' : 'inherit'}">${x.rank}°</td>
-          <td><span class="team-badge-circle" style="background:${x.teamColor}">${x.teamId}</span> <strong>Eq. ${x.teamId}</strong></td>
-          <td style="font-size:0.73rem; color:var(--ink-secondary);">${x.schoolName}</td>
+          <td><span class="team-badge-circle" style="background:${x.teamColor}; color:${x.textOnTeam}">${x.teamId}</span> <strong>Eq. ${x.teamId}</strong></td>
+          <td style="font-size:0.73rem; color:var(--ink-secondary);">${escHtml(x.schoolName)}</td>
           <td>${['R1','R2','R3'].map(k => `<span class="r-chip ${x.rr[k] === 'W' ? 'win' : x.rr[k] === 'L' ? 'loss' : 'pending'}">${x.rr[k] || '·'}</span>`).join('')}</td>
           <td class="num-col">${x.played}</td>
           <td class="num-col" style="font-weight:700;">${x.wins}</td>
@@ -1185,8 +2015,8 @@
       document.getElementById('top16-tbody').innerHTML = top16.map(x => `
         <tr class="${x.rowClass}">
           <td style="font-family:var(--font-mono); font-weight:700;">${x.finalRank}°</td>
-          <td><span class="team-badge-circle" style="background:${x.teamColor}">${x.teamId}</span> <strong>Equipo ${x.teamId}</strong></td>
-          <td style="font-size:0.75rem; color:var(--ink-secondary);">${x.schoolName}</td>
+          <td><span class="team-badge-circle" style="background:${x.teamColor}; color:${x.textOnTeam}">${x.teamId}</span> <strong>Equipo ${x.teamId}</strong></td>
+          <td style="font-size:0.75rem; color:var(--ink-secondary);">${escHtml(x.schoolName)}</td>
           <td><span class="award-pill ${x.awardClass}">${x.awardText}</span></td>
           <td class="num-col">${x.played}</td>
           <td class="num-col" style="font-weight:700;">${x.wins}</td>
@@ -1194,6 +2024,9 @@
           <td class="num-col" style="font-weight:700; color:var(--bg-navy);">${x.pf}</td>
           <td class="num-col">${x.diff > 0 ? '+' + x.diff : x.diff}</td>
         </tr>`).join('');
+
+      // 3. Private 48-Debater Points Table (Admin Only)
+      renderPrivateLeaderboard();
 
       const tip = document.getElementById('tooltip');
       document.querySelectorAll('.person-node').forEach(el => {
@@ -1227,7 +2060,7 @@
       return res;
     }
 
-    function buildSVG(rm, col, sMap, tMap, jMap) {
+    function buildSVG(rm, col, sMap, tMap, jMap, roundCode) {
       const uid = rm.roomNumber;
       if (!rm.active) {
         return `
@@ -1248,25 +2081,39 @@
           </svg>`;
       }
       const dT = tMap[rm.defendingTeamId], aT = tMap[rm.attackingTeamId], dS = sMap[dT.schoolId], aS = sMap[aT.schoolId];
-      const node = (x, y, r, fill, lbl, role, sch, tip) => {
+      const dTxt = getContrastText(dS.teamColor, dS.textOnTeam);
+      const aTxt = getContrastText(aS.teamColor, aS.textOnTeam);
+      const privEntry = rm.result?.completed ? getRoomMemberScores(roundCode, rm) : null;
+
+      const node = (x, y, r, fill, lbl, role, sch, tip, textFill = '#FFFFFF') => {
         let cls = 'person-node';
         if (selectedFilter !== null) {
           const hit = (selectedFilter === 'STAFF' && role === 'staff') || (typeof selectedFilter === 'number' && sch === selectedFilter);
           cls += hit ? ' highlighted' : ' dimmed';
         }
-        return `<g class="${cls}" data-tip="${tip}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="1.35"/><text x="${x.toFixed(1)}" y="${(y+2.4).toFixed(1)}" text-anchor="middle" font-size="${r>9?7:r>7.8?6:5.4}" font-weight="700" fill="#FFF" font-family="monospace">${lbl}</text></g>`;
+        return `<g class="${cls}" data-tip="${escHtml(tip)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="1.35"/><text x="${x.toFixed(1)}" y="${(y+2.4).toFixed(1)}" text-anchor="middle" font-size="${r>9?7:r>7.8?6:5.4}" font-weight="700" fill="${textFill}" font-family="monospace">${lbl}</text></g>`;
       };
       const jSvg = computeJudgeCoords(rm.judgeIds.length).map((p, i) => {
         const j = jMap[rm.judgeIds[i]], sc = sMap[j.schoolId];
-        return node(p.x, p.y, p.r, sc.judgeColor, j.shortLabel, 'judge', j.schoolId, `${j.name} (Juez Neutral · ${col.name})`);
+        return node(p.x, p.y, p.r, sc.judgeColor, j.shortLabel, 'judge', j.schoolId, `${j.name} (Juez Neutral · ${col.name})`, '#FFFFFF');
       }).join('');
-      const dSvg = [28, 0, -28].map((t, i) => node(89 + t * 0.65, 174 + t * -0.76, 10.5, dS.teamColor, dT.id, 'deb', dT.schoolId, `Debatiente ${dT.id}-${i+1} (${dS.name})`)).join('');
-      const aSvg = [28, 0, -28].map((t, i) => node(311 - t * 0.65, 174 + t * -0.76, 10.5, aS.teamColor, aT.id, 'deb', aT.schoolId, `Debatiente ${aT.id}-${i+1} (${aS.name})`)).join('');
+      const dSvg = [28, 0, -28].map((t, i) => {
+        const m = dT.members[i];
+        const name = getDisplayMemberName(m, dT, dS);
+        const ptsSuffix = privEntry ? ` · ${privEntry.defending[i]} pts en ${roundCode}` : '';
+        return node(89 + t * 0.65, 174 + t * -0.76, 10.5, dS.teamColor, dT.id, 'deb', dT.schoolId, `${name}${ptsSuffix}`, dTxt);
+      }).join('');
+      const aSvg = [28, 0, -28].map((t, i) => {
+        const m = aT.members[i];
+        const name = getDisplayMemberName(m, aT, aS);
+        const ptsSuffix = privEntry ? ` · ${privEntry.attacking[i]} pts en ${roundCode}` : '';
+        return node(311 - t * 0.65, 174 + t * -0.76, 10.5, aS.teamColor, aT.id, 'deb', aT.schoolId, `${name}${ptsSuffix}`, aTxt);
+      }).join('');
       const cluster = (ids, cx, cy, roleTip) => (ids || []).map((id, i) => {
         const colIdx = i % 4, rowIdx = Math.floor(i / 4), inR = Math.min(4, ids.length - rowIdx * 4);
         const step = ids.length <= 2 ? 17 : ids.length <= 4 ? 15 : 14.2;
         const r = ids.length <= 2 ? 8.8 : ids.length <= 4 ? 7.6 : 6.9;
-        return node(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#09090B', id, 'staff', 0, `${id} · ${roleTip}`);
+        return node(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#09090B', id, 'staff', 0, `${id} · ${roleTip}`, '#FFFFFF');
       }).join('');
       return `
         <svg class="room-svg" viewBox="0 0 400 264">
@@ -1336,26 +2183,204 @@
         </svg>`;
     }
 
+    // --- 3 + 3 Individual Room Grading Modal ---
     function openModal(rm) {
       modalRoomNum = rm.roomNumber;
+      const rc = state.currentRoundCode;
       const col = getColiseum(rm.roomNumber);
-      document.getElementById('modal-title').textContent = `${col.roman} · ${col.name} (${rm.defendingTeamId} vs ${rm.attackingTeamId})`;
+      const dT = state.teams.find(t => t.id === rm.defendingTeamId);
+      const aT = state.teams.find(t => t.id === rm.attackingTeamId);
+      const dS = state.schools.find(s => s.id === dT.schoolId);
+      const aS = state.schools.find(s => s.id === aT.schoolId);
+      const dTxt = getContrastText(dS.teamColor, dS.textOnTeam);
+      const aTxt = getContrastText(aS.teamColor, aS.textOnTeam);
+
+      const saved = getRoomMemberScores(rc, rm);
+      let dInit = ['', '', ''];
+      let aInit = ['', '', ''];
+      let fallbackNote = '';
+
+      if (saved) {
+        dInit = saved.defending.map(v => String(v));
+        aInit = saved.attacking.map(v => String(v));
+      } else if (rm.result?.completed) {
+        dInit = splitIntegerEvenly(rm.result.defendingScore, 3).map(String);
+        aInit = splitIntegerEvenly(rm.result.attackingScore, 3).map(String);
+        fallbackNote = `<div style="margin-bottom:0.65rem; padding:0.45rem 0.65rem; border-radius:6px; background:#FDF5DF; border:1px solid #E2C675; font-size:0.73rem; color:#7C580B;">Desglose inicial distribuido del total previo (${rm.result.defendingScore}–${rm.result.attackingScore}). Ajusta los 3 puntajes por equipo y guarda.</div>`;
+      }
+
+      modalTieWinner = (rm.result?.completed && (rm.result.winnerTeamId === dT.id || rm.result.winnerTeamId === aT.id))
+        ? rm.result.winnerTeamId
+        : null;
+
+      document.getElementById('modal-title').textContent = `${col.roman} · ${col.name} (${dT.id} vs ${aT.id})`;
+
+      const renderSideRows = (team, school, sidePrefix, initVals) => team.members.map((m, i) => {
+        const custom = getCustomMemberName(m.id);
+        const primary = custom || `Delegado ${m.speakerOrder}`;
+        const meta = custom ? `Delegado ${m.speakerOrder} · Equipo ${team.suffix}` : `Equipo ${team.suffix} · ${school.name}`;
+        return `
+          <div class="member-score-row">
+            <div class="member-score-label">
+              <label for="m-${sidePrefix}-${i}" class="member-score-name" title="${escHtml(custom || defaultMemberLabel(m, team, school))}">${escHtml(primary)}</label>
+              <span class="member-score-meta">${escHtml(meta)}</span>
+            </div>
+            <input type="number" step="1" min="0" inputmode="numeric" id="m-${sidePrefix}-${i}" class="member-score-input" data-side="${sidePrefix}" data-idx="${i}" placeholder="0" value="${escHtml(initVals[i])}" />
+          </div>`;
+      }).join('');
+
       document.getElementById('modal-body').innerHTML = `
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem;">
-          <div><label style="font-weight:700; display:block; margin-bottom:0.3rem;">Puntaje Defensor (${rm.defendingTeamId})</label><input type="number" step="0.5" id="m-ds" class="dictation-input" style="width:100%;" value="${rm.result?.defendingScore ?? 92}"/></div>
-          <div><label style="font-weight:700; display:block; margin-bottom:0.3rem;">Puntaje Atacante (${rm.attackingTeamId})</label><input type="number" step="0.5" id="m-as" class="dictation-input" style="width:100%;" value="${rm.result?.attackingScore ?? 86}"/></div>
-        </div>`;
+        ${fallbackNote}
+        <div class="score-sides-grid">
+          <div class="score-side-card" id="side-card-d">
+            <div class="score-side-accent" style="background:${dS.teamColor};"></div>
+            <div class="score-side-head">
+              <span class="team-badge-circle" style="background:${dS.teamColor}; color:${dTxt}; width:26px; height:26px; font-size:0.72rem;">${dT.id}</span>
+              <div>
+                <div class="score-side-title">Defensor · Equipo ${dT.id}</div>
+                <div class="score-side-school">${escHtml(dS.name)}</div>
+              </div>
+            </div>
+            <div class="score-members-list">${renderSideRows(dT, dS, 'd', dInit)}</div>
+            <div class="score-total-box">
+              <span class="score-total-label">Total Equipo ${dT.id}</span>
+              <span class="score-total-val" id="m-d-total">0</span>
+            </div>
+          </div>
+
+          <div class="score-side-card" id="side-card-a">
+            <div class="score-side-accent" style="background:${aS.teamColor};"></div>
+            <div class="score-side-head">
+              <span class="team-badge-circle" style="background:${aS.teamColor}; color:${aTxt}; width:26px; height:26px; font-size:0.72rem;">${aT.id}</span>
+              <div>
+                <div class="score-side-title">Atacante · Equipo ${aT.id}</div>
+                <div class="score-side-school">${escHtml(aS.name)}</div>
+              </div>
+            </div>
+            <div class="score-members-list">${renderSideRows(aT, aS, 'a', aInit)}</div>
+            <div class="score-total-box">
+              <span class="score-total-label">Total Equipo ${aT.id}</span>
+              <span class="score-total-val" id="m-a-total">0</span>
+            </div>
+          </div>
+        </div>
+        <div class="score-verdict-bar" id="m-verdict-box"></div>
+        <div class="score-privacy-note">🔒 <span>Los puntajes individuales son <strong>privados (solo Admin)</strong> y alimentan la Tabla de Puntos por Persona. En el sitio de participantes solo se publica el total del equipo.</span></div>
+      `;
+
+      const inputs = [...document.querySelectorAll('#modal-body .member-score-input')];
+      inputs.forEach((inp, idx) => {
+        inp.addEventListener('input', () => recalcModalScores(rm, false));
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (idx < inputs.length - 1) inputs[idx + 1].focus();
+            else document.getElementById('btn-save-modal').click();
+          }
+        });
+      });
+
+      recalcModalScores(rm, false);
       document.getElementById('room-modal').classList.add('open');
+      if (inputs[0] && !saved && !rm.result?.completed) {
+        setTimeout(() => inputs[0].focus(), 40);
+      }
+    }
+
+    function recalcModalScores(rm, showValidationErrors) {
+      const dInputs = [0, 1, 2].map(i => document.getElementById(`m-d-${i}`));
+      const aInputs = [0, 1, 2].map(i => document.getElementById(`m-a-${i}`));
+      const dVals = dInputs.map(el => parseStrictInt(el.value));
+      const aVals = aInputs.map(el => parseStrictInt(el.value));
+
+      let hasNonEmptyInvalid = false;
+      let allValid = true;
+      [...dInputs, ...aInputs].forEach((el, idx) => {
+        const val = idx < 3 ? dVals[idx] : aVals[idx - 3];
+        const raw = String(el.value || '').trim();
+        const bad = val === null && (showValidationErrors || raw.length > 0);
+        el.classList.toggle('invalid', bad);
+        if (val === null) allValid = false;
+        if (val === null && raw.length > 0) hasNonEmptyInvalid = true;
+      });
+
+      const dSum = dVals.reduce((acc, v) => acc + (v ?? 0), 0);
+      const aSum = aVals.reduce((acc, v) => acc + (v ?? 0), 0);
+      document.getElementById('m-d-total').textContent = String(dSum);
+      document.getElementById('m-a-total').textContent = String(aSum);
+
+      const dCard = document.getElementById('side-card-d');
+      const aCard = document.getElementById('side-card-a');
+      dCard.classList.toggle('leading', allValid && (dSum > aSum || (dSum === aSum && modalTieWinner === rm.defendingTeamId)));
+      aCard.classList.toggle('leading', allValid && (aSum > dSum || (dSum === aSum && modalTieWinner === rm.attackingTeamId)));
+
+      const verdictEl = document.getElementById('m-verdict-box');
+      if (hasNonEmptyInvalid || (showValidationErrors && !allValid)) {
+        verdictEl.className = 'score-verdict-bar err';
+        verdictEl.innerHTML = '<strong>⚠ Revisa los campos marcados:</strong> ingresa únicamente números enteros (0 o mayor) en los 6 campos.';
+        return { valid: false };
+      }
+      if (!allValid) {
+        verdictEl.className = 'score-verdict-bar';
+        verdictEl.innerHTML = '<span>Ingresa los <strong>3 puntajes enteros</strong> de cada equipo para calcular el resultado del debate.</span>';
+        return { valid: false };
+      }
+      if (dSum > aSum) {
+        verdictEl.className = 'score-verdict-bar win';
+        verdictEl.innerHTML = `<strong>🏆 Ganador automático: Equipo ${rm.defendingTeamId}</strong><span style="font-family:var(--font-mono); font-weight:700;">${dSum} – ${aSum}</span>`;
+        return { valid: true, dVals, aVals, dSum, aSum, winner: rm.defendingTeamId };
+      }
+      if (aSum > dSum) {
+        verdictEl.className = 'score-verdict-bar win';
+        verdictEl.innerHTML = `<strong>🏆 Ganador automático: Equipo ${rm.attackingTeamId}</strong><span style="font-family:var(--font-mono); font-weight:700;">${dSum} – ${aSum}</span>`;
+        return { valid: true, dVals, aVals, dSum, aSum, winner: rm.attackingTeamId };
+      }
+
+      // Tie case: let organizer pick judges' tie-breaker decision!
+      verdictEl.className = 'score-verdict-bar tie';
+      verdictEl.innerHTML = `
+        <span><strong>⚖️ Empate (${dSum} – ${aSum}):</strong> selecciona el ganador por decisión de jueces:</span>
+        <div class="tie-pick-group">
+          <button type="button" class="tie-pick-btn ${modalTieWinner === rm.defendingTeamId ? 'selected' : ''}" data-tie-win="${rm.defendingTeamId}">🏆 Ganó ${rm.defendingTeamId}</button>
+          <button type="button" class="tie-pick-btn ${modalTieWinner === rm.attackingTeamId ? 'selected' : ''}" data-tie-win="${rm.attackingTeamId}">🏆 Ganó ${rm.attackingTeamId}</button>
+        </div>`;
+      verdictEl.querySelectorAll('button[data-tie-win]').forEach(btn => {
+        btn.onclick = () => {
+          modalTieWinner = btn.dataset.tieWin;
+          recalcModalScores(rm, false);
+        };
+      });
+      if (!modalTieWinner) {
+        if (showValidationErrors) {
+          verdictEl.className = 'score-verdict-bar err';
+        }
+        return { valid: false, needsTiePick: true };
+      }
+      return { valid: true, dVals, aVals, dSum, aSum, winner: modalTieWinner };
     }
 
     document.getElementById('btn-save-modal').onclick = async () => {
-      const rm = state.rounds[state.currentRoundCode].rooms.find(x => x.roomNumber === modalRoomNum);
+      const rc = state.currentRoundCode;
+      const rm = state.rounds[rc].rooms.find(x => x.roomNumber === modalRoomNum);
+      if (!rm) return;
+      const check = recalcModalScores(rm, true);
+      if (!check.valid) {
+        const firstBad = document.querySelector('#modal-body .member-score-input.invalid');
+        if (firstBad) firstBad.focus();
+        return;
+      }
       const col = getColiseum(rm.roomNumber);
-      const ds = Number(document.getElementById('m-ds').value), as = Number(document.getElementById('m-as').value);
-      const win = ds >= as ? rm.defendingTeamId : rm.attackingTeamId;
-      rm.result = { completed: true, defendingScore: ds, attackingScore: as, winnerTeamId: win, recordedAt: new Date().toISOString() };
-      state.updatedAt = new Date().toISOString();
-      state.lastActionSummary = `${ROUND_LABELS[state.currentRoundCode]} · ${col.name}: Victoria de Equipo ${win} (${ds}–${as}).`;
+      const nowIso = new Date().toISOString();
+      setRoomMemberScores(rc, rm.roomNumber, rm.defendingTeamId, rm.attackingTeamId, check.dVals, check.aVals, nowIso);
+      rm.result = {
+        completed: true,
+        defendingScore: check.dSum,
+        attackingScore: check.aSum,
+        winnerTeamId: check.winner,
+        recordedAt: nowIso
+      };
+      state.updatedAt = nowIso;
+      state.lastActionSummary = `${ROUND_LABELS[rc]} · ${col.name}: Victoria de Equipo ${check.winner} (${check.dSum}–${check.aSum}).`;
       document.getElementById('room-modal').classList.remove('open');
       render();
       await publishToGitHub(state.lastActionSummary);
@@ -1363,15 +2388,27 @@
     document.getElementById('btn-close-modal').onclick = document.getElementById('btn-cancel-modal').onclick = () => document.getElementById('room-modal').classList.remove('open');
 
     document.getElementById('btn-sim-round').onclick = async () => {
-      const rd = state.rounds[state.currentRoundCode];
+      const rc = state.currentRoundCode;
+      const rd = state.rounds[rc];
+      const nowIso = new Date().toISOString();
       for (const rm of rd.rooms) {
         if (!rm.active || rm.result?.completed) continue;
-        let ds = 78 + Math.floor(Math.random() * 20), as = 78 + Math.floor(Math.random() * 20);
-        if (ds === as) ds += 2;
-        rm.result = { completed: true, defendingScore: ds, attackingScore: as, winnerTeamId: ds > as ? rm.defendingTeamId : rm.attackingTeamId, recordedAt: new Date().toISOString() };
+        const dArr = [0, 1, 2].map(() => 24 + Math.floor(Math.random() * 11));
+        const aArr = [0, 1, 2].map(() => 24 + Math.floor(Math.random() * 11));
+        let ds = dArr[0] + dArr[1] + dArr[2];
+        const as = aArr[0] + aArr[1] + aArr[2];
+        if (ds === as) { dArr[0] += 1; ds += 1; }
+        setRoomMemberScores(rc, rm.roomNumber, rm.defendingTeamId, rm.attackingTeamId, dArr, aArr, nowIso);
+        rm.result = {
+          completed: true,
+          defendingScore: ds,
+          attackingScore: as,
+          winnerTeamId: ds > as ? rm.defendingTeamId : rm.attackingTeamId,
+          recordedAt: nowIso
+        };
       }
-      state.updatedAt = new Date().toISOString();
-      state.lastActionSummary = `Resultados registrados para ${ROUND_NAMES[state.currentRoundCode]}.`;
+      state.updatedAt = nowIso;
+      state.lastActionSummary = `Resultados registrados para ${ROUND_NAMES[rc]}.`;
       render();
       await publishToGitHub(state.lastActionSummary);
     };
@@ -1385,16 +2422,20 @@
         state.updatedAt = new Date().toISOString();
         state.lastActionSummary = `Avance a ${ROUND_NAMES[next]} con 0 conflictos de colegio y jueces.`;
         render();
-        await publishToGitHub(state.lastActionSummary);
+        await publishToGitHub(state.lastActionSummary, { includePrivate: false });
       }
     };
 
     document.getElementById('btn-reset-all').onclick = async () => {
-      if (!confirm('¿Reiniciar el torneo a Ronda 1 (0–0) en el sitio público?')) return;
+      if (!confirm('¿Reiniciar el torneo a Ronda 1 (0–0) en el sitio público? También se borrarán los puntajes individuales de rondas (los nombres de delegados que hayas escrito se conservan).')) return;
       state.rounds = { R1: buildRound(state, 'R1') };
       state.currentRoundCode = 'R1';
+      state.scheduleControl = { mode: 'auto', offsetMinutes: 0, manualBlockId: null };
       state.updatedAt = new Date().toISOString();
       state.lastActionSummary = 'Torneo reiniciado a Fase de Grupos — Ronda 1 (0–0).';
+      privateStore.roomMemberScores = {};
+      privateStore.updatedAt = state.updatedAt;
+      savePrivateLocal();
       render();
       await publishToGitHub(state.lastActionSummary);
     };
@@ -1403,63 +2444,221 @@
       e.preventDefault();
       const txt = document.getElementById('dictation-input').value.trim();
       if (!txt) return;
-      const rd = state.rounds[state.currentRoundCode];
+      const rc = state.currentRoundCode;
+      const rd = state.rounds[rc];
+      const nowIso = new Date().toISOString();
       let applied = 0;
+      let usedAutoSplit = false;
       for (const seg of txt.split(/[;\n]+/).map(s => s.trim()).filter(Boolean)) {
         const rmM = seg.match(/sala\s*(\d)/i);
         const colMatch = COLISEUMS.find(c => c.rx.test(seg));
         const teams = [...seg.toUpperCase().matchAll(/\b([1-8][AB])\b/g)].map(m => m[1]);
-        const nums = [...seg.replace(/sala\s*\d/gi,' ').replace(/\b[1-8][AB]\b/gi,' ').matchAll(/\b(\d{2,3}(?:\.\d+)?)\b/g)].map(m => Number(m[1]));
+        const nums = [...seg.replace(/sala\s*\d/gi, ' ').replace(/\b[1-8][AB]\b/gi, ' ').matchAll(/\b(\d{1,3})\b/g)].map(m => Math.round(Number(m[1])));
         let rm = null;
         if (rmM) rm = rd.rooms.find(r => r.active && r.roomNumber === Number(rmM[1]));
         else if (colMatch) rm = rd.rooms.find(r => r.active && r.roomNumber === colMatch.num);
         else rm = rd.rooms.find(r => r.active && (teams.includes(r.defendingTeamId) || teams.includes(r.attackingTeamId)));
-        if (!rm || nums.length < 2) continue;
-        const winM = seg.match(/(?:gan[oó]|venci[oó])\s*(?:equipo\s*)?([1-8][AB])/i);
-        const w = winM ? winM[1].toUpperCase() : (teams[0] === rm.attackingTeamId ? (nums[0] >= nums[1] ? rm.attackingTeamId : rm.defendingTeamId) : (nums[0] >= nums[1] ? rm.defendingTeamId : rm.attackingTeamId));
-        const hi = Math.max(nums[0], nums[1]), lo = Math.min(nums[0], nums[1]);
-        rm.result = { completed: true, defendingScore: w === rm.defendingTeamId ? hi : lo, attackingScore: w === rm.attackingTeamId ? hi : lo, winnerTeamId: w, recordedAt: new Date().toISOString() };
-        applied++;
+        if (!rm) continue;
+
+        if (nums.length >= 6) {
+          // 3 + 3 individual integer scores dictated!
+          const firstIsAtk = teams[0] === rm.attackingTeamId;
+          const dArr = firstIsAtk ? nums.slice(3, 6) : nums.slice(0, 3);
+          const aArr = firstIsAtk ? nums.slice(0, 3) : nums.slice(3, 6);
+          const ds = dArr[0] + dArr[1] + dArr[2];
+          const as = aArr[0] + aArr[1] + aArr[2];
+          const winM = seg.match(/(?:gan[oó]|venci[oó])\s*(?:equipo\s*)?([1-8][AB])/i);
+          const w = winM ? winM[1].toUpperCase() : (ds >= as ? rm.defendingTeamId : rm.attackingTeamId);
+          setRoomMemberScores(rc, rm.roomNumber, rm.defendingTeamId, rm.attackingTeamId, dArr, aArr, nowIso);
+          rm.result = { completed: true, defendingScore: ds, attackingScore: as, winnerTeamId: w, recordedAt: nowIso };
+          applied++;
+        } else if (nums.length >= 2) {
+          const winM = seg.match(/(?:gan[oó]|venci[oó])\s*(?:equipo\s*)?([1-8][AB])/i);
+          const w = winM ? winM[1].toUpperCase() : (teams[0] === rm.attackingTeamId ? (nums[0] >= nums[1] ? rm.attackingTeamId : rm.defendingTeamId) : (nums[0] >= nums[1] ? rm.defendingTeamId : rm.attackingTeamId));
+          const hi = Math.max(nums[0], nums[1]), lo = Math.min(nums[0], nums[1]);
+          const ds = w === rm.defendingTeamId ? hi : lo;
+          const as = w === rm.attackingTeamId ? hi : lo;
+          setRoomMemberScores(rc, rm.roomNumber, rm.defendingTeamId, rm.attackingTeamId, splitIntegerEvenly(ds, 3), splitIntegerEvenly(as, 3), nowIso);
+          rm.result = { completed: true, defendingScore: ds, attackingScore: as, winnerTeamId: w, recordedAt: nowIso };
+          usedAutoSplit = true;
+          applied++;
+        }
       }
       if (applied) {
-        state.updatedAt = new Date().toISOString();
-        state.lastActionSummary = `${applied} resultado(s) aplicado(s) en ${ROUND_LABELS[state.currentRoundCode]}.`;
-        document.getElementById('dictation-msg').textContent = `✓ ${applied} resultado(s) aplicado(s).`;
+        state.updatedAt = nowIso;
+        state.lastActionSummary = `${applied} resultado(s) aplicado(s) en ${ROUND_LABELS[rc]}.`;
+        document.getElementById('dictation-msg').textContent = usedAutoSplit
+          ? `✓ ${applied} resultado(s) aplicado(s). Nota: al dictar solo totales, el desglose individual se repartió equitativamente (puedes afinarlo haciendo clic en la sala).`
+          : `✓ ${applied} resultado(s) aplicado(s) con sus 3 + 3 puntajes individuales.`;
         document.getElementById('dictation-input').value = '';
         render();
         await publishToGitHub(state.lastActionSummary);
       } else {
-        document.getElementById('dictation-msg').textContent = 'Formato sugerido: Coliseo de Roma ganó 1A 98 a 91; Arena de Verona ganó 3B 101-94';
+        document.getElementById('dictation-msg').textContent = 'Formato sugerido: Coliseo de Roma 1A 31 32 30 vs 2B 28 29 30  (o por totales: Coliseo de Roma ganó 1A 93 a 87)';
       }
     };
 
-    // Rename Schools Modal
+    // Private Leaderboard Controls (Sort, Filter, Search, CSV Export)
+    document.querySelectorAll('.sort-pill[data-psort]').forEach(btn => {
+      btn.onclick = () => {
+        privateSortBy = btn.dataset.psort;
+        renderPrivateLeaderboard();
+      };
+    });
+    document.getElementById('private-school-filter').onchange = e => {
+      privateFilterSchool = e.target.value;
+      renderPrivateLeaderboard();
+    };
+    document.getElementById('private-search-input').oninput = e => {
+      privateSearchQuery = e.target.value;
+      renderPrivateLeaderboard();
+    };
+    document.getElementById('btn-export-private-csv').onclick = () => {
+      if (!state) return;
+      const rows = computeIndividualLeaderboard(state);
+      const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const header = ['Pos', 'Delegado', 'Etiqueta Generica', 'Equipo', 'Colegio', 'DJ', 'Pts Grupos', 'Pts Total', 'Promedio', 'R1', 'R2', 'R3', 'QF', 'SF', 'GF'];
+      const lines = [header.map(csvCell).join(',')];
+      for (const r of rows) {
+        lines.push([
+          r.rank, r.displayName, r.genericLabel, r.teamId, r.schoolName,
+          r.played, r.groupPts, r.totalPts, r.played > 0 ? r.avg.toFixed(1) : '0.0',
+          ...ROUND_ORDER.map(rc => r.byRound[rc] ?? '')
+        ].map(csvCell).join(','));
+      }
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ELITE_2026_Puntajes_Individuales_Privado_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    };
+
+    // Private Debater Names Editor Modal (48 Delegates — Admin Only)
+    const membersModal = document.getElementById('members-modal');
+    let membersDraft = {};
+    function syncVisibleMemberInputsToDraft() {
+      document.querySelectorAll('.member-name-inp').forEach(inp => {
+        const val = inp.value.trim();
+        if (val) membersDraft[inp.dataset.mid] = val;
+        else delete membersDraft[inp.dataset.mid];
+      });
+    }
+    function renderMembersModalBody() {
+      if (!state) return;
+      const sFilter = membersModalSchoolFilter;
+      const schoolsToShow = sFilter === 'ALL' ? state.schools : state.schools.filter(s => s.id === Number(sFilter));
+      const filterBar = `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.8rem;">
+          <span style="font-size:0.76rem; color:var(--ink-secondary);">Edita los nombres reales cuando los tengas disponibles. Si dejas un campo vacío, se muestra <em>Delegado X del Equipo Y · Colegio</em>.</span>
+          <select id="members-modal-school-sel" class="private-select">
+            <option value="ALL" ${sFilter === 'ALL' ? 'selected' : ''}>Ver los 8 colegios (48 delegados)</option>
+            ${state.schools.map(s => `<option value="${s.id}" ${String(s.id) === String(sFilter) ? 'selected' : ''}>${escHtml(s.name)} (6)</option>`).join('')}
+          </select>
+        </div>`;
+
+      const cards = schoolsToShow.map(sc => {
+        const txtCol = getContrastText(sc.teamColor, sc.textOnTeam);
+        const teamsOfSchool = state.teams.filter(t => t.schoolId === sc.id);
+        return `
+          <div class="members-school-card">
+            <div class="members-school-head">
+              <span class="circle-dot" style="background:${sc.teamColor};"></span>
+              <span class="circle-dot" style="background:${sc.judgeColor};"></span>
+              <span>${escHtml(sc.name)}</span>
+            </div>
+            <div class="members-teams-grid">
+              ${teamsOfSchool.map(t => `
+                <div class="members-team-col">
+                  <h4><span class="team-badge-circle" style="background:${sc.teamColor}; color:${txtCol}; width:19px; height:19px; font-size:0.62rem;">${t.id}</span> Equipo ${t.id}</h4>
+                  ${t.members.map(m => `
+                    <div class="member-name-field">
+                      <span>D${m.speakerOrder}</span>
+                      <input type="text" class="member-name-inp" data-mid="${m.id}" placeholder="${escHtml(defaultMemberLabel(m, t, sc))}" value="${escHtml(membersDraft[m.id] || '')}" />
+                    </div>`).join('')}
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('members-modal-body').innerHTML = filterBar + cards;
+      document.getElementById('members-modal-school-sel').onchange = e => {
+        syncVisibleMemberInputsToDraft();
+        membersModalSchoolFilter = e.target.value;
+        renderMembersModalBody();
+      };
+    }
+
+    function openMembersModal() {
+      if (!state) return;
+      membersModalSchoolFilter = 'ALL';
+      membersDraft = { ...(privateStore.memberNames || {}) };
+      renderMembersModalBody();
+      membersModal.classList.add('open');
+    }
+    document.getElementById('btn-members-modal').onclick = openMembersModal;
+    document.getElementById('btn-edit-members-table').onclick = openMembersModal;
+    document.getElementById('btn-close-members').onclick = document.getElementById('btn-cancel-members').onclick = () => membersModal.classList.remove('open');
+    document.getElementById('btn-save-members').onclick = async () => {
+      syncVisibleMemberInputsToDraft();
+      privateStore.memberNames = { ...membersDraft };
+      privateStore.updatedAt = new Date().toISOString();
+      savePrivateLocal();
+      membersModal.classList.remove('open');
+      render();
+      await publishToGitHub('Nombres privados de delegados actualizados (cifrados)', { privateOnly: true });
+    };
+
+    // Rename & Recolor Schools Modal
     const schNamesModal = document.getElementById('schools-modal');
     document.getElementById('btn-schools-modal').onclick = () => {
       if (!state) return;
-      document.getElementById('schools-modal-body').innerHTML = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">` +
+      document.getElementById('schools-modal-body').innerHTML = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem;">` +
         state.schools.map(s => `
-          <div style="display:flex; align-items:center; gap:0.5rem;">
-            <span class="circle-dot" style="background:${s.teamColor};"></span>
-            <span class="circle-dot" style="background:${s.judgeColor};"></span>
-            <input type="text" class="dictation-input school-edit-inp" data-sid="${s.id}" value="${s.name}" style="padding:0.36rem 0.55rem;" />
+          <div class="school-edit-card">
+            <div style="display:flex; align-items:center; gap:0.45rem;">
+              <span class="circle-dot" id="sch-prev-t-${s.id}" style="background:${s.teamColor};"></span>
+              <span class="circle-dot" id="sch-prev-j-${s.id}" style="background:${s.judgeColor};"></span>
+              <input type="text" class="dictation-input school-edit-inp" data-sid="${s.id}" value="${escHtml(s.name)}" style="padding:0.35rem 0.52rem; flex:1;" />
+            </div>
+            <div class="school-color-pickers">
+              <label>Equipos: <input type="color" class="school-tcol-inp" data-sid="${s.id}" value="${s.teamColor}" /></label>
+              <label>Jueces (oscuro): <input type="color" class="school-jcol-inp" data-sid="${s.id}" value="${s.judgeColor}" /></label>
+            </div>
           </div>`).join('') + `</div>`;
+      document.querySelectorAll('.school-tcol-inp').forEach(inp => {
+        inp.oninput = () => { document.getElementById(`sch-prev-t-${inp.dataset.sid}`).style.background = inp.value; };
+      });
+      document.querySelectorAll('.school-jcol-inp').forEach(inp => {
+        inp.oninput = () => { document.getElementById(`sch-prev-j-${inp.dataset.sid}`).style.background = inp.value; };
+      });
       schNamesModal.classList.add('open');
     };
     document.getElementById('btn-close-schools').onclick = document.getElementById('btn-cancel-schools').onclick = () => schNamesModal.classList.remove('open');
     document.getElementById('btn-save-schools').onclick = async () => {
       document.querySelectorAll('.school-edit-inp').forEach(inp => {
-        const s = state.schools.find(x => x.id === Number(inp.dataset.sid));
-        if (s && inp.value.trim()) {
-          s.name = inp.value.trim();
+        const sid = Number(inp.dataset.sid);
+        const s = state.schools.find(x => x.id === sid);
+        const tCol = document.querySelector(`.school-tcol-inp[data-sid="${sid}"]`)?.value;
+        const jCol = document.querySelector(`.school-jcol-inp[data-sid="${sid}"]`)?.value;
+        if (s) {
+          if (inp.value.trim()) s.name = inp.value.trim();
+          if (tCol) { s.teamColor = tCol; s.textOnTeam = computeContrastOnly(tCol); }
+          if (jCol) s.judgeColor = jCol;
           state.judges.filter(j => j.schoolId === s.id).forEach(j => { j.name = `Juez ${s.id}.${j.index} (${s.name})`; });
+          state.teams.filter(t => t.schoolId === s.id).forEach(t => {
+            t.members.forEach(m => { m.name = defaultMemberLabel(m, t, s); });
+          });
         }
       });
       state.updatedAt = new Date().toISOString();
-      state.lastActionSummary = 'Nombres de colegios actualizados en vivo.';
+      state.lastActionSummary = 'Colegios y colores actualizados en vivo.';
       schNamesModal.classList.remove('open');
       render();
-      await publishToGitHub(state.lastActionSummary);
+      await publishToGitHub(state.lastActionSummary, { includePrivate: false });
     };
 
     // Schedule Modal & Controls
@@ -1471,7 +2670,7 @@
       state.scheduleControl = { mode: 'auto', offsetMinutes: 0, manualBlockId: null };
       state.updatedAt = new Date().toISOString();
       renderSchedule();
-      await publishToGitHub('Horario restaurado a modo automático (Hora Colombia)');
+      await publishToGitHub('Horario restaurado a modo automático (Hora Colombia)', { includePrivate: false });
     };
     document.querySelectorAll('button[data-offset]').forEach(btn => {
       btn.onclick = async () => {
@@ -1479,17 +2678,19 @@
         state.scheduleControl = { mode: 'auto', offsetMinutes: Number(btn.dataset.offset), manualBlockId: null };
         state.updatedAt = new Date().toISOString();
         renderSchedule();
-        await publishToGitHub(`Ajuste de horario en vivo (${btn.dataset.offset} min)`);
+        await publishToGitHub(`Ajuste de horario en vivo (${btn.dataset.offset} min)`, { includePrivate: false });
       };
     });
 
     document.getElementById('btn-publish-now').onclick = () => publishToGitHub('Publicación manual desde Panel Admin');
     document.getElementById('btn-token-modal').onclick = () => { document.getElementById('token-input').value = getToken(); document.getElementById('token-modal').classList.add('open'); };
     document.getElementById('btn-close-token').onclick = () => document.getElementById('token-modal').classList.remove('open');
-    document.getElementById('btn-save-token').onclick = () => {
+    document.getElementById('btn-save-token').onclick = async () => {
       localStorage.setItem(TOKEN_KEY, document.getElementById('token-input').value.trim());
       document.getElementById('token-modal').classList.remove('open');
+      await loadPrivateFromCloud();
       updateTokenBanner();
+      render();
     };
     document.getElementById('btn-clear-token').onclick = () => {
       localStorage.removeItem(TOKEN_KEY);
@@ -1497,8 +2698,12 @@
       updateTokenBanner();
     };
 
-    [schedModal, schNamesModal, document.getElementById('room-modal'), document.getElementById('token-modal')].forEach(m => {
+    const allModals = [schedModal, schNamesModal, membersModal, document.getElementById('room-modal'), document.getElementById('token-modal')];
+    allModals.forEach(m => {
       m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') allModals.forEach(m => m.classList.remove('open'));
     });
 
     loadInitialState();

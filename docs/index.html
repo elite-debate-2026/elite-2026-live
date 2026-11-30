@@ -1149,11 +1149,24 @@
       }
     }
 
+    function escHtml(v) {
+      return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getContrastText(hex, explicit) {
+      if (explicit) return explicit;
+      const m = String(hex || '').replace('#', '');
+      if (m.length !== 6) return '#FFFFFF';
+      const r = parseInt(m.slice(0, 2), 16), g = parseInt(m.slice(2, 4), 16), b = parseInt(m.slice(4, 6), 16);
+      const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+      return yiq >= 158 ? '#141C26' : '#FFFFFF';
+    }
+
     function computeLeagueStandings(st) {
       const map = {};
       for (const t of st.teams) {
         const sc = st.schools.find(x => x.id === t.schoolId);
-        map[t.id] = { teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, rr: { R1: null, R2: null, R3: null } };
+        map[t.id] = { teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, textOnTeam: getContrastText(sc.teamColor, sc.textOnTeam), played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, rr: { R1: null, R2: null, R3: null } };
       }
       for (const rc of ['R1', 'R2', 'R3']) {
         const rd = st.rounds[rc]; if (!rd) continue;
@@ -1179,7 +1192,7 @@
       for (const t of st.teams) {
         const sc = st.schools.find(x => x.id === t.schoolId);
         map[t.id] = {
-          teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor,
+          teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, textOnTeam: getContrastText(sc.teamColor, sc.textOnTeam),
           played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0,
           tier: 1 // 1=Grupos, 2=QF, 3=SF, 4=Finalista (pendiente), 5=Finalista (2°), 6=Premio E.L.I.T.E. (1°)
         };
@@ -1264,7 +1277,7 @@
 
       const legEl = document.getElementById('school-legend');
       legEl.innerHTML = `<button class="legend-chip ${selectedFilter === null ? 'selected' : ''}" data-f="ALL">Todos (88 personas)</button>` +
-        state.schools.map(s => `<button class="legend-chip ${selectedFilter === s.id ? 'selected' : ''}" data-f="${s.id}"><span class="circle-dot" style="background:${s.teamColor}"></span><span class="circle-dot" style="background:${s.judgeColor}"></span>${s.name} (${s.id}A/${s.id}B)</button>`).join('') +
+        state.schools.map(s => `<button class="legend-chip ${selectedFilter === s.id ? 'selected' : ''}" data-f="${s.id}"><span class="circle-dot" style="background:${s.teamColor}"></span><span class="circle-dot" style="background:${s.judgeColor}"></span>${escHtml(s.name)} (${s.id}A/${s.id}B)</button>`).join('') +
         `<button class="legend-chip ${selectedFilter === 'STAFF' ? 'selected' : ''}" data-f="STAFF"><span class="circle-dot" style="background:#09090B"></span>Staff (24)</button>`;
       legEl.querySelectorAll('button').forEach(b => b.onclick = () => {
         const v = b.dataset.f;
@@ -1305,8 +1318,8 @@
       document.getElementById('standings-tbody').innerHTML = stList.map((x, idx) => `
         <tr class="${idx < 8 ? 'qualified-row' : ''} ${idx === 7 ? 'cutoff-row' : ''}">
           <td style="font-family:var(--font-mono); font-weight:700; color:${idx < 8 ? 'var(--status-ok)' : 'inherit'}">${x.rank}°</td>
-          <td><span class="team-badge-circle" style="background:${x.teamColor}">${x.teamId}</span> <strong>Eq. ${x.teamId}</strong></td>
-          <td style="font-size:0.74rem; color:var(--ink-secondary);">${x.schoolName}</td>
+          <td><span class="team-badge-circle" style="background:${x.teamColor}; color:${x.textOnTeam}">${x.teamId}</span> <strong>Eq. ${x.teamId}</strong></td>
+          <td style="font-size:0.74rem; color:var(--ink-secondary);">${escHtml(x.schoolName)}</td>
           <td>${['R1','R2','R3'].map(k => `<span class="r-chip ${x.rr[k] === 'W' ? 'win' : x.rr[k] === 'L' ? 'loss' : 'pending'}">${x.rr[k] || '·'}</span>`).join('')}</td>
           <td class="num-col">${x.played}</td>
           <td class="num-col" style="font-weight:700;">${x.wins}</td>
@@ -1320,8 +1333,8 @@
       document.getElementById('top16-tbody').innerHTML = top16.map(x => `
         <tr class="${x.rowClass}">
           <td style="font-family:var(--font-mono); font-weight:700;">${x.finalRank}°</td>
-          <td><span class="team-badge-circle" style="background:${x.teamColor}">${x.teamId}</span> <strong>Equipo ${x.teamId}</strong></td>
-          <td style="font-size:0.76rem; color:var(--ink-secondary);">${x.schoolName}</td>
+          <td><span class="team-badge-circle" style="background:${x.teamColor}; color:${x.textOnTeam}">${x.teamId}</span> <strong>Equipo ${x.teamId}</strong></td>
+          <td style="font-size:0.76rem; color:var(--ink-secondary);">${escHtml(x.schoolName)}</td>
           <td><span class="award-pill ${x.awardClass}">${x.awardText}</span></td>
           <td class="num-col">${x.played}</td>
           <td class="num-col" style="font-weight:700;">${x.wins}</td>
@@ -1385,25 +1398,27 @@
           </svg>`;
       }
       const dT = tMap[rm.defendingTeamId], aT = tMap[rm.attackingTeamId], dS = sMap[dT.schoolId], aS = sMap[aT.schoolId];
-      const node = (x, y, r, fill, lbl, role, sch, tip) => {
+      const dTxt = getContrastText(dS.teamColor, dS.textOnTeam);
+      const aTxt = getContrastText(aS.teamColor, aS.textOnTeam);
+      const node = (x, y, r, fill, lbl, role, sch, tip, textFill = '#FFFFFF') => {
         let cls = 'person-node';
         if (selectedFilter !== null) {
           const hit = (selectedFilter === 'STAFF' && role === 'staff') || (typeof selectedFilter === 'number' && sch === selectedFilter);
           cls += hit ? ' highlighted' : ' dimmed';
         }
-        return `<g class="${cls}" data-tip="${tip}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="1.35"/><text x="${x.toFixed(1)}" y="${(y+2.4).toFixed(1)}" text-anchor="middle" font-size="${r>9?7:r>7.8?6:5.4}" font-weight="700" fill="#FFF" font-family="monospace">${lbl}</text></g>`;
+        return `<g class="${cls}" data-tip="${escHtml(tip)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="1.35"/><text x="${x.toFixed(1)}" y="${(y+2.4).toFixed(1)}" text-anchor="middle" font-size="${r>9?7:r>7.8?6:5.4}" font-weight="700" fill="${textFill}" font-family="monospace">${lbl}</text></g>`;
       };
       const jSvg = computeJudgeCoords(rm.judgeIds.length).map((p, i) => {
         const j = jMap[rm.judgeIds[i]], sc = sMap[j.schoolId];
-        return node(p.x, p.y, p.r, sc.judgeColor, j.shortLabel, 'judge', j.schoolId, `${j.name} (Juez Neutral · ${col.name})`);
+        return node(p.x, p.y, p.r, sc.judgeColor, j.shortLabel, 'judge', j.schoolId, `${j.name} (Juez Neutral · ${col.name})`, '#FFFFFF');
       }).join('');
-      const dSvg = [28, 0, -28].map((t, i) => node(89 + t * 0.65, 174 + t * -0.76, 10.5, dS.teamColor, dT.id, 'deb', dT.schoolId, `Debatiente ${dT.id}-${i+1} (${dS.name})`)).join('');
-      const aSvg = [28, 0, -28].map((t, i) => node(311 - t * 0.65, 174 + t * -0.76, 10.5, aS.teamColor, aT.id, 'deb', aT.schoolId, `Debatiente ${aT.id}-${i+1} (${aS.name})`)).join('');
+      const dSvg = [28, 0, -28].map((t, i) => node(89 + t * 0.65, 174 + t * -0.76, 10.5, dS.teamColor, dT.id, 'deb', dT.schoolId, `Delegado ${i+1} del Equipo ${dT.suffix} · ${dS.name}`, dTxt)).join('');
+      const aSvg = [28, 0, -28].map((t, i) => node(311 - t * 0.65, 174 + t * -0.76, 10.5, aS.teamColor, aT.id, 'deb', aT.schoolId, `Delegado ${i+1} del Equipo ${aT.suffix} · ${aS.name}`, aTxt)).join('');
       const cluster = (ids, cx, cy, roleTip) => (ids || []).map((id, i) => {
         const colIdx = i % 4, rowIdx = Math.floor(i / 4), inR = Math.min(4, ids.length - rowIdx * 4);
         const step = ids.length <= 2 ? 17 : ids.length <= 4 ? 15 : 14.2;
         const r = ids.length <= 2 ? 8.8 : ids.length <= 4 ? 7.6 : 6.9;
-        return node(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#09090B', id, 'staff', 0, `${id} · ${roleTip}`);
+        return node(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#09090B', id, 'staff', 0, `${id} · ${roleTip}`, '#FFFFFF');
       }).join('');
       return `
         <svg class="room-svg" viewBox="0 0 400 264">

@@ -6,8 +6,8 @@
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
   "currentRoundCode": "R1",
-  "updatedAt": "2026-11-29T16:02:50.916Z",
-  "lastActionSummary": "Torneo reiniciado a Fase de Grupos — Ronda 1 (0–0).",
+  "updatedAt": "2026-11-30T16:24:49.361Z",
+  "lastActionSummary": "Torneo listo en Fase de Grupos — Ronda 1 (0–0) con los 8 colegios oficiales de Barranquilla.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -21,74 +21,74 @@
   "schools": [
     {
       "id": 1,
-      "name": "Colegio 1",
-      "colorName": "Azul",
-      "teamColor": "#2563EB",
-      "teamLight": "#DBEAFE",
-      "judgeColor": "#172554",
+      "name": "Liceo de Cervantes",
+      "colorName": "Morado",
+      "teamColor": "#7C3AED",
+      "teamLight": "#EDE9FE",
+      "judgeColor": "#4C1D95",
       "textOnTeam": "#FFFFFF"
     },
     {
       "id": 2,
-      "name": "Colegio 2",
+      "name": "Colegio Real Royal",
       "colorName": "Rojo",
-      "teamColor": "#EF4444",
+      "teamColor": "#DC2626",
       "teamLight": "#FEE2E2",
       "judgeColor": "#7F1D1D",
       "textOnTeam": "#FFFFFF"
     },
     {
       "id": 3,
-      "name": "Colegio 3",
-      "colorName": "Verde",
-      "teamColor": "#10B981",
-      "teamLight": "#D1FAE5",
-      "judgeColor": "#064E3B",
+      "name": "Aspaen Los Corales",
+      "colorName": "Naranja Coral",
+      "teamColor": "#EA580C",
+      "teamLight": "#FFEDD5",
+      "judgeColor": "#9A3412",
       "textOnTeam": "#FFFFFF"
     },
     {
       "id": 4,
-      "name": "Colegio 4",
-      "colorName": "Ámbar",
-      "teamColor": "#F59E0B",
-      "teamLight": "#FEF3C7",
-      "judgeColor": "#78350F",
-      "textOnTeam": "#FFFFFF"
-    },
-    {
-      "id": 5,
-      "name": "Colegio 5",
-      "colorName": "Naranja",
-      "teamColor": "#F97316",
-      "teamLight": "#FFEDD5",
-      "judgeColor": "#7C2D12",
-      "textOnTeam": "#FFFFFF"
-    },
-    {
-      "id": 6,
-      "name": "Colegio 6",
-      "colorName": "Turquesa",
-      "teamColor": "#06B6D4",
-      "teamLight": "#CFFAFE",
-      "judgeColor": "#164E63",
-      "textOnTeam": "#FFFFFF"
-    },
-    {
-      "id": 7,
-      "name": "Colegio 7",
-      "colorName": "Magenta",
-      "teamColor": "#EC4899",
+      "name": "British Int. School",
+      "colorName": "Fucsia",
+      "teamColor": "#DB2777",
       "teamLight": "#FCE7F3",
       "judgeColor": "#831843",
       "textOnTeam": "#FFFFFF"
     },
     {
+      "id": 5,
+      "name": "Colegio Alemán",
+      "colorName": "Amarillo Oro",
+      "teamColor": "#EAB308",
+      "teamLight": "#FEF9C3",
+      "judgeColor": "#854D0E",
+      "textOnTeam": "#141C26"
+    },
+    {
+      "id": 6,
+      "name": "Altamira Int. School",
+      "colorName": "Verde Esmeralda",
+      "teamColor": "#16A34A",
+      "teamLight": "#DCFCE7",
+      "judgeColor": "#14532D",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
+      "id": 7,
+      "name": "Colegio Marymount",
+      "colorName": "Turquesa",
+      "teamColor": "#0891B2",
+      "teamLight": "#CFFAFE",
+      "judgeColor": "#164E63",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
       "id": 8,
-      "name": "Colegio 8",
-      "colorName": "Lima",
-      "teamColor": "#84CC16",
-      "teamLight": "#ECFCCB",
-      "judgeColor": "#365314",
+      "name": "American School",
+      "colorName": "Azul Rey",
+      "teamColor": "#2563EB",
+      "teamLight": "#DBEAFE",
+      "judgeColor": "#1E3A8A",
       "textOnTeam": "#FFFFFF"
     }
   ],
@@ -102,21 +102,21 @@
       "members": [
         {
           "id": "1A-1",
-          "name": "Debatiente 1A-1",
+          "name": "Delegado 1 del Equipo A · Liceo de Cervantes",
           "teamId": "1A",
           "schoolId": 1,
           "speakerOrder": 1
         },
         {
           "id": "1A-2",
-          "name": "Debatiente 1A-2",
+          "name": "Delegado 2 del Equipo A · Liceo de Cervantes",
           "teamId": "1A",
           "schoolId": 1,
           "speakerOrder": 2
         },
         {
           "id": "1A-3",
-          "name": "Debatiente 1A-3",
+          "name": "Delegado 3 del Equipo A · Liceo de Cervantes",
           "teamId": "1A",
           "schoolId": 1,
           "speakerOrder": 3
@@ -132,21 +132,21 @@
       "members": [
         {
           "id": "1B-1",
-          "name": "Debatiente 1B-1",
+          "name": "Delegado 1 del Equipo B · Liceo de Cervantes",
           "teamId": "1B",
           "schoolId": 1,
           "speakerOrder": 1
         },
         {
           "id": "1B-2",
-          "name": "Debatiente 1B-2",
+          "name": "Delegado 2 del Equipo B · Liceo de Cervantes",
           "teamId": "1B",
           "schoolId": 1,
           "speakerOrder": 2
         },
         {
           "id": "1B-3",
-          "name": "Debatiente 1B-3",
+          "name": "Delegado 3 del Equipo B · Liceo de Cervantes",
           "teamId": "1B",
           "schoolId": 1,
           "speakerOrder": 3
@@ -162,21 +162,21 @@
       "members": [
         {
           "id": "2A-1",
-          "name": "Debatiente 2A-1",
+          "name": "Delegado 1 del Equipo A · Colegio Real Royal",
           "teamId": "2A",
           "schoolId": 2,
           "speakerOrder": 1
         },
         {
           "id": "2A-2",
-          "name": "Debatiente 2A-2",
+          "name": "Delegado 2 del Equipo A · Colegio Real Royal",
           "teamId": "2A",
           "schoolId": 2,
           "speakerOrder": 2
         },
         {
           "id": "2A-3",
-          "name": "Debatiente 2A-3",
+          "name": "Delegado 3 del Equipo A · Colegio Real Royal",
           "teamId": "2A",
           "schoolId": 2,
           "speakerOrder": 3
@@ -192,21 +192,21 @@
       "members": [
         {
           "id": "2B-1",
-          "name": "Debatiente 2B-1",
+          "name": "Delegado 1 del Equipo B · Colegio Real Royal",
           "teamId": "2B",
           "schoolId": 2,
           "speakerOrder": 1
         },
         {
           "id": "2B-2",
-          "name": "Debatiente 2B-2",
+          "name": "Delegado 2 del Equipo B · Colegio Real Royal",
           "teamId": "2B",
           "schoolId": 2,
           "speakerOrder": 2
         },
         {
           "id": "2B-3",
-          "name": "Debatiente 2B-3",
+          "name": "Delegado 3 del Equipo B · Colegio Real Royal",
           "teamId": "2B",
           "schoolId": 2,
           "speakerOrder": 3
@@ -222,21 +222,21 @@
       "members": [
         {
           "id": "3A-1",
-          "name": "Debatiente 3A-1",
+          "name": "Delegado 1 del Equipo A · Aspaen Los Corales",
           "teamId": "3A",
           "schoolId": 3,
           "speakerOrder": 1
         },
         {
           "id": "3A-2",
-          "name": "Debatiente 3A-2",
+          "name": "Delegado 2 del Equipo A · Aspaen Los Corales",
           "teamId": "3A",
           "schoolId": 3,
           "speakerOrder": 2
         },
         {
           "id": "3A-3",
-          "name": "Debatiente 3A-3",
+          "name": "Delegado 3 del Equipo A · Aspaen Los Corales",
           "teamId": "3A",
           "schoolId": 3,
           "speakerOrder": 3
@@ -252,21 +252,21 @@
       "members": [
         {
           "id": "3B-1",
-          "name": "Debatiente 3B-1",
+          "name": "Delegado 1 del Equipo B · Aspaen Los Corales",
           "teamId": "3B",
           "schoolId": 3,
           "speakerOrder": 1
         },
         {
           "id": "3B-2",
-          "name": "Debatiente 3B-2",
+          "name": "Delegado 2 del Equipo B · Aspaen Los Corales",
           "teamId": "3B",
           "schoolId": 3,
           "speakerOrder": 2
         },
         {
           "id": "3B-3",
-          "name": "Debatiente 3B-3",
+          "name": "Delegado 3 del Equipo B · Aspaen Los Corales",
           "teamId": "3B",
           "schoolId": 3,
           "speakerOrder": 3
@@ -282,21 +282,21 @@
       "members": [
         {
           "id": "4A-1",
-          "name": "Debatiente 4A-1",
+          "name": "Delegado 1 del Equipo A · British Int. School",
           "teamId": "4A",
           "schoolId": 4,
           "speakerOrder": 1
         },
         {
           "id": "4A-2",
-          "name": "Debatiente 4A-2",
+          "name": "Delegado 2 del Equipo A · British Int. School",
           "teamId": "4A",
           "schoolId": 4,
           "speakerOrder": 2
         },
         {
           "id": "4A-3",
-          "name": "Debatiente 4A-3",
+          "name": "Delegado 3 del Equipo A · British Int. School",
           "teamId": "4A",
           "schoolId": 4,
           "speakerOrder": 3
@@ -312,21 +312,21 @@
       "members": [
         {
           "id": "4B-1",
-          "name": "Debatiente 4B-1",
+          "name": "Delegado 1 del Equipo B · British Int. School",
           "teamId": "4B",
           "schoolId": 4,
           "speakerOrder": 1
         },
         {
           "id": "4B-2",
-          "name": "Debatiente 4B-2",
+          "name": "Delegado 2 del Equipo B · British Int. School",
           "teamId": "4B",
           "schoolId": 4,
           "speakerOrder": 2
         },
         {
           "id": "4B-3",
-          "name": "Debatiente 4B-3",
+          "name": "Delegado 3 del Equipo B · British Int. School",
           "teamId": "4B",
           "schoolId": 4,
           "speakerOrder": 3
@@ -342,21 +342,21 @@
       "members": [
         {
           "id": "5A-1",
-          "name": "Debatiente 5A-1",
+          "name": "Delegado 1 del Equipo A · Colegio Alemán",
           "teamId": "5A",
           "schoolId": 5,
           "speakerOrder": 1
         },
         {
           "id": "5A-2",
-          "name": "Debatiente 5A-2",
+          "name": "Delegado 2 del Equipo A · Colegio Alemán",
           "teamId": "5A",
           "schoolId": 5,
           "speakerOrder": 2
         },
         {
           "id": "5A-3",
-          "name": "Debatiente 5A-3",
+          "name": "Delegado 3 del Equipo A · Colegio Alemán",
           "teamId": "5A",
           "schoolId": 5,
           "speakerOrder": 3
@@ -372,21 +372,21 @@
       "members": [
         {
           "id": "5B-1",
-          "name": "Debatiente 5B-1",
+          "name": "Delegado 1 del Equipo B · Colegio Alemán",
           "teamId": "5B",
           "schoolId": 5,
           "speakerOrder": 1
         },
         {
           "id": "5B-2",
-          "name": "Debatiente 5B-2",
+          "name": "Delegado 2 del Equipo B · Colegio Alemán",
           "teamId": "5B",
           "schoolId": 5,
           "speakerOrder": 2
         },
         {
           "id": "5B-3",
-          "name": "Debatiente 5B-3",
+          "name": "Delegado 3 del Equipo B · Colegio Alemán",
           "teamId": "5B",
           "schoolId": 5,
           "speakerOrder": 3
@@ -402,21 +402,21 @@
       "members": [
         {
           "id": "6A-1",
-          "name": "Debatiente 6A-1",
+          "name": "Delegado 1 del Equipo A · Altamira Int. School",
           "teamId": "6A",
           "schoolId": 6,
           "speakerOrder": 1
         },
         {
           "id": "6A-2",
-          "name": "Debatiente 6A-2",
+          "name": "Delegado 2 del Equipo A · Altamira Int. School",
           "teamId": "6A",
           "schoolId": 6,
           "speakerOrder": 2
         },
         {
           "id": "6A-3",
-          "name": "Debatiente 6A-3",
+          "name": "Delegado 3 del Equipo A · Altamira Int. School",
           "teamId": "6A",
           "schoolId": 6,
           "speakerOrder": 3
@@ -432,21 +432,21 @@
       "members": [
         {
           "id": "6B-1",
-          "name": "Debatiente 6B-1",
+          "name": "Delegado 1 del Equipo B · Altamira Int. School",
           "teamId": "6B",
           "schoolId": 6,
           "speakerOrder": 1
         },
         {
           "id": "6B-2",
-          "name": "Debatiente 6B-2",
+          "name": "Delegado 2 del Equipo B · Altamira Int. School",
           "teamId": "6B",
           "schoolId": 6,
           "speakerOrder": 2
         },
         {
           "id": "6B-3",
-          "name": "Debatiente 6B-3",
+          "name": "Delegado 3 del Equipo B · Altamira Int. School",
           "teamId": "6B",
           "schoolId": 6,
           "speakerOrder": 3
@@ -462,21 +462,21 @@
       "members": [
         {
           "id": "7A-1",
-          "name": "Debatiente 7A-1",
+          "name": "Delegado 1 del Equipo A · Colegio Marymount",
           "teamId": "7A",
           "schoolId": 7,
           "speakerOrder": 1
         },
         {
           "id": "7A-2",
-          "name": "Debatiente 7A-2",
+          "name": "Delegado 2 del Equipo A · Colegio Marymount",
           "teamId": "7A",
           "schoolId": 7,
           "speakerOrder": 2
         },
         {
           "id": "7A-3",
-          "name": "Debatiente 7A-3",
+          "name": "Delegado 3 del Equipo A · Colegio Marymount",
           "teamId": "7A",
           "schoolId": 7,
           "speakerOrder": 3
@@ -492,21 +492,21 @@
       "members": [
         {
           "id": "7B-1",
-          "name": "Debatiente 7B-1",
+          "name": "Delegado 1 del Equipo B · Colegio Marymount",
           "teamId": "7B",
           "schoolId": 7,
           "speakerOrder": 1
         },
         {
           "id": "7B-2",
-          "name": "Debatiente 7B-2",
+          "name": "Delegado 2 del Equipo B · Colegio Marymount",
           "teamId": "7B",
           "schoolId": 7,
           "speakerOrder": 2
         },
         {
           "id": "7B-3",
-          "name": "Debatiente 7B-3",
+          "name": "Delegado 3 del Equipo B · Colegio Marymount",
           "teamId": "7B",
           "schoolId": 7,
           "speakerOrder": 3
@@ -522,21 +522,21 @@
       "members": [
         {
           "id": "8A-1",
-          "name": "Debatiente 8A-1",
+          "name": "Delegado 1 del Equipo A · American School",
           "teamId": "8A",
           "schoolId": 8,
           "speakerOrder": 1
         },
         {
           "id": "8A-2",
-          "name": "Debatiente 8A-2",
+          "name": "Delegado 2 del Equipo A · American School",
           "teamId": "8A",
           "schoolId": 8,
           "speakerOrder": 2
         },
         {
           "id": "8A-3",
-          "name": "Debatiente 8A-3",
+          "name": "Delegado 3 del Equipo A · American School",
           "teamId": "8A",
           "schoolId": 8,
           "speakerOrder": 3
@@ -552,21 +552,21 @@
       "members": [
         {
           "id": "8B-1",
-          "name": "Debatiente 8B-1",
+          "name": "Delegado 1 del Equipo B · American School",
           "teamId": "8B",
           "schoolId": 8,
           "speakerOrder": 1
         },
         {
           "id": "8B-2",
-          "name": "Debatiente 8B-2",
+          "name": "Delegado 2 del Equipo B · American School",
           "teamId": "8B",
           "schoolId": 8,
           "speakerOrder": 2
         },
         {
           "id": "8B-3",
-          "name": "Debatiente 8B-3",
+          "name": "Delegado 3 del Equipo B · American School",
           "teamId": "8B",
           "schoolId": 8,
           "speakerOrder": 3
@@ -578,112 +578,112 @@
     {
       "id": "J1.1",
       "shortLabel": "1.1",
-      "name": "Juez 1.1 (Colegio 1)",
+      "name": "Juez 1.1 (Liceo de Cervantes)",
       "schoolId": 1,
       "index": 1
     },
     {
       "id": "J1.2",
       "shortLabel": "1.2",
-      "name": "Juez 1.2 (Colegio 1)",
+      "name": "Juez 1.2 (Liceo de Cervantes)",
       "schoolId": 1,
       "index": 2
     },
     {
       "id": "J2.1",
       "shortLabel": "2.1",
-      "name": "Juez 2.1 (Colegio 2)",
+      "name": "Juez 2.1 (Colegio Real Royal)",
       "schoolId": 2,
       "index": 1
     },
     {
       "id": "J2.2",
       "shortLabel": "2.2",
-      "name": "Juez 2.2 (Colegio 2)",
+      "name": "Juez 2.2 (Colegio Real Royal)",
       "schoolId": 2,
       "index": 2
     },
     {
       "id": "J3.1",
       "shortLabel": "3.1",
-      "name": "Juez 3.1 (Colegio 3)",
+      "name": "Juez 3.1 (Aspaen Los Corales)",
       "schoolId": 3,
       "index": 1
     },
     {
       "id": "J3.2",
       "shortLabel": "3.2",
-      "name": "Juez 3.2 (Colegio 3)",
+      "name": "Juez 3.2 (Aspaen Los Corales)",
       "schoolId": 3,
       "index": 2
     },
     {
       "id": "J4.1",
       "shortLabel": "4.1",
-      "name": "Juez 4.1 (Colegio 4)",
+      "name": "Juez 4.1 (British Int. School)",
       "schoolId": 4,
       "index": 1
     },
     {
       "id": "J4.2",
       "shortLabel": "4.2",
-      "name": "Juez 4.2 (Colegio 4)",
+      "name": "Juez 4.2 (British Int. School)",
       "schoolId": 4,
       "index": 2
     },
     {
       "id": "J5.1",
       "shortLabel": "5.1",
-      "name": "Juez 5.1 (Colegio 5)",
+      "name": "Juez 5.1 (Colegio Alemán)",
       "schoolId": 5,
       "index": 1
     },
     {
       "id": "J5.2",
       "shortLabel": "5.2",
-      "name": "Juez 5.2 (Colegio 5)",
+      "name": "Juez 5.2 (Colegio Alemán)",
       "schoolId": 5,
       "index": 2
     },
     {
       "id": "J6.1",
       "shortLabel": "6.1",
-      "name": "Juez 6.1 (Colegio 6)",
+      "name": "Juez 6.1 (Altamira Int. School)",
       "schoolId": 6,
       "index": 1
     },
     {
       "id": "J6.2",
       "shortLabel": "6.2",
-      "name": "Juez 6.2 (Colegio 6)",
+      "name": "Juez 6.2 (Altamira Int. School)",
       "schoolId": 6,
       "index": 2
     },
     {
       "id": "J7.1",
       "shortLabel": "7.1",
-      "name": "Juez 7.1 (Colegio 7)",
+      "name": "Juez 7.1 (Colegio Marymount)",
       "schoolId": 7,
       "index": 1
     },
     {
       "id": "J7.2",
       "shortLabel": "7.2",
-      "name": "Juez 7.2 (Colegio 7)",
+      "name": "Juez 7.2 (Colegio Marymount)",
       "schoolId": 7,
       "index": 2
     },
     {
       "id": "J8.1",
       "shortLabel": "8.1",
-      "name": "Juez 8.1 (Colegio 8)",
+      "name": "Juez 8.1 (American School)",
       "schoolId": 8,
       "index": 1
     },
     {
       "id": "J8.2",
       "shortLabel": "8.2",
-      "name": "Juez 8.2 (Colegio 8)",
+      "name": "Juez 8.2 (American School)",
       "schoolId": 8,
       "index": 2
     }
@@ -1158,9 +1158,9 @@
   },
   "movementLog": [
     {
-      "timestamp": "2026-11-27T16:12:29.050Z",
+      "timestamp": "2026-11-30T16:24:49.361Z",
       "roundCode": "R1",
-      "summary": "Distribución inicial de Ronda 1: 16 equipos en 8 salas, 2 jueces neutrales por sala y 3 staff por debate (24 total)."
+      "summary": "Distribución inicial de Ronda 1 (0–0): 8 colegios de Barranquilla, 16 equipos en 8 coliseos, 2 jueces neutrales por sala y 3 staff por debate."
     }
   ],
   "scheduleControl": {

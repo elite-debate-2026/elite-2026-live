@@ -19,14 +19,14 @@
  */
 
 const SCHOOL_PALETTES = [
-  { id: 1, name: 'Colegio 1', colorName: 'Azul',      teamColor: '#2563EB', teamLight: '#DBEAFE', judgeColor: '#172554', textOnTeam: '#FFFFFF' },
-  { id: 2, name: 'Colegio 2', colorName: 'Rojo',      teamColor: '#EF4444', teamLight: '#FEE2E2', judgeColor: '#7F1D1D', textOnTeam: '#FFFFFF' },
-  { id: 3, name: 'Colegio 3', colorName: 'Verde',     teamColor: '#10B981', teamLight: '#D1FAE5', judgeColor: '#064E3B', textOnTeam: '#FFFFFF' },
-  { id: 4, name: 'Colegio 4', colorName: 'Ámbar',     teamColor: '#F59E0B', teamLight: '#FEF3C7', judgeColor: '#78350F', textOnTeam: '#FFFFFF' },
-  { id: 5, name: 'Colegio 5', colorName: 'Naranja',   teamColor: '#F97316', teamLight: '#FFEDD5', judgeColor: '#7C2D12', textOnTeam: '#FFFFFF' },
-  { id: 6, name: 'Colegio 6', colorName: 'Turquesa',  teamColor: '#06B6D4', teamLight: '#CFFAFE', judgeColor: '#164E63', textOnTeam: '#FFFFFF' },
-  { id: 7, name: 'Colegio 7', colorName: 'Magenta',   teamColor: '#EC4899', teamLight: '#FCE7F3', judgeColor: '#831843', textOnTeam: '#FFFFFF' },
-  { id: 8, name: 'Colegio 8', colorName: 'Lima',      teamColor: '#84CC16', teamLight: '#ECFCCB', judgeColor: '#365314', textOnTeam: '#FFFFFF' },
+  { id: 1, name: 'Liceo de Cervantes',   colorName: 'Morado',          teamColor: '#7C3AED', teamLight: '#EDE9FE', judgeColor: '#4C1D95', textOnTeam: '#FFFFFF' },
+  { id: 2, name: 'Colegio Real Royal',   colorName: 'Rojo',            teamColor: '#DC2626', teamLight: '#FEE2E2', judgeColor: '#7F1D1D', textOnTeam: '#FFFFFF' },
+  { id: 3, name: 'Aspaen Los Corales',   colorName: 'Naranja Coral',   teamColor: '#EA580C', teamLight: '#FFEDD5', judgeColor: '#9A3412', textOnTeam: '#FFFFFF' },
+  { id: 4, name: 'British Int. School',  colorName: 'Fucsia',          teamColor: '#DB2777', teamLight: '#FCE7F3', judgeColor: '#831843', textOnTeam: '#FFFFFF' },
+  { id: 5, name: 'Colegio Alemán',       colorName: 'Amarillo Oro',    teamColor: '#EAB308', teamLight: '#FEF9C3', judgeColor: '#854D0E', textOnTeam: '#141C26' },
+  { id: 6, name: 'Altamira Int. School', colorName: 'Verde Esmeralda', teamColor: '#16A34A', teamLight: '#DCFCE7', judgeColor: '#14532D', textOnTeam: '#FFFFFF' },
+  { id: 7, name: 'Colegio Marymount',    colorName: 'Turquesa',        teamColor: '#0891B2', teamLight: '#CFFAFE', judgeColor: '#164E63', textOnTeam: '#FFFFFF' },
+  { id: 8, name: 'American School',      colorName: 'Azul Rey',        teamColor: '#2563EB', teamLight: '#DBEAFE', judgeColor: '#1E3A8A', textOnTeam: '#FFFFFF' },
 ];
 
 const COLISEUM_ROOMS = [
@@ -104,7 +104,7 @@ function createInitialState(options = {}) {
         group: groupAssignment[teamId],
         members: [1, 2, 3].map(idx => ({
           id: `${teamId}-${idx}`,
-          name: `Debatiente ${teamId}-${idx}`,
+          name: `Delegado ${idx} del Equipo ${suffix} · ${school.name}`,
           teamId,
           schoolId: school.id,
           speakerOrder: idx

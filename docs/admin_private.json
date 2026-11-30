@@ -1,0 +1,8 @@
+{
+  "v": 1,
+  "alg": "AES-256-GCM",
+  "initialized": false,
+  "iv": "",
+  "ct": "",
+  "updatedAt": null
+}

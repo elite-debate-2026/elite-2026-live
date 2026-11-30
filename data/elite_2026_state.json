@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
-  "currentRoundCode": "R3",
-  "updatedAt": "2026-11-28T22:45:53.890Z",
-  "lastActionSummary": "Resultados registrados para Fase de Grupos — Ronda 3.",
+  "currentRoundCode": "R1",
+  "updatedAt": "2026-11-30T16:24:49.361Z",
+  "lastActionSummary": "Torneo listo en Fase de Grupos — Ronda 1 (0–0) con los 8 colegios oficiales de Barranquilla.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -21,74 +21,74 @@
   "schools": [
     {
       "id": 1,
-      "name": "Colegio 1",
-      "colorName": "Azul",
-      "teamColor": "#2563EB",
-      "teamLight": "#DBEAFE",
-      "judgeColor": "#172554",
+      "name": "Liceo de Cervantes",
+      "colorName": "Morado",
+      "teamColor": "#7C3AED",
+      "teamLight": "#EDE9FE",
+      "judgeColor": "#4C1D95",
       "textOnTeam": "#FFFFFF"
     },
     {
       "id": 2,
-      "name": "Colegio 2",
+      "name": "Colegio Real Royal",
       "colorName": "Rojo",
-      "teamColor": "#EF4444",
+      "teamColor": "#DC2626",
       "teamLight": "#FEE2E2",
       "judgeColor": "#7F1D1D",
       "textOnTeam": "#FFFFFF"
     },
     {
       "id": 3,
-      "name": "Colegio 3",
-      "colorName": "Verde",
-      "teamColor": "#10B981",
-      "teamLight": "#D1FAE5",
-      "judgeColor": "#064E3B",
+      "name": "Aspaen Los Corales",
+      "colorName": "Naranja Coral",
+      "teamColor": "#EA580C",
+      "teamLight": "#FFEDD5",
+      "judgeColor": "#9A3412",
       "textOnTeam": "#FFFFFF"
     },
     {
       "id": 4,
-      "name": "Colegio 4",
-      "colorName": "Ámbar",
-      "teamColor": "#F59E0B",
-      "teamLight": "#FEF3C7",
-      "judgeColor": "#78350F",
-      "textOnTeam": "#FFFFFF"
-    },
-    {
-      "id": 5,
-      "name": "Colegio 5",
-      "colorName": "Naranja",
-      "teamColor": "#F97316",
-      "teamLight": "#FFEDD5",
-      "judgeColor": "#7C2D12",
-      "textOnTeam": "#FFFFFF"
-    },
-    {
-      "id": 6,
-      "name": "Colegio 6",
-      "colorName": "Turquesa",
-      "teamColor": "#06B6D4",
-      "teamLight": "#CFFAFE",
-      "judgeColor": "#164E63",
-      "textOnTeam": "#FFFFFF"
-    },
-    {
-      "id": 7,
-      "name": "Colegio 7",
-      "colorName": "Magenta",
-      "teamColor": "#EC4899",
+      "name": "British Int. School",
+      "colorName": "Fucsia",
+      "teamColor": "#DB2777",
       "teamLight": "#FCE7F3",
       "judgeColor": "#831843",
       "textOnTeam": "#FFFFFF"
     },
     {
+      "id": 5,
+      "name": "Colegio Alemán",
+      "colorName": "Amarillo Oro",
+      "teamColor": "#EAB308",
+      "teamLight": "#FEF9C3",
+      "judgeColor": "#854D0E",
+      "textOnTeam": "#141C26"
+    },
+    {
+      "id": 6,
+      "name": "Altamira Int. School",
+      "colorName": "Verde Esmeralda",
+      "teamColor": "#16A34A",
+      "teamLight": "#DCFCE7",
+      "judgeColor": "#14532D",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
+      "id": 7,
+      "name": "Colegio Marymount",
+      "colorName": "Turquesa",
+      "teamColor": "#0891B2",
+      "teamLight": "#CFFAFE",
+      "judgeColor": "#164E63",
+      "textOnTeam": "#FFFFFF"
+    },
+    {
       "id": 8,
-      "name": "Colegio 8",
-      "colorName": "Lima",
-      "teamColor": "#84CC16",
-      "teamLight": "#ECFCCB",
-      "judgeColor": "#365314",
+      "name": "American School",
+      "colorName": "Azul Rey",
+      "teamColor": "#2563EB",
+      "teamLight": "#DBEAFE",
+      "judgeColor": "#1E3A8A",
       "textOnTeam": "#FFFFFF"
     }
   ],
@@ -102,21 +102,21 @@
       "members": [
         {
           "id": "1A-1",
-          "name": "Debatiente 1A-1",
+          "name": "Delegado 1 del Equipo A · Liceo de Cervantes",
           "teamId": "1A",
           "schoolId": 1,
           "speakerOrder": 1
         },
         {
           "id": "1A-2",
-          "name": "Debatiente 1A-2",
+          "name": "Delegado 2 del Equipo A · Liceo de Cervantes",
           "teamId": "1A",
           "schoolId": 1,
           "speakerOrder": 2
         },
         {
           "id": "1A-3",
-          "name": "Debatiente 1A-3",
+          "name": "Delegado 3 del Equipo A · Liceo de Cervantes",
           "teamId": "1A",
           "schoolId": 1,
           "speakerOrder": 3
@@ -132,21 +132,21 @@
       "members": [
         {
           "id": "1B-1",
-          "name": "Debatiente 1B-1",
+          "name": "Delegado 1 del Equipo B · Liceo de Cervantes",
           "teamId": "1B",
           "schoolId": 1,
           "speakerOrder": 1
         },
         {
           "id": "1B-2",
-          "name": "Debatiente 1B-2",
+          "name": "Delegado 2 del Equipo B · Liceo de Cervantes",
           "teamId": "1B",
           "schoolId": 1,
           "speakerOrder": 2
         },
         {
           "id": "1B-3",
-          "name": "Debatiente 1B-3",
+          "name": "Delegado 3 del Equipo B · Liceo de Cervantes",
           "teamId": "1B",
           "schoolId": 1,
           "speakerOrder": 3
@@ -162,21 +162,21 @@
       "members": [
         {
           "id": "2A-1",
-          "name": "Debatiente 2A-1",
+          "name": "Delegado 1 del Equipo A · Colegio Real Royal",
           "teamId": "2A",
           "schoolId": 2,
           "speakerOrder": 1
         },
         {
           "id": "2A-2",
-          "name": "Debatiente 2A-2",
+          "name": "Delegado 2 del Equipo A · Colegio Real Royal",
           "teamId": "2A",
           "schoolId": 2,
           "speakerOrder": 2
         },
         {
           "id": "2A-3",
-          "name": "Debatiente 2A-3",
+          "name": "Delegado 3 del Equipo A · Colegio Real Royal",
           "teamId": "2A",
           "schoolId": 2,
           "speakerOrder": 3
@@ -192,21 +192,21 @@
       "members": [
         {
           "id": "2B-1",
-          "name": "Debatiente 2B-1",
+          "name": "Delegado 1 del Equipo B · Colegio Real Royal",
           "teamId": "2B",
           "schoolId": 2,
           "speakerOrder": 1
         },
         {
           "id": "2B-2",
-          "name": "Debatiente 2B-2",
+          "name": "Delegado 2 del Equipo B · Colegio Real Royal",
           "teamId": "2B",
           "schoolId": 2,
           "speakerOrder": 2
         },
         {
           "id": "2B-3",
-          "name": "Debatiente 2B-3",
+          "name": "Delegado 3 del Equipo B · Colegio Real Royal",
           "teamId": "2B",
           "schoolId": 2,
           "speakerOrder": 3
@@ -222,21 +222,21 @@
       "members": [
         {
           "id": "3A-1",
-          "name": "Debatiente 3A-1",
+          "name": "Delegado 1 del Equipo A · Aspaen Los Corales",
           "teamId": "3A",
           "schoolId": 3,
           "speakerOrder": 1
         },
         {
           "id": "3A-2",
-          "name": "Debatiente 3A-2",
+          "name": "Delegado 2 del Equipo A · Aspaen Los Corales",
           "teamId": "3A",
           "schoolId": 3,
           "speakerOrder": 2
         },
         {
           "id": "3A-3",
-          "name": "Debatiente 3A-3",
+          "name": "Delegado 3 del Equipo A · Aspaen Los Corales",
           "teamId": "3A",
           "schoolId": 3,
           "speakerOrder": 3
@@ -252,21 +252,21 @@
       "members": [
         {
           "id": "3B-1",
-          "name": "Debatiente 3B-1",
+          "name": "Delegado 1 del Equipo B · Aspaen Los Corales",
           "teamId": "3B",
           "schoolId": 3,
           "speakerOrder": 1
         },
         {
           "id": "3B-2",
-          "name": "Debatiente 3B-2",
+          "name": "Delegado 2 del Equipo B · Aspaen Los Corales",
           "teamId": "3B",
           "schoolId": 3,
           "speakerOrder": 2
         },
         {
           "id": "3B-3",
-          "name": "Debatiente 3B-3",
+          "name": "Delegado 3 del Equipo B · Aspaen Los Corales",
           "teamId": "3B",
           "schoolId": 3,
           "speakerOrder": 3
@@ -282,21 +282,21 @@
       "members": [
         {
           "id": "4A-1",
-          "name": "Debatiente 4A-1",
+          "name": "Delegado 1 del Equipo A · British Int. School",
           "teamId": "4A",
           "schoolId": 4,
           "speakerOrder": 1
         },
         {
           "id": "4A-2",
-          "name": "Debatiente 4A-2",
+          "name": "Delegado 2 del Equipo A · British Int. School",
           "teamId": "4A",
           "schoolId": 4,
           "speakerOrder": 2
         },
         {
           "id": "4A-3",
-          "name": "Debatiente 4A-3",
+          "name": "Delegado 3 del Equipo A · British Int. School",
           "teamId": "4A",
           "schoolId": 4,
           "speakerOrder": 3
@@ -312,21 +312,21 @@
       "members": [
         {
           "id": "4B-1",
-          "name": "Debatiente 4B-1",
+          "name": "Delegado 1 del Equipo B · British Int. School",
           "teamId": "4B",
           "schoolId": 4,
           "speakerOrder": 1
         },
         {
           "id": "4B-2",
-          "name": "Debatiente 4B-2",
+          "name": "Delegado 2 del Equipo B · British Int. School",
           "teamId": "4B",
           "schoolId": 4,
           "speakerOrder": 2
         },
         {
           "id": "4B-3",
-          "name": "Debatiente 4B-3",
+          "name": "Delegado 3 del Equipo B · British Int. School",
           "teamId": "4B",
           "schoolId": 4,
           "speakerOrder": 3
@@ -342,21 +342,21 @@
       "members": [
         {
           "id": "5A-1",
-          "name": "Debatiente 5A-1",
+          "name": "Delegado 1 del Equipo A · Colegio Alemán",
           "teamId": "5A",
           "schoolId": 5,
           "speakerOrder": 1
         },
         {
           "id": "5A-2",
-          "name": "Debatiente 5A-2",
+          "name": "Delegado 2 del Equipo A · Colegio Alemán",
           "teamId": "5A",
           "schoolId": 5,
           "speakerOrder": 2
         },
         {
           "id": "5A-3",
-          "name": "Debatiente 5A-3",
+          "name": "Delegado 3 del Equipo A · Colegio Alemán",
           "teamId": "5A",
           "schoolId": 5,
           "speakerOrder": 3
@@ -372,21 +372,21 @@
       "members": [
         {
           "id": "5B-1",
-          "name": "Debatiente 5B-1",
+          "name": "Delegado 1 del Equipo B · Colegio Alemán",
           "teamId": "5B",
           "schoolId": 5,
           "speakerOrder": 1
         },
         {
           "id": "5B-2",
-          "name": "Debatiente 5B-2",
+          "name": "Delegado 2 del Equipo B · Colegio Alemán",
           "teamId": "5B",
           "schoolId": 5,
           "speakerOrder": 2
         },
         {
           "id": "5B-3",
-          "name": "Debatiente 5B-3",
+          "name": "Delegado 3 del Equipo B · Colegio Alemán",
           "teamId": "5B",
           "schoolId": 5,
           "speakerOrder": 3
@@ -402,21 +402,21 @@
       "members": [
         {
           "id": "6A-1",
-          "name": "Debatiente 6A-1",
+          "name": "Delegado 1 del Equipo A · Altamira Int. School",
           "teamId": "6A",
           "schoolId": 6,
           "speakerOrder": 1
         },
         {
           "id": "6A-2",
-          "name": "Debatiente 6A-2",
+          "name": "Delegado 2 del Equipo A · Altamira Int. School",
           "teamId": "6A",
           "schoolId": 6,
           "speakerOrder": 2
         },
         {
           "id": "6A-3",
-          "name": "Debatiente 6A-3",
+          "name": "Delegado 3 del Equipo A · Altamira Int. School",
           "teamId": "6A",
           "schoolId": 6,
           "speakerOrder": 3
@@ -432,21 +432,21 @@
       "members": [
         {
           "id": "6B-1",
-          "name": "Debatiente 6B-1",
+          "name": "Delegado 1 del Equipo B · Altamira Int. School",
           "teamId": "6B",
           "schoolId": 6,
           "speakerOrder": 1
         },
         {
           "id": "6B-2",
-          "name": "Debatiente 6B-2",
+          "name": "Delegado 2 del Equipo B · Altamira Int. School",
           "teamId": "6B",
           "schoolId": 6,
           "speakerOrder": 2
         },
         {
           "id": "6B-3",
-          "name": "Debatiente 6B-3",
+          "name": "Delegado 3 del Equipo B · Altamira Int. School",
           "teamId": "6B",
           "schoolId": 6,
           "speakerOrder": 3
@@ -462,21 +462,21 @@
       "members": [
         {
           "id": "7A-1",
-          "name": "Debatiente 7A-1",
+          "name": "Delegado 1 del Equipo A · Colegio Marymount",
           "teamId": "7A",
           "schoolId": 7,
           "speakerOrder": 1
         },
         {
           "id": "7A-2",
-          "name": "Debatiente 7A-2",
+          "name": "Delegado 2 del Equipo A · Colegio Marymount",
           "teamId": "7A",
           "schoolId": 7,
           "speakerOrder": 2
         },
         {
           "id": "7A-3",
-          "name": "Debatiente 7A-3",
+          "name": "Delegado 3 del Equipo A · Colegio Marymount",
           "teamId": "7A",
           "schoolId": 7,
           "speakerOrder": 3
@@ -492,21 +492,21 @@
       "members": [
         {
           "id": "7B-1",
-          "name": "Debatiente 7B-1",
+          "name": "Delegado 1 del Equipo B · Colegio Marymount",
           "teamId": "7B",
           "schoolId": 7,
           "speakerOrder": 1
         },
         {
           "id": "7B-2",
-          "name": "Debatiente 7B-2",
+          "name": "Delegado 2 del Equipo B · Colegio Marymount",
           "teamId": "7B",
           "schoolId": 7,
           "speakerOrder": 2
         },
         {
           "id": "7B-3",
-          "name": "Debatiente 7B-3",
+          "name": "Delegado 3 del Equipo B · Colegio Marymount",
           "teamId": "7B",
           "schoolId": 7,
           "speakerOrder": 3
@@ -522,21 +522,21 @@
       "members": [
         {
           "id": "8A-1",
-          "name": "Debatiente 8A-1",
+          "name": "Delegado 1 del Equipo A · American School",
           "teamId": "8A",
           "schoolId": 8,
           "speakerOrder": 1
         },
         {
           "id": "8A-2",
-          "name": "Debatiente 8A-2",
+          "name": "Delegado 2 del Equipo A · American School",
           "teamId": "8A",
           "schoolId": 8,
           "speakerOrder": 2
         },
         {
           "id": "8A-3",
-          "name": "Debatiente 8A-3",
+          "name": "Delegado 3 del Equipo A · American School",
           "teamId": "8A",
           "schoolId": 8,
           "speakerOrder": 3
@@ -552,21 +552,21 @@
       "members": [
         {
           "id": "8B-1",
-          "name": "Debatiente 8B-1",
+          "name": "Delegado 1 del Equipo B · American School",
           "teamId": "8B",
           "schoolId": 8,
           "speakerOrder": 1
         },
         {
           "id": "8B-2",
-          "name": "Debatiente 8B-2",
+          "name": "Delegado 2 del Equipo B · American School",
           "teamId": "8B",
           "schoolId": 8,
           "speakerOrder": 2
         },
         {
           "id": "8B-3",
-          "name": "Debatiente 8B-3",
+          "name": "Delegado 3 del Equipo B · American School",
           "teamId": "8B",
           "schoolId": 8,
           "speakerOrder": 3
@@ -578,112 +578,112 @@
     {
       "id": "J1.1",
       "shortLabel": "1.1",
-      "name": "Juez 1.1 (Colegio 1)",
+      "name": "Juez 1.1 (Liceo de Cervantes)",
       "schoolId": 1,
       "index": 1
     },
     {
       "id": "J1.2",
       "shortLabel": "1.2",
-      "name": "Juez 1.2 (Colegio 1)",
+      "name": "Juez 1.2 (Liceo de Cervantes)",
       "schoolId": 1,
       "index": 2
     },
     {
       "id": "J2.1",
       "shortLabel": "2.1",
-      "name": "Juez 2.1 (Colegio 2)",
+      "name": "Juez 2.1 (Colegio Real Royal)",
       "schoolId": 2,
       "index": 1
     },
     {
       "id": "J2.2",
       "shortLabel": "2.2",
-      "name": "Juez 2.2 (Colegio 2)",
+      "name": "Juez 2.2 (Colegio Real Royal)",
       "schoolId": 2,
       "index": 2
     },
     {
       "id": "J3.1",
       "shortLabel": "3.1",
-      "name": "Juez 3.1 (Colegio 3)",
+      "name": "Juez 3.1 (Aspaen Los Corales)",
       "schoolId": 3,
       "index": 1
     },
     {
       "id": "J3.2",
       "shortLabel": "3.2",
-      "name": "Juez 3.2 (Colegio 3)",
+      "name": "Juez 3.2 (Aspaen Los Corales)",
       "schoolId": 3,
       "index": 2
     },
     {
       "id": "J4.1",
       "shortLabel": "4.1",
-      "name": "Juez 4.1 (Colegio 4)",
+      "name": "Juez 4.1 (British Int. School)",
       "schoolId": 4,
       "index": 1
     },
     {
       "id": "J4.2",
       "shortLabel": "4.2",
-      "name": "Juez 4.2 (Colegio 4)",
+      "name": "Juez 4.2 (British Int. School)",
       "schoolId": 4,
       "index": 2
     },
     {
       "id": "J5.1",
       "shortLabel": "5.1",
-      "name": "Juez 5.1 (Colegio 5)",
+      "name": "Juez 5.1 (Colegio Alemán)",
       "schoolId": 5,
       "index": 1
     },
     {
       "id": "J5.2",
       "shortLabel": "5.2",
-      "name": "Juez 5.2 (Colegio 5)",
+      "name": "Juez 5.2 (Colegio Alemán)",
       "schoolId": 5,
       "index": 2
     },
     {
       "id": "J6.1",
       "shortLabel": "6.1",
-      "name": "Juez 6.1 (Colegio 6)",
+      "name": "Juez 6.1 (Altamira Int. School)",
       "schoolId": 6,
       "index": 1
     },
     {
       "id": "J6.2",
       "shortLabel": "6.2",
-      "name": "Juez 6.2 (Colegio 6)",
+      "name": "Juez 6.2 (Altamira Int. School)",
       "schoolId": 6,
       "index": 2
     },
     {
       "id": "J7.1",
       "shortLabel": "7.1",
-      "name": "Juez 7.1 (Colegio 7)",
+      "name": "Juez 7.1 (Colegio Marymount)",
       "schoolId": 7,
       "index": 1
     },
     {
       "id": "J7.2",
       "shortLabel": "7.2",
-      "name": "Juez 7.2 (Colegio 7)",
+      "name": "Juez 7.2 (Colegio Marymount)",
       "schoolId": 7,
       "index": 2
     },
     {
       "id": "J8.1",
       "shortLabel": "8.1",
-      "name": "Juez 8.1 (Colegio 8)",
+      "name": "Juez 8.1 (American School)",
       "schoolId": 8,
       "index": 1
     },
     {
       "id": "J8.2",
       "shortLabel": "8.2",
-      "name": "Juez 8.2 (Colegio 8)",
+      "name": "Juez 8.2 (American School)",
       "schoolId": 8,
       "index": 2
     }
@@ -844,10 +844,12 @@
       "rooms": [
         {
           "roomNumber": 1,
+          "roman": "I",
           "roomId": "SALA-1",
           "name": "Coliseo de Roma",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 1",
+          "matchType": "group",
           "language": "EN",
           "defendingTeamId": "1A",
           "attackingTeamId": "2B",
@@ -872,20 +874,20 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 81,
-            "attackingScore": 87,
-            "winnerTeamId": "2B",
-            "recordedAt": "2026-11-28T22:45:49.658Z"
-          },
-          "roman": "I"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
         },
         {
           "roomNumber": 2,
+          "roman": "II",
           "roomId": "SALA-2",
           "name": "Arena de Verona",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 2",
+          "matchType": "group",
           "language": "ES",
           "defendingTeamId": "2A",
           "attackingTeamId": "3B",
@@ -910,20 +912,20 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 86,
-            "attackingScore": 84,
-            "winnerTeamId": "2A",
-            "recordedAt": "2026-11-28T22:45:49.658Z"
-          },
-          "roman": "II"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
         },
         {
           "roomNumber": 3,
+          "roman": "III",
           "roomId": "SALA-3",
           "name": "Anfiteatro de El Djem",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 3",
+          "matchType": "group",
           "language": "EN",
           "defendingTeamId": "3A",
           "attackingTeamId": "4B",
@@ -948,20 +950,20 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 90,
-            "attackingScore": 85,
-            "winnerTeamId": "3A",
-            "recordedAt": "2026-11-28T22:45:49.658Z"
-          },
-          "roman": "III"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
         },
         {
           "roomNumber": 4,
+          "roman": "IV",
           "roomId": "SALA-4",
           "name": "Arena de Nîmes",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 4",
+          "matchType": "group",
           "language": "ES",
           "defendingTeamId": "4A",
           "attackingTeamId": "5B",
@@ -986,20 +988,20 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 91,
-            "attackingScore": 83,
-            "winnerTeamId": "4A",
-            "recordedAt": "2026-11-28T22:45:49.658Z"
-          },
-          "roman": "IV"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
         },
         {
           "roomNumber": 5,
+          "roman": "V",
           "roomId": "SALA-5",
           "name": "Anfiteatro de Pula",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 5",
+          "matchType": "group",
           "language": "EN",
           "defendingTeamId": "5A",
           "attackingTeamId": "6B",
@@ -1024,20 +1026,20 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 80,
-            "attackingScore": 78,
-            "winnerTeamId": "5A",
-            "recordedAt": "2026-11-28T22:45:49.658Z"
-          },
-          "roman": "V"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
         },
         {
           "roomNumber": 6,
+          "roman": "VI",
           "roomId": "SALA-6",
           "name": "Anfiteatro de Pompeya",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 6",
+          "matchType": "group",
           "language": "ES",
           "defendingTeamId": "6A",
           "attackingTeamId": "7B",
@@ -1062,20 +1064,20 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 91,
-            "attackingScore": 95,
-            "winnerTeamId": "7B",
-            "recordedAt": "2026-11-28T22:45:49.658Z"
-          },
-          "roman": "VI"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
         },
         {
           "roomNumber": 7,
+          "roman": "VII",
           "roomId": "SALA-7",
           "name": "Arena de Arlés",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 7",
+          "matchType": "group",
           "language": "EN",
           "defendingTeamId": "7A",
           "attackingTeamId": "8B",
@@ -1100,20 +1102,20 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 92,
-            "attackingScore": 95,
-            "winnerTeamId": "8B",
-            "recordedAt": "2026-11-28T22:45:49.658Z"
-          },
-          "roman": "VII"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
         },
         {
           "roomNumber": 8,
+          "roman": "VIII",
           "roomId": "SALA-8",
           "name": "Anfiteatro de Capua",
           "active": true,
           "matchLabel": "Liga Ronda 1 · Debate 8",
+          "matchType": "group",
           "language": "ES",
           "defendingTeamId": "8A",
           "attackingTeamId": "1B",
@@ -1138,653 +1140,11 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 78,
-            "attackingScore": 91,
-            "winnerTeamId": "1B",
-            "recordedAt": "2026-11-28T22:45:49.658Z"
-          },
-          "roman": "VIII"
-        }
-      ],
-      "audit": {
-        "judgeConflictCount": 0,
-        "totalJudgesAssignedToRooms": 16,
-        "neutralReserveCount": 0,
-        "totalJudgesAccounted": 16,
-        "totalStaffAccounted": 24
-      }
-    },
-    "R2": {
-      "code": "R2",
-      "name": "Fase de Grupos — Ronda 2",
-      "shortName": "2. Ronda 2",
-      "activeRoomCount": 8,
-      "neutralReserveJudgeIds": [],
-      "rooms": [
-        {
-          "roomNumber": 1,
-          "roomId": "SALA-1",
-          "name": "Coliseo de Roma",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 1",
-          "language": "EN",
-          "defendingTeamId": "7B",
-          "attackingTeamId": "8B",
-          "judgeIds": [
-            "J1.1",
-            "J4.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S4"
-            ],
-            "defendingStaffIds": [
-              "S12"
-            ],
-            "attackingStaffIds": [
-              "S20"
-            ],
-            "allStaffIds": [
-              "S4",
-              "S12",
-              "S20"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 89,
-            "attackingScore": 79,
-            "winnerTeamId": "7B",
-            "recordedAt": "2026-11-28T22:45:52.641Z"
-          },
-          "roman": "I"
-        },
-        {
-          "roomNumber": 2,
-          "roomId": "SALA-2",
-          "name": "Arena de Verona",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 2",
-          "language": "ES",
-          "defendingTeamId": "1B",
-          "attackingTeamId": "4A",
-          "judgeIds": [
-            "J2.1",
-            "J5.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S5"
-            ],
-            "defendingStaffIds": [
-              "S13"
-            ],
-            "attackingStaffIds": [
-              "S21"
-            ],
-            "allStaffIds": [
-              "S5",
-              "S13",
-              "S21"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 94,
-            "attackingScore": 96,
-            "winnerTeamId": "4A",
-            "recordedAt": "2026-11-28T22:45:52.641Z"
-          },
-          "roman": "II"
-        },
-        {
-          "roomNumber": 3,
-          "roomId": "SALA-3",
-          "name": "Anfiteatro de El Djem",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 3",
-          "language": "EN",
-          "defendingTeamId": "3A",
-          "attackingTeamId": "2B",
-          "judgeIds": [
-            "J1.2",
-            "J6.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S6"
-            ],
-            "defendingStaffIds": [
-              "S14"
-            ],
-            "attackingStaffIds": [
-              "S22"
-            ],
-            "allStaffIds": [
-              "S6",
-              "S14",
-              "S22"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 80,
-            "attackingScore": 82,
-            "winnerTeamId": "2B",
-            "recordedAt": "2026-11-28T22:45:52.641Z"
-          },
-          "roman": "III"
-        },
-        {
-          "roomNumber": 4,
-          "roomId": "SALA-4",
-          "name": "Arena de Nîmes",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 4",
-          "language": "ES",
-          "defendingTeamId": "2A",
-          "attackingTeamId": "5A",
-          "judgeIds": [
-            "J3.1",
-            "J6.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S7"
-            ],
-            "defendingStaffIds": [
-              "S15"
-            ],
-            "attackingStaffIds": [
-              "S23"
-            ],
-            "allStaffIds": [
-              "S7",
-              "S15",
-              "S23"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 97,
-            "attackingScore": 88,
-            "winnerTeamId": "2A",
-            "recordedAt": "2026-11-28T22:45:52.641Z"
-          },
-          "roman": "IV"
-        },
-        {
-          "roomNumber": 5,
-          "roomId": "SALA-5",
-          "name": "Anfiteatro de Pula",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 5",
-          "language": "EN",
-          "defendingTeamId": "7A",
-          "attackingTeamId": "6A",
-          "judgeIds": [
-            "J2.2",
-            "J8.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S8"
-            ],
-            "defendingStaffIds": [
-              "S16"
-            ],
-            "attackingStaffIds": [
-              "S24"
-            ],
-            "allStaffIds": [
-              "S8",
-              "S16",
-              "S24"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 93,
-            "attackingScore": 85,
-            "winnerTeamId": "7A",
-            "recordedAt": "2026-11-28T22:45:52.641Z"
-          },
-          "roman": "V"
-        },
-        {
-          "roomNumber": 6,
-          "roomId": "SALA-6",
-          "name": "Anfiteatro de Pompeya",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 6",
-          "language": "ES",
-          "defendingTeamId": "4B",
-          "attackingTeamId": "3B",
-          "judgeIds": [
-            "J5.1",
-            "J7.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S9"
-            ],
-            "defendingStaffIds": [
-              "S17"
-            ],
-            "attackingStaffIds": [
-              "S1"
-            ],
-            "allStaffIds": [
-              "S9",
-              "S17",
-              "S1"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 96,
-            "attackingScore": 80,
-            "winnerTeamId": "4B",
-            "recordedAt": "2026-11-28T22:45:52.641Z"
-          },
-          "roman": "VI"
-        },
-        {
-          "roomNumber": 7,
-          "roomId": "SALA-7",
-          "name": "Arena de Arlés",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 7",
-          "language": "EN",
-          "defendingTeamId": "5B",
-          "attackingTeamId": "1A",
-          "judgeIds": [
-            "J3.2",
-            "J8.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S10"
-            ],
-            "defendingStaffIds": [
-              "S18"
-            ],
-            "attackingStaffIds": [
-              "S2"
-            ],
-            "allStaffIds": [
-              "S10",
-              "S18",
-              "S2"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 80,
-            "attackingScore": 93,
-            "winnerTeamId": "1A",
-            "recordedAt": "2026-11-28T22:45:52.641Z"
-          },
-          "roman": "VII"
-        },
-        {
-          "roomNumber": 8,
-          "roomId": "SALA-8",
-          "name": "Anfiteatro de Capua",
-          "active": true,
-          "matchLabel": "Liga R2 · Debate 8",
-          "language": "ES",
-          "defendingTeamId": "6B",
-          "attackingTeamId": "8A",
-          "judgeIds": [
-            "J4.1",
-            "J7.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S11"
-            ],
-            "defendingStaffIds": [
-              "S19"
-            ],
-            "attackingStaffIds": [
-              "S3"
-            ],
-            "allStaffIds": [
-              "S11",
-              "S19",
-              "S3"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 95,
-            "attackingScore": 78,
-            "winnerTeamId": "6B",
-            "recordedAt": "2026-11-28T22:45:52.641Z"
-          },
-          "roman": "VIII"
-        }
-      ],
-      "audit": {
-        "judgeConflictCount": 0,
-        "totalJudgesAssignedToRooms": 16,
-        "neutralReserveCount": 0,
-        "totalJudgesAccounted": 16,
-        "totalStaffAccounted": 24
-      }
-    },
-    "R3": {
-      "code": "R3",
-      "name": "Fase de Grupos — Ronda 3",
-      "shortName": "3. Ronda 3",
-      "activeRoomCount": 8,
-      "neutralReserveJudgeIds": [],
-      "rooms": [
-        {
-          "roomNumber": 1,
-          "roomId": "SALA-1",
-          "name": "Coliseo de Roma",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 1",
-          "language": "EN",
-          "defendingTeamId": "4A",
-          "attackingTeamId": "7B",
-          "judgeIds": [
-            "J1.1",
-            "J5.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S7"
-            ],
-            "defendingStaffIds": [
-              "S15"
-            ],
-            "attackingStaffIds": [
-              "S23"
-            ],
-            "allStaffIds": [
-              "S7",
-              "S15",
-              "S23"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 85,
-            "attackingScore": 83,
-            "winnerTeamId": "4A",
-            "recordedAt": "2026-11-28T22:45:53.890Z"
-          },
-          "roman": "I"
-        },
-        {
-          "roomNumber": 2,
-          "roomId": "SALA-2",
-          "name": "Arena de Verona",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 2",
-          "language": "ES",
-          "defendingTeamId": "2A",
-          "attackingTeamId": "1B",
-          "judgeIds": [
-            "J3.1",
-            "J5.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S8"
-            ],
-            "defendingStaffIds": [
-              "S16"
-            ],
-            "attackingStaffIds": [
-              "S24"
-            ],
-            "allStaffIds": [
-              "S8",
-              "S16",
-              "S24"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 92,
-            "attackingScore": 79,
-            "winnerTeamId": "2A",
-            "recordedAt": "2026-11-28T22:45:53.890Z"
-          },
-          "roman": "II"
-        },
-        {
-          "roomNumber": 3,
-          "roomId": "SALA-3",
-          "name": "Anfiteatro de El Djem",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 3",
-          "language": "EN",
-          "defendingTeamId": "2B",
-          "attackingTeamId": "7A",
-          "judgeIds": [
-            "J1.2",
-            "J6.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S9"
-            ],
-            "defendingStaffIds": [
-              "S17"
-            ],
-            "attackingStaffIds": [
-              "S1"
-            ],
-            "allStaffIds": [
-              "S9",
-              "S17",
-              "S1"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 78,
-            "attackingScore": 91,
-            "winnerTeamId": "7A",
-            "recordedAt": "2026-11-28T22:45:53.890Z"
-          },
-          "roman": "III"
-        },
-        {
-          "roomNumber": 4,
-          "roomId": "SALA-4",
-          "name": "Arena de Nîmes",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 4",
-          "language": "ES",
-          "defendingTeamId": "4B",
-          "attackingTeamId": "1A",
-          "judgeIds": [
-            "J2.1",
-            "J6.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S10"
-            ],
-            "defendingStaffIds": [
-              "S18"
-            ],
-            "attackingStaffIds": [
-              "S2"
-            ],
-            "allStaffIds": [
-              "S10",
-              "S18",
-              "S2"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 87,
-            "attackingScore": 80,
-            "winnerTeamId": "4B",
-            "recordedAt": "2026-11-28T22:45:53.890Z"
-          },
-          "roman": "IV"
-        },
-        {
-          "roomNumber": 5,
-          "roomId": "SALA-5",
-          "name": "Anfiteatro de Pula",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 5",
-          "language": "EN",
-          "defendingTeamId": "8B",
-          "attackingTeamId": "6B",
-          "judgeIds": [
-            "J2.2",
-            "J7.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S11"
-            ],
-            "defendingStaffIds": [
-              "S19"
-            ],
-            "attackingStaffIds": [
-              "S3"
-            ],
-            "allStaffIds": [
-              "S11",
-              "S19",
-              "S3"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 78,
-            "attackingScore": 85,
-            "winnerTeamId": "6B",
-            "recordedAt": "2026-11-28T22:45:53.890Z"
-          },
-          "roman": "V"
-        },
-        {
-          "roomNumber": 6,
-          "roomId": "SALA-6",
-          "name": "Anfiteatro de Pompeya",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 6",
-          "language": "ES",
-          "defendingTeamId": "3A",
-          "attackingTeamId": "5A",
-          "judgeIds": [
-            "J4.1",
-            "J8.1"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S12"
-            ],
-            "defendingStaffIds": [
-              "S20"
-            ],
-            "attackingStaffIds": [
-              "S4"
-            ],
-            "allStaffIds": [
-              "S12",
-              "S20",
-              "S4"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 92,
-            "attackingScore": 94,
-            "winnerTeamId": "5A",
-            "recordedAt": "2026-11-28T22:45:53.890Z"
-          },
-          "roman": "VI"
-        },
-        {
-          "roomNumber": 7,
-          "roomId": "SALA-7",
-          "name": "Arena de Arlés",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 7",
-          "language": "EN",
-          "defendingTeamId": "6A",
-          "attackingTeamId": "3B",
-          "judgeIds": [
-            "J4.2",
-            "J8.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S13"
-            ],
-            "defendingStaffIds": [
-              "S21"
-            ],
-            "attackingStaffIds": [
-              "S5"
-            ],
-            "allStaffIds": [
-              "S13",
-              "S21",
-              "S5"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 93,
-            "attackingScore": 88,
-            "winnerTeamId": "6A",
-            "recordedAt": "2026-11-28T22:45:53.890Z"
-          },
-          "roman": "VII"
-        },
-        {
-          "roomNumber": 8,
-          "roomId": "SALA-8",
-          "name": "Anfiteatro de Capua",
-          "active": true,
-          "matchLabel": "Liga R3 · Debate 8",
-          "language": "ES",
-          "defendingTeamId": "5B",
-          "attackingTeamId": "8A",
-          "judgeIds": [
-            "J3.2",
-            "J7.2"
-          ],
-          "staffAllocation": {
-            "moderatorStaffIds": [
-              "S14"
-            ],
-            "defendingStaffIds": [
-              "S22"
-            ],
-            "attackingStaffIds": [
-              "S6"
-            ],
-            "allStaffIds": [
-              "S14",
-              "S22",
-              "S6"
-            ]
-          },
-          "result": {
-            "completed": true,
-            "defendingScore": 86,
-            "attackingScore": 83,
-            "winnerTeamId": "5B",
-            "recordedAt": "2026-11-28T22:45:53.890Z"
-          },
-          "roman": "VIII"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
         }
       ],
       "audit": {
@@ -1798,9 +1158,9 @@
   },
   "movementLog": [
     {
-      "timestamp": "2026-11-27T16:12:29.050Z",
+      "timestamp": "2026-11-30T16:24:49.361Z",
       "roundCode": "R1",
-      "summary": "Distribución inicial de Ronda 1: 16 equipos en 8 salas, 2 jueces neutrales por sala y 3 staff por debate (24 total)."
+      "summary": "Distribución inicial de Ronda 1 (0–0): 8 colegios de Barranquilla, 16 equipos en 8 coliseos, 2 jueces neutrales por sala y 3 staff por debate."
     }
   ],
   "scheduleControl": {
