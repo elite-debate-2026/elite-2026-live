@@ -367,13 +367,13 @@
           <rect x="6" y="6" width="388" height="244" rx="8" fill="#E6E3DA" stroke="#C7C1B2" stroke-width="1.5" stroke-dasharray="5 4" />
           <rect x="175" y="52" width="50" height="50" rx="4" fill="#CEC9BC" stroke="#B0AA9B" stroke-width="1.5" />
           <text x="200" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#6E6A5F">JUECES</text>
-          <g transform="translate(106, 184) rotate(-49.48)">
+          <g transform="translate(106, 166) rotate(47)">
             <rect x="-46" y="-12" width="92" height="24" rx="4" fill="#CEC9BC" stroke="#B0AA9B" stroke-width="1.5" />
           </g>
-          <g transform="translate(294, 184) rotate(-130.52)">
+          <g transform="translate(294, 166) rotate(-47)">
             <rect x="-46" y="-12" width="92" height="24" rx="4" fill="#CEC9BC" stroke="#B0AA9B" stroke-width="1.5" />
           </g>
-          <text x="200" y="152" text-anchor="middle" font-size="12" font-weight="600" fill="#6E6A5F">Sala sin debate activo en esta ronda</text>
+          <text x="200" y="232" text-anchor="middle" font-size="12" font-weight="600" fill="#6E6A5F">Sala sin debate activo en esta ronda</text>
         </svg>
       `;
     }
@@ -403,12 +403,12 @@
       });
     }).join('');
 
-    // 2. Defending Team 3 Debaters along outer long edge of Left Rectangular Table (106, 186), angle -49.48 deg toward (200, 76)
-    const defOffsets = [28, 0, -28]; // 1st speaker closest to Judges' table!
+    // 2. Defending Team 3 Debaters along outer long edge of Left Rectangular Table (106, 168), long side facing Judges (200, 77)
+    const defOffsets = [-28, 0, 28]; // 1st speaker closest to Judges' table!
     const defCircles = defTeam.members.map((m, idx) => {
       const t = defOffsets[idx];
-      const x = 89 + t * 0.6496;
-      const y = 174 + t * (-0.7602);
+      const x = 88 + t * 0.682;
+      const y = 184.8 + t * 0.731;
       const tip = `${m.name} · ${ escapeHtml(defSchool.name) } (${idx + 1}° Orador Defensor)`;
       return renderPersonCircle({
         x,
@@ -424,12 +424,12 @@
       });
     }).join('');
 
-    // 3. Attacking Team 3 Debaters along outer long edge of Right Rectangular Table (294, 186), angle -130.52 deg toward (200, 76)
+    // 3. Attacking Team 3 Debaters along outer long edge of Right Rectangular Table (294, 168), long side facing Judges (200, 77)
     const atkOffsets = [28, 0, -28];
     const atkCircles = atkTeam.members.map((m, idx) => {
       const t = atkOffsets[idx];
-      const x = 311 - t * 0.6496;
-      const y = 174 + t * (-0.7602);
+      const x = 312 + t * 0.682;
+      const y = 184.8 - t * 0.731;
       const tip = `${m.name} · ${ escapeHtml(atkSchool.name) } (${idx + 1}° Orador Atacante)`;
       return renderPersonCircle({
         x,
@@ -464,7 +464,7 @@
       })
     ).join('');
 
-    const defStaffCircles = computeClusterPositions(defStaffIds.length, 54, 232, 17, 4).map((p, i) =>
+    const defStaffCircles = computeClusterPositions(defStaffIds.length, 49, 228, 17, 4).map((p, i) =>
       renderPersonCircle({
         x: p.x,
         y: p.y,
@@ -478,7 +478,7 @@
       })
     ).join('');
 
-    const atkStaffCircles = computeClusterPositions(atkStaffIds.length, 346, 232, 17, 4).map((p, i) =>
+    const atkStaffCircles = computeClusterPositions(atkStaffIds.length, 351, 228, 17, 4).map((p, i) =>
       renderPersonCircle({
         x: p.x,
         y: p.y,
@@ -497,32 +497,33 @@
         <!-- Outer Room Rectangle -->
         <rect x="4" y="4" width="392" height="256" rx="8" fill="#FAF7F0" stroke="#C9C1AE" stroke-width="1.5" />
 
-        <!-- Subtle sightlines showing longest axis of both rectangular team tables pointing directly to Judges' Square -->
-        <line x1="136" y1="151" x2="178" y2="102" stroke="#D2C7AE" stroke-width="1.2" stroke-dasharray="3 3" />
-        <line x1="264" y1="151" x2="222" y2="102" stroke="#D2C7AE" stroke-width="1.2" stroke-dasharray="3 3" />
+        <!-- Sightlines showing long side of both rectangular team tables facing Judges' Square & each other -->
+        <line x1="119" y1="156" x2="174" y2="104" stroke="#D2C7AE" stroke-width="1.2" stroke-dasharray="3 3" />
+        <line x1="281" y1="156" x2="226" y2="104" stroke="#D2C7AE" stroke-width="1.2" stroke-dasharray="3 3" />
+        <line x1="128" y1="168" x2="272" y2="168" stroke="#D9CFB6" stroke-width="1" stroke-dasharray="2.5 3.5" opacity="0.82" />
 
         <!-- Smaller Square Table: MESA DE JUECES (50x50 square) -->
         <rect x="175" y="52" width="50" height="50" rx="4" fill="#5C4328" stroke="#3B2916" stroke-width="1.8" />
         <text x="200" y="75" text-anchor="middle" font-size="8.5" font-weight="700" fill="#F7E7B4" letter-spacing="0.4">MESA</text>
         <text x="200" y="86" text-anchor="middle" font-size="8.5" font-weight="700" fill="#F7E7B4" letter-spacing="0.4">JUECES</text>
 
-        <!-- Defending Team Rectangular Table (92x24, longest side pointing directly to Judges' Square at 200,76) -->
-        <g transform="translate(106, 186) rotate(-49.48)">
+        <!-- Defending Team Rectangular Table (92x24, long side facing Judges' Square & angled toward opponent) -->
+        <g transform="translate(106, 168) rotate(47)">
           <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.6" />
-          <polygon points="44,0 38,-4 38,4" fill="#F7E7B4" opacity="0.85" />
-          <text x="-3" y="3.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFF8E7">DEF · ${defTeam.id}</text>
+          <polygon points="0,-16 -3.8,-11.8 3.8,-11.8" fill="#F7E7B4" opacity="0.88" />
+          <text x="0" y="2.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFF8E7">DEF · ${defTeam.id}</text>
         </g>
 
-        <!-- Attacking Team Rectangular Table (92x24, longest side pointing directly to Judges' Square at 200,76) -->
-        <g transform="translate(294, 186) rotate(49.48)">
+        <!-- Attacking Team Rectangular Table (92x24, long side facing Judges' Square & angled toward opponent) -->
+        <g transform="translate(294, 168) rotate(-47)">
           <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.6" />
-          <polygon points="-44,0 -38,-4 -38,4" fill="#F7E7B4" opacity="0.85" />
-          <text x="3" y="3.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFF8E7">ATK · ${atkTeam.id}</text>
+          <polygon points="0,-16 -3.8,-11.8 3.8,-11.8" fill="#F7E7B4" opacity="0.88" />
+          <text x="0" y="2.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFF8E7">ATK · ${atkTeam.id}</text>
         </g>
 
         <!-- Team Labels -->
-        <text x="20" y="130" font-size="9.5" font-weight="700" fill="${defSchool.judgeColor}">${escapeHtml(defSchool.name)} (${defTeam.id})</text>
-        <text x="380" y="130" text-anchor="end" font-size="9.5" font-weight="700" fill="${atkSchool.judgeColor}">${escapeHtml(atkSchool.name)} (${atkTeam.id})</text>
+        <text x="20" y="114" font-size="9.5" font-weight="700" fill="${defSchool.judgeColor}">${escapeHtml(defSchool.name)} (${defTeam.id})</text>
+        <text x="380" y="114" text-anchor="end" font-size="9.5" font-weight="700" fill="${atkSchool.judgeColor}">${escapeHtml(atkSchool.name)} (${atkTeam.id})</text>
 
         <!-- All People as Circles -->
         ${judgeCircles}
