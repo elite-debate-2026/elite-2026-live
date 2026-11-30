@@ -308,9 +308,19 @@
     .standings-table tr.award-finalist-row { background: rgba(27, 54, 93, 0.055); }
     .standings-table tr.award-semi-row { background: rgba(182, 141, 44, 0.055); }
     .team-badge-circle {
-      width: 21px; height: 21px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-      color: #FFF; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700;
+      width: 26px; height: 26px; border-radius: 50%;
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #FFF; font-family: var(--font-mono); font-weight: 700; flex-shrink: 0;
+      line-height: 1; vertical-align: middle; margin-right: 0.28rem;
     }
+    .team-badge-circle .tb-code { font-size: 0.62rem; letter-spacing: -0.02em; }
+    .team-badge-circle .tb-sub { font-size: 0.48rem; opacity: 0.92; margin-top: 1px; }
+    .team-badge-circle.lg { width: 30px; height: 30px; margin-right: 0; }
+    .team-badge-circle.lg .tb-code { font-size: 0.68rem; }
+    .team-badge-circle.lg .tb-sub { font-size: 0.52rem; }
+    .team-badge-circle.sm { width: 22px; height: 22px; margin-right: 0.22rem; }
+    .team-badge-circle.sm .tb-code { font-size: 0.54rem; }
+    .team-badge-circle.sm .tb-sub { font-size: 0.44rem; }
     .r-chip { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; padding: 1px 4px; border-radius: 3px; margin-right: 2px; }
     .r-chip.win { background: #D1FAE5; color: #065F46; }
     .r-chip.loss { background: #FEE2E2; color: #991B1B; }
@@ -801,7 +811,7 @@
     <section class="card-box">
       <form class="dictation-form" id="dictation-form">
         <strong style="font-size:0.79rem; color:var(--navy-accent);">Dictado Rápido:</strong>
-        <input type="text" id="dictation-input" class="dictation-input" placeholder="Ej: Coliseo de Roma 1A 31 32 30 vs 2B 28 29 30 (6 puntajes individuales) o Coliseo de Roma ganó 1A 93 a 87" />
+        <input type="text" id="dictation-input" class="dictation-input" placeholder="Ej: Coliseo de Roma LC-A 31 32 30 vs RR-B 28 29 30 (6 puntajes) o Coliseo de Roma ganó LC-A 93 a 87" />
         <button type="submit" class="btn btn-navy">Aplicar y Publicar</button>
       </form>
       <div id="dictation-msg" style="margin-top:0.38rem; font-size:0.75rem; color:var(--ink-secondary);">
@@ -925,7 +935,7 @@
           <select id="private-school-filter" class="private-select" aria-label="Filtrar por colegio">
             <option value="ALL">Todos los colegios (48)</option>
           </select>
-          <input type="search" id="private-search-input" class="private-search" placeholder="Buscar delegado o equipo (ej. 1B)…" />
+          <input type="search" id="private-search-input" class="private-search" placeholder="Buscar delegado o equipo (ej. AS-A, LC-B)…" />
         </div>
       </div>
 
@@ -1166,6 +1176,32 @@
       return getContrastText(hex, null);
     }
 
+    const DEFAULT_SCHOOL_CODES = { 1: 'LC', 2: 'RR', 3: 'AC', 4: 'BI', 5: 'CA', 6: 'AI', 7: 'MM', 8: 'AS' };
+
+    function getSchoolCode(sc) {
+      if (!sc) return '??';
+      return String(sc.code || DEFAULT_SCHOOL_CODES[sc.id] || ('C' + sc.id)).toUpperCase();
+    }
+
+    function getTeamCode(teamId, tMap, sMap) {
+      const t = tMap ? tMap[teamId] : (state && state.teams.find(x => x.id === teamId));
+      if (!t) return String(teamId || '');
+      const sc = sMap ? sMap[t.schoolId] : (state && state.schools.find(x => x.id === t.schoolId));
+      return `${getSchoolCode(sc)}-${t.suffix}`;
+    }
+
+    function getJudgeLabel(judgeId, jMap, sMap) {
+      const j = jMap ? jMap[judgeId] : (state && state.judges.find(x => x.id === judgeId));
+      if (!j) return String(judgeId || '');
+      const sc = sMap ? sMap[j.schoolId] : (state && state.schools.find(x => x.id === j.schoolId));
+      return `Juez ${getSchoolCode(sc)}-${j.index}`;
+    }
+
+    function teamBadgeHtml(schoolCode, suffix, bg, fg, sizeCls = '') {
+      const cls = sizeCls ? `team-badge-circle ${sizeCls}` : 'team-badge-circle';
+      return `<span class="${cls}" style="background:${bg}; color:${fg}"><span class="tb-code">${escHtml(schoolCode)}</span><span class="tb-sub">${escHtml(suffix)}</span></span>`;
+    }
+
     function getColiseum(num) {
       return COLISEUMS[Number(num) - 1] || { num, roman: String(num), name: 'Sala ' + num, sub: '' };
     }
@@ -1212,9 +1248,14 @@
       delete clean.privateStore;
       delete clean.memberNames;
       delete clean.roomMemberScores;
+      for (const s of (clean.schools || [])) {
+        s.code = getSchoolCode(s);
+      }
       const sById = Object.fromEntries((clean.schools || []).map(s => [s.id, s]));
       for (const t of (clean.teams || [])) {
-        const sc = sById[t.schoolId] || { name: `Colegio ${t.schoolId}` };
+        const sc = sById[t.schoolId] || { id: t.schoolId, code: 'C' + t.schoolId, name: `Colegio ${t.schoolId}` };
+        t.code = `${getSchoolCode(sc)}-${t.suffix}`;
+        t.name = `Equipo ${t.code}`;
         t.members = (t.members || []).map((m, i) => ({
           id: m.id,
           name: `Delegado ${m.speakerOrder || (i + 1)} del Equipo ${t.suffix} · ${sc.name}`,
@@ -1222,6 +1263,15 @@
           schoolId: t.schoolId,
           speakerOrder: m.speakerOrder || (i + 1)
         }));
+      }
+      for (const j of (clean.judges || [])) {
+        const sc = sById[j.schoolId];
+        if (sc) {
+          const c = getSchoolCode(sc);
+          j.code = `${c}-J${j.index}`;
+          j.shortLabel = c;
+          j.name = `Juez ${c}-${j.index} (${sc.name})`;
+        }
       }
       for (const rc of Object.keys(clean.rounds || {})) {
         const rd = clean.rounds[rc];
@@ -1614,7 +1664,12 @@
       const map = {};
       for (const t of st.teams) {
         const sc = st.schools.find(x => x.id === t.schoolId);
-        map[t.id] = { teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, textOnTeam: getContrastText(sc.teamColor, sc.textOnTeam), played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, rr: { R1: null, R2: null, R3: null } };
+        const sCode = getSchoolCode(sc);
+        map[t.id] = {
+          teamId: t.id, teamCode: `${sCode}-${t.suffix}`, schoolCode: sCode, suffix: t.suffix,
+          schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, textOnTeam: getContrastText(sc.teamColor, sc.textOnTeam),
+          played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, rr: { R1: null, R2: null, R3: null }
+        };
       }
       for (const rc of ['R1', 'R2', 'R3']) {
         const rd = st.rounds[rc]; if (!rd) continue;
@@ -1639,7 +1694,12 @@
       const map = {};
       for (const t of st.teams) {
         const sc = st.schools.find(x => x.id === t.schoolId);
-        map[t.id] = { teamId: t.id, schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, textOnTeam: getContrastText(sc.teamColor, sc.textOnTeam), played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, tier: 1 };
+        const sCode = getSchoolCode(sc);
+        map[t.id] = {
+          teamId: t.id, teamCode: `${sCode}-${t.suffix}`, schoolCode: sCode, suffix: t.suffix,
+          schoolId: t.schoolId, schoolName: sc.name, teamColor: sc.teamColor, textOnTeam: getContrastText(sc.teamColor, sc.textOnTeam),
+          played: 0, wins: 0, losses: 0, pf: 0, pa: 0, diff: 0, tier: 1
+        };
       }
       for (const rc of ROUND_ORDER) {
         const rd = st.rounds[rc]; if (!rd) continue;
@@ -1684,6 +1744,7 @@
       const mMap = {};
       for (const t of st.teams) {
         const sc = sMap[t.schoolId];
+        const sCode = getSchoolCode(sc);
         for (const m of t.members) {
           const custom = getCustomMemberName(m.id);
           const generic = defaultMemberLabel(m, t, sc);
@@ -1691,6 +1752,8 @@
             memberId: m.id,
             speakerOrder: m.speakerOrder,
             teamId: t.id,
+            teamCode: `${sCode}-${t.suffix}`,
+            schoolCode: sCode,
             suffix: t.suffix,
             schoolId: sc.id,
             schoolName: sc.name,
@@ -1765,7 +1828,7 @@
       const filterSel = document.getElementById('private-school-filter');
       if (filterSel) {
         const optsHtml = `<option value="ALL">Todos los colegios (48)</option>` +
-          state.schools.map(s => `<option value="${s.id}">${escHtml(s.name)} (6)</option>`).join('');
+          state.schools.map(s => `<option value="${s.id}">${escHtml(s.name)} (${escHtml(getSchoolCode(s))})</option>`).join('');
         if (filterSel.innerHTML !== optsHtml) {
           filterSel.innerHTML = optsHtml;
         }
@@ -1781,7 +1844,7 @@
       const filtered = fullList.filter(x => {
         if (privateFilterSchool !== 'ALL' && x.schoolId !== Number(privateFilterSchool)) return false;
         if (q) {
-          const hay = `${x.displayName} ${x.genericLabel} ${x.teamId} ${x.schoolName}`.toLowerCase();
+          const hay = `${x.displayName} ${x.genericLabel} ${x.teamCode} ${x.schoolCode}${x.suffix} ${x.teamId} ${x.schoolName}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1807,7 +1870,7 @@
           <tr class="${podiumCls}">
             <td style="font-family:var(--font-mono); font-weight:700; white-space:nowrap;">${medal}${x.rank}°</td>
             <td>${nameCell}</td>
-            <td style="white-space:nowrap;"><span class="team-badge-circle" style="background:${x.teamColor}; color:${x.textOnTeam}">${x.teamId}</span> <strong>Eq. ${x.teamId}</strong></td>
+            <td style="white-space:nowrap;">${teamBadgeHtml(x.schoolCode, x.suffix, x.teamColor, x.textOnTeam)}<strong>Eq. ${escHtml(x.teamCode)}</strong></td>
             <td style="font-size:0.75rem; color:var(--ink-secondary);">${escHtml(x.schoolName)}</td>
             <td>${chips}</td>
             <td class="num-col">${x.played}</td>
@@ -1954,7 +2017,10 @@
 
       const legEl = document.getElementById('school-legend');
       legEl.innerHTML = `<button class="legend-chip ${selectedFilter === null ? 'selected' : ''}" data-f="ALL">Todos (88)</button>` +
-        state.schools.map(s => `<button class="legend-chip ${selectedFilter === s.id ? 'selected' : ''}" data-f="${s.id}"><span class="circle-dot" style="background:${s.teamColor}"></span><span class="circle-dot" style="background:${s.judgeColor}"></span>${escHtml(s.name)} (${s.id}A/${s.id}B)</button>`).join('') +
+        state.schools.map(s => {
+          const c = getSchoolCode(s);
+          return `<button class="legend-chip ${selectedFilter === s.id ? 'selected' : ''}" data-f="${s.id}"><span class="circle-dot" style="background:${s.teamColor}"></span><span class="circle-dot" style="background:${s.judgeColor}"></span>${escHtml(s.name)} (${escHtml(c)}-A/${escHtml(c)}-B)</button>`;
+        }).join('') +
         `<button class="legend-chip ${selectedFilter === 'STAFF' ? 'selected' : ''}" data-f="STAFF"><span class="circle-dot" style="background:#09090B"></span>Staff (24)</button>`;
       legEl.querySelectorAll('button').forEach(b => b.onclick = () => {
         const v = b.dataset.f;
@@ -1970,6 +2036,9 @@
       grid.innerHTML = rd.rooms.map(rm => {
         const col = getColiseum(rm.roomNumber);
         const done = rm.active && rm.result?.completed;
+        const dCode = rm.active ? getTeamCode(rm.defendingTeamId, tMap, sMap) : '';
+        const aCode = rm.active ? getTeamCode(rm.attackingTeamId, tMap, sMap) : '';
+        const wCode = done ? getTeamCode(rm.result.winnerTeamId, tMap, sMap) : '';
         return `
           <article class="room-card ${rm.active ? '' : 'inactive-room'} ${done ? 'completed-room' : ''}">
             <div class="room-card-top">
@@ -1982,8 +2051,8 @@
             <div class="room-svg-wrapper" data-eval="${rm.roomNumber}">${buildSVG(rm, col, sMap, tMap, jMap, rd.code)}</div>
             <div class="room-card-footer">
               ${!rm.active ? '<span style="color:var(--ink-muted);">Jueces y Staff redistribuidos en coliseos activos</span>'
-                : done ? `<span style="font-family:var(--font-mono); font-weight:600;">${rm.defendingTeamId}: ${rm.result.defendingScore} · ${rm.attackingTeamId}: ${rm.result.attackingScore}</span><span class="winner-pill">🏆 Ganó ${rm.result.winnerTeamId}</span>`
-                : `<span>Def <strong>${rm.defendingTeamId}</strong> vs Atk <strong>${rm.attackingTeamId}</strong></span><span style="font-family:var(--font-mono); font-size:0.71rem; color:var(--ink-muted);">${rm.judgeIds.length} Jueces · ${rm.staffAllocation.allStaffIds.length} Staff</span>`}
+                : done ? `<span style="font-family:var(--font-mono); font-weight:600;">${escHtml(dCode)}: ${rm.result.defendingScore} · ${escHtml(aCode)}: ${rm.result.attackingScore}</span><span class="winner-pill">🏆 Ganó ${escHtml(wCode)}</span>`
+                : `<span>Def <strong>${escHtml(dCode)}</strong> vs Atk <strong>${escHtml(aCode)}</strong></span><span style="font-family:var(--font-mono); font-size:0.71rem; color:var(--ink-muted);">${rm.judgeIds.length} Jueces · ${rm.staffAllocation.allStaffIds.length} Staff</span>`}
             </div>
           </article>`;
       }).join('');
@@ -1992,15 +2061,16 @@
         if (rm && rm.active) openModal(rm);
       });
 
-      document.getElementById('reserve-box').innerHTML = (rd.neutralReserveJudgeIds && rd.neutralReserveJudgeIds.length)
-        ? `<div class="reserve-box"><strong>Zona de Reserva por Objetividad (${rd.neutralReserveJudgeIds.length} Jueces):</strong> ${rd.neutralReserveJudgeIds.join(', ')} en espera neutral porque su colegio participa en todos los coliseos activos.</div>` : '';
+      const reserveLabels = (rd.neutralReserveJudgeIds || []).map(jid => getJudgeLabel(jid, jMap, sMap));
+      document.getElementById('reserve-box').innerHTML = reserveLabels.length
+        ? `<div class="reserve-box"><strong>Zona de Reserva por Objetividad (${reserveLabels.length} Jueces):</strong> ${escHtml(reserveLabels.join(', '))} en espera neutral porque su colegio participa en todos los coliseos activos.</div>` : '';
 
       // 1. League Standings Table (DJ, DG, DP)
       const stList = computeLeagueStandings(state);
       document.getElementById('standings-tbody').innerHTML = stList.map((x, idx) => `
         <tr class="${idx < 8 ? 'qualified-row' : ''} ${idx === 7 ? 'cutoff-row' : ''}">
           <td style="font-family:var(--font-mono); font-weight:700; color:${idx < 8 ? 'var(--status-ok)' : 'inherit'}">${x.rank}°</td>
-          <td><span class="team-badge-circle" style="background:${x.teamColor}; color:${x.textOnTeam}">${x.teamId}</span> <strong>Eq. ${x.teamId}</strong></td>
+          <td style="white-space:nowrap;">${teamBadgeHtml(x.schoolCode, x.suffix, x.teamColor, x.textOnTeam)}<strong>Eq. ${escHtml(x.teamCode)}</strong></td>
           <td style="font-size:0.73rem; color:var(--ink-secondary);">${escHtml(x.schoolName)}</td>
           <td>${['R1','R2','R3'].map(k => `<span class="r-chip ${x.rr[k] === 'W' ? 'win' : x.rr[k] === 'L' ? 'loss' : 'pending'}">${x.rr[k] || '·'}</span>`).join('')}</td>
           <td class="num-col">${x.played}</td>
@@ -2015,7 +2085,7 @@
       document.getElementById('top16-tbody').innerHTML = top16.map(x => `
         <tr class="${x.rowClass}">
           <td style="font-family:var(--font-mono); font-weight:700;">${x.finalRank}°</td>
-          <td><span class="team-badge-circle" style="background:${x.teamColor}; color:${x.textOnTeam}">${x.teamId}</span> <strong>Equipo ${x.teamId}</strong></td>
+          <td style="white-space:nowrap;">${teamBadgeHtml(x.schoolCode, x.suffix, x.teamColor, x.textOnTeam)}<strong>Equipo ${escHtml(x.teamCode)}</strong></td>
           <td style="font-size:0.75rem; color:var(--ink-secondary);">${escHtml(x.schoolName)}</td>
           <td><span class="award-pill ${x.awardClass}">${x.awardText}</span></td>
           <td class="num-col">${x.played}</td>
@@ -2040,22 +2110,22 @@
 
     function computeJudgeCoords(count) {
       if (count <= 0) return [];
-      if (count === 2) return [{ x: 180, y: 30, r: 10 }, { x: 220, y: 30, r: 10 }];
-      if (count <= 4) return [{ x: 156, y: 40, r: 9.5 }, { x: 185, y: 28, r: 9.5 }, { x: 215, y: 28, r: 9.5 }, { x: 244, y: 40, r: 9.5 }].slice(0, count);
+      if (count === 2) return [{ x: 180, y: 29, r: 10.6 }, { x: 220, y: 29, r: 10.6 }];
+      if (count <= 4) return [{ x: 155, y: 40, r: 9.8 }, { x: 185, y: 28, r: 9.8 }, { x: 215, y: 28, r: 9.8 }, { x: 245, y: 40, r: 9.8 }].slice(0, count);
       if (count <= 8) {
         return Array.from({ length: count }, (_, i) => {
           const a = (-172 + (i / Math.max(1, count - 1)) * 164) * Math.PI / 180;
-          return { x: 200 + Math.cos(a) * 65, y: 74 + Math.sin(a) * 46, r: 8.6 };
+          return { x: 200 + Math.cos(a) * 66, y: 74 + Math.sin(a) * 46, r: 9.0 };
         });
       }
       const inner = Math.ceil(count / 2), outer = count - inner, res = [];
       for (let i = 0; i < inner; i++) {
         const a = (-170 + (i / Math.max(1, inner - 1)) * 160) * Math.PI / 180;
-        res.push({ x: 200 + Math.cos(a) * 58, y: 76 + Math.sin(a) * 42, r: 8.0 });
+        res.push({ x: 200 + Math.cos(a) * 58, y: 76 + Math.sin(a) * 42, r: 8.4 });
       }
       for (let i = 0; i < outer; i++) {
         const a = (-166 + (i / Math.max(1, outer - 1)) * 152) * Math.PI / 180;
-        res.push({ x: 200 + Math.cos(a) * 86, y: 76 + Math.sin(a) * 58, r: 8.0 });
+        res.push({ x: 200 + Math.cos(a) * 87, y: 76 + Math.sin(a) * 58, r: 8.4 });
       }
       return res;
     }
@@ -2081,39 +2151,55 @@
           </svg>`;
       }
       const dT = tMap[rm.defendingTeamId], aT = tMap[rm.attackingTeamId], dS = sMap[dT.schoolId], aS = sMap[aT.schoolId];
+      const dSchoolCode = getSchoolCode(dS), aSchoolCode = getSchoolCode(aS);
+      const dTeamCode = `${dSchoolCode}-${dT.suffix}`, aTeamCode = `${aSchoolCode}-${aT.suffix}`;
       const dTxt = getContrastText(dS.teamColor, dS.textOnTeam);
       const aTxt = getContrastText(aS.teamColor, aS.textOnTeam);
       const privEntry = rm.result?.completed ? getRoomMemberScores(roundCode, rm) : null;
 
-      const node = (x, y, r, fill, lbl, role, sch, tip, textFill = '#FFFFFF') => {
+      const node = (x, y, r, fill, topLbl, subLbl, role, sch, tip, opts = {}) => {
         let cls = 'person-node';
         if (selectedFilter !== null) {
           const hit = (selectedFilter === 'STAFF' && role === 'staff') || (typeof selectedFilter === 'number' && sch === selectedFilter);
           cls += hit ? ' highlighted' : ' dimmed';
         }
-        return `<g class="${cls}" data-tip="${escHtml(tip)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="#FFF" stroke-width="1.35"/><text x="${x.toFixed(1)}" y="${(y+2.4).toFixed(1)}" text-anchor="middle" font-size="${r>9?7:r>7.8?6:5.4}" font-weight="700" fill="${textFill}" font-family="monospace">${lbl}</text></g>`;
+        const stroke = opts.stroke || '#FFF';
+        const strokeWidth = opts.strokeWidth || 1.35;
+        const textFill = opts.textFill || '#FFFFFF';
+        const subFill = opts.subFill || textFill;
+        if (subLbl) {
+          const topSize = r >= 10.2 ? 6.8 : r >= 9.4 ? 6.2 : r >= 8.7 ? 5.7 : 5.3;
+          const subSize = r >= 10.2 ? 5.2 : r >= 9.4 ? 4.8 : r >= 8.7 ? 4.4 : 4.1;
+          const topY = (y - r * 0.05).toFixed(1);
+          const subY = (y + r * 0.54).toFixed(1);
+          return `<g class="${cls}" data-tip="${escHtml(tip)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"/><text x="${x.toFixed(1)}" y="${topY}" text-anchor="middle" font-size="${topSize}" font-weight="700" fill="${textFill}" font-family="monospace">${escHtml(topLbl)}</text><text x="${x.toFixed(1)}" y="${subY}" text-anchor="middle" font-size="${subSize}" font-weight="700" fill="${subFill}" opacity="0.95" font-family="monospace">${escHtml(subLbl)}</text></g>`;
+        }
+        return `<g class="${cls}" data-tip="${escHtml(tip)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"/><text x="${x.toFixed(1)}" y="${(y + 2.4).toFixed(1)}" text-anchor="middle" font-size="${r > 9 ? 7 : r > 7.8 ? 6 : 5.4}" font-weight="700" fill="${textFill}" font-family="monospace">${escHtml(topLbl)}</text></g>`;
       };
       const jSvg = computeJudgeCoords(rm.judgeIds.length).map((p, i) => {
         const j = jMap[rm.judgeIds[i]], sc = sMap[j.schoolId];
-        return node(p.x, p.y, p.r, sc.judgeColor, j.shortLabel, 'judge', j.schoolId, `${j.name} (Juez Neutral · ${col.name})`, '#FFFFFF');
+        const jCode = getSchoolCode(sc);
+        return node(p.x, p.y, p.r, sc.judgeColor, jCode, 'J', 'judge', j.schoolId, `Juez ${jCode}-${j.index} (${sc.name} · Juez Neutral · ${col.name})`, {
+          stroke: '#E8C96D', strokeWidth: 1.5, textFill: '#FFFFFF', subFill: '#F7E7B4'
+        });
       }).join('');
       const dSvg = [28, 0, -28].map((t, i) => {
         const m = dT.members[i];
         const name = getDisplayMemberName(m, dT, dS);
         const ptsSuffix = privEntry ? ` · ${privEntry.defending[i]} pts en ${roundCode}` : '';
-        return node(89 + t * 0.65, 174 + t * -0.76, 10.5, dS.teamColor, dT.id, 'deb', dT.schoolId, `${name}${ptsSuffix}`, dTxt);
+        return node(89 + t * 0.65, 174 + t * -0.76, 10.8, dS.teamColor, dSchoolCode, dT.suffix, 'deb', dT.schoolId, `${name} (${dTeamCode})${ptsSuffix}`, { textFill: dTxt });
       }).join('');
       const aSvg = [28, 0, -28].map((t, i) => {
         const m = aT.members[i];
         const name = getDisplayMemberName(m, aT, aS);
         const ptsSuffix = privEntry ? ` · ${privEntry.attacking[i]} pts en ${roundCode}` : '';
-        return node(311 - t * 0.65, 174 + t * -0.76, 10.5, aS.teamColor, aT.id, 'deb', aT.schoolId, `${name}${ptsSuffix}`, aTxt);
+        return node(311 - t * 0.65, 174 + t * -0.76, 10.8, aS.teamColor, aSchoolCode, aT.suffix, 'deb', aT.schoolId, `${name} (${aTeamCode})${ptsSuffix}`, { textFill: aTxt });
       }).join('');
       const cluster = (ids, cx, cy, roleTip) => (ids || []).map((id, i) => {
         const colIdx = i % 4, rowIdx = Math.floor(i / 4), inR = Math.min(4, ids.length - rowIdx * 4);
         const step = ids.length <= 2 ? 17 : ids.length <= 4 ? 15 : 14.2;
         const r = ids.length <= 2 ? 8.8 : ids.length <= 4 ? 7.6 : 6.9;
-        return node(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#09090B', id, 'staff', 0, `${id} · ${roleTip}`, '#FFFFFF');
+        return node(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#09090B', id, null, 'staff', 0, `${id} · ${roleTip}`, { textFill: '#FFFFFF' });
       }).join('');
       return `
         <svg class="room-svg" viewBox="0 0 400 264">
@@ -2161,7 +2247,7 @@
             <rect x="-5" y="-8" width="10" height="3.8" rx="0.8" fill="#FAF6EA" opacity="0.72"/>
             <rect x="-33" y="-8" width="10" height="3.8" rx="0.8" fill="#FAF6EA" opacity="0.72"/>
             <polygon points="43,0 38,-3 38,3" fill="#E8C96D" opacity="0.9"/>
-            <text x="-2" y="5.5" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF8E7" letter-spacing="0.35">DEF · ${dT.id}</text>
+            <text x="-2" y="5.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="#FFF8E7" letter-spacing="0.3">DEF · ${escHtml(dTeamCode)}</text>
           </g>
 
           <!-- Attacking Team Table (Longest Side Pointing Directly to Judges' Square) -->
@@ -2176,10 +2262,10 @@
             <rect x="-5" y="-8" width="10" height="3.8" rx="0.8" fill="#FAF6EA" opacity="0.72"/>
             <rect x="23" y="-8" width="10" height="3.8" rx="0.8" fill="#FAF6EA" opacity="0.72"/>
             <polygon points="-43,0 -38,-3 -38,3" fill="#E8C96D" opacity="0.9"/>
-            <text x="2" y="5.5" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF8E7" letter-spacing="0.35">ATK · ${aT.id}</text>
+            <text x="2" y="5.5" text-anchor="middle" font-size="7.4" font-weight="700" fill="#FFF8E7" letter-spacing="0.3">ATK · ${escHtml(aTeamCode)}</text>
           </g>
 
-          ${jSvg}${dSvg}${aSvg}${cluster(rm.staffAllocation?.moderatorStaffIds, 200, 120, 'Staff de Sala · ' + col.name)}${cluster(rm.staffAllocation?.defendingStaffIds, 54, 232, 'Staff Eq. ' + dT.id)}${cluster(rm.staffAllocation?.attackingStaffIds, 346, 232, 'Staff Eq. ' + aT.id)}
+          ${jSvg}${dSvg}${aSvg}${cluster(rm.staffAllocation?.moderatorStaffIds, 200, 120, 'Staff de Sala · ' + col.name)}${cluster(rm.staffAllocation?.defendingStaffIds, 54, 232, 'Staff Eq. ' + dTeamCode)}${cluster(rm.staffAllocation?.attackingStaffIds, 346, 232, 'Staff Eq. ' + aTeamCode)}
         </svg>`;
     }
 
@@ -2192,6 +2278,8 @@
       const aT = state.teams.find(t => t.id === rm.attackingTeamId);
       const dS = state.schools.find(s => s.id === dT.schoolId);
       const aS = state.schools.find(s => s.id === aT.schoolId);
+      const dSchoolCode = getSchoolCode(dS), aSchoolCode = getSchoolCode(aS);
+      const dTeamCode = `${dSchoolCode}-${dT.suffix}`, aTeamCode = `${aSchoolCode}-${aT.suffix}`;
       const dTxt = getContrastText(dS.teamColor, dS.textOnTeam);
       const aTxt = getContrastText(aS.teamColor, aS.textOnTeam);
 
@@ -2213,7 +2301,7 @@
         ? rm.result.winnerTeamId
         : null;
 
-      document.getElementById('modal-title').textContent = `${col.roman} · ${col.name} (${dT.id} vs ${aT.id})`;
+      document.getElementById('modal-title').textContent = `${col.roman} · ${col.name} (${dTeamCode} vs ${aTeamCode})`;
 
       const renderSideRows = (team, school, sidePrefix, initVals) => team.members.map((m, i) => {
         const custom = getCustomMemberName(m.id);
@@ -2235,15 +2323,15 @@
           <div class="score-side-card" id="side-card-d">
             <div class="score-side-accent" style="background:${dS.teamColor};"></div>
             <div class="score-side-head">
-              <span class="team-badge-circle" style="background:${dS.teamColor}; color:${dTxt}; width:26px; height:26px; font-size:0.72rem;">${dT.id}</span>
+              ${teamBadgeHtml(dSchoolCode, dT.suffix, dS.teamColor, dTxt, 'lg')}
               <div>
-                <div class="score-side-title">Defensor · Equipo ${dT.id}</div>
+                <div class="score-side-title">Defensor · Equipo ${escHtml(dTeamCode)}</div>
                 <div class="score-side-school">${escHtml(dS.name)}</div>
               </div>
             </div>
             <div class="score-members-list">${renderSideRows(dT, dS, 'd', dInit)}</div>
             <div class="score-total-box">
-              <span class="score-total-label">Total Equipo ${dT.id}</span>
+              <span class="score-total-label">Total Equipo ${escHtml(dTeamCode)}</span>
               <span class="score-total-val" id="m-d-total">0</span>
             </div>
           </div>
@@ -2251,15 +2339,15 @@
           <div class="score-side-card" id="side-card-a">
             <div class="score-side-accent" style="background:${aS.teamColor};"></div>
             <div class="score-side-head">
-              <span class="team-badge-circle" style="background:${aS.teamColor}; color:${aTxt}; width:26px; height:26px; font-size:0.72rem;">${aT.id}</span>
+              ${teamBadgeHtml(aSchoolCode, aT.suffix, aS.teamColor, aTxt, 'lg')}
               <div>
-                <div class="score-side-title">Atacante · Equipo ${aT.id}</div>
+                <div class="score-side-title">Atacante · Equipo ${escHtml(aTeamCode)}</div>
                 <div class="score-side-school">${escHtml(aS.name)}</div>
               </div>
             </div>
             <div class="score-members-list">${renderSideRows(aT, aS, 'a', aInit)}</div>
             <div class="score-total-box">
-              <span class="score-total-label">Total Equipo ${aT.id}</span>
+              <span class="score-total-label">Total Equipo ${escHtml(aTeamCode)}</span>
               <span class="score-total-val" id="m-a-total">0</span>
             </div>
           </div>
@@ -2292,6 +2380,8 @@
       const aInputs = [0, 1, 2].map(i => document.getElementById(`m-a-${i}`));
       const dVals = dInputs.map(el => parseStrictInt(el.value));
       const aVals = aInputs.map(el => parseStrictInt(el.value));
+      const dCode = getTeamCode(rm.defendingTeamId);
+      const aCode = getTeamCode(rm.attackingTeamId);
 
       let hasNonEmptyInvalid = false;
       let allValid = true;
@@ -2327,12 +2417,12 @@
       }
       if (dSum > aSum) {
         verdictEl.className = 'score-verdict-bar win';
-        verdictEl.innerHTML = `<strong>🏆 Ganador automático: Equipo ${rm.defendingTeamId}</strong><span style="font-family:var(--font-mono); font-weight:700;">${dSum} – ${aSum}</span>`;
+        verdictEl.innerHTML = `<strong>🏆 Ganador automático: Equipo ${escHtml(dCode)}</strong><span style="font-family:var(--font-mono); font-weight:700;">${dSum} – ${aSum}</span>`;
         return { valid: true, dVals, aVals, dSum, aSum, winner: rm.defendingTeamId };
       }
       if (aSum > dSum) {
         verdictEl.className = 'score-verdict-bar win';
-        verdictEl.innerHTML = `<strong>🏆 Ganador automático: Equipo ${rm.attackingTeamId}</strong><span style="font-family:var(--font-mono); font-weight:700;">${dSum} – ${aSum}</span>`;
+        verdictEl.innerHTML = `<strong>🏆 Ganador automático: Equipo ${escHtml(aCode)}</strong><span style="font-family:var(--font-mono); font-weight:700;">${dSum} – ${aSum}</span>`;
         return { valid: true, dVals, aVals, dSum, aSum, winner: rm.attackingTeamId };
       }
 
@@ -2341,8 +2431,8 @@
       verdictEl.innerHTML = `
         <span><strong>⚖️ Empate (${dSum} – ${aSum}):</strong> selecciona el ganador por decisión de jueces:</span>
         <div class="tie-pick-group">
-          <button type="button" class="tie-pick-btn ${modalTieWinner === rm.defendingTeamId ? 'selected' : ''}" data-tie-win="${rm.defendingTeamId}">🏆 Ganó ${rm.defendingTeamId}</button>
-          <button type="button" class="tie-pick-btn ${modalTieWinner === rm.attackingTeamId ? 'selected' : ''}" data-tie-win="${rm.attackingTeamId}">🏆 Ganó ${rm.attackingTeamId}</button>
+          <button type="button" class="tie-pick-btn ${modalTieWinner === rm.defendingTeamId ? 'selected' : ''}" data-tie-win="${rm.defendingTeamId}">🏆 Ganó ${escHtml(dCode)}</button>
+          <button type="button" class="tie-pick-btn ${modalTieWinner === rm.attackingTeamId ? 'selected' : ''}" data-tie-win="${rm.attackingTeamId}">🏆 Ganó ${escHtml(aCode)}</button>
         </div>`;
       verdictEl.querySelectorAll('button[data-tie-win]').forEach(btn => {
         btn.onclick = () => {
@@ -2380,7 +2470,7 @@
         recordedAt: nowIso
       };
       state.updatedAt = nowIso;
-      state.lastActionSummary = `${ROUND_LABELS[rc]} · ${col.name}: Victoria de Equipo ${check.winner} (${check.dSum}–${check.aSum}).`;
+      state.lastActionSummary = `${ROUND_LABELS[rc]} · ${col.name}: Victoria de Equipo ${getTeamCode(check.winner)} (${check.dSum}–${check.aSum}).`;
       document.getElementById('room-modal').classList.remove('open');
       render();
       await publishToGitHub(state.lastActionSummary);
@@ -2440,6 +2530,19 @@
       await publishToGitHub(state.lastActionSummary);
     };
 
+    function buildTeamTokenMap(st) {
+      const map = {};
+      const sById = Object.fromEntries(st.schools.map(s => [s.id, s]));
+      for (const t of st.teams) {
+        const sc = sById[t.schoolId];
+        const code = getSchoolCode(sc);
+        map[`${code}-${t.suffix}`] = t.id;
+        map[`${code}${t.suffix}`] = t.id;
+        map[t.id.toUpperCase()] = t.id;
+      }
+      return map;
+    }
+
     document.getElementById('dictation-form').onsubmit = async e => {
       e.preventDefault();
       const txt = document.getElementById('dictation-input').value.trim();
@@ -2447,18 +2550,30 @@
       const rc = state.currentRoundCode;
       const rd = state.rounds[rc];
       const nowIso = new Date().toISOString();
+      const tokenMap = buildTeamTokenMap(state);
+      const tokenPattern = Object.keys(tokenMap)
+        .sort((a, b) => b.length - a.length)
+        .map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .join('|');
+      const teamRx = new RegExp(`\\b(${tokenPattern})\\b`, 'gi');
+      const winRx = new RegExp(`(?:gan[oó]|venci[oó])\\s*(?:equipo\\s*|eq\\.?\\s*)?(${tokenPattern})\\b`, 'i');
+
       let applied = 0;
       let usedAutoSplit = false;
       for (const seg of txt.split(/[;\n]+/).map(s => s.trim()).filter(Boolean)) {
         const rmM = seg.match(/sala\s*(\d)/i);
         const colMatch = COLISEUMS.find(c => c.rx.test(seg));
-        const teams = [...seg.toUpperCase().matchAll(/\b([1-8][AB])\b/g)].map(m => m[1]);
-        const nums = [...seg.replace(/sala\s*\d/gi, ' ').replace(/\b[1-8][AB]\b/gi, ' ').matchAll(/\b(\d{1,3})\b/g)].map(m => Math.round(Number(m[1])));
+        const teams = [...seg.matchAll(teamRx)].map(m => tokenMap[m[1].toUpperCase()]).filter(Boolean);
+        const cleanedForNums = seg.replace(/sala\s*\d/gi, ' ').replace(teamRx, ' ');
+        const nums = [...cleanedForNums.matchAll(/\b(\d{1,3})\b/g)].map(m => Math.round(Number(m[1])));
         let rm = null;
         if (rmM) rm = rd.rooms.find(r => r.active && r.roomNumber === Number(rmM[1]));
         else if (colMatch) rm = rd.rooms.find(r => r.active && r.roomNumber === colMatch.num);
         else rm = rd.rooms.find(r => r.active && (teams.includes(r.defendingTeamId) || teams.includes(r.attackingTeamId)));
         if (!rm) continue;
+
+        const winM = seg.match(winRx);
+        const parsedWinner = winM ? tokenMap[winM[1].toUpperCase()] : null;
 
         if (nums.length >= 6) {
           // 3 + 3 individual integer scores dictated!
@@ -2467,14 +2582,12 @@
           const aArr = firstIsAtk ? nums.slice(0, 3) : nums.slice(3, 6);
           const ds = dArr[0] + dArr[1] + dArr[2];
           const as = aArr[0] + aArr[1] + aArr[2];
-          const winM = seg.match(/(?:gan[oó]|venci[oó])\s*(?:equipo\s*)?([1-8][AB])/i);
-          const w = winM ? winM[1].toUpperCase() : (ds >= as ? rm.defendingTeamId : rm.attackingTeamId);
+          const w = parsedWinner || (ds >= as ? rm.defendingTeamId : rm.attackingTeamId);
           setRoomMemberScores(rc, rm.roomNumber, rm.defendingTeamId, rm.attackingTeamId, dArr, aArr, nowIso);
           rm.result = { completed: true, defendingScore: ds, attackingScore: as, winnerTeamId: w, recordedAt: nowIso };
           applied++;
         } else if (nums.length >= 2) {
-          const winM = seg.match(/(?:gan[oó]|venci[oó])\s*(?:equipo\s*)?([1-8][AB])/i);
-          const w = winM ? winM[1].toUpperCase() : (teams[0] === rm.attackingTeamId ? (nums[0] >= nums[1] ? rm.attackingTeamId : rm.defendingTeamId) : (nums[0] >= nums[1] ? rm.defendingTeamId : rm.attackingTeamId));
+          const w = parsedWinner || (teams[0] === rm.attackingTeamId ? (nums[0] >= nums[1] ? rm.attackingTeamId : rm.defendingTeamId) : (nums[0] >= nums[1] ? rm.defendingTeamId : rm.attackingTeamId));
           const hi = Math.max(nums[0], nums[1]), lo = Math.min(nums[0], nums[1]);
           const ds = w === rm.defendingTeamId ? hi : lo;
           const as = w === rm.attackingTeamId ? hi : lo;
@@ -2494,7 +2607,7 @@
         render();
         await publishToGitHub(state.lastActionSummary);
       } else {
-        document.getElementById('dictation-msg').textContent = 'Formato sugerido: Coliseo de Roma 1A 31 32 30 vs 2B 28 29 30  (o por totales: Coliseo de Roma ganó 1A 93 a 87)';
+        document.getElementById('dictation-msg').textContent = 'Formato sugerido: Coliseo de Roma LC-A 31 32 30 vs RR-B 28 29 30  (o por totales: Coliseo de Roma ganó LC-A 93 a 87)';
       }
     };
 
@@ -2521,7 +2634,7 @@
       const lines = [header.map(csvCell).join(',')];
       for (const r of rows) {
         lines.push([
-          r.rank, r.displayName, r.genericLabel, r.teamId, r.schoolName,
+          r.rank, r.displayName, r.genericLabel, r.teamCode, r.schoolName,
           r.played, r.groupPts, r.totalPts, r.played > 0 ? r.avg.toFixed(1) : '0.0',
           ...ROUND_ORDER.map(rc => r.byRound[rc] ?? '')
         ].map(csvCell).join(','));
@@ -2556,11 +2669,12 @@
           <span style="font-size:0.76rem; color:var(--ink-secondary);">Edita los nombres reales cuando los tengas disponibles. Si dejas un campo vacío, se muestra <em>Delegado X del Equipo Y · Colegio</em>.</span>
           <select id="members-modal-school-sel" class="private-select">
             <option value="ALL" ${sFilter === 'ALL' ? 'selected' : ''}>Ver los 8 colegios (48 delegados)</option>
-            ${state.schools.map(s => `<option value="${s.id}" ${String(s.id) === String(sFilter) ? 'selected' : ''}>${escHtml(s.name)} (6)</option>`).join('')}
+            ${state.schools.map(s => `<option value="${s.id}" ${String(s.id) === String(sFilter) ? 'selected' : ''}>${escHtml(s.name)} (${escHtml(getSchoolCode(s))})</option>`).join('')}
           </select>
         </div>`;
 
       const cards = schoolsToShow.map(sc => {
+        const sCode = getSchoolCode(sc);
         const txtCol = getContrastText(sc.teamColor, sc.textOnTeam);
         const teamsOfSchool = state.teams.filter(t => t.schoolId === sc.id);
         return `
@@ -2568,12 +2682,12 @@
             <div class="members-school-head">
               <span class="circle-dot" style="background:${sc.teamColor};"></span>
               <span class="circle-dot" style="background:${sc.judgeColor};"></span>
-              <span>${escHtml(sc.name)}</span>
+              <span>${escHtml(sc.name)} (${escHtml(sCode)})</span>
             </div>
             <div class="members-teams-grid">
               ${teamsOfSchool.map(t => `
                 <div class="members-team-col">
-                  <h4><span class="team-badge-circle" style="background:${sc.teamColor}; color:${txtCol}; width:19px; height:19px; font-size:0.62rem;">${t.id}</span> Equipo ${t.id}</h4>
+                  <h4>${teamBadgeHtml(sCode, t.suffix, sc.teamColor, txtCol, 'sm')} Equipo ${escHtml(sCode)}-${t.suffix}</h4>
                   ${t.members.map(m => `
                     <div class="member-name-field">
                       <span>D${m.speakerOrder}</span>
@@ -2612,23 +2726,27 @@
       await publishToGitHub('Nombres privados de delegados actualizados (cifrados)', { privateOnly: true });
     };
 
-    // Rename & Recolor Schools Modal
+    // Rename, Sigla & Recolor Schools Modal
     const schNamesModal = document.getElementById('schools-modal');
     document.getElementById('btn-schools-modal').onclick = () => {
       if (!state) return;
-      document.getElementById('schools-modal-body').innerHTML = `<div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem;">` +
+      document.getElementById('schools-modal-body').innerHTML = `<div id="schools-modal-err" style="display:none; margin-bottom:0.65rem; padding:0.45rem 0.65rem; border-radius:6px; background:#FEE2E2; border:1px solid #F87171; color:#991B1B; font-size:0.75rem; font-weight:600;"></div><div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem;">` +
         state.schools.map(s => `
           <div class="school-edit-card">
-            <div style="display:flex; align-items:center; gap:0.45rem;">
+            <div style="display:flex; align-items:center; gap:0.42rem;">
               <span class="circle-dot" id="sch-prev-t-${s.id}" style="background:${s.teamColor};"></span>
               <span class="circle-dot" id="sch-prev-j-${s.id}" style="background:${s.judgeColor};"></span>
-              <input type="text" class="dictation-input school-edit-inp" data-sid="${s.id}" value="${escHtml(s.name)}" style="padding:0.35rem 0.52rem; flex:1;" />
+              <input type="text" class="dictation-input school-code-inp" data-sid="${s.id}" value="${escHtml(getSchoolCode(s))}" maxlength="2" title="Sigla de 2 letras" style="width:48px; flex:0 0 48px; padding:0.35rem 0.25rem; text-align:center; font-family:var(--font-mono); font-weight:700; text-transform:uppercase;" />
+              <input type="text" class="dictation-input school-edit-inp" data-sid="${s.id}" value="${escHtml(s.name)}" style="padding:0.35rem 0.52rem; flex:1; min-width:0;" />
             </div>
             <div class="school-color-pickers">
               <label>Equipos: <input type="color" class="school-tcol-inp" data-sid="${s.id}" value="${s.teamColor}" /></label>
               <label>Jueces (oscuro): <input type="color" class="school-jcol-inp" data-sid="${s.id}" value="${s.judgeColor}" /></label>
             </div>
           </div>`).join('') + `</div>`;
+      document.querySelectorAll('.school-code-inp').forEach(inp => {
+        inp.oninput = () => { inp.value = inp.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 2); };
+      });
       document.querySelectorAll('.school-tcol-inp').forEach(inp => {
         inp.oninput = () => { document.getElementById(`sch-prev-t-${inp.dataset.sid}`).style.background = inp.value; };
       });
@@ -2639,23 +2757,51 @@
     };
     document.getElementById('btn-close-schools').onclick = document.getElementById('btn-cancel-schools').onclick = () => schNamesModal.classList.remove('open');
     document.getElementById('btn-save-schools').onclick = async () => {
+      const codesSeen = new Set();
+      const errBox = document.getElementById('schools-modal-err');
+      for (const inp of document.querySelectorAll('.school-code-inp')) {
+        const c = inp.value.trim().toUpperCase();
+        if (c.length !== 2) {
+          errBox.textContent = '⚠ Cada colegio debe tener una sigla de exactamente 2 letras.';
+          errBox.style.display = 'block';
+          inp.focus();
+          return;
+        }
+        if (codesSeen.has(c)) {
+          errBox.textContent = `⚠ La sigla "${c}" está repetida. Usa 8 siglas distintas para evitar confusión.`;
+          errBox.style.display = 'block';
+          inp.focus();
+          return;
+        }
+        codesSeen.add(c);
+      }
+      errBox.style.display = 'none';
       document.querySelectorAll('.school-edit-inp').forEach(inp => {
         const sid = Number(inp.dataset.sid);
         const s = state.schools.find(x => x.id === sid);
+        const cInp = document.querySelector(`.school-code-inp[data-sid="${sid}"]`)?.value.trim().toUpperCase();
         const tCol = document.querySelector(`.school-tcol-inp[data-sid="${sid}"]`)?.value;
         const jCol = document.querySelector(`.school-jcol-inp[data-sid="${sid}"]`)?.value;
         if (s) {
+          if (cInp && cInp.length === 2) s.code = cInp;
           if (inp.value.trim()) s.name = inp.value.trim();
           if (tCol) { s.teamColor = tCol; s.textOnTeam = computeContrastOnly(tCol); }
           if (jCol) s.judgeColor = jCol;
-          state.judges.filter(j => j.schoolId === s.id).forEach(j => { j.name = `Juez ${s.id}.${j.index} (${s.name})`; });
+          const scCode = getSchoolCode(s);
+          state.judges.filter(j => j.schoolId === s.id).forEach(j => {
+            j.code = `${scCode}-J${j.index}`;
+            j.shortLabel = scCode;
+            j.name = `Juez ${scCode}-${j.index} (${s.name})`;
+          });
           state.teams.filter(t => t.schoolId === s.id).forEach(t => {
+            t.code = `${scCode}-${t.suffix}`;
+            t.name = `Equipo ${t.code}`;
             t.members.forEach(m => { m.name = defaultMemberLabel(m, t, s); });
           });
         }
       });
       state.updatedAt = new Date().toISOString();
-      state.lastActionSummary = 'Colegios y colores actualizados en vivo.';
+      state.lastActionSummary = 'Colegios, siglas y colores actualizados en vivo.';
       schNamesModal.classList.remove('open');
       render();
       await publishToGitHub(state.lastActionSummary, { includePrivate: false });

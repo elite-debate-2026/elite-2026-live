@@ -6,7 +6,7 @@
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
   "currentRoundCode": "R1",
-  "updatedAt": "2026-11-30T16:24:49.361Z",
+  "updatedAt": "2026-11-30T16:53:38.941Z",
   "lastActionSummary": "Torneo listo en Fase de Grupos — Ronda 1 (0–0) con los 8 colegios oficiales de Barranquilla.",
   "driveSync": {
     "enabled": true,
@@ -26,7 +26,8 @@
       "teamColor": "#7C3AED",
       "teamLight": "#EDE9FE",
       "judgeColor": "#4C1D95",
-      "textOnTeam": "#FFFFFF"
+      "textOnTeam": "#FFFFFF",
+      "code": "LC"
     },
     {
       "id": 2,
@@ -35,7 +36,8 @@
       "teamColor": "#DC2626",
       "teamLight": "#FEE2E2",
       "judgeColor": "#7F1D1D",
-      "textOnTeam": "#FFFFFF"
+      "textOnTeam": "#FFFFFF",
+      "code": "RR"
     },
     {
       "id": 3,
@@ -44,7 +46,8 @@
       "teamColor": "#EA580C",
       "teamLight": "#FFEDD5",
       "judgeColor": "#9A3412",
-      "textOnTeam": "#FFFFFF"
+      "textOnTeam": "#FFFFFF",
+      "code": "AC"
     },
     {
       "id": 4,
@@ -53,7 +56,8 @@
       "teamColor": "#DB2777",
       "teamLight": "#FCE7F3",
       "judgeColor": "#831843",
-      "textOnTeam": "#FFFFFF"
+      "textOnTeam": "#FFFFFF",
+      "code": "BI"
     },
     {
       "id": 5,
@@ -62,7 +66,8 @@
       "teamColor": "#EAB308",
       "teamLight": "#FEF9C3",
       "judgeColor": "#854D0E",
-      "textOnTeam": "#141C26"
+      "textOnTeam": "#141C26",
+      "code": "CA"
     },
     {
       "id": 6,
@@ -71,7 +76,8 @@
       "teamColor": "#16A34A",
       "teamLight": "#DCFCE7",
       "judgeColor": "#14532D",
-      "textOnTeam": "#FFFFFF"
+      "textOnTeam": "#FFFFFF",
+      "code": "AI"
     },
     {
       "id": 7,
@@ -80,7 +86,8 @@
       "teamColor": "#0891B2",
       "teamLight": "#CFFAFE",
       "judgeColor": "#164E63",
-      "textOnTeam": "#FFFFFF"
+      "textOnTeam": "#FFFFFF",
+      "code": "MM"
     },
     {
       "id": 8,
@@ -89,13 +96,14 @@
       "teamColor": "#2563EB",
       "teamLight": "#DBEAFE",
       "judgeColor": "#1E3A8A",
-      "textOnTeam": "#FFFFFF"
+      "textOnTeam": "#FFFFFF",
+      "code": "AS"
     }
   ],
   "teams": [
     {
       "id": "1A",
-      "name": "Equipo 1A",
+      "name": "Equipo LC-A",
       "schoolId": 1,
       "suffix": "A",
       "group": "A",
@@ -121,11 +129,12 @@
           "schoolId": 1,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "LC-A"
     },
     {
       "id": "1B",
-      "name": "Equipo 1B",
+      "name": "Equipo LC-B",
       "schoolId": 1,
       "suffix": "B",
       "group": "C",
@@ -151,11 +160,12 @@
           "schoolId": 1,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "LC-B"
     },
     {
       "id": "2A",
-      "name": "Equipo 2A",
+      "name": "Equipo RR-A",
       "schoolId": 2,
       "suffix": "A",
       "group": "A",
@@ -181,11 +191,12 @@
           "schoolId": 2,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "RR-A"
     },
     {
       "id": "2B",
-      "name": "Equipo 2B",
+      "name": "Equipo RR-B",
       "schoolId": 2,
       "suffix": "B",
       "group": "C",
@@ -211,11 +222,12 @@
           "schoolId": 2,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "RR-B"
     },
     {
       "id": "3A",
-      "name": "Equipo 3A",
+      "name": "Equipo AC-A",
       "schoolId": 3,
       "suffix": "A",
       "group": "A",
@@ -241,11 +253,12 @@
           "schoolId": 3,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "AC-A"
     },
     {
       "id": "3B",
-      "name": "Equipo 3B",
+      "name": "Equipo AC-B",
       "schoolId": 3,
       "suffix": "B",
       "group": "D",
@@ -271,11 +284,12 @@
           "schoolId": 3,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "AC-B"
     },
     {
       "id": "4A",
-      "name": "Equipo 4A",
+      "name": "Equipo BI-A",
       "schoolId": 4,
       "suffix": "A",
       "group": "A",
@@ -301,11 +315,12 @@
           "schoolId": 4,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "BI-A"
     },
     {
       "id": "4B",
-      "name": "Equipo 4B",
+      "name": "Equipo BI-B",
       "schoolId": 4,
       "suffix": "B",
       "group": "D",
@@ -331,11 +346,12 @@
           "schoolId": 4,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "BI-B"
     },
     {
       "id": "5A",
-      "name": "Equipo 5A",
+      "name": "Equipo CA-A",
       "schoolId": 5,
       "suffix": "A",
       "group": "B",
@@ -361,11 +377,12 @@
           "schoolId": 5,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "CA-A"
     },
     {
       "id": "5B",
-      "name": "Equipo 5B",
+      "name": "Equipo CA-B",
       "schoolId": 5,
       "suffix": "B",
       "group": "C",
@@ -391,11 +408,12 @@
           "schoolId": 5,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "CA-B"
     },
     {
       "id": "6A",
-      "name": "Equipo 6A",
+      "name": "Equipo AI-A",
       "schoolId": 6,
       "suffix": "A",
       "group": "B",
@@ -421,11 +439,12 @@
           "schoolId": 6,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "AI-A"
     },
     {
       "id": "6B",
-      "name": "Equipo 6B",
+      "name": "Equipo AI-B",
       "schoolId": 6,
       "suffix": "B",
       "group": "C",
@@ -451,11 +470,12 @@
           "schoolId": 6,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "AI-B"
     },
     {
       "id": "7A",
-      "name": "Equipo 7A",
+      "name": "Equipo MM-A",
       "schoolId": 7,
       "suffix": "A",
       "group": "B",
@@ -481,11 +501,12 @@
           "schoolId": 7,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "MM-A"
     },
     {
       "id": "7B",
-      "name": "Equipo 7B",
+      "name": "Equipo MM-B",
       "schoolId": 7,
       "suffix": "B",
       "group": "D",
@@ -511,11 +532,12 @@
           "schoolId": 7,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "MM-B"
     },
     {
       "id": "8A",
-      "name": "Equipo 8A",
+      "name": "Equipo AS-A",
       "schoolId": 8,
       "suffix": "A",
       "group": "B",
@@ -541,11 +563,12 @@
           "schoolId": 8,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "AS-A"
     },
     {
       "id": "8B",
-      "name": "Equipo 8B",
+      "name": "Equipo AS-B",
       "schoolId": 8,
       "suffix": "B",
       "group": "D",
@@ -571,121 +594,138 @@
           "schoolId": 8,
           "speakerOrder": 3
         }
-      ]
+      ],
+      "code": "AS-B"
     }
   ],
   "judges": [
     {
       "id": "J1.1",
-      "shortLabel": "1.1",
-      "name": "Juez 1.1 (Liceo de Cervantes)",
+      "shortLabel": "LC",
+      "name": "Juez LC-1 (Liceo de Cervantes)",
       "schoolId": 1,
-      "index": 1
+      "index": 1,
+      "code": "LC-J1"
     },
     {
       "id": "J1.2",
-      "shortLabel": "1.2",
-      "name": "Juez 1.2 (Liceo de Cervantes)",
+      "shortLabel": "LC",
+      "name": "Juez LC-2 (Liceo de Cervantes)",
       "schoolId": 1,
-      "index": 2
+      "index": 2,
+      "code": "LC-J2"
     },
     {
       "id": "J2.1",
-      "shortLabel": "2.1",
-      "name": "Juez 2.1 (Colegio Real Royal)",
+      "shortLabel": "RR",
+      "name": "Juez RR-1 (Colegio Real Royal)",
       "schoolId": 2,
-      "index": 1
+      "index": 1,
+      "code": "RR-J1"
     },
     {
       "id": "J2.2",
-      "shortLabel": "2.2",
-      "name": "Juez 2.2 (Colegio Real Royal)",
+      "shortLabel": "RR",
+      "name": "Juez RR-2 (Colegio Real Royal)",
       "schoolId": 2,
-      "index": 2
+      "index": 2,
+      "code": "RR-J2"
     },
     {
       "id": "J3.1",
-      "shortLabel": "3.1",
-      "name": "Juez 3.1 (Aspaen Los Corales)",
+      "shortLabel": "AC",
+      "name": "Juez AC-1 (Aspaen Los Corales)",
       "schoolId": 3,
-      "index": 1
+      "index": 1,
+      "code": "AC-J1"
     },
     {
       "id": "J3.2",
-      "shortLabel": "3.2",
-      "name": "Juez 3.2 (Aspaen Los Corales)",
+      "shortLabel": "AC",
+      "name": "Juez AC-2 (Aspaen Los Corales)",
       "schoolId": 3,
-      "index": 2
+      "index": 2,
+      "code": "AC-J2"
     },
     {
       "id": "J4.1",
-      "shortLabel": "4.1",
-      "name": "Juez 4.1 (British Int. School)",
+      "shortLabel": "BI",
+      "name": "Juez BI-1 (British Int. School)",
       "schoolId": 4,
-      "index": 1
+      "index": 1,
+      "code": "BI-J1"
     },
     {
       "id": "J4.2",
-      "shortLabel": "4.2",
-      "name": "Juez 4.2 (British Int. School)",
+      "shortLabel": "BI",
+      "name": "Juez BI-2 (British Int. School)",
       "schoolId": 4,
-      "index": 2
+      "index": 2,
+      "code": "BI-J2"
     },
     {
       "id": "J5.1",
-      "shortLabel": "5.1",
-      "name": "Juez 5.1 (Colegio Alemán)",
+      "shortLabel": "CA",
+      "name": "Juez CA-1 (Colegio Alemán)",
       "schoolId": 5,
-      "index": 1
+      "index": 1,
+      "code": "CA-J1"
     },
     {
       "id": "J5.2",
-      "shortLabel": "5.2",
-      "name": "Juez 5.2 (Colegio Alemán)",
+      "shortLabel": "CA",
+      "name": "Juez CA-2 (Colegio Alemán)",
       "schoolId": 5,
-      "index": 2
+      "index": 2,
+      "code": "CA-J2"
     },
     {
       "id": "J6.1",
-      "shortLabel": "6.1",
-      "name": "Juez 6.1 (Altamira Int. School)",
+      "shortLabel": "AI",
+      "name": "Juez AI-1 (Altamira Int. School)",
       "schoolId": 6,
-      "index": 1
+      "index": 1,
+      "code": "AI-J1"
     },
     {
       "id": "J6.2",
-      "shortLabel": "6.2",
-      "name": "Juez 6.2 (Altamira Int. School)",
+      "shortLabel": "AI",
+      "name": "Juez AI-2 (Altamira Int. School)",
       "schoolId": 6,
-      "index": 2
+      "index": 2,
+      "code": "AI-J2"
     },
     {
       "id": "J7.1",
-      "shortLabel": "7.1",
-      "name": "Juez 7.1 (Colegio Marymount)",
+      "shortLabel": "MM",
+      "name": "Juez MM-1 (Colegio Marymount)",
       "schoolId": 7,
-      "index": 1
+      "index": 1,
+      "code": "MM-J1"
     },
     {
       "id": "J7.2",
-      "shortLabel": "7.2",
-      "name": "Juez 7.2 (Colegio Marymount)",
+      "shortLabel": "MM",
+      "name": "Juez MM-2 (Colegio Marymount)",
       "schoolId": 7,
-      "index": 2
+      "index": 2,
+      "code": "MM-J2"
     },
     {
       "id": "J8.1",
-      "shortLabel": "8.1",
-      "name": "Juez 8.1 (American School)",
+      "shortLabel": "AS",
+      "name": "Juez AS-1 (American School)",
       "schoolId": 8,
-      "index": 1
+      "index": 1,
+      "code": "AS-J1"
     },
     {
       "id": "J8.2",
-      "shortLabel": "8.2",
-      "name": "Juez 8.2 (American School)",
+      "shortLabel": "AS",
+      "name": "Juez AS-2 (American School)",
       "schoolId": 8,
-      "index": 2
+      "index": 2,
+      "code": "AS-J2"
     }
   ],
   "staff": [
