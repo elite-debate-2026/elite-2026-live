@@ -22,14 +22,14 @@
       --ink-on-navy: #F8F6F0;
       --ink-on-navy-muted: #B8C4D4;
       --gold-primary: #B88B28;
-      --gold-bright: #DCBA4D;
-      --gold-highlight: #FBF0BA;
-      --gold-frame: #CCA038;
-      --gold-deep: #805C12;
+      --gold-bright: #E2BE52;
+      --gold-highlight: #FFF4C4;
+      --gold-frame: #CFA236;
+      --gold-deep: #78540E;
       --gold-soft: #FDF5DE;
-      --gold-rail: linear-gradient(90deg, #7A5812 0%, #C89B32 18%, #FAF0BA 36%, #B88926 52%, #FFF3C4 70%, #C79930 86%, #7A5812 100%);
-      --gold-bevel: linear-gradient(135deg, #8F6817 0%, #DFB952 26%, #FFF4C7 50%, #C79930 74%, #7E5A12 100%);
-      --gold-ingot: linear-gradient(180deg, #F3DC8A 0%, #CFA237 52%, #9F741B 100%);
+      --gold-rail: linear-gradient(90deg, #704E0C 0%, #CC9E32 15%, #FFF5C8 32%, #B2821D 48%, #FFF6CE 66%, #CE9F33 84%, #704E0C 100%);
+      --gold-bevel: linear-gradient(135deg, #7D5810 0%, #E2BD54 24%, #FFF6CC 48%, #B78720 68%, #F4D87C 84%, #75510D 100%);
+      --gold-ingot: linear-gradient(180deg, #FFF3BE 0%, #E4BE53 34%, #C49427 72%, #946B13 100%);
       --navy-accent: #1B365D;
       --status-ok: #0F6E4B;
       --status-ok-bg: #E3F5ED;
@@ -294,16 +294,15 @@
     .card-box {
       position: relative;
       background:
-        linear-gradient(90deg, #8A6416 0%, #DFBA55 24%, #FFF3C2 50%, #DFBA55 76%, #8A6416 100%) top / 100% 2.5px no-repeat,
-        var(--bg-paper);
-      border: 1.5px solid #D4A93E;
+        var(--gold-rail) top / 100% 3px no-repeat,
+        linear-gradient(180deg, #FFFDF9 0%, #FAF6EC 100%);
+      border: 1.5px solid #CFA135;
       border-radius: 12px;
-      padding: 0.98rem 1.32rem;
+      padding: 1.02rem 1.34rem;
       box-shadow:
-        0 10px 28px rgba(3, 9, 20, 0.4),
-        0 0 0 1px rgba(248, 228, 156, 0.22),
-        inset 0 0 0 1px rgba(212, 175, 55, 0.26),
-        inset 0 2px 0 rgba(255, 255, 255, 0.92);
+        0 10px 28px rgba(3, 9, 20, 0.42),
+        0 0 0 1px rgba(255, 240, 178, 0.28),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.3);
       contain: layout style;
     }
     @media (max-width: 640px) {
@@ -320,22 +319,22 @@
       pointer-events: none;
       z-index: 6;
       background-repeat: no-repeat;
-      background-size: 22px 22px;
+      background-size: 24px 24px;
       background-position: top left, top right, bottom left, bottom right;
       background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF2BC'/%3E%3Cstop offset='48%25' stop-color='%23D4AF37'/%3E%3Cstop offset='100%25' stop-color='%238A6416'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M1.2 20.5V2.8C1.2 1.9 1.9 1.2 2.8 1.2H20.5' fill='none' stroke='url(%23g)' stroke-width='1.65'/%3E%3Cpath d='M4.8 15V4.8H15' fill='none' stroke='%23E3BE58' stroke-width='0.95'/%3E%3Cpolygon points='4.8,2.3 7.3,4.8 4.8,7.3 2.3,4.8' fill='url(%23g)' stroke='%237A5812' stroke-width='0.35'/%3E%3Ccircle cx='20.5' cy='1.3' r='1.3' fill='%23E5C15C'/%3E%3Ccircle cx='1.3' cy='20.5' r='1.3' fill='%23E5C15C'/%3E%3C/svg%3E"),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF2BC'/%3E%3Cstop offset='48%25' stop-color='%23D4AF37'/%3E%3Cstop offset='100%25' stop-color='%238A6416'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(24,0) scale(-1,1)'%3E%3Cpath d='M1.2 20.5V2.8C1.2 1.9 1.9 1.2 2.8 1.2H20.5' fill='none' stroke='url(%23g)' stroke-width='1.65'/%3E%3Cpath d='M4.8 15V4.8H15' fill='none' stroke='%23E3BE58' stroke-width='0.95'/%3E%3Cpolygon points='4.8,2.3 7.3,4.8 4.8,7.3 2.3,4.8' fill='url(%23g)' stroke='%237A5812' stroke-width='0.35'/%3E%3Ccircle cx='20.5' cy='1.3' r='1.3' fill='%23E5C15C'/%3E%3Ccircle cx='1.3' cy='20.5' r='1.3' fill='%23E5C15C'/%3E%3C/g%3E%3C/svg%3E"),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF2BC'/%3E%3Cstop offset='48%25' stop-color='%23D4AF37'/%3E%3Cstop offset='100%25' stop-color='%238A6416'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(0,24) scale(1,-1)'%3E%3Cpath d='M1.2 20.5V2.8C1.2 1.9 1.9 1.2 2.8 1.2H20.5' fill='none' stroke='url(%23g)' stroke-width='1.65'/%3E%3Cpath d='M4.8 15V4.8H15' fill='none' stroke='%23E3BE58' stroke-width='0.95'/%3E%3Cpolygon points='4.8,2.3 7.3,4.8 4.8,7.3 2.3,4.8' fill='url(%23g)' stroke='%237A5812' stroke-width='0.35'/%3E%3Ccircle cx='20.5' cy='1.3' r='1.3' fill='%23E5C15C'/%3E%3Ccircle cx='1.3' cy='20.5' r='1.3' fill='%23E5C15C'/%3E%3C/g%3E%3C/svg%3E"),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF2BC'/%3E%3Cstop offset='48%25' stop-color='%23D4AF37'/%3E%3Cstop offset='100%25' stop-color='%238A6416'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(24,24) scale(-1,-1)'%3E%3Cpath d='M1.2 20.5V2.8C1.2 1.9 1.9 1.2 2.8 1.2H20.5' fill='none' stroke='url(%23g)' stroke-width='1.65'/%3E%3Cpath d='M4.8 15V4.8H15' fill='none' stroke='%23E3BE58' stroke-width='0.95'/%3E%3Cpolygon points='4.8,2.3 7.3,4.8 4.8,7.3 2.3,4.8' fill='url(%23g)' stroke='%237A5812' stroke-width='0.35'/%3E%3Ccircle cx='20.5' cy='1.3' r='1.3' fill='%23E5C15C'/%3E%3Ccircle cx='1.3' cy='20.5' r='1.3' fill='%23E5C15C'/%3E%3C/g%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M1.2 21V2.8C1.2 1.9 1.9 1.2 2.8 1.2H21' fill='none' stroke='%239A6F14' stroke-width='2.1'/%3E%3Cpath d='M1.2 21V2.8C1.2 1.9 1.9 1.2 2.8 1.2H21' fill='none' stroke='%23F5D97E' stroke-width='1.1'/%3E%3Cpath d='M4.8 15.5V4.8H15.5' fill='none' stroke='%23C99B2E' stroke-width='1.05'/%3E%3Cpolygon points='4.8,2.1 7.5,4.8 4.8,7.5 2.1,4.8' fill='%23F7DF8A' stroke='%237D5810' stroke-width='0.55'/%3E%3Ccircle cx='21' cy='1.3' r='1.35' fill='%23E5BE52' stroke='%237D5810' stroke-width='0.35'/%3E%3Ccircle cx='1.3' cy='21' r='1.35' fill='%23E5BE52' stroke='%237D5810' stroke-width='0.35'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='translate(24,0) scale(-1,1)'%3E%3Cpath d='M1.2 21V2.8C1.2 1.9 1.9 1.2 2.8 1.2H21' fill='none' stroke='%239A6F14' stroke-width='2.1'/%3E%3Cpath d='M1.2 21V2.8C1.2 1.9 1.9 1.2 2.8 1.2H21' fill='none' stroke='%23F5D97E' stroke-width='1.1'/%3E%3Cpath d='M4.8 15.5V4.8H15.5' fill='none' stroke='%23C99B2E' stroke-width='1.05'/%3E%3Cpolygon points='4.8,2.1 7.5,4.8 4.8,7.5 2.1,4.8' fill='%23F7DF8A' stroke='%237D5810' stroke-width='0.55'/%3E%3Ccircle cx='21' cy='1.3' r='1.35' fill='%23E5BE52' stroke='%237D5810' stroke-width='0.35'/%3E%3Ccircle cx='1.3' cy='21' r='1.35' fill='%23E5BE52' stroke='%237D5810' stroke-width='0.35'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='translate(0,24) scale(1,-1)'%3E%3Cpath d='M1.2 21V2.8C1.2 1.9 1.9 1.2 2.8 1.2H21' fill='none' stroke='%239A6F14' stroke-width='2.1'/%3E%3Cpath d='M1.2 21V2.8C1.2 1.9 1.9 1.2 2.8 1.2H21' fill='none' stroke='%23F5D97E' stroke-width='1.1'/%3E%3Cpath d='M4.8 15.5V4.8H15.5' fill='none' stroke='%23C99B2E' stroke-width='1.05'/%3E%3Cpolygon points='4.8,2.1 7.5,4.8 4.8,7.5 2.1,4.8' fill='%23F7DF8A' stroke='%237D5810' stroke-width='0.55'/%3E%3Ccircle cx='21' cy='1.3' r='1.35' fill='%23E5BE52' stroke='%237D5810' stroke-width='0.35'/%3E%3Ccircle cx='1.3' cy='21' r='1.35' fill='%23E5BE52' stroke='%237D5810' stroke-width='0.35'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='translate(24,24) scale(-1,-1)'%3E%3Cpath d='M1.2 21V2.8C1.2 1.9 1.9 1.2 2.8 1.2H21' fill='none' stroke='%239A6F14' stroke-width='2.1'/%3E%3Cpath d='M1.2 21V2.8C1.2 1.9 1.9 1.2 2.8 1.2H21' fill='none' stroke='%23F5D97E' stroke-width='1.1'/%3E%3Cpath d='M4.8 15.5V4.8H15.5' fill='none' stroke='%23C99B2E' stroke-width='1.05'/%3E%3Cpolygon points='4.8,2.1 7.5,4.8 4.8,7.5 2.1,4.8' fill='%23F7DF8A' stroke='%237D5810' stroke-width='0.55'/%3E%3Ccircle cx='21' cy='1.3' r='1.35' fill='%23E5BE52' stroke='%237D5810' stroke-width='0.35'/%3E%3Ccircle cx='1.3' cy='21' r='1.35' fill='%23E5BE52' stroke='%237D5810' stroke-width='0.35'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     .token-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 0.65rem;
       background:
-        linear-gradient(90deg, #8A6416 0%, #DFBA55 24%, #FFF3C2 50%, #DFBA55 76%, #8A6416 100%) top / 100% 2.5px no-repeat,
-        linear-gradient(180deg, #FCF8EC 0%, #F4EDDC 100%);
-      border-color: #D8AD42;
+        var(--gold-rail) top / 100% 3px no-repeat,
+        linear-gradient(180deg, #FDF9EE 0%, #F4EBDA 100%);
+      border-color: #D4A438;
     }
     .token-status { font-size: 0.8rem; font-weight: 600; color: var(--navy-accent); }
 
@@ -343,19 +342,19 @@
     .round-tabs { display: flex; flex-wrap: wrap; gap: 0.42rem; }
     .round-tab {
       padding: 0.42rem 0.84rem; border-radius: 7px;
-      border: 1px solid #D3C9B2; background: linear-gradient(180deg, #F6F3EB 0%, #ECE7DA 100%);
+      border: 1px solid #CFB987; background: linear-gradient(180deg, #FBF8F0 0%, #EDE5D2 100%);
       color: var(--ink-secondary); font-size: 0.77rem; font-weight: 600; cursor: pointer;
       transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
     .round-tab:hover:not(:disabled):not(.active) {
       transform: translateY(-1px);
-      background: #EFE9D8; border-color: var(--gold-bright); color: var(--bg-navy);
+      background: #F4ECD8; border-color: var(--gold-bright); color: var(--bg-navy);
     }
     .round-tab:active:not(:disabled) { transform: scale(0.975); }
     .round-tab.active {
-      background: linear-gradient(180deg, #10274B 0%, #071224 100%);
-      color: #FFF2C2; border-color: #E5C15C;
-      box-shadow: 0 3px 10px rgba(7, 18, 36, 0.26), inset 0 1px 0 rgba(255, 245, 200, 0.34);
+      background: linear-gradient(180deg, #122B52 0%, #071224 100%);
+      color: #FFF3C4; border-color: #E5BE52;
+      box-shadow: 0 3px 10px rgba(7, 18, 36, 0.28), inset 0 1px 0 rgba(255, 246, 204, 0.42);
     }
     .round-tab.locked { opacity: 0.42; cursor: not-allowed; }
 
@@ -406,7 +405,7 @@
     .legend-chip {
       display: inline-flex; align-items: center; gap: 0.42rem;
       padding: 0.31rem 0.66rem; border-radius: 7px;
-      border: 1px solid #D8CEB8; background: var(--bg-chamber);
+      border: 1px solid #D3C39E; background: linear-gradient(180deg, #FFFDF9 0%, #F5F0E3 100%);
       cursor: pointer; font-size: 0.75rem; font-weight: 600; color: var(--ink-primary);
       transition: transform 0.22s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
@@ -422,8 +421,12 @@
     }
     .circle-dot {
       width: 12px; height: 12px; border-radius: 50%; display: inline-block;
-      border: 1.5px solid rgba(255,255,255,0.88); box-shadow: 0 0 0 1px rgba(0,0,0,0.18);
+      border: 1.5px solid rgba(255,255,255,0.92); box-shadow: 0 0 0 1px rgba(0,0,0,0.18);
       transition: transform 0.24s var(--ease-spring);
+    }
+    .legend-chip .circle-dot + .circle-dot {
+      border-color: #F3D579;
+      box-shadow: 0 0 0 1px #7E5A12;
     }
     .legend-chip:hover .circle-dot { transform: scale(1.16); }
 
@@ -437,22 +440,22 @@
 
     .section-card {
       position: relative;
-      background:
-        linear-gradient(90deg, #8A6416 0%, #DFBA55 24%, #FFF3C2 50%, #DFBA55 76%, #8A6416 100%) top / 100% 2.5px no-repeat,
-        var(--bg-paper);
-      border: 1.5px solid #D4A93E;
+      background: var(--bg-paper);
+      border: 1.5px solid #CFA135;
       border-radius: 12px;
       box-shadow:
-        0 10px 28px rgba(3, 9, 20, 0.4),
-        0 0 0 1px rgba(248, 228, 156, 0.22),
-        inset 0 0 0 1px rgba(212, 175, 55, 0.24);
+        0 10px 28px rgba(3, 9, 20, 0.42),
+        0 0 0 1px rgba(255, 240, 178, 0.28),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.28);
       overflow: hidden;
       contain: layout style;
     }
     .section-card-header {
-      padding: 0.98rem 1.32rem;
-      border-bottom: 1.5px solid #D7C69C;
-      background: linear-gradient(180deg, #FFFDF8 0%, #F4EFE0 100%);
+      padding: 1.02rem 1.34rem;
+      border-bottom: 1.5px solid #CFA544;
+      background:
+        var(--gold-rail) top / 100% 3px no-repeat,
+        linear-gradient(180deg, #FFFDF8 0%, #F3EAD4 100%);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
     }
     .section-card-header h2 {
@@ -485,61 +488,83 @@
 
     .room-card {
       background: var(--bg-chamber);
-      border: 1.5px solid #CBB98E;
+      border: 1.5px solid #C89E3A;
       border-radius: 11px;
       overflow: hidden;
       display: flex; flex-direction: column;
-      box-shadow: 0 3px 10px rgba(20, 28, 38, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(15, 24, 38, 0.08), inset 0 0 0 1px rgba(244, 220, 146, 0.35);
       transition: transform 0.28s var(--ease-out-expo), border-color 0.22s ease, box-shadow 0.28s var(--ease-out-expo);
       will-change: transform;
     }
     .room-card:hover:not(.inactive-room) {
       transform: translateY(-3px);
-      border-color: #DCBA4D;
-      box-shadow: 0 12px 24px rgba(11, 27, 52, 0.15), 0 0 0 1px rgba(220, 186, 77, 0.28);
+      border-color: #E2BE52;
+      box-shadow: 0 12px 24px rgba(11, 27, 52, 0.16), 0 0 0 1px rgba(226, 190, 82, 0.42);
     }
     .room-card.grand-final-card {
       grid-column: 1 / -1;
       border: 2px solid #CFA136;
       box-shadow:
-        0 12px 30px rgba(11, 27, 52, 0.16),
-        inset 0 0 0 1px rgba(255, 243, 194, 0.68);
+        0 14px 32px rgba(11, 27, 52, 0.18),
+        inset 0 0 0 1px rgba(255, 243, 194, 0.72);
     }
     .room-card.grand-final-card:hover {
       transform: translateY(-2px);
-      border-color: #E3BE58;
+      border-color: #E5C158;
       box-shadow:
-        0 16px 36px rgba(11, 27, 52, 0.2),
-        0 0 0 1px rgba(227, 190, 88, 0.42),
-        inset 0 0 0 1px rgba(255, 243, 194, 0.8);
+        0 18px 38px rgba(11, 27, 52, 0.22),
+        0 0 0 1px rgba(229, 193, 88, 0.5),
+        inset 0 0 0 1px rgba(255, 243, 194, 0.85);
     }
-    .room-card.inactive-room { background: var(--bg-chamber-inactive); border-color: #C7C1B2; border-style: dashed; opacity: 0.76; }
-    .room-card.completed-room { border-color: #5FA385; }
-    .room-card.completed-room:hover { border-color: #0F6E4B; }
+    .room-card.inactive-room {
+      background: #EFECE3;
+      border-color: #BCA982;
+      border-style: dashed;
+      opacity: 0.85;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .room-card.completed-room {
+      border-color: #C49830;
+      box-shadow: 0 4px 14px rgba(15, 24, 38, 0.09), inset 0 0 0 1px rgba(212, 175, 55, 0.38);
+    }
+    .room-card.completed-room:hover { border-color: #E2BE52; }
 
     .room-card-top {
-      padding: 0.52rem 0.78rem;
-      background: linear-gradient(180deg, #F8F3E6 0%, #EDE5D1 100%);
-      border-bottom: 1px solid #D8CAAB;
+      padding: 0.54rem 0.8rem;
+      background:
+        var(--gold-rail) top / 100% 2px no-repeat,
+        linear-gradient(180deg, #FCF8EC 0%, #EDE3CA 100%);
+      border-bottom: 1.25px solid #CFA647;
       display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;
     }
+    .room-card.inactive-room .room-card-top {
+      background: linear-gradient(180deg, #F3F0E7 0%, #E6E0D2 100%);
+      border-bottom: 1px solid #C8BFA8;
+    }
     .room-card.grand-final-card .room-card-top {
-      padding: 0.68rem 1rem;
-      background: linear-gradient(180deg, #FBF6E7 0%, #EFE5CA 100%);
-      border-bottom: 1.5px solid #CFA33E;
+      padding: 0.7rem 1.05rem;
+      background:
+        var(--gold-rail) top / 100% 2.5px no-repeat,
+        linear-gradient(180deg, #FFFBF0 0%, #EFE3C2 100%);
+      border-bottom: 1.5px solid #CA9B30;
     }
     .room-title-wrap { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
     .coliseum-badge {
       font-family: var(--font-serif); font-weight: 700; font-size: 0.88rem; letter-spacing: 0.025em;
-      padding: 0.16rem 0.58rem; border-radius: 5px;
-      background: linear-gradient(180deg, #102548 0%, #071224 100%);
-      color: #FCEEB8; border: 1.25px solid #DFB952;
-      box-shadow: inset 0 1px 0 rgba(255, 247, 210, 0.34), 0 1px 4px rgba(7, 18, 36, 0.22);
+      padding: 0.16rem 0.6rem; border-radius: 5px;
+      background: linear-gradient(180deg, #122A50 0%, #071224 100%);
+      color: #FFF2BE; border: 1.35px solid #E2BE54;
+      box-shadow: inset 0 1px 0 rgba(255, 248, 214, 0.42), 0 2px 5px rgba(7, 18, 36, 0.25);
+    }
+    .room-card.inactive-room .coliseum-badge {
+      background: linear-gradient(180deg, #243754 0%, #142238 100%);
+      border-color: #BFA66A;
+      color: #EFE4C4;
     }
     .room-card.grand-final-card .coliseum-badge {
-      font-size: 1.04rem;
-      padding: 0.22rem 0.74rem;
-      border-width: 1.5px;
+      font-size: 1.06rem;
+      padding: 0.22rem 0.78rem;
+      border-width: 1.6px;
     }
     .gf-crown-pill {
       font-family: var(--font-sans);
@@ -547,20 +572,21 @@
       font-weight: 700;
       letter-spacing: 0.07em;
       text-transform: uppercase;
-      padding: 0.18rem 0.62rem;
+      padding: 0.18rem 0.64rem;
       border-radius: 999px;
       background: var(--gold-ingot);
       color: #0B192E;
-      border: 1px solid #9B7118;
-      box-shadow: inset 0 1px 0 rgba(255, 250, 224, 0.7);
+      border: 1px solid #8E6511;
+      box-shadow: inset 0 1px 0 rgba(255, 252, 232, 0.8), 0 1px 3px rgba(120, 84, 14, 0.25);
     }
     .lang-tag {
       font-family: var(--font-mono); font-size: 0.67rem; font-weight: 700;
       padding: 0.13rem 0.38rem; border-radius: 4px; background: #E3EAF2; color: #1B365D;
-      border: 1px solid rgba(27, 54, 93, 0.15);
+      border: 1px solid rgba(27, 54, 93, 0.18);
     }
-    .room-svg-wrapper { width: 100%; padding: 0.3rem 0.44rem 0.18rem; cursor: pointer; }
-    .room-card.grand-final-card .room-svg-wrapper { padding: 0.48rem 0.62rem 0.32rem; }
+    .room-svg-wrapper { width: 100%; padding: 0.32rem 0.44rem 0.2rem; cursor: pointer; }
+    .room-card.inactive-room .room-svg-wrapper { cursor: default; }
+    .room-card.grand-final-card .room-svg-wrapper { padding: 0.5rem 0.64rem 0.34rem; }
     .room-svg { width: 100%; height: auto; display: block; }
     .person-node {
       transform-box: fill-box;
@@ -575,64 +601,79 @@
     .person-node.highlighted circle { stroke: #FFE169; stroke-width: 2.6px; }
 
     .room-card-footer {
-      padding: 0.48rem 0.76rem; border-top: 1px solid #DFD5BE;
-      background: linear-gradient(180deg, #FFFDF9 0%, #F8F4E9 100%);
+      padding: 0.48rem 0.78rem; border-top: 1px solid #D8C9A3;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F6EFE0 100%);
       display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; font-size: 0.75rem;
       flex-wrap: wrap;
     }
     .room-card.grand-final-card .room-card-footer {
-      padding: 0.62rem 1rem;
-      font-size: 0.8rem;
-      border-top: 1.5px solid #D7C496;
+      padding: 0.64rem 1.05rem;
+      font-size: 0.81rem;
+      border-top: 1.5px solid #CFA544;
+      background: linear-gradient(180deg, #FFFDF8 0%, #F4EAD1 100%);
     }
     .winner-pill {
-      padding: 0.16rem 0.54rem; border-radius: 5px;
-      background: var(--status-ok-bg); color: var(--status-ok);
-      border: 1px solid rgba(15, 110, 75, 0.24);
+      padding: 0.16rem 0.56rem; border-radius: 5px;
+      background: linear-gradient(180deg, #EAF9F2 0%, #D5F0E3 100%); color: var(--status-ok);
+      border: 1px solid #78BE9F;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
       font-weight: 700; font-size: 0.72rem;
     }
+    .winner-pill.champion-pill {
+      background: var(--gold-ingot);
+      color: #0B192E;
+      border: 1px solid #8E6511;
+      box-shadow: inset 0 1px 0 rgba(255, 252, 232, 0.82), 0 2px 6px rgba(140, 100, 18, 0.28);
+    }
     .reserve-box {
-      margin: 0 1.2rem 1.05rem; padding: 0.7rem 0.92rem;
-      background: linear-gradient(180deg, #FEF6E6 0%, #FAECD2 100%);
-      border: 1px solid #DFB968; border-radius: 7px; font-size: 0.77rem;
+      margin: 0 1.25rem 1.1rem; padding: 0.72rem 0.96rem;
+      background: linear-gradient(180deg, #FFF9EB 0%, #F8E9C6 100%);
+      border: 1px solid #D8B04C;
+      border-left: 4px solid #B88922;
+      border-radius: 7px; font-size: 0.77rem;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
 
     /* Tables */
     .table-scroll { width: 100%; overflow-x: auto; }
     .standings-table { width: 100%; border-collapse: collapse; font-size: 0.77rem; }
     .standings-table th {
-      text-align: left; padding: 0.58rem 0.54rem;
-      background: linear-gradient(180deg, #F7F2E4 0%, #EDE5D2 100%);
-      color: var(--ink-secondary);
+      text-align: left; padding: 0.6rem 0.54rem;
+      background: linear-gradient(180deg, #FCF7E8 0%, #EDE1C2 100%);
+      color: #162946;
       font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.045em;
-      border-bottom: 2px solid #CCA343; white-space: nowrap;
+      border-bottom: 2px solid #C5962B; white-space: nowrap;
     }
     .standings-table tbody tr {
       transition: background-color 0.16s ease, opacity 0.22s ease;
     }
     .standings-table tbody tr[data-clickable="true"] { cursor: pointer; }
-    .standings-table tbody tr:hover { background-color: rgba(212, 175, 55, 0.12); }
-    .standings-table tbody tr.filter-match-row { background-color: rgba(212, 175, 55, 0.18) !important; }
-    .standings-table tbody tr.filter-match-row td:first-child { box-shadow: inset 3px 0 0 #D4AF37; }
+    .standings-table tbody tr:hover { background-color: rgba(212, 175, 55, 0.13); }
+    .standings-table tbody tr.filter-match-row { background-color: rgba(212, 175, 55, 0.2) !important; }
+    .standings-table tbody tr.filter-match-row td:first-child { box-shadow: inset 3.5px 0 0 #C8982A; }
     .standings-table tbody tr.filter-dim-row { opacity: 0.4; }
     .standings-table td { padding: 0.5rem 0.54rem; border-bottom: 1px solid var(--border-hairline); vertical-align: middle; }
     .standings-table tr.qualified-row { background: rgba(16, 185, 129, 0.045); }
-    .standings-table tr.cutoff-row td { border-bottom: 2px solid #CFA136; }
-    .standings-table tr.award-elite-row { background: linear-gradient(90deg, rgba(243, 220, 140, 0.28) 0%, rgba(212, 175, 55, 0.12) 100%); }
+    .standings-table tr.cutoff-row td { border-bottom: 2px solid #C89A2E; }
+    .standings-table tr.award-elite-row {
+      background: linear-gradient(90deg, rgba(247, 224, 142, 0.36) 0%, rgba(212, 175, 55, 0.13) 100%);
+    }
+    .standings-table tr.award-elite-row td:first-child { box-shadow: inset 3.5px 0 0 #C69628; }
     .standings-table tr.award-finalist-row { background: rgba(27, 54, 93, 0.06); }
-    .standings-table tr.award-semi-row { background: rgba(182, 141, 44, 0.07); }
+    .standings-table tr.award-semi-row { background: rgba(182, 141, 44, 0.08); }
 
     .team-badge-circle {
       width: 26px; height: 26px; border-radius: 50%;
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
       color: #FFF; font-family: var(--font-mono); font-weight: 700; flex-shrink: 0;
-      line-height: 1; vertical-align: middle; margin-right: 0.3rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      line-height: 1; vertical-align: middle; margin-right: 0.32rem;
+      border: 1.5px solid #E2BD54;
+      box-shadow: 0 1px 4px rgba(7, 18, 36, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.34);
       transition: transform 0.22s var(--ease-spring);
     }
     .standings-table tbody tr:hover .team-badge-circle { transform: scale(1.1); }
-    .team-badge-circle .tb-code { font-size: 0.62rem; letter-spacing: -0.02em; }
-    .team-badge-circle .tb-sub { font-size: 0.48rem; opacity: 0.92; margin-top: 1px; }
+    .team-badge-circle .tb-code { font-size: 0.61rem; letter-spacing: -0.02em; }
+    .team-badge-circle .tb-sub { font-size: 0.47rem; opacity: 0.94; margin-top: 1px; }
     .team-badge-circle.lg { width: 32px; height: 32px; margin-right: 0; }
     .team-badge-circle.lg .tb-code { font-size: 0.69rem; }
     .team-badge-circle.lg .tb-sub { font-size: 0.52rem; }
@@ -1206,6 +1247,57 @@
       cursor: pointer;
     }
 
+    /* Official E.L.I.T.E. Institutional Acronym Footer */
+    .elite-footer {
+      background: linear-gradient(180deg, #08152B 0%, #050E1D 100%);
+      color: var(--ink-on-navy);
+      border-top: 3px solid var(--gold-primary);
+      border-image: var(--gold-rail) 1;
+      margin-top: 1.8rem;
+      padding: 2.2rem 1.4rem 2.6rem;
+    }
+    .elite-footer-inner { max-width: 1120px; margin: 0 auto; text-align: center; }
+    .elite-footer-eyebrow {
+      font-size: 0.71rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold-highlight); margin-bottom: 1rem;
+    }
+    .elite-acronym-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(110px, 1fr));
+      gap: 0.85rem; margin: 0 auto 1.35rem;
+    }
+    @media (max-width: 720px) {
+      .elite-acronym-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .elite-acronym-card:last-child { grid-column: 1 / -1; }
+    }
+    .elite-acronym-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(212, 175, 55, 0.03) 100%);
+      border: 1px solid rgba(229, 193, 92, 0.45);
+      border-radius: 10px; padding: 0.92rem 0.7rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.2rem;
+      box-shadow: inset 0 1px 0 rgba(255, 247, 210, 0.14);
+      transition: transform 0.28s var(--ease-spring), border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .elite-acronym-card::before {
+      content: ""; position: absolute; top: 0; left: 14%; right: 14%; height: 2.5px;
+      background: linear-gradient(90deg, transparent, #FFF2BC, #D4AF37, transparent); opacity: 0.9;
+    }
+    .elite-acronym-card:hover { transform: translateY(-4px); border-color: #F5DC8B; background: rgba(212, 175, 55, 0.1); }
+    .elite-letter {
+      font-family: var(--font-serif); font-size: 2.14rem; font-weight: 700; line-height: 1;
+      color: #FCEEB8;
+      background: linear-gradient(180deg, #FFF9DF 0%, #F2D376 52%, #C49428 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: 0.04em;
+    }
+    .elite-word-en { font-size: 0.88rem; font-weight: 700; color: #FFFFFF; letter-spacing: 0.02em; }
+    .elite-word-es { font-size: 0.72rem; color: var(--ink-on-navy-muted); }
+    .elite-footer-meta {
+      padding-top: 1.05rem; border-top: 1px solid rgba(229, 193, 92, 0.28);
+      font-size: 0.78rem; color: var(--ink-on-navy-muted); line-height: 1.65;
+    }
+    .elite-footer-meta strong { color: #FCEEB8; }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1431,6 +1523,43 @@
       </div>
     </section>
   </main>
+
+  <footer class="elite-footer" aria-label="Significado oficial de E.L.I.T.E.">
+    <div class="elite-footer-inner">
+      <div class="elite-footer-eyebrow">Panel Oficial de Control · E.L.I.T.E. First Edition Handbook</div>
+      <div class="elite-acronym-grid">
+        <div class="elite-acronym-card">
+          <span class="elite-letter">E.</span>
+          <span class="elite-word-en">Excellence</span>
+          <span class="elite-word-es">Excelencia</span>
+        </div>
+        <div class="elite-acronym-card">
+          <span class="elite-letter">L.</span>
+          <span class="elite-word-en">League</span>
+          <span class="elite-word-es">Liga</span>
+        </div>
+        <div class="elite-acronym-card">
+          <span class="elite-letter">I.</span>
+          <span class="elite-word-en">Intelligence</span>
+          <span class="elite-word-es">Inteligencia</span>
+        </div>
+        <div class="elite-acronym-card">
+          <span class="elite-letter">T.</span>
+          <span class="elite-word-en">Thought</span>
+          <span class="elite-word-es">Pensamiento</span>
+        </div>
+        <div class="elite-acronym-card">
+          <span class="elite-letter">E.</span>
+          <span class="elite-word-en">Expression</span>
+          <span class="elite-word-es">Expresión</span>
+        </div>
+      </div>
+      <div class="elite-footer-meta">
+        <strong>E.L.I.T.E.</strong> — <em>Excellence League for Intelligence, Thought, and Expression</em><br />
+        Corporación Educativa American School · <em>“Where excellence speaks”</em>
+      </div>
+    </div>
+  </footer>
 
   <!-- Floating Always-Visible Schedule Circle Button -->
   <button type="button" class="schedule-fab" id="btn-open-schedule" aria-label="Abrir Horario Oficial y Control en Vivo" title="Horario Oficial y Control en Vivo">
@@ -2620,15 +2749,16 @@
             <div class="room-card-top">
               <div class="room-title-wrap">
                 <span class="coliseum-badge">${col.roman} · ${col.name}</span>
-                ${rm.active ? `<span class="lang-tag">${rm.language}</span>` : ''}
+                ${rm.active && rm.language ? `<span class="lang-tag">${rm.language}</span>` : ''}
+                ${isGF ? '<span class="gf-crown-pill">Gran Final E.L.I.T.E.</span>' : ''}
               </div>
-              ${rm.active ? `<button class="btn btn-secondary btn-sm" data-eval="${rm.roomNumber}">${isGF ? (done ? 'Editar Gran Final' : 'Calificar Gran Final') : (done ? 'Editar' : 'Calificar')}</button>` : '<span style="font-size:0.71rem; color:var(--ink-muted);">Cerrado</span>'}
+              ${rm.active ? `<button class="btn ${isGF ? 'btn-gold' : 'btn-secondary'} btn-sm" data-eval="${rm.roomNumber}">${isGF ? (done ? 'Editar Gran Final' : 'Calificar Gran Final') : (done ? 'Editar' : 'Calificar')}</button>` : '<span style="font-size:0.71rem; color:var(--ink-muted); font-weight:600;">En reposo</span>'}
             </div>
             <div class="room-svg-wrapper" data-eval="${rm.roomNumber}">${isGF ? buildGrandFinalSVG(rm, rd, sMap, tMap, jMap) : buildSVG(rm, col, sMap, tMap, jMap, rd.code)}</div>
             <div class="room-card-footer">
               ${!rm.active ? '<span style="color:var(--ink-muted);">Jueces y Staff redistribuidos en coliseos activos</span>'
-                : done ? `<span style="font-family:var(--font-mono); font-weight:600;">${escHtml(dCode)}: ${rm.result.defendingScore} · ${escHtml(aCode)}: ${rm.result.attackingScore}</span><span class="winner-pill">🏆 Ganó ${escHtml(wCode)}</span>`
-                : `<span>Def <strong>${escHtml(dCode)}</strong> vs Atk <strong>${escHtml(aCode)}</strong></span><span style="font-family:var(--font-mono); font-size:0.71rem; color:var(--ink-muted);">${rm.judgeIds.length} Jueces · ${rm.staffAllocation.allStaffIds.length} Staff</span>`}
+                : done ? `<span style="font-family:var(--font-mono); font-weight:700;">Def ${escHtml(dCode)}: ${rm.result.defendingScore} · Atk ${escHtml(aCode)}: ${rm.result.attackingScore}</span><span class="winner-pill${isGF ? ' champion-pill' : ''}">🏆 ${isGF ? 'Campeón E.L.I.T.E.: Eq. ' : 'Ganó '}${escHtml(wCode)}</span>`
+                : `<span>Def <strong>${escHtml(dCode)}</strong> vs Atk <strong>${escHtml(aCode)}</strong></span><span style="font-family:var(--font-mono); font-size:${isGF ? '0.73rem' : '0.71rem'}; color:var(--ink-secondary);">${rm.judgeIds.length} Jueces · ${isGF ? '24 Staff · 42 Delegados observadores' : rm.staffAllocation.allStaffIds.length + ' Staff'}</span>`}
             </div>
           </article>`;
       }).join('');
@@ -2754,35 +2884,48 @@
       const dTeamCode = `${dSchoolCode}-${dT.suffix}`, aTeamCode = `${aSchoolCode}-${aT.suffix}`;
       const dTxt = getContrastText(dS.teamColor, dS.textOnTeam);
       const aTxt = getContrastText(aS.teamColor, aS.textOnTeam);
+      const privEntry = rm.result?.completed ? getRoomMemberScores('GF', rm) : null;
 
-      // 1. Voting Neutral Judges on the Upper Estrado behind the curved Mesa del Jurado
+      // 1. Voting Neutral Judges on the Upper Estrado behind the curved Mesa del Jurado + Desk Blotters
       const jCount = rm.judgeIds.length;
       const jR = jCount <= 12 ? 14.0 : jCount <= 14 ? 12.9 : 11.8;
+      let judgeBlottersSvg = '';
       const votingJudgesSvg = rm.judgeIds.map((jid, i) => {
         const u = jCount <= 1 ? 0.5 : i / (jCount - 1);
         const x = 162 + u * 436;
         const y = 69 - Math.sin(u * Math.PI) * 14;
+        const bx = 180 + u * 400;
+        const bt = (bx - 170.5) / 419;
+        const by = 117.6 - 53 * bt * (1 - bt);
+        const slopeDeg = (-(1 - 2 * bt) * 7.2).toFixed(2);
+        judgeBlottersSvg += `<rect x="-5.5" y="-1.7" width="11" height="3.4" rx="0.8" fill="#FCF8ED" stroke="#C89D32" stroke-width="0.45" opacity="0.9" transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${slopeDeg})"/>`;
         const j = jMap[jid], sc = sMap[j.schoolId];
         const jCode = getSchoolCode(sc);
         return renderPersonCircleNode(x, y, jR, sc.judgeColor, jCode, 'J', 'judge', j.schoolId, `Juez ${jCode}-${j.index} (${sc.name} · Jurado Neutral Gran Final · ${GRAND_FINAL_ARENA.name})`, {
-          stroke: 'url(#gf-gold-rim)', strokeWidth: 1.9, textFill: '#FFFFFF', subFill: '#FCEEB8'
+          stroke: 'url(#gf-gold-rim)', strokeWidth: 2.0, textFill: '#FFFFFF', subFill: '#FFF3C2'
         });
       }).join('');
 
-      // 2. Finalist Debaters on Stage (3 Defending left + 3 Attacking right, Open V facing Jury & Opponent)
+      // 2. Finalist Debaters on Stage (with Admin Private Names & GF Individual Scores on Hover)
       const dStageSvg = [-43, 0, 43].map((t, i) => {
         const x = 183.5 + t * 0.6947;
         const y = 293.6 + t * 0.7193;
-        return renderPersonCircleNode(x, y, 14.8, dS.teamColor, dSchoolCode, dT.suffix, 'deb', dT.schoolId, `Delegado ${i + 1} del Equipo ${dT.suffix} · ${dS.name} (${dTeamCode} · Finalista en Escenario)`, {
-          stroke: '#FFFFFF', strokeWidth: 1.7, textFill: dTxt
+        const m = dT.members[i];
+        const name = getDisplayMemberName(m, dT, dS);
+        const ptsSuffix = privEntry ? ` · ${privEntry.defending[i]} pts en GF` : ' · Finalista en Escenario';
+        return renderPersonCircleNode(x, y, 14.8, dS.teamColor, dSchoolCode, dT.suffix, 'deb', dT.schoolId, `${name} (${dTeamCode})${ptsSuffix}`, {
+          stroke: '#FFFFFF', strokeWidth: 1.75, textFill: dTxt
         });
       }).join('');
 
       const aStageSvg = [43, 0, -43].map((t, i) => {
         const x = 576.5 + t * 0.6947;
         const y = 293.6 - t * 0.7193;
-        return renderPersonCircleNode(x, y, 14.8, aS.teamColor, aSchoolCode, aT.suffix, 'deb', aT.schoolId, `Delegado ${i + 1} del Equipo ${aT.suffix} · ${aS.name} (${aTeamCode} · Finalista en Escenario)`, {
-          stroke: '#FFFFFF', strokeWidth: 1.7, textFill: aTxt
+        const m = aT.members[i];
+        const name = getDisplayMemberName(m, aT, aS);
+        const ptsSuffix = privEntry ? ` · ${privEntry.attacking[i]} pts en GF` : ' · Finalista en Escenario';
+        return renderPersonCircleNode(x, y, 14.8, aS.teamColor, aSchoolCode, aT.suffix, 'deb', aT.schoolId, `${name} (${aTeamCode})${ptsSuffix}`, {
+          stroke: '#FFFFFF', strokeWidth: 1.75, textFill: aTxt
         });
       }).join('');
 
@@ -2797,8 +2940,8 @@
         { x: 114, y: 145, r: 11.0, role: 'Secretariado y Actas · Estrado del Jurado' },
         { x: 628, y: 113, r: 11.0, role: 'Secretariado y Tiempo · Estrado del Jurado' },
         { x: 646, y: 145, r: 11.0, role: 'Secretariado y Protocolo · Estrado del Jurado' },
-        { x: 86,  y: 328, r: 11.2, role: `Staff de Escenario · Asistencia Eq. ${dTeamCode}` },
-        { x: 674, y: 328, r: 11.2, role: `Staff de Escenario · Asistencia Eq. ${aTeamCode}` }
+        { x: 86,  y: 326, r: 11.2, role: `Staff de Escenario · Asistencia Eq. ${dTeamCode}` },
+        { x: 674, y: 326, r: 11.2, role: `Staff de Escenario · Asistencia Eq. ${aTeamCode}` }
       ];
       for (let i = 0; i < 9; i++) {
         staffPlacements.push({ x: 58, y: 394 + i * 31, r: 10.5, role: 'Staff de Logística · Pasillo Occidental' });
@@ -2809,11 +2952,11 @@
       const staffSvg = rawStaff.slice(0, 24).map((sid, idx) => {
         const p = staffPlacements[idx];
         return renderPersonCircleNode(p.x, p.y, p.r, '#09090B', sid, null, 'staff', 0, `${sid} · ${p.role}`, {
-          stroke: '#F3EAD3', strokeWidth: 1.35, textFill: '#FFFFFF'
+          stroke: '#F3E7C8', strokeWidth: 1.4, textFill: '#FFFFFF'
         });
       }).join('');
 
-      // 4. Auditorium Platea: 14 Non-Finalist Teams (42 Delegates) in Front 3 Rows + Reserve Judges + Sculpted Guest Armchairs
+      // 4. Auditorium Platea: 14 Non-Finalist Teams (42 Delegates) in Front 3 Rows + Reserve Judges + Walnut & Ivory Guest Armchairs
       const leftCols = [129, 161, 193, 225, 257, 289, 321];
       const rightCols = [439, 471, 503, 535, 567, 599, 631];
       const upperRows = [394, 424.5, 455, 485.5, 516];
@@ -2831,15 +2974,16 @@
         const fg = getContrastText(sc.teamColor, sc.textOnTeam);
         for (let mIdx = 0; mIdx < 3; mIdx++) {
           const y = upperRows[mIdx];
+          const m = t.members[mIdx];
+          const name = m ? getDisplayMemberName(m, t, sc) : `Delegado ${mIdx + 1} del Equipo ${t.suffix} · ${sc.name}`;
           occupiedSeats.set(`${x},${y}`, renderPersonCircleNode(
             x, y, 11.9, sc.teamColor, sCode, t.suffix, 'deb', t.schoolId,
-            `Delegado ${mIdx + 1} del Equipo ${t.suffix} · ${sc.name} (${tCode} · Observador en Platea)`,
+            `${name} (${tCode} · Observador en Platea)`,
             { stroke: '#FFFFFF', strokeWidth: 1.4, textFill: fg }
           ));
         }
       });
 
-      // Place non-voting Reserve Judges (from finalist schools) in front-center honor seats right behind the 42 delegates
       const reserveJudgeIds = rd.neutralReserveJudgeIds || [];
       const honorCoords = [
         { x: leftCols[6],  y: upperRows[3] },
@@ -2856,14 +3000,17 @@
         occupiedSeats.set(`${c.x},${c.y}`, renderPersonCircleNode(
           c.x, c.y, 11.5, sc.judgeColor, jCode, 'J', 'judge', j.schoolId,
           `Juez ${jCode}-${j.index} (${sc.name} · Reserva por Neutralidad — Observador sin voto en Gran Final)`,
-          { stroke: '#E5C15C', strokeWidth: 1.55, dashArray: '3 1.8', textFill: '#FFFFFF', subFill: '#FCEEB8' }
+          { stroke: '#E8C55A', strokeWidth: 1.65, dashArray: '3 1.8', textFill: '#FFFFFF', subFill: '#FFF2BE' }
         ));
       });
 
       const guestSeatSvg = (x, y) => `
         <g transform="translate(${x},${y})">
-          <rect x="-9.5" y="-8" width="19" height="14.5" rx="4.5" fill="#EAE2D0" stroke="#C2B59B" stroke-width="0.95"/>
-          <path d="M-10 4.5 Q 0 7.6 10 4.5 L 10 7.2 Q 0 10.2 -10 7.2 Z" fill="#D8CEB6" stroke="#B6A88C" stroke-width="0.85"/>
+          <rect x="-10.8" y="-5.5" width="2.2" height="11.2" rx="1" fill="#634022" stroke="#3D2410" stroke-width="0.45"/>
+          <rect x="8.6" y="-5.5" width="2.2" height="11.2" rx="1" fill="#634022" stroke="#3D2410" stroke-width="0.45"/>
+          <rect x="-9.0" y="-7.2" width="18.0" height="13.2" rx="3.8" fill="url(#gf-seat-cushion)" stroke="#BDA982" stroke-width="0.85"/>
+          <path d="M-9.8 4.2 Q 0 7.4 9.8 4.2 L 9.8 7.4 Q 0 10.6 -9.8 7.4 Z" fill="url(#gf-walnut-rail)" stroke="#3B2310" stroke-width="0.75"/>
+          <path d="M-8.6 4.8 Q 0 7.6 8.6 4.8" fill="none" stroke="#E5C15C" stroke-width="0.55" opacity="0.8"/>
         </g>`;
 
       let plateaItems = '';
@@ -2879,136 +3026,210 @@
         }
       }
 
+      const gfFinalistTable = (cx, cy, ang, accentColor, labelText) => `
+        <g transform="translate(${(cx + 2.6).toFixed(1)},${(cy + 3.2).toFixed(1)}) rotate(${ang})">
+          <rect x="-72" y="-18" width="144" height="36" rx="5.5" fill="rgba(22,12,4,0.22)"/>
+        </g>
+        <g transform="translate(${cx},${cy}) rotate(${ang})">
+          <rect x="-72" y="-18" width="144" height="36" rx="5.5" fill="url(#gf-walnut-bevel)" stroke="#241306" stroke-width="1.6"/>
+          <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="4" fill="url(#gf-walnut-team)"/>
+          <g clip-path="url(#gf-clip-team)">
+            <line x1="-71" y1="-5.2" x2="71" y2="-5.2" stroke="#261305" stroke-width="0.75" opacity="0.44"/>
+            <line x1="-71" y1="-4.5" x2="71" y2="-4.5" stroke="#BA8850" stroke-width="0.5" opacity="0.3"/>
+            <line x1="-71" y1="5.2" x2="71" y2="5.2" stroke="#261305" stroke-width="0.75" opacity="0.44"/>
+            <line x1="-71" y1="5.9" x2="71" y2="5.9" stroke="#BA8850" stroke-width="0.5" opacity="0.3"/>
+            <path d="M-71 -12.6 Q -34 -15.2, 4 -11.8 T 71 -12.8 M-71 -8.4 Q -22 -6.0, 24 -9.2 T 71 -8.0 M-71 -1.8 Q -30 -4.2, 12 -0.8 T 71 -2.0 M-71 2.2 Q -18 4.6, 28 1.2 T 71 2.5 M-71 9.0 Q -28 6.8, 16 9.8 T 71 8.8 M-71 13.0 Q -20 15.2, 26 12.2 T 71 13.2" fill="none" stroke="#241205" stroke-width="0.9" opacity="0.46"/>
+            <path d="M-71 -10.5 Q -26 -12.6, 18 -9.8 T 71 -10.6 M-71 0.2 Q -22 2.4, 24 -0.4 T 71 0.4 M-71 11.0 Q -26 9.2, 20 11.6 T 71 10.8" fill="none" stroke="#CC985E" stroke-width="0.7" opacity="0.4"/>
+            <path d="M-26 -3.5 Q 0 -7.2, 26 -3.5 Q 0 0.2, -26 -3.5 Z" fill="none" stroke="#2E1808" stroke-width="0.7" opacity="0.32"/>
+            <rect x="-69.6" y="-15.6" width="139.2" height="31.2" fill="url(#gf-wood-sheen)"/>
+          </g>
+          <rect x="-70" y="-17.3" width="140" height="4.2" rx="1.9" fill="${accentColor}"/>
+          <line x1="-69.2" y1="-12.9" x2="69.2" y2="-12.9" stroke="url(#gf-gold)" stroke-width="1.05"/>
+          <rect x="-66.2" y="-11.8" width="132.4" height="24.6" rx="2.8" fill="none" stroke="url(#gf-gold)" stroke-width="1.2"/>
+          <circle cx="-62.8" cy="-8.6" r="1.3" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
+          <circle cx="62.8" cy="-8.6" r="1.3" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
+          <circle cx="-62.8" cy="9.6" r="1.3" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
+          <circle cx="62.8" cy="9.6" r="1.3" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
+          <rect x="-51" y="7.6" width="16" height="4.8" rx="1.1" fill="#FCF8ED" stroke="#C69B34" stroke-width="0.55" opacity="0.94"/>
+          <rect x="-8" y="7.6" width="16" height="4.8" rx="1.1" fill="#FCF8ED" stroke="#C69B34" stroke-width="0.55" opacity="0.94"/>
+          <rect x="35" y="7.6" width="16" height="4.8" rx="1.1" fill="#FCF8ED" stroke="#C69B34" stroke-width="0.55" opacity="0.94"/>
+          <polygon points="0,-24.6 -6.0,-17.5 6.0,-17.5" fill="url(#gf-gold)" stroke="#75520E" stroke-width="0.6"/>
+          <rect x="-41" y="-6.8" width="82" height="13.2" rx="2.4" fill="rgba(26,14,5,0.74)" stroke="url(#gf-gold)" stroke-width="0.8"/>
+          <text x="0" y="2.2" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFF6D6" letter-spacing="0.55">${labelText}</text>
+        </g>`;
+
       return `
         <svg class="room-svg" viewBox="0 0 760 692" role="img" aria-label="Plano oficial del IX · Gran Auditorio Imperial — Gran Final E.L.I.T.E.">
           <defs>
             <radialGradient id="gf-floor" cx="50%" cy="38%" r="70%">
               <stop offset="0%" stop-color="#FFFDF9"/>
-              <stop offset="100%" stop-color="#F3EDE0"/>
+              <stop offset="62%" stop-color="#F6F0E2"/>
+              <stop offset="100%" stop-color="#EBE1CC"/>
             </radialGradient>
             <linearGradient id="gf-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#8A6416"/>
-              <stop offset="26%" stop-color="#E3BE58"/>
-              <stop offset="50%" stop-color="#FFF4C8"/>
-              <stop offset="74%" stop-color="#C99B30"/>
-              <stop offset="100%" stop-color="#7D5912"/>
+              <stop offset="0%" stop-color="#78530D"/>
+              <stop offset="18%" stop-color="#CF9F31"/>
+              <stop offset="34%" stop-color="#FFF6CC"/>
+              <stop offset="50%" stop-color="#B3831D"/>
+              <stop offset="68%" stop-color="#F8E08A"/>
+              <stop offset="86%" stop-color="#C6962A"/>
+              <stop offset="100%" stop-color="#6E4B0A"/>
             </linearGradient>
             <linearGradient id="gf-gold-horiz" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#8A6416"/>
-              <stop offset="22%" stop-color="#DFBA54"/>
-              <stop offset="50%" stop-color="#FFF4C8"/>
-              <stop offset="78%" stop-color="#DFBA54"/>
-              <stop offset="100%" stop-color="#8A6416"/>
+              <stop offset="0%" stop-color="#78530D"/>
+              <stop offset="18%" stop-color="#D2A234"/>
+              <stop offset="35%" stop-color="#FFF6CC"/>
+              <stop offset="50%" stop-color="#B5851F"/>
+              <stop offset="65%" stop-color="#FFF6CC"/>
+              <stop offset="82%" stop-color="#D2A234"/>
+              <stop offset="100%" stop-color="#78530D"/>
             </linearGradient>
             <linearGradient id="gf-gold-rim" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFF6CE"/>
-              <stop offset="48%" stop-color="#E0B94F"/>
-              <stop offset="100%" stop-color="#8C6516"/>
+              <stop offset="0%" stop-color="#FFF7D2"/>
+              <stop offset="40%" stop-color="#E5BF54"/>
+              <stop offset="75%" stop-color="#A6791A"/>
+              <stop offset="100%" stop-color="#F2D478"/>
             </linearGradient>
             <linearGradient id="gf-dais" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#F1E7D2"/>
-              <stop offset="100%" stop-color="#E2D3B5"/>
+              <stop offset="0%" stop-color="#F5EFE0"/>
+              <stop offset="68%" stop-color="#E7D8BA"/>
+              <stop offset="100%" stop-color="#DAC7A1"/>
             </linearGradient>
-            <linearGradient id="gf-wood-dark" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#704B29"/>
-              <stop offset="50%" stop-color="#51341B"/>
-              <stop offset="100%" stop-color="#37210F"/>
+            <linearGradient id="gf-walnut-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4A2D15"/>
+              <stop offset="52%" stop-color="#2E1A0B"/>
+              <stop offset="100%" stop-color="#1C0F05"/>
             </linearGradient>
-            <pattern id="gf-wood-jury" width="80" height="32" patternUnits="userSpaceOnUse">
-              <rect width="80" height="32" fill="url(#gf-wood-dark)"/>
-              <path d="M0 5 Q 22 2, 44 5.5 T 80 4.8 M0 13 Q 26 16.5, 52 12.5 T 80 13.5 M0 21 Q 18 18, 42 21.8 T 80 20.8 M0 28 Q 28 30.5, 56 27.5 T 80 28.5" fill="none" stroke="#261507" stroke-width="0.85" opacity="0.34"/>
-              <path d="M0 9 Q 24 6.5, 48 9.4 T 80 8.8 M0 24.5 Q 22 26.8, 48 24.2 T 80 25" fill="none" stroke="#9F7448" stroke-width="0.65" opacity="0.27"/>
-            </pattern>
-            <linearGradient id="gf-wood-team-base" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#8F6740"/>
-              <stop offset="50%" stop-color="#6B4929"/>
-              <stop offset="100%" stop-color="#4B3119"/>
+            <linearGradient id="gf-walnut-jury" x1="0%" y1="0%" x2="100%" y2="18%">
+              <stop offset="0%" stop-color="#7A4F2B"/>
+              <stop offset="28%" stop-color="#5B391D"/>
+              <stop offset="50%" stop-color="#6E4725"/>
+              <stop offset="72%" stop-color="#523319"/>
+              <stop offset="100%" stop-color="#754B28"/>
             </linearGradient>
-            <pattern id="gf-wood-team" x="-72" y="-18" width="144" height="36" patternUnits="userSpaceOnUse">
-              <rect x="-72" y="-18" width="144" height="36" fill="url(#gf-wood-team-base)"/>
-              <path d="M-72 -11 Q -28 -14, 16 -10.5 T 72 -11.4 M-72 -3.5 Q -18 0, 28 -4 T 72 -3 M-72 4.8 Q -30 1.8, 14 5.5 T 72 4.4 M-72 12.2 Q -22 15, 30 11.6 T 72 12.6" fill="none" stroke="#311C0B" stroke-width="0.85" opacity="0.33"/>
-              <path d="M-72 -7.2 Q -24 -9.5, 22 -6.8 T 72 -7.5 M-72 8.6 Q -25 6.4, 24 9.1 T 72 8.4" fill="none" stroke="#B78C5E" stroke-width="0.68" opacity="0.28"/>
-            </pattern>
+            <linearGradient id="gf-walnut-team" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8F6037"/>
+              <stop offset="36%" stop-color="#6F4826"/>
+              <stop offset="72%" stop-color="#523319"/>
+              <stop offset="100%" stop-color="#6B4625"/>
+            </linearGradient>
+            <linearGradient id="gf-walnut-rail" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5A391D"/>
+              <stop offset="50%" stop-color="#7D522D"/>
+              <stop offset="100%" stop-color="#54351A"/>
+            </linearGradient>
+            <linearGradient id="gf-seat-cushion" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#F6F1E6"/>
+              <stop offset="100%" stop-color="#E1D6C0"/>
+            </linearGradient>
+            <linearGradient id="gf-wood-sheen" x1="0%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="#FFF6DC" stop-opacity="0.15"/>
+              <stop offset="50%" stop-color="#FFF6DC" stop-opacity="0.02"/>
+              <stop offset="100%" stop-color="#1A0D04" stop-opacity="0.14"/>
+            </linearGradient>
+            <clipPath id="gf-clip-jury">
+              <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z"/>
+            </clipPath>
+            <clipPath id="gf-clip-team">
+              <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="4"/>
+            </clipPath>
+            <clipPath id="gf-clip-podium">
+              <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z"/>
+            </clipPath>
           </defs>
 
           <!-- Outer Auditorium Floor & Double Metallic Gold Moulding -->
-          <rect x="6" y="6" width="748" height="680" rx="11" fill="url(#gf-floor)" stroke="#C6B180" stroke-width="1.8"/>
-          <rect x="13" y="13" width="734" height="666" rx="8" fill="none" stroke="url(#gf-gold)" stroke-width="1.15" opacity="0.78"/>
+          <rect x="6" y="6" width="748" height="680" rx="11" fill="url(#gf-floor)" stroke="url(#gf-gold)" stroke-width="2.2"/>
+          <rect x="13" y="13" width="734" height="666" rx="8" fill="none" stroke="url(#gf-gold)" stroke-width="1.2" opacity="0.86"/>
+          <polygon points="18,14.5 21.5,18 18,21.5 14.5,18" fill="url(#gf-gold)"/>
+          <polygon points="742,14.5 745.5,18 742,21.5 738.5,18" fill="url(#gf-gold)"/>
+          <polygon points="18,670.5 21.5,674 18,677.5 14.5,674" fill="url(#gf-gold)"/>
+          <polygon points="742,670.5 745.5,674 742,677.5 738.5,674" fill="url(#gf-gold)"/>
 
           <!-- 1. UPPER TRAPEZOID ESTRADO (12–14 Neutral Voting Judges + 4 Secretariat Staff) -->
-          <path d="M122 28 L642 28 L698 182 Q380 198 66 182 Z" fill="rgba(26,16,8,0.11)"/>
-          <path d="M120 24 L640 24 L696 178 Q380 194 64 178 Z" fill="url(#gf-dais)" stroke="url(#gf-gold)" stroke-width="2.1"/>
-          <path d="M125 29 L635 29 L688 173 Q380 188 72 173 Z" fill="none" stroke="#FFF9E6" stroke-width="1" opacity="0.8"/>
+          <path d="M122 29 L642 29 L700 185 Q380 202 64 185 Z" fill="rgba(24,14,5,0.14)"/>
+          <path d="M118 24 L642 24 L698 182 Q380 198 62 182 Z" fill="#D5BE92" stroke="url(#gf-gold)" stroke-width="1.4"/>
+          <path d="M120 24 L640 24 L696 177 Q380 193 64 177 Z" fill="url(#gf-dais)" stroke="url(#gf-gold)" stroke-width="2.2"/>
+          <path d="M125 29 L635 29 L688 172 Q380 187 72 172 Z" fill="none" stroke="#FFF9E6" stroke-width="1.05" opacity="0.85"/>
+          <line x1="250" y1="26" x2="225" y2="180" stroke="#D5C39C" stroke-width="0.7" opacity="0.45"/>
+          <line x1="380" y1="26" x2="380" y2="184" stroke="#D5C39C" stroke-width="0.7" opacity="0.45"/>
+          <line x1="510" y1="26" x2="535" y2="180" stroke="#D5C39C" stroke-width="0.7" opacity="0.45"/>
 
-          <!-- Curved Walnut MESA DEL JURADO -->
-          <path d="M167 112 Q380 84 597 112 L589 154 Q380 128 175 154 Z" fill="rgba(26,16,8,0.2)"/>
-          <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-wood-jury)" stroke="#2E1B0C" stroke-width="1.8"/>
-          <path d="M170 112.5 Q380 86 590 112.5 L583.5 145.2 Q380 120 176.5 145.2 Z" fill="none" stroke="url(#gf-gold-horiz)" stroke-width="1.2" opacity="0.92"/>
-          <circle cx="176" cy="116" r="1.5" fill="#FFF3C4" stroke="#7D5912" stroke-width="0.4"/>
-          <circle cx="584" cy="116" r="1.5" fill="#FFF3C4" stroke="#7D5912" stroke-width="0.4"/>
-          <circle cx="181" cy="141" r="1.5" fill="#FFF3C4" stroke="#7D5912" stroke-width="0.4"/>
-          <circle cx="579" cy="141" r="1.5" fill="#FFF3C4" stroke="#7D5912" stroke-width="0.4"/>
-          <text x="380" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFF2C2" letter-spacing="1.4">MESA DEL JURADO</text>
-          <text x="380" y="173" text-anchor="middle" font-size="8.2" font-weight="700" fill="#7D5D1B" letter-spacing="1.2">ESTRADO DEL JURADO Y SECRETARIADO</text>
-
-          <!-- 2. MAIN DEBATE STAGE: Golden Sightlines, Finalist Walnut Tables & Central Ceremonial Podium -->
-          <line x1="234" y1="246" x2="294" y2="145" stroke="#C8A756" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.82"/>
-          <line x1="244" y1="252" x2="438" y2="142" stroke="#C8A756" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.65"/>
-          <line x1="526" y1="246" x2="466" y2="145" stroke="#C8A756" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.82"/>
-          <line x1="516" y1="252" x2="322" y2="142" stroke="#C8A756" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.65"/>
-          <line x1="258" y1="268" x2="502" y2="268" stroke="#CEB169" stroke-width="1.2" stroke-dasharray="3.5 4" opacity="0.8"/>
-
-          <!-- Defending Finalist Table -->
-          <g transform="translate(212.5,271) rotate(46)">
-            <rect x="-72" y="-18" width="144" height="36" rx="5" fill="rgba(26,16,8,0.18)"/>
+          <!-- Curved Walnut MESA DEL JURADO (100% Continuous Concentric Curved Walnut Planks — Zero Vertical Seams) -->
+          <path d="M167 112.5 Q380 84.5 597 112.5 L589 154.5 Q380 128.5 175 154.5 Z" fill="rgba(22,12,4,0.24)"/>
+          <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-walnut-jury)" stroke="#241306" stroke-width="2.0"/>
+          <g clip-path="url(#gf-clip-jury)">
+            <path d="M162 121.5 Q380 94.5 598 121.5" fill="none" stroke="#241205" stroke-width="0.8" opacity="0.45"/>
+            <path d="M162 122.3 Q380 95.3 598 122.3" fill="none" stroke="#C29058" stroke-width="0.52" opacity="0.3"/>
+            <path d="M166 135.5 Q380 109.2 594 135.5" fill="none" stroke="#241205" stroke-width="0.8" opacity="0.45"/>
+            <path d="M166 136.3 Q380 110.0 594 136.3" fill="none" stroke="#C29058" stroke-width="0.52" opacity="0.3"/>
+            <path d="M160 113 Q270 98 380 99.5 Q490 101 600 113 M162 117.5 Q272 103.5 380 104 Q488 104.5 598 117.5 M164 126.2 Q270 112.2 380 113 Q490 113.8 596 126.2 M166 131.0 Q274 117.8 380 118.2 Q486 118.6 594 131.0 M168 140.2 Q274 127.0 380 127.6 Q486 128.2 592 140.2 M170 145.4 Q276 132.4 380 132.8 Q484 133.2 590 145.4" fill="none" stroke="#231104" stroke-width="0.92" opacity="0.46"/>
+            <path d="M161 115.2 Q270 101.2 380 101.8 Q490 102.4 599 115.2 M165 128.6 Q272 115.0 380 115.6 Q488 116.2 595 128.6 M169 142.8 Q275 129.8 380 130.2 Q485 130.6 591 142.8" fill="none" stroke="#CA965C" stroke-width="0.72" opacity="0.38"/>
+            <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-wood-sheen)"/>
           </g>
-          <g transform="translate(210,268) rotate(46)">
-            <rect x="-72" y="-18" width="144" height="36" rx="5" fill="url(#gf-wood-team)" stroke="#36210E" stroke-width="1.7"/>
-            <rect x="-66.5" y="-12.5" width="133" height="25" rx="3" fill="none" stroke="url(#gf-gold)" stroke-width="1.15" opacity="0.88"/>
-            <rect x="-70" y="-17.3" width="140" height="4" rx="1.8" fill="${dS.teamColor}"/>
-            <line x1="-69" y1="-13.1" x2="69" y2="-13.1" stroke="url(#gf-gold)" stroke-width="0.8"/>
-            <rect x="-51" y="7.8" width="16" height="5" rx="1.1" fill="#FBF7EC" stroke="#C9A243" stroke-width="0.45" opacity="0.9"/>
-            <rect x="-8" y="7.8" width="16" height="5" rx="1.1" fill="#FBF7EC" stroke="#C9A243" stroke-width="0.45" opacity="0.9"/>
-            <rect x="35" y="7.8" width="16" height="5" rx="1.1" fill="#FBF7EC" stroke="#C9A243" stroke-width="0.45" opacity="0.9"/>
-            <polygon points="0,-24.2 -5.8,-17.5 5.8,-17.5" fill="url(#gf-gold)" stroke="#7D5912" stroke-width="0.55"/>
-            <text x="0" y="1.8" text-anchor="middle" font-size="10.4" font-weight="700" fill="#FFF9EA" letter-spacing="0.5">DEF · ${escHtml(dTeamCode)}</text>
-          </g>
+          <path d="M166.5 110 Q380 82.6 593.5 110 L586 147.8 Q380 122 174 147.8 Z" fill="none" stroke="url(#gf-gold-horiz)" stroke-width="0.9" opacity="0.82"/>
+          <path d="M170.5 113 Q380 86.5 589.5 113 L583 144.8 Q380 119.5 177 144.8 Z" fill="none" stroke="url(#gf-gold-horiz)" stroke-width="1.35"/>
+          ${judgeBlottersSvg}
+          <circle cx="176" cy="116" r="1.6" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.45"/>
+          <circle cx="584" cy="116" r="1.6" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.45"/>
+          <circle cx="181" cy="141" r="1.6" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.45"/>
+          <circle cx="579" cy="141" r="1.6" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.45"/>
+          <path d="M298 113.5 Q380 107.5 462 113.5 L460 131.5 Q380 125.5 300 131.5 Z" fill="rgba(26,14,5,0.76)" stroke="url(#gf-gold-horiz)" stroke-width="0.85"/>
+          <text x="380" y="124.2" text-anchor="middle" font-size="11.2" font-weight="700" fill="#FFF5CA" letter-spacing="1.45">MESA DEL JURADO</text>
+          <text x="380" y="171.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#785614" letter-spacing="1.25">ESTRADO DEL JURADO Y SECRETARIADO</text>
 
-          <!-- Attacking Finalist Table -->
-          <g transform="translate(552.5,271) rotate(-46)">
-            <rect x="-72" y="-18" width="144" height="36" rx="5" fill="rgba(26,16,8,0.18)"/>
+          <!-- 2. MAIN DEBATE STAGE: Classical Floor Medallion, Golden Sightlines, Finalist Walnut Tables & Podium -->
+          <g opacity="0.38">
+            <circle cx="380" cy="252" r="46" fill="none" stroke="#D2BE90" stroke-width="1"/>
+            <circle cx="380" cy="252" r="34" fill="none" stroke="#C9AE6E" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <polygon points="380,214 385,247 418,252 385,257 380,290 375,257 342,252 375,247" fill="#E3D2AA" opacity="0.55"/>
           </g>
-          <g transform="translate(550,268) rotate(-46)">
-            <rect x="-72" y="-18" width="144" height="36" rx="5" fill="url(#gf-wood-team)" stroke="#36210E" stroke-width="1.7"/>
-            <rect x="-66.5" y="-12.5" width="133" height="25" rx="3" fill="none" stroke="url(#gf-gold)" stroke-width="1.15" opacity="0.88"/>
-            <rect x="-70" y="-17.3" width="140" height="4" rx="1.8" fill="${aS.teamColor}"/>
-            <line x1="-69" y1="-13.1" x2="69" y2="-13.1" stroke="url(#gf-gold)" stroke-width="0.8"/>
-            <rect x="-51" y="7.8" width="16" height="5" rx="1.1" fill="#FBF7EC" stroke="#C9A243" stroke-width="0.45" opacity="0.9"/>
-            <rect x="-8" y="7.8" width="16" height="5" rx="1.1" fill="#FBF7EC" stroke="#C9A243" stroke-width="0.45" opacity="0.9"/>
-            <rect x="35" y="7.8" width="16" height="5" rx="1.1" fill="#FBF7EC" stroke="#C9A243" stroke-width="0.45" opacity="0.9"/>
-            <polygon points="0,-24.2 -5.8,-17.5 5.8,-17.5" fill="url(#gf-gold)" stroke="#7D5912" stroke-width="0.55"/>
-            <text x="0" y="1.8" text-anchor="middle" font-size="10.4" font-weight="700" fill="#FFF9EA" letter-spacing="0.5">ATK · ${escHtml(aTeamCode)}</text>
-          </g>
+          <line x1="234" y1="246" x2="294" y2="145" stroke="#C59F45" stroke-width="1.35" stroke-dasharray="4 4" opacity="0.84"/>
+          <line x1="244" y1="252" x2="438" y2="142" stroke="#C59F45" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.66"/>
+          <line x1="526" y1="246" x2="466" y2="145" stroke="#C59F45" stroke-width="1.35" stroke-dasharray="4 4" opacity="0.84"/>
+          <line x1="516" y1="252" x2="322" y2="142" stroke="#C59F45" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.66"/>
+          <line x1="258" y1="268" x2="502" y2="268" stroke="#CCA954" stroke-width="1.25" stroke-dasharray="3.5 4" opacity="0.82"/>
 
-          <!-- Central Ceremonial Podium (Atril) -->
+          <!-- Defending & Attacking Finalist Walnut Tables -->
+          ${gfFinalistTable(210, 268, 46, dS.teamColor, 'DEF · ' + escHtml(dTeamCode))}
+          ${gfFinalistTable(550, 268, -46, aS.teamColor, 'ATK · ' + escHtml(aTeamCode))}
+
+          <!-- Central Ceremonial Podium (Atril — Seamless Carved Walnut + Metallic Gold Emblem) -->
           <g transform="translate(380,308)">
-            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="rgba(26,16,8,0.18)" transform="translate(1.8,2.4)"/>
-            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-wood-jury)" stroke="#2F1C0D" stroke-width="1.5"/>
-            <path d="M-20 -11.5 L20 -11.5 L24 8.5 L-24 8.5 Z" fill="none" stroke="url(#gf-gold)" stroke-width="1.05"/>
-            <rect x="-15" y="12" width="30" height="7" rx="2.5" fill="url(#gf-wood-dark)" stroke="url(#gf-gold)" stroke-width="0.95"/>
-            <polygon points="0,-6 4.2,-1.5 0,3 -4.2,-1.5" fill="url(#gf-gold)"/>
+            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="rgba(22,12,4,0.22)" transform="translate(2,2.8)"/>
+            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-walnut-team)" stroke="#241306" stroke-width="1.6"/>
+            <g clip-path="url(#gf-clip-podium)">
+              <path d="M-28 -10 Q 0 -13, 28 -10 M-28 -4 Q 0 -1, 28 -4 M-29 3 Q 0 0, 29 3 M-29 9 Q 0 11.5, 29 9" fill="none" stroke="#241205" stroke-width="0.82" opacity="0.46"/>
+              <path d="M-28 -7 Q 0 -9.5, 28 -7 M-29 6 Q 0 8.2, 29 6" fill="none" stroke="#CA965C" stroke-width="0.65" opacity="0.38"/>
+              <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-wood-sheen)"/>
+            </g>
+            <path d="M-20.2 -11.5 L20.2 -11.5 L24.2 8.6 L-24.2 8.6 Z" fill="none" stroke="url(#gf-gold)" stroke-width="1.15"/>
+            <rect x="-16" y="12" width="32" height="7.2" rx="2.5" fill="url(#gf-walnut-bevel)" stroke="url(#gf-gold)" stroke-width="1.05"/>
+            <line x1="-12" y1="15.6" x2="12" y2="15.6" stroke="#B98750" stroke-width="0.6" opacity="0.45"/>
+            <circle cx="0" cy="-1.4" r="6.2" fill="rgba(26,14,5,0.68)" stroke="url(#gf-gold)" stroke-width="0.75"/>
+            <polygon points="0,-5.4 4.0,-1.4 0,2.6 -4.0,-1.4" fill="url(#gf-gold)"/>
           </g>
 
-          <!-- Metallic Gold Stage Edge Divider -->
-          <line x1="42" y1="358" x2="718" y2="358" stroke="url(#gf-gold-horiz)" stroke-width="2.4"/>
-          <line x1="42" y1="361" x2="718" y2="361" stroke="#DFD3B6" stroke-width="0.9"/>
+          <!-- Carved Walnut & Metallic Gold Stage Proscenium Apron + Central Stairs -->
+          <rect x="42" y="353.5" width="676" height="6.8" rx="3.4" fill="url(#gf-walnut-rail)" stroke="#2A1708" stroke-width="0.9"/>
+          <line x1="44" y1="353.5" x2="716" y2="353.5" stroke="url(#gf-gold-horiz)" stroke-width="1.8"/>
+          <line x1="44" y1="360.5" x2="716" y2="360.5" stroke="url(#gf-gold-horiz)" stroke-width="1.3"/>
+          <g>
+            <rect x="350" y="352.5" width="60" height="4.2" rx="1.2" fill="#E8D8B5" stroke="url(#gf-gold)" stroke-width="0.85"/>
+            <rect x="354" y="356.7" width="52" height="4.0" rx="1.1" fill="#DFCCA3" stroke="url(#gf-gold)" stroke-width="0.8"/>
+            <rect x="358" y="360.7" width="44" height="3.8" rx="1.0" fill="#D5BE90" stroke="url(#gf-gold)" stroke-width="0.75"/>
+          </g>
 
-          <!-- 3. AUDITORIUM PLATEA: 2x2 Rectangular Seating Blocks -->
-          <rect x="104" y="374" width="242" height="162" rx="7" fill="#F5EFE0" stroke="#DDD1B5" stroke-width="1"/>
-          <rect x="414" y="374" width="242" height="162" rx="7" fill="#F5EFE0" stroke="#DDD1B5" stroke-width="1"/>
-          <rect x="104" y="558" width="242" height="104" rx="7" fill="#F5EFE0" stroke="#DDD1B5" stroke-width="1"/>
-          <rect x="414" y="558" width="242" height="104" rx="7" fill="#F5EFE0" stroke="#DDD1B5" stroke-width="1"/>
-          <text x="380" y="550" text-anchor="middle" font-size="8.4" font-weight="700" fill="#8A6E2F" letter-spacing="1.2">PLATEA · DELEGADOS OBSERVADORES E INVITADOS</text>
+          <!-- 3. AUDITORIUM PLATEA: 2x2 Gilded Seating Pavilions -->
+          <rect x="104" y="374" width="242" height="162" rx="7" fill="#F5EFE0" stroke="#CBB176" stroke-width="1.25"/>
+          <rect x="106.5" y="376.5" width="237" height="157" rx="5.5" fill="none" stroke="#E7DEC6" stroke-width="0.8"/>
+          <rect x="414" y="374" width="242" height="162" rx="7" fill="#F5EFE0" stroke="#CBB176" stroke-width="1.25"/>
+          <rect x="416.5" y="376.5" width="237" height="157" rx="5.5" fill="none" stroke="#E7DEC6" stroke-width="0.8"/>
+          <rect x="104" y="558" width="242" height="104" rx="7" fill="#F5EFE0" stroke="#CBB176" stroke-width="1.25"/>
+          <rect x="106.5" y="560.5" width="237" height="99" rx="5.5" fill="none" stroke="#E7DEC6" stroke-width="0.8"/>
+          <rect x="414" y="558" width="242" height="104" rx="7" fill="#F5EFE0" stroke="#CBB176" stroke-width="1.25"/>
+          <rect x="416.5" y="560.5" width="237" height="99" rx="5.5" fill="none" stroke="#E7DEC6" stroke-width="0.8"/>
+          <text x="380" y="550" text-anchor="middle" font-size="8.4" font-weight="700" fill="#7D5D18" letter-spacing="1.25">PLATEA · DELEGADOS OBSERVADORES E INVITADOS</text>
 
           ${plateaItems}
           ${votingJudgesSvg}
@@ -3021,21 +3242,72 @@
     function buildSVG(rm, col, sMap, tMap, jMap, roundCode) {
       const uid = rm.roomNumber;
       if (!rm.active) {
+        const idleTeamTable = (cx, cy, ang) => `
+          <g transform="translate(${(cx + 1.5).toFixed(1)},${(cy + 2).toFixed(1)}) rotate(${ang})">
+            <rect x="-46" y="-12" width="92" height="24" rx="3.8" fill="rgba(40,30,18,0.1)"/>
+          </g>
+          <g transform="translate(${cx},${cy}) rotate(${ang})">
+            <rect x="-46" y="-12" width="92" height="24" rx="3.8" fill="url(#idle-oak-rim-${uid})" stroke="#7A6852" stroke-width="1.2"/>
+            <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.8" fill="url(#idle-oak-top-${uid})"/>
+            <g clip-path="url(#idle-clip-t-${uid})">
+              <line x1="-45" y1="-3.4" x2="45" y2="-3.4" stroke="#5E4D39" stroke-width="0.55" opacity="0.34"/>
+              <line x1="-45" y1="3.4" x2="45" y2="3.4" stroke="#5E4D39" stroke-width="0.55" opacity="0.34"/>
+              <path d="M-45 -7.8 Q -22 -9.4, 2 -7.2 T 45 -8.0 M-45 -5.4 Q -16 -3.8, 14 -5.8 T 45 -5.1 M-45 -0.8 Q -18 -2.3, 10 -0.2 T 45 -1.1 M-45 1.6 Q -12 3.1, 18 1.0 T 45 1.8 M-45 5.8 Q -20 4.3, 8 6.4 T 45 5.5 M-45 8.3 Q -14 9.6, 16 7.7 T 45 8.4" fill="none" stroke="#534331" stroke-width="0.68" opacity="0.38"/>
+              <path d="M-45 -6.6 Q -18 -8.0, 12 -6.2 T 45 -6.8 M-45 0.4 Q -15 1.8, 15 0.1 T 45 0.6 M-45 7.0 Q -16 5.8, 14 7.4 T 45 6.9" fill="none" stroke="#C5B296" stroke-width="0.55" opacity="0.38"/>
+            </g>
+            <rect x="-41.6" y="-7.6" width="83.2" height="15.2" rx="1.9" fill="none" stroke="url(#idle-bronze-${uid})" stroke-width="0.85" opacity="0.85"/>
+          </g>`;
+        const idleChair = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.8" fill="#DFD8C8" stroke="#A6977B" stroke-width="1"/>`;
         return `
           <svg class="room-svg" viewBox="0 0 400 248">
-            <rect x="6" y="6" width="388" height="236" rx="8" fill="#E6E3DA" stroke="#C7C1B2" stroke-dasharray="5 4"/>
-            <rect x="12" y="12" width="376" height="224" rx="5" fill="none" stroke="#D7D2C5" stroke-width="0.9"/>
-            <rect x="175" y="48" width="50" height="50" rx="4.5" fill="#CEC9BC" stroke="#B6B0A1" stroke-width="1.2"/>
-            <rect x="179.5" y="52.5" width="41" height="41" rx="2.5" fill="none" stroke="#E2DDD1" stroke-width="0.8"/>
-            <g transform="translate(106,162) rotate(47)">
-              <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#CEC9BC" stroke="#B6B0A1" stroke-width="1.2"/>
-              <rect x="-42" y="-8.5" width="84" height="17" rx="2" fill="none" stroke="#E2DDD1" stroke-width="0.8"/>
+            <defs>
+              <radialGradient id="idle-floor-${uid}" cx="50%" cy="46%" r="68%">
+                <stop offset="0%" stop-color="#F2EEE4"/>
+                <stop offset="100%" stop-color="#E3DDD0"/>
+              </radialGradient>
+              <linearGradient id="idle-bronze-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8D7544"/>
+                <stop offset="48%" stop-color="#D3BE8B"/>
+                <stop offset="100%" stop-color="#836B3B"/>
+              </linearGradient>
+              <linearGradient id="idle-oak-rim-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7F6C56"/>
+                <stop offset="100%" stop-color="#5E4E3B"/>
+              </linearGradient>
+              <linearGradient id="idle-oak-top-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#A8947A"/>
+                <stop offset="50%" stop-color="#8E7960"/>
+                <stop offset="100%" stop-color="#78654E"/>
+              </linearGradient>
+              <clipPath id="idle-clip-j-${uid}">
+                <rect x="176.6" y="49.6" width="46.8" height="46.8" rx="3.4"/>
+              </clipPath>
+              <clipPath id="idle-clip-t-${uid}">
+                <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.8"/>
+              </clipPath>
+            </defs>
+            <rect x="6" y="6" width="388" height="236" rx="8" fill="url(#idle-floor-${uid})" stroke="#B8A782" stroke-width="1.35" stroke-dasharray="5 3.5"/>
+            <rect x="12" y="12" width="376" height="224" rx="5" fill="none" stroke="url(#idle-bronze-${uid})" stroke-width="0.85" opacity="0.65"/>
+            <line x1="122" y1="151" x2="175" y2="100" stroke="#C5B99E" stroke-width="0.95" stroke-dasharray="3 3.5"/>
+            <line x1="278" y1="151" x2="225" y2="100" stroke="#C5B99E" stroke-width="0.95" stroke-dasharray="3 3.5"/>
+            ${idleChair(184, 32)}${idleChair(216, 32)}
+            ${[-24, 0, 24].map(t => idleChair(89 + t * 0.682, 178 + t * 0.731)).join('')}
+            ${[24, 0, -24].map(t => idleChair(311 + t * 0.682, 178 - t * 0.731)).join('')}
+            <rect x="176.5" y="50" width="50" height="50" rx="4.6" fill="rgba(40,30,18,0.1)"/>
+            <rect x="175" y="48" width="50" height="50" rx="4.6" fill="url(#idle-oak-rim-${uid})" stroke="#6E5D48" stroke-width="1.25"/>
+            <rect x="176.6" y="49.6" width="46.8" height="46.8" rx="3.4" fill="url(#idle-oak-top-${uid})"/>
+            <g clip-path="url(#idle-clip-j-${uid})">
+              <line x1="175" y1="65" x2="225" y2="65" stroke="#5A4936" stroke-width="0.55" opacity="0.34"/>
+              <line x1="175" y1="81" x2="225" y2="81" stroke="#5A4936" stroke-width="0.55" opacity="0.34"/>
+              <path d="M175 54 Q 192 52, 208 54.5 T 225 53.8 M175 60 Q 196 62, 212 59.5 T 225 60.4 M175 70 Q 190 68, 206 70.8 T 225 69.8 M175 76 Q 198 78, 214 75.5 T 225 76.2 M175 86 Q 192 84, 208 86.6 T 225 85.8 M175 92 Q 196 94, 212 91.6 T 225 92.2" fill="none" stroke="#51412F" stroke-width="0.68" opacity="0.38"/>
+              <path d="M175 57 Q 194 55.5, 210 57.4 T 225 56.8 M175 73 Q 195 74.5, 211 72.6 T 225 73.2 M175 89 Q 194 87.6, 210 89.4 T 225 88.8" fill="none" stroke="#C5B296" stroke-width="0.52" opacity="0.36"/>
             </g>
-            <g transform="translate(294,162) rotate(-47)">
-              <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#CEC9BC" stroke="#B6B0A1" stroke-width="1.2"/>
-              <rect x="-42" y="-8.5" width="84" height="17" rx="2" fill="none" stroke="#E2DDD1" stroke-width="0.8"/>
-            </g>
-            <text x="200" y="224" text-anchor="middle" font-size="11" fill="#6E6A5F">${col.name} — sin debate activo</text>
+            <rect x="180" y="53" width="40" height="40" rx="2.3" fill="none" stroke="url(#idle-bronze-${uid})" stroke-width="0.9" opacity="0.88"/>
+            <text x="200" y="71" text-anchor="middle" font-size="7.2" font-weight="700" fill="#F2EAD9" opacity="0.88" letter-spacing="0.45">MESA</text>
+            <text x="200" y="80.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#F2EAD9" opacity="0.88" letter-spacing="0.45">JUECES</text>
+            ${idleTeamTable(106, 160, 47)}
+            ${idleTeamTable(294, 160, -47)}
+            <text x="200" y="225" text-anchor="middle" font-size="10.5" font-weight="600" fill="#635B4C" letter-spacing="0.2">${escHtml(col.name)} — en reposo en esta fase</text>
           </svg>`;
       }
       const dT = tMap[rm.defendingTeamId], aT = tMap[rm.attackingTeamId], dS = sMap[dT.schoolId], aS = sMap[aT.schoolId];
@@ -3045,120 +3317,163 @@
       const aTxt = getContrastText(aS.teamColor, aS.textOnTeam);
       const privEntry = rm.result?.completed ? getRoomMemberScores(roundCode, rm) : null;
 
-      const node = (x, y, r, fill, topLbl, subLbl, role, sch, tipText, opts = {}) => {
-        let cls = 'person-node';
-        if (selectedFilter !== null) {
-          const hit = (selectedFilter === 'STAFF' && role === 'staff') || (typeof selectedFilter === 'number' && sch === selectedFilter);
-          cls += hit ? ' highlighted' : ' dimmed';
-        }
-        const stroke = opts.stroke || '#FFF';
-        const strokeWidth = opts.strokeWidth || 1.35;
-        const textFill = opts.textFill || '#FFFFFF';
-        const subFill = opts.subFill || textFill;
-        const attrs = `class="${cls}" data-role="${role}" data-sch="${sch}" data-tip="${escHtml(tipText)}"`;
-        if (subLbl) {
-          const topSize = r >= 10.2 ? 6.8 : r >= 9.4 ? 6.2 : r >= 8.7 ? 5.7 : 5.3;
-          const subSize = r >= 10.2 ? 5.2 : r >= 9.4 ? 4.8 : r >= 8.7 ? 4.4 : 4.1;
-          const topY = (y - r * 0.05).toFixed(1);
-          const subY = (y + r * 0.54).toFixed(1);
-          return `<g ${attrs}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"/><text x="${x.toFixed(1)}" y="${topY}" text-anchor="middle" font-size="${topSize}" font-weight="700" fill="${textFill}" font-family="monospace">${escHtml(topLbl)}</text><text x="${x.toFixed(1)}" y="${subY}" text-anchor="middle" font-size="${subSize}" font-weight="700" fill="${subFill}" opacity="0.95" font-family="monospace">${escHtml(subLbl)}</text></g>`;
-        }
-        return `<g ${attrs}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"/><text x="${x.toFixed(1)}" y="${(y + 2.4).toFixed(1)}" text-anchor="middle" font-size="${r > 9 ? 7 : r > 7.8 ? 6 : 5.4}" font-weight="700" fill="${textFill}" font-family="monospace">${escHtml(topLbl)}</text></g>`;
-      };
       const jSvg = computeJudgeCoords(rm.judgeIds.length).map((p, i) => {
         const j = jMap[rm.judgeIds[i]], sc = sMap[j.schoolId];
         const jCode = getSchoolCode(sc);
-        return node(p.x, p.y, p.r, sc.judgeColor, jCode, 'J', 'judge', j.schoolId, `Juez ${jCode}-${j.index} (${sc.name} · Juez Neutral · ${col.name})`, {
-          stroke: '#E8C96D', strokeWidth: 1.5, textFill: '#FFFFFF', subFill: '#F7E7B4'
+        return renderPersonCircleNode(p.x, p.y, p.r, sc.judgeColor, jCode, 'J', 'judge', j.schoolId, `Juez ${jCode}-${j.index} (${sc.name} · Juez Neutral · ${col.name})`, {
+          stroke: `url(#gold-rim-${uid})`, strokeWidth: 1.85, textFill: '#FFFFFF', subFill: '#FFF2BE'
         });
       }).join('');
       const dSvg = [-28, 0, 28].map((t, i) => {
         const m = dT.members[i];
         const name = getDisplayMemberName(m, dT, dS);
         const ptsSuffix = privEntry ? ` · ${privEntry.defending[i]} pts en ${roundCode}` : '';
-        return node(88 + t * 0.682, 184.8 + t * 0.731, 10.8, dS.teamColor, dSchoolCode, dT.suffix, 'deb', dT.schoolId, `${name} (${dTeamCode})${ptsSuffix}`, { textFill: dTxt });
+        return renderPersonCircleNode(88 + t * 0.682, 184.8 + t * 0.731, 10.8, dS.teamColor, dSchoolCode, dT.suffix, 'deb', dT.schoolId, `${name} (${dTeamCode})${ptsSuffix}`, { textFill: dTxt });
       }).join('');
       const aSvg = [28, 0, -28].map((t, i) => {
         const m = aT.members[i];
         const name = getDisplayMemberName(m, aT, aS);
         const ptsSuffix = privEntry ? ` · ${privEntry.attacking[i]} pts en ${roundCode}` : '';
-        return node(312 + t * 0.682, 184.8 - t * 0.731, 10.8, aS.teamColor, aSchoolCode, aT.suffix, 'deb', aT.schoolId, `${name} (${aTeamCode})${ptsSuffix}`, { textFill: aTxt });
+        return renderPersonCircleNode(312 + t * 0.682, 184.8 - t * 0.731, 10.8, aS.teamColor, aSchoolCode, aT.suffix, 'deb', aT.schoolId, `${name} (${aTeamCode})${ptsSuffix}`, { textFill: aTxt });
       }).join('');
       const cluster = (ids, cx, cy, roleTip) => (ids || []).map((id, i) => {
         const colIdx = i % 4, rowIdx = Math.floor(i / 4), inR = Math.min(4, ids.length - rowIdx * 4);
         const step = ids.length <= 2 ? 17 : ids.length <= 4 ? 15 : 14.2;
         const r = ids.length <= 2 ? 8.8 : ids.length <= 4 ? 7.6 : 6.9;
-        return node(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#09090B', id, null, 'staff', 0, `${id} · ${roleTip}`, { textFill: '#FFFFFF' });
+        return renderPersonCircleNode(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#09090B', id, null, 'staff', 0, `${id} · ${roleTip}`, { stroke: '#EFE5CC', strokeWidth: 1.3, textFill: '#FFFFFF' });
       }).join('');
+
+      const activeTeamTable = (cx, cy, ang, accentColor, labelText) => `
+        <g transform="translate(${(cx + 2.0).toFixed(1)},${(cy + 2.6).toFixed(1)}) rotate(${ang})">
+          <rect x="-46" y="-12" width="92" height="24" rx="4" fill="rgba(22,12,4,0.22)"/>
+        </g>
+        <g transform="translate(${cx},${cy}) rotate(${ang})">
+          <rect x="-46" y="-12" width="92" height="24" rx="4" fill="url(#walnut-bevel-${uid})" stroke="#261407" stroke-width="1.35"/>
+          <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.9" fill="url(#walnut-t-${uid})"/>
+          <g clip-path="url(#clip-t-${uid})">
+            <line x1="-45" y1="-3.3" x2="45" y2="-3.3" stroke="#281406" stroke-width="0.65" opacity="0.42"/>
+            <line x1="-45" y1="-2.7" x2="45" y2="-2.7" stroke="#BA8850" stroke-width="0.45" opacity="0.28"/>
+            <line x1="-45" y1="3.5" x2="45" y2="3.5" stroke="#281406" stroke-width="0.65" opacity="0.42"/>
+            <line x1="-45" y1="4.1" x2="45" y2="4.1" stroke="#BA8850" stroke-width="0.45" opacity="0.28"/>
+            <path d="M-45 -8.0 Q -20 -9.8, 4 -7.4 T 45 -8.2 M-45 -5.2 Q -14 -3.6, 16 -5.8 T 45 -4.9 M-45 -0.9 Q -22 -2.6, 6 -0.2 T 45 -1.1 M-45 1.6 Q -12 3.2, 18 0.9 T 45 1.8 M-45 5.9 Q -18 4.4, 10 6.6 T 45 5.6 M-45 8.6 Q -15 10.1, 16 7.9 T 45 8.7" fill="none" stroke="#261305" stroke-width="0.78" opacity="0.46"/>
+            <path d="M-45 -6.6 Q -16 -8.2, 14 -6.0 T 45 -6.8 M-45 0.3 Q -15 1.9, 15 -0.1 T 45 0.5 M-45 7.2 Q -18 5.8, 12 7.7 T 45 7.1" fill="none" stroke="#CC985E" stroke-width="0.62" opacity="0.38"/>
+            <path d="M-16 -2.2 Q 0 -4.8, 16 -2.2 Q 0 0.4, -16 -2.2 Z" fill="none" stroke="#311A08" stroke-width="0.6" opacity="0.32"/>
+            <rect x="-44.2" y="-10.2" width="88.4" height="20.4" fill="url(#wood-sheen-${uid})"/>
+          </g>
+          <rect x="-44.3" y="-11.5" width="88.6" height="3.0" rx="1.3" fill="${accentColor}"/>
+          <line x1="-44" y1="-8.3" x2="44" y2="-8.3" stroke="url(#gold-metal-${uid})" stroke-width="0.95"/>
+          <rect x="-41.8" y="-7.5" width="83.6" height="16.0" rx="1.9" fill="none" stroke="url(#gold-metal-${uid})" stroke-width="1.0"/>
+          <circle cx="-39.4" cy="-5.2" r="0.95" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.3"/>
+          <circle cx="39.4" cy="-5.2" r="0.95" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.3"/>
+          <circle cx="-39.4" cy="6.2" r="0.95" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.3"/>
+          <circle cx="39.4" cy="6.2" r="0.95" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.3"/>
+          <rect x="-33" y="5.0" width="10" height="3.3" rx="0.75" fill="#FCF8ED" stroke="#C69B34" stroke-width="0.45" opacity="0.92"/>
+          <rect x="-5" y="5.0" width="10" height="3.3" rx="0.75" fill="#FCF8ED" stroke="#C69B34" stroke-width="0.45" opacity="0.92"/>
+          <rect x="23" y="5.0" width="10" height="3.3" rx="0.75" fill="#FCF8ED" stroke="#C69B34" stroke-width="0.45" opacity="0.92"/>
+          <polygon points="0,-16.8 -4.3,-11.7 4.3,-11.7" fill="url(#gold-metal-${uid})" stroke="#75520E" stroke-width="0.5"/>
+          <rect x="-27.5" y="-5.2" width="55" height="9.2" rx="1.8" fill="rgba(28,15,6,0.72)" stroke="url(#gold-metal-${uid})" stroke-width="0.65"/>
+          <text x="0" y="1.6" text-anchor="middle" font-size="7.3" font-weight="700" fill="#FFF6D6" letter-spacing="0.34">${labelText}</text>
+        </g>`;
+
       return `
         <svg class="room-svg" viewBox="0 0 400 264">
           <defs>
             <radialGradient id="floor-${uid}" cx="50%" cy="46%" r="68%">
-              <stop offset="0%" stop-color="#FFFDF8"/>
-              <stop offset="100%" stop-color="#F5F0E3"/>
+              <stop offset="0%" stop-color="#FFFDF9"/>
+              <stop offset="65%" stop-color="#F7F1E3"/>
+              <stop offset="100%" stop-color="#ECE3CE"/>
             </radialGradient>
-            <linearGradient id="wood-j-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#6F5234"/>
-              <stop offset="100%" stop-color="#48311B"/>
+            <linearGradient id="gold-metal-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#78530D"/>
+              <stop offset="18%" stop-color="#CF9F31"/>
+              <stop offset="34%" stop-color="#FFF6CC"/>
+              <stop offset="50%" stop-color="#B3831D"/>
+              <stop offset="68%" stop-color="#F8E08A"/>
+              <stop offset="86%" stop-color="#C6962A"/>
+              <stop offset="100%" stop-color="#6E4B0A"/>
             </linearGradient>
-            <linearGradient id="wood-t-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#8B6A46"/>
-              <stop offset="100%" stop-color="#61462B"/>
+            <linearGradient id="gold-rim-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF7D2"/>
+              <stop offset="38%" stop-color="#E5BF54"/>
+              <stop offset="72%" stop-color="#A6791A"/>
+              <stop offset="100%" stop-color="#F2D478"/>
             </linearGradient>
+            <linearGradient id="walnut-bevel-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4D2F17"/>
+              <stop offset="52%" stop-color="#311C0C"/>
+              <stop offset="100%" stop-color="#1E1006"/>
+            </linearGradient>
+            <linearGradient id="walnut-j-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#875931"/>
+              <stop offset="38%" stop-color="#684220"/>
+              <stop offset="72%" stop-color="#4D2E15"/>
+              <stop offset="100%" stop-color="#633E1E"/>
+            </linearGradient>
+            <linearGradient id="walnut-t-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8F6037"/>
+              <stop offset="36%" stop-color="#6F4826"/>
+              <stop offset="72%" stop-color="#523319"/>
+              <stop offset="100%" stop-color="#6A4524"/>
+            </linearGradient>
+            <linearGradient id="wood-sheen-${uid}" x1="0%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#FFF6DC" stop-opacity="0.16"/>
+              <stop offset="45%" stop-color="#FFF6DC" stop-opacity="0.03"/>
+              <stop offset="100%" stop-color="#1A0D04" stop-opacity="0.12"/>
+            </linearGradient>
+            <clipPath id="clip-j-${uid}">
+              <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3.6"/>
+            </clipPath>
+            <clipPath id="clip-t-${uid}">
+              <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.9"/>
+            </clipPath>
           </defs>
 
-          <!-- Coliseum Chamber Floor -->
-          <rect x="4" y="4" width="392" height="256" rx="8" fill="url(#floor-${uid})" stroke="#C6BDA8" stroke-width="1.5"/>
-          <rect x="10" y="10" width="380" height="244" rx="5" fill="none" stroke="#E4DEC9" stroke-width="0.95"/>
-          <circle cx="200" cy="77" r="46" fill="none" stroke="#DFD5BC" stroke-width="0.85" stroke-dasharray="2.5 3.5" opacity="0.72"/>
+          <!-- Coliseum Chamber Floor & Double Metallic Gold Moulding -->
+          <rect x="4" y="4" width="392" height="256" rx="8" fill="url(#floor-${uid})" stroke="url(#gold-metal-${uid})" stroke-width="1.75"/>
+          <rect x="9.5" y="9.5" width="381" height="245" rx="5.2" fill="none" stroke="url(#gold-metal-${uid})" stroke-width="1.0" opacity="0.82"/>
+          <polygon points="13,10.8 15.2,13 13,15.2 10.8,13" fill="url(#gold-metal-${uid})"/>
+          <polygon points="387,10.8 389.2,13 387,15.2 384.8,13" fill="url(#gold-metal-${uid})"/>
+          <polygon points="13,248.8 15.2,251 13,253.2 10.8,251" fill="url(#gold-metal-${uid})"/>
+          <polygon points="387,248.8 389.2,251 387,253.2 384.8,251" fill="url(#gold-metal-${uid})"/>
 
-          <!-- Sightlines: Long Side of Both Team Tables Facing Judges + Direct Inter-Team Line of Sight -->
-          <line x1="119" y1="156" x2="174" y2="104" stroke="#CFC3A6" stroke-width="1.15" stroke-dasharray="3 3"/>
-          <line x1="281" y1="156" x2="226" y2="104" stroke="#CFC3A6" stroke-width="1.15" stroke-dasharray="3 3"/>
-          <line x1="128" y1="168" x2="272" y2="168" stroke="#D9CFB6" stroke-width="1" stroke-dasharray="2.5 3.5" opacity="0.82"/>
+          <!-- Subtle Classical Amphitheater Floor Medallion & Judicial Halo -->
+          <circle cx="200" cy="146" r="34" fill="none" stroke="#DECFA8" stroke-width="0.75" opacity="0.42"/>
+          <circle cx="200" cy="146" r="24" fill="none" stroke="#DECFA8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.42"/>
+          <circle cx="200" cy="77" r="46" fill="none" stroke="#CCA952" stroke-width="0.95" stroke-dasharray="2.5 3.5" opacity="0.78"/>
 
-          <!-- Judges' Square Table (Crafted Walnut + Subtle Gold Inlay + Fast Vector Shadow) -->
-          <rect x="176.5" y="54.5" width="50" height="50" rx="4.5" fill="rgba(26,18,10,0.16)"/>
+          <!-- Metallic Gold Sightlines: Long Side of Both Team Tables Facing Judges + Direct Inter-Team Line of Sight -->
+          <line x1="119" y1="156" x2="174" y2="104" stroke="#C59F45" stroke-width="1.2" stroke-dasharray="3.2 3" opacity="0.86"/>
+          <line x1="281" y1="156" x2="226" y2="104" stroke="#C59F45" stroke-width="1.2" stroke-dasharray="3.2 3" opacity="0.86"/>
+          <line x1="128" y1="168" x2="272" y2="168" stroke="#CCA954" stroke-width="1.1" stroke-dasharray="2.6 3.4" opacity="0.82"/>
+
+          <!-- Judges' Square Table (100% Continuous Carved Walnut + Double Metallic Gold Inlay) -->
+          <rect x="176.2" y="54.2" width="52" height="52" rx="5" fill="rgba(22,12,4,0.22)"/>
           <g>
-            <rect x="175" y="52" width="50" height="50" rx="4.5" fill="url(#wood-j-${uid})" stroke="#352413" stroke-width="1.6"/>
-            <rect x="179.5" y="56.5" width="41" height="41" rx="2.5" fill="none" stroke="#D4AF37" stroke-opacity="0.46" stroke-width="0.9"/>
-            <circle cx="182" cy="59" r="1" fill="#E8C96D" opacity="0.65"/>
-            <circle cx="218" cy="59" r="1" fill="#E8C96D" opacity="0.65"/>
-            <circle cx="182" cy="95" r="1" fill="#E8C96D" opacity="0.65"/>
-            <circle cx="218" cy="95" r="1" fill="#E8C96D" opacity="0.65"/>
-            <text x="200" y="75" text-anchor="middle" font-size="8" font-weight="700" fill="#F7E7B4" letter-spacing="0.5">MESA</text>
-            <text x="200" y="86" text-anchor="middle" font-size="8" font-weight="700" fill="#F7E7B4" letter-spacing="0.5">JUECES</text>
+            <rect x="174" y="51" width="52" height="52" rx="5" fill="url(#walnut-bevel-${uid})" stroke="#241306" stroke-width="1.4"/>
+            <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3.6" fill="url(#walnut-j-${uid})"/>
+            <g clip-path="url(#clip-j-${uid})">
+              <line x1="175" y1="69" x2="225" y2="69" stroke="#261305" stroke-width="0.65" opacity="0.42"/>
+              <line x1="175" y1="69.6" x2="225" y2="69.6" stroke="#BA8850" stroke-width="0.45" opacity="0.28"/>
+              <line x1="175" y1="85" x2="225" y2="85" stroke="#261305" stroke-width="0.65" opacity="0.42"/>
+              <line x1="175" y1="85.6" x2="225" y2="85.6" stroke="#BA8850" stroke-width="0.45" opacity="0.28"/>
+              <path d="M175 57.5 Q 191 55.4, 207 58.0 T 225 57.2 M175 63.5 Q 196 65.5, 212 62.8 T 225 63.8 M175 73.2 Q 190 71.2, 206 73.9 T 225 72.9 M175 79.8 Q 198 81.8, 214 79.1 T 225 80.0 M175 89.4 Q 192 87.4, 208 90.0 T 225 89.2 M175 95.8 Q 196 97.6, 212 95.0 T 225 96.0" fill="none" stroke="#241205" stroke-width="0.8" opacity="0.46"/>
+              <path d="M175 60.4 Q 193 58.8, 209 60.9 T 225 60.2 M175 76.4 Q 195 78.0, 211 75.8 T 225 76.6 M175 92.6 Q 194 91.1, 210 93.1 T 225 92.4" fill="none" stroke="#CA965C" stroke-width="0.62" opacity="0.38"/>
+              <rect x="176.2" y="53.2" width="47.6" height="47.6" fill="url(#wood-sheen-${uid})"/>
+            </g>
+            <rect x="176.4" y="53.4" width="47.2" height="47.2" rx="3.6" fill="none" stroke="url(#gold-metal-${uid})" stroke-width="0.9" opacity="0.88"/>
+            <rect x="179.8" y="56.8" width="40.4" height="40.4" rx="2.4" fill="none" stroke="url(#gold-metal-${uid})" stroke-width="1.15"/>
+            <circle cx="182.5" cy="59.5" r="1.25" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
+            <circle cx="217.5" cy="59.5" r="1.25" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
+            <circle cx="182.5" cy="94.5" r="1.25" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
+            <circle cx="217.5" cy="94.5" r="1.25" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
+            <rect x="182.6" y="66.6" width="34.8" height="20.8" rx="2.2" fill="rgba(26,14,5,0.72)" stroke="url(#gold-metal-${uid})" stroke-width="0.65"/>
+            <text x="200" y="75.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF4C6" letter-spacing="0.55">MESA</text>
+            <text x="200" y="84.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF4C6" letter-spacing="0.55">JUECES</text>
           </g>
 
-          <!-- Defending Team Table (Long Side Facing Judges' Square & Angled Toward Opposing Team) -->
-          <g transform="translate(107.5,170.5) rotate(47)">
-            <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="rgba(26,18,10,0.15)"/>
-          </g>
-          <g transform="translate(106,168) rotate(47)">
-            <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="url(#wood-t-${uid})" stroke="#44301C" stroke-width="1.5"/>
-            <rect x="-42" y="-8.5" width="84" height="17" rx="2" fill="none" stroke="#EAD6A4" stroke-opacity="0.36" stroke-width="0.8"/>
-            <rect x="-44.5" y="-11.6" width="89" height="2.6" rx="1.2" fill="${dS.teamColor}" opacity="0.95"/>
-            <rect x="-33" y="5.2" width="10" height="3.4" rx="0.8" fill="#FAF6EA" opacity="0.74"/>
-            <rect x="-5" y="5.2" width="10" height="3.4" rx="0.8" fill="#FAF6EA" opacity="0.74"/>
-            <rect x="23" y="5.2" width="10" height="3.4" rx="0.8" fill="#FAF6EA" opacity="0.74"/>
-            <polygon points="0,-16.2 -3.8,-11.8 3.8,-11.8" fill="#E8C96D" opacity="0.94"/>
-            <text x="0" y="0.8" text-anchor="middle" font-size="7.4" font-weight="700" fill="#FFF8E7" letter-spacing="0.3">DEF · ${escHtml(dTeamCode)}</text>
-          </g>
-
-          <!-- Attacking Team Table (Long Side Facing Judges' Square & Angled Toward Opposing Team) -->
-          <g transform="translate(295.5,170.5) rotate(-47)">
-            <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="rgba(26,18,10,0.15)"/>
-          </g>
-          <g transform="translate(294,168) rotate(-47)">
-            <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="url(#wood-t-${uid})" stroke="#44301C" stroke-width="1.5"/>
-            <rect x="-42" y="-8.5" width="84" height="17" rx="2" fill="none" stroke="#EAD6A4" stroke-opacity="0.36" stroke-width="0.8"/>
-            <rect x="-44.5" y="-11.6" width="89" height="2.6" rx="1.2" fill="${aS.teamColor}" opacity="0.95"/>
-            <rect x="-33" y="5.2" width="10" height="3.4" rx="0.8" fill="#FAF6EA" opacity="0.74"/>
-            <rect x="-5" y="5.2" width="10" height="3.4" rx="0.8" fill="#FAF6EA" opacity="0.74"/>
-            <rect x="23" y="5.2" width="10" height="3.4" rx="0.8" fill="#FAF6EA" opacity="0.74"/>
-            <polygon points="0,-16.2 -3.8,-11.8 3.8,-11.8" fill="#E8C96D" opacity="0.94"/>
-            <text x="0" y="0.8" text-anchor="middle" font-size="7.4" font-weight="700" fill="#FFF8E7" letter-spacing="0.3">ATK · ${escHtml(aTeamCode)}</text>
-          </g>
+          <!-- Defending & Attacking Team Tables (Complete Edge-to-Edge Walnut Planks + Metallic Gold Trim) -->
+          ${activeTeamTable(106, 168, 47, dS.teamColor, 'DEF · ' + escHtml(dTeamCode))}
+          ${activeTeamTable(294, 168, -47, aS.teamColor, 'ATK · ' + escHtml(aTeamCode))}
 
           ${jSvg}${dSvg}${aSvg}${cluster(rm.staffAllocation?.moderatorStaffIds, 200, 120, 'Staff de Sala · ' + col.name)}${cluster(rm.staffAllocation?.defendingStaffIds, 49, 228, 'Staff Eq. ' + dTeamCode)}${cluster(rm.staffAllocation?.attackingStaffIds, 351, 228, 'Staff Eq. ' + aTeamCode)}
         </svg>`;

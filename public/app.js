@@ -492,34 +492,74 @@
       })
     ).join('');
 
+    const uid = room.roomNumber;
+    const teamTableSvg = (cx, cy, ang, accentColor, labelText) => `
+      <g transform="translate(${(cx + 1.8).toFixed(1)}, ${(cy + 2.4).toFixed(1)}) rotate(${ang})">
+        <rect x="-46" y="-12" width="92" height="24" rx="3.8" fill="rgba(22,12,4,0.2)" />
+      </g>
+      <g transform="translate(${cx}, ${cy}) rotate(${ang})">
+        <rect x="-46" y="-12" width="92" height="24" rx="3.8" fill="url(#loc-walnut-t-${uid})" stroke="#2B1708" stroke-width="1.4" />
+        <g clip-path="url(#loc-clip-t-${uid})">
+          <line x1="-45" y1="-3.3" x2="45" y2="-3.3" stroke="#261305" stroke-width="0.6" opacity="0.4" />
+          <line x1="-45" y1="3.5" x2="45" y2="3.5" stroke="#261305" stroke-width="0.6" opacity="0.4" />
+          <path d="M-45 -8.0 Q -20 -9.6, 4 -7.4 T 45 -8.1 M-45 -0.8 Q -22 -2.4, 6 -0.2 T 45 -1.0 M-45 6.0 Q -18 4.5, 10 6.6 T 45 5.6" fill="none" stroke="#261305" stroke-width="0.75" opacity="0.44" />
+          <path d="M-45 -6.2 Q -16 -7.8, 14 -5.8 T 45 -6.5 M-45 1.2 Q -15 2.8, 15 0.8 T 45 1.4 M-45 8.2 Q -18 6.8, 12 8.6 T 45 8.0" fill="none" stroke="#CA965C" stroke-width="0.58" opacity="0.36" />
+        </g>
+        <rect x="-44.2" y="-11.4" width="88.4" height="2.8" rx="1.2" fill="${accentColor}" />
+        <rect x="-41.8" y="-7.6" width="83.6" height="16.0" rx="1.9" fill="none" stroke="url(#loc-gold-${uid})" stroke-width="0.95" />
+        <polygon points="0,-16.5 -4.1,-11.7 4.1,-11.7" fill="url(#loc-gold-${uid})" stroke="#75520E" stroke-width="0.45" />
+        <rect x="-27" y="-5" width="54" height="9" rx="1.6" fill="rgba(26,14,5,0.7)" stroke="url(#loc-gold-${uid})" stroke-width="0.6" />
+        <text x="0" y="1.7" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFF6D6">${labelText}</text>
+      </g>`;
+
     return `
       <svg class="room-svg" viewBox="0 0 400 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano en vivo de ${room.name}">
+        <defs>
+          <linearGradient id="loc-gold-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#78530D" />
+            <stop offset="32%" stop-color="#FFF6CC" />
+            <stop offset="52%" stop-color="#B3831D" />
+            <stop offset="76%" stop-color="#F8E08A" />
+            <stop offset="100%" stop-color="#6E4B0A" />
+          </linearGradient>
+          <linearGradient id="loc-walnut-j-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#875931" />
+            <stop offset="50%" stop-color="#623D1D" />
+            <stop offset="100%" stop-color="#4A2C13" />
+          </linearGradient>
+          <linearGradient id="loc-walnut-t-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8F6037" />
+            <stop offset="50%" stop-color="#6B4624" />
+            <stop offset="100%" stop-color="#4F3118" />
+          </linearGradient>
+          <clipPath id="loc-clip-j-${uid}"><rect x="176" y="53" width="48" height="48" rx="3.4" /></clipPath>
+          <clipPath id="loc-clip-t-${uid}"><rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.8" /></clipPath>
+        </defs>
         <!-- Outer Room Rectangle -->
-        <rect x="4" y="4" width="392" height="256" rx="8" fill="#FAF7F0" stroke="#C9C1AE" stroke-width="1.5" />
+        <rect x="4" y="4" width="392" height="256" rx="8" fill="#FAF7F0" stroke="url(#loc-gold-${uid})" stroke-width="1.7" />
+        <rect x="9.5" y="9.5" width="381" height="245" rx="5" fill="none" stroke="url(#loc-gold-${uid})" stroke-width="0.95" opacity="0.78" />
 
         <!-- Sightlines showing long side of both rectangular team tables facing Judges' Square & each other -->
-        <line x1="119" y1="156" x2="174" y2="104" stroke="#D2C7AE" stroke-width="1.2" stroke-dasharray="3 3" />
-        <line x1="281" y1="156" x2="226" y2="104" stroke="#D2C7AE" stroke-width="1.2" stroke-dasharray="3 3" />
-        <line x1="128" y1="168" x2="272" y2="168" stroke="#D9CFB6" stroke-width="1" stroke-dasharray="2.5 3.5" opacity="0.82" />
+        <line x1="119" y1="156" x2="174" y2="104" stroke="#C59F45" stroke-width="1.2" stroke-dasharray="3 3" />
+        <line x1="281" y1="156" x2="226" y2="104" stroke="#C59F45" stroke-width="1.2" stroke-dasharray="3 3" />
+        <line x1="128" y1="168" x2="272" y2="168" stroke="#CCA954" stroke-width="1.05" stroke-dasharray="2.5 3.5" opacity="0.82" />
 
         <!-- Smaller Square Table: MESA DE JUECES (50x50 square) -->
-        <rect x="175" y="52" width="50" height="50" rx="4" fill="#5C4328" stroke="#3B2916" stroke-width="1.8" />
-        <text x="200" y="75" text-anchor="middle" font-size="8.5" font-weight="700" fill="#F7E7B4" letter-spacing="0.4">MESA</text>
-        <text x="200" y="86" text-anchor="middle" font-size="8.5" font-weight="700" fill="#F7E7B4" letter-spacing="0.4">JUECES</text>
-
-        <!-- Defending Team Rectangular Table (92x24, long side facing Judges' Square & angled toward opponent) -->
-        <g transform="translate(106, 168) rotate(47)">
-          <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.6" />
-          <polygon points="0,-16 -3.8,-11.8 3.8,-11.8" fill="#F7E7B4" opacity="0.88" />
-          <text x="0" y="2.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFF8E7">DEF · ${defTeam.id}</text>
+        <rect x="176.8" y="54.4" width="50" height="50" rx="4.5" fill="rgba(22,12,4,0.2)" />
+        <rect x="175" y="52" width="50" height="50" rx="4.5" fill="url(#loc-walnut-j-${uid})" stroke="#261407" stroke-width="1.6" />
+        <g clip-path="url(#loc-clip-j-${uid})">
+          <line x1="175" y1="69" x2="225" y2="69" stroke="#261305" stroke-width="0.6" opacity="0.4" />
+          <line x1="175" y1="85" x2="225" y2="85" stroke="#261305" stroke-width="0.6" opacity="0.4" />
+          <path d="M175 58 Q 192 56, 208 58.4 T 225 57.6 M175 74 Q 194 72, 210 74.5 T 225 73.6 M175 90 Q 192 88, 208 90.5 T 225 89.6" fill="none" stroke="#241205" stroke-width="0.75" opacity="0.44" />
+          <path d="M175 62 Q 194 60.5, 210 62.5 T 225 61.8 M175 79 Q 195 80.5, 211 78.5 T 225 79.2" fill="none" stroke="#CA965C" stroke-width="0.58" opacity="0.36" />
         </g>
+        <rect x="179.6" y="56.6" width="40.8" height="40.8" rx="2.4" fill="none" stroke="url(#loc-gold-${uid})" stroke-width="1.1" />
+        <rect x="182.8" y="66.8" width="34.4" height="20.4" rx="2" fill="rgba(26,14,5,0.7)" stroke="url(#loc-gold-${uid})" stroke-width="0.6" />
+        <text x="200" y="75.2" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF4C6" letter-spacing="0.5">MESA</text>
+        <text x="200" y="84.8" text-anchor="middle" font-size="8" font-weight="700" fill="#FFF4C6" letter-spacing="0.5">JUECES</text>
 
-        <!-- Attacking Team Rectangular Table (92x24, long side facing Judges' Square & angled toward opponent) -->
-        <g transform="translate(294, 168) rotate(-47)">
-          <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#7A5C3C" stroke="#4E3923" stroke-width="1.6" />
-          <polygon points="0,-16 -3.8,-11.8 3.8,-11.8" fill="#F7E7B4" opacity="0.88" />
-          <text x="0" y="2.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFF8E7">ATK · ${atkTeam.id}</text>
-        </g>
+        ${teamTableSvg(106, 168, 47, defSchool.teamColor, 'DEF · ' + defTeam.id)}
+        ${teamTableSvg(294, 168, -47, atkSchool.teamColor, 'ATK · ' + atkTeam.id)}
 
         <!-- Team Labels -->
         <text x="20" y="114" font-size="9.5" font-weight="700" fill="${defSchool.judgeColor}">${escapeHtml(defSchool.name)} (${defTeam.id})</text>
