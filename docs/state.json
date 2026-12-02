@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
-  "currentRoundCode": "SF",
-  "updatedAt": "2026-12-01T04:37:56.307Z",
-  "lastActionSummary": "Resultados registrados para Semifinales.",
+  "currentRoundCode": "GF",
+  "updatedAt": "2026-12-02T17:09:19.190Z",
+  "lastActionSummary": "Avance a Gran Final E.L.I.T.E. con 0 conflictos de colegio y jueces.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -2402,6 +2402,257 @@
         "judgeConflictCount": 0,
         "totalJudgesAssignedToRooms": 14,
         "neutralReserveCount": 2,
+        "totalJudgesAccounted": 16,
+        "totalStaffAccounted": 24
+      }
+    },
+    "GF": {
+      "code": "GF",
+      "name": "Gran Final E.L.I.T.E.",
+      "shortName": "6. Gran Final",
+      "activeRoomCount": 1,
+      "neutralReserveJudgeIds": [
+        "J1.1",
+        "J1.2",
+        "J6.1",
+        "J6.2"
+      ],
+      "rooms": [
+        {
+          "roomNumber": 1,
+          "roman": "I",
+          "roomId": "SALA-1",
+          "name": "Coliseo de Roma",
+          "active": true,
+          "matchLabel": "GRAN FINAL E.L.I.T.E.",
+          "matchType": "grand_final",
+          "language": "EN",
+          "defendingTeamId": "1A",
+          "attackingTeamId": "6A",
+          "judgeIds": [
+            "J2.1",
+            "J2.2",
+            "J3.1",
+            "J3.2",
+            "J4.1",
+            "J4.2",
+            "J5.1",
+            "J5.2",
+            "J7.1",
+            "J7.2",
+            "J8.1",
+            "J8.2"
+          ],
+          "staffAllocation": {
+            "moderatorStaffIds": [
+              "S16",
+              "S17",
+              "S18",
+              "S19",
+              "S20",
+              "S21",
+              "S22",
+              "S23"
+            ],
+            "defendingStaffIds": [
+              "S24",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6",
+              "S7"
+            ],
+            "attackingStaffIds": [
+              "S8",
+              "S9",
+              "S10",
+              "S11",
+              "S12",
+              "S13",
+              "S14",
+              "S15"
+            ],
+            "allStaffIds": [
+              "S16",
+              "S17",
+              "S18",
+              "S19",
+              "S20",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S1",
+              "S2",
+              "S3",
+              "S4",
+              "S5",
+              "S6",
+              "S7",
+              "S8",
+              "S9",
+              "S10",
+              "S11",
+              "S12",
+              "S13",
+              "S14",
+              "S15"
+            ]
+          },
+          "result": {
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
+          }
+        },
+        {
+          "roomNumber": 2,
+          "roman": "II",
+          "roomId": "SALA-2",
+          "name": "Arena de Verona",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 3,
+          "roman": "III",
+          "roomId": "SALA-3",
+          "name": "Anfiteatro de El Djem",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 4,
+          "roman": "IV",
+          "roomId": "SALA-4",
+          "name": "Arena de Nîmes",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 5,
+          "roman": "V",
+          "roomId": "SALA-5",
+          "name": "Anfiteatro de Pula",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 6,
+          "roman": "VI",
+          "roomId": "SALA-6",
+          "name": "Anfiteatro de Pompeya",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 7,
+          "roman": "VII",
+          "roomId": "SALA-7",
+          "name": "Arena de Arlés",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        },
+        {
+          "roomNumber": 8,
+          "roman": "VIII",
+          "roomId": "SALA-8",
+          "name": "Anfiteatro de Capua",
+          "active": false,
+          "matchLabel": "Coliseo cerrado en esta fase",
+          "matchType": "inactive",
+          "language": null,
+          "defendingTeamId": null,
+          "attackingTeamId": null,
+          "judgeIds": [],
+          "staffAllocation": {
+            "moderatorStaffIds": [],
+            "defendingStaffIds": [],
+            "attackingStaffIds": [],
+            "allStaffIds": []
+          },
+          "result": null
+        }
+      ],
+      "audit": {
+        "judgeConflictCount": 0,
+        "totalJudgesAssignedToRooms": 12,
+        "neutralReserveCount": 4,
         "totalJudgesAccounted": 16,
         "totalStaffAccounted": 24
       }
