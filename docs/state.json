@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
-  "currentRoundCode": "SF",
-  "updatedAt": "2026-12-03T16:50:33.092Z",
-  "lastActionSummary": "Avance a Semifinales con 0 conflictos de colegio y jueces.",
+  "currentRoundCode": "GF",
+  "updatedAt": "2026-12-03T16:50:35.676Z",
+  "lastActionSummary": "Resultados registrados para Gran Final E.L.I.T.E..",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -2208,10 +2208,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 96,
+            "attackingScore": 92,
+            "winnerTeamId": "1A",
+            "recordedAt": "2026-12-03T16:50:33.608Z"
           }
         },
         {
@@ -2269,10 +2270,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 83,
+            "attackingScore": 82,
+            "winnerTeamId": "5A",
+            "recordedAt": "2026-12-03T16:50:33.608Z"
           }
         },
         {
@@ -2410,10 +2412,10 @@
       "shortName": "6. Gran Final",
       "activeRoomCount": 1,
       "neutralReserveJudgeIds": [
-        "J4.1",
-        "J4.2",
-        "J7.1",
-        "J7.2"
+        "J1.1",
+        "J1.2",
+        "J5.1",
+        "J5.2"
       ],
       "rooms": [
         {
@@ -2425,19 +2427,19 @@
           "matchLabel": "GRAN FINAL E.L.I.T.E.",
           "matchType": "grand_final",
           "language": "EN",
-          "defendingTeamId": "4A",
-          "attackingTeamId": "7A",
+          "defendingTeamId": "1A",
+          "attackingTeamId": "5A",
           "judgeIds": [
-            "J1.1",
-            "J1.2",
             "J2.1",
             "J2.2",
             "J3.1",
             "J3.2",
-            "J5.1",
-            "J5.2",
+            "J4.1",
+            "J4.2",
             "J6.1",
             "J6.2",
+            "J7.1",
+            "J7.2",
             "J8.1",
             "J8.2"
           ],
@@ -2501,10 +2503,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 83,
-            "attackingScore": 89,
-            "winnerTeamId": "7A",
-            "recordedAt": "2026-12-03T16:48:19.509Z"
+            "defendingScore": 76,
+            "attackingScore": 83,
+            "winnerTeamId": "5A",
+            "recordedAt": "2026-12-03T16:50:34.725Z"
           }
         },
         {
