@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
-  "currentRoundCode": "R1",
-  "updatedAt": "2026-12-03T16:47:41.995Z",
-  "lastActionSummary": "Resultados registrados para Fase de Grupos — Ronda 1.",
+  "currentRoundCode": "R2",
+  "updatedAt": "2026-12-03T16:48:13.495Z",
+  "lastActionSummary": "Avance a Fase de Grupos — Ronda 2 con 0 conflictos de colegio y jueces.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -1219,11 +1219,11 @@
           "matchLabel": "Liga R2 · Debate 1",
           "matchType": "group",
           "language": "EN",
-          "defendingTeamId": "8A",
+          "defendingTeamId": "3A",
           "attackingTeamId": "1A",
           "judgeIds": [
             "J2.1",
-            "J4.1"
+            "J4.2"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1242,11 +1242,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 85,
-            "attackingScore": 96,
-            "winnerTeamId": "1A",
-            "recordedAt": "2026-12-01T04:37:52.457Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1258,11 +1257,11 @@
           "matchLabel": "Liga R2 · Debate 2",
           "matchType": "group",
           "language": "ES",
-          "defendingTeamId": "6B",
-          "attackingTeamId": "3B",
+          "defendingTeamId": "7A",
+          "attackingTeamId": "8A",
           "judgeIds": [
             "J1.1",
-            "J4.2"
+            "J5.2"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1281,11 +1280,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 86,
-            "attackingScore": 85,
-            "winnerTeamId": "6B",
-            "recordedAt": "2026-12-01T04:37:52.457Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1297,11 +1295,11 @@
           "matchLabel": "Liga R2 · Debate 3",
           "matchType": "group",
           "language": "EN",
-          "defendingTeamId": "7A",
-          "attackingTeamId": "3A",
+          "defendingTeamId": "4A",
+          "attackingTeamId": "6A",
           "judgeIds": [
             "J1.2",
-            "J5.2"
+            "J7.1"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1320,11 +1318,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 87,
-            "attackingScore": 89,
-            "winnerTeamId": "3A",
-            "recordedAt": "2026-12-01T04:37:52.457Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1336,11 +1333,11 @@
           "matchLabel": "Liga R2 · Debate 4",
           "matchType": "group",
           "language": "ES",
-          "defendingTeamId": "6A",
-          "attackingTeamId": "5B",
+          "defendingTeamId": "6B",
+          "attackingTeamId": "8B",
           "judgeIds": [
             "J2.2",
-            "J7.1"
+            "J7.2"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1359,11 +1356,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 88,
-            "attackingScore": 84,
-            "winnerTeamId": "6A",
-            "recordedAt": "2026-12-01T04:37:52.457Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1375,11 +1371,11 @@
           "matchLabel": "Liga R2 · Debate 5",
           "matchType": "group",
           "language": "EN",
-          "defendingTeamId": "1B",
-          "attackingTeamId": "2A",
+          "defendingTeamId": "2B",
+          "attackingTeamId": "3B",
           "judgeIds": [
-            "J3.1",
-            "J6.2"
+            "J4.1",
+            "J6.1"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1398,11 +1394,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 88,
-            "attackingScore": 89,
-            "winnerTeamId": "2A",
-            "recordedAt": "2026-12-01T04:37:52.457Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1414,11 +1409,11 @@
           "matchLabel": "Liga R2 · Debate 6",
           "matchType": "group",
           "language": "ES",
-          "defendingTeamId": "2B",
-          "attackingTeamId": "7B",
+          "defendingTeamId": "7B",
+          "attackingTeamId": "5A",
           "judgeIds": [
-            "J3.2",
-            "J8.1"
+            "J3.1",
+            "J6.2"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1437,11 +1432,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 95,
-            "attackingScore": 99,
-            "winnerTeamId": "7B",
-            "recordedAt": "2026-12-01T04:37:52.457Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1453,11 +1447,11 @@
           "matchLabel": "Liga R2 · Debate 7",
           "matchType": "group",
           "language": "EN",
-          "defendingTeamId": "5A",
-          "attackingTeamId": "4A",
+          "defendingTeamId": "5B",
+          "attackingTeamId": "2A",
           "judgeIds": [
-            "J6.1",
-            "J8.2"
+            "J3.2",
+            "J8.1"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1476,11 +1470,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 80,
-            "attackingScore": 88,
-            "winnerTeamId": "4A",
-            "recordedAt": "2026-12-01T04:37:52.457Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -1492,11 +1485,11 @@
           "matchLabel": "Liga R2 · Debate 8",
           "matchType": "group",
           "language": "ES",
-          "defendingTeamId": "4B",
-          "attackingTeamId": "8B",
+          "defendingTeamId": "1B",
+          "attackingTeamId": "4B",
           "judgeIds": [
             "J5.1",
-            "J7.2"
+            "J8.2"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1515,11 +1508,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 86,
-            "attackingScore": 94,
-            "winnerTeamId": "8B",
-            "recordedAt": "2026-12-01T04:37:52.457Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         }
       ],
