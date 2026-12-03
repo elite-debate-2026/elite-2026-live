@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
-  "currentRoundCode": "R2",
-  "updatedAt": "2026-12-03T16:50:29.659Z",
-  "lastActionSummary": "Avance a Fase de Grupos — Ronda 2 con 0 conflictos de colegio y jueces.",
+  "currentRoundCode": "SF",
+  "updatedAt": "2026-12-03T16:50:33.092Z",
+  "lastActionSummary": "Avance a Semifinales con 0 conflictos de colegio y jueces.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -1242,10 +1242,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 96,
+            "attackingScore": 90,
+            "winnerTeamId": "6B",
+            "recordedAt": "2026-12-03T16:50:30.610Z"
           }
         },
         {
@@ -1280,10 +1281,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 90,
+            "attackingScore": 78,
+            "winnerTeamId": "1A",
+            "recordedAt": "2026-12-03T16:50:30.610Z"
           }
         },
         {
@@ -1318,10 +1320,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 85,
+            "attackingScore": 83,
+            "winnerTeamId": "1B",
+            "recordedAt": "2026-12-03T16:50:30.610Z"
           }
         },
         {
@@ -1356,10 +1359,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 95,
+            "attackingScore": 91,
+            "winnerTeamId": "5B",
+            "recordedAt": "2026-12-03T16:50:30.610Z"
           }
         },
         {
@@ -1394,10 +1398,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 85,
+            "attackingScore": 89,
+            "winnerTeamId": "2B",
+            "recordedAt": "2026-12-03T16:50:30.610Z"
           }
         },
         {
@@ -1432,10 +1437,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 88,
+            "attackingScore": 82,
+            "winnerTeamId": "3A",
+            "recordedAt": "2026-12-03T16:50:30.610Z"
           }
         },
         {
@@ -1470,10 +1476,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 91,
+            "attackingScore": 90,
+            "winnerTeamId": "3B",
+            "recordedAt": "2026-12-03T16:50:30.610Z"
           }
         },
         {
@@ -1508,10 +1515,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 83,
+            "attackingScore": 88,
+            "winnerTeamId": "5A",
+            "recordedAt": "2026-12-03T16:50:30.610Z"
           }
         }
       ],
@@ -1539,7 +1547,7 @@
           "matchLabel": "Liga R3 · Debate 1",
           "matchType": "group",
           "language": "EN",
-          "defendingTeamId": "7A",
+          "defendingTeamId": "6B",
           "attackingTeamId": "1A",
           "judgeIds": [
             "J2.1",
@@ -1563,10 +1571,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 89,
-            "attackingScore": 88,
-            "winnerTeamId": "7A",
-            "recordedAt": "2026-12-03T16:48:16.893Z"
+            "defendingScore": 80,
+            "attackingScore": 95,
+            "winnerTeamId": "1A",
+            "recordedAt": "2026-12-03T16:50:31.775Z"
           }
         },
         {
@@ -1578,10 +1586,10 @@
           "matchLabel": "Liga R3 · Debate 2",
           "matchType": "group",
           "language": "ES",
-          "defendingTeamId": "3A",
-          "attackingTeamId": "4A",
+          "defendingTeamId": "7A",
+          "attackingTeamId": "1B",
           "judgeIds": [
-            "J1.1",
+            "J2.2",
             "J5.2"
           ],
           "staffAllocation": {
@@ -1602,10 +1610,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 81,
-            "attackingScore": 86,
-            "winnerTeamId": "4A",
-            "recordedAt": "2026-12-03T16:48:16.893Z"
+            "defendingScore": 89,
+            "attackingScore": 91,
+            "winnerTeamId": "1B",
+            "recordedAt": "2026-12-03T16:50:31.775Z"
           }
         },
         {
@@ -1617,10 +1625,10 @@
           "matchLabel": "Liga R3 · Debate 3",
           "matchType": "group",
           "language": "EN",
-          "defendingTeamId": "2B",
-          "attackingTeamId": "8A",
+          "defendingTeamId": "8A",
+          "attackingTeamId": "3B",
           "judgeIds": [
-            "J1.2",
+            "J1.1",
             "J6.1"
           ],
           "staffAllocation": {
@@ -1642,9 +1650,9 @@
           "result": {
             "completed": true,
             "defendingScore": 85,
-            "attackingScore": 93,
-            "winnerTeamId": "8A",
-            "recordedAt": "2026-12-03T16:48:16.893Z"
+            "attackingScore": 92,
+            "winnerTeamId": "3B",
+            "recordedAt": "2026-12-03T16:50:31.775Z"
           }
         },
         {
@@ -1656,11 +1664,11 @@
           "matchLabel": "Liga R3 · Debate 4",
           "matchType": "group",
           "language": "ES",
-          "defendingTeamId": "6B",
-          "attackingTeamId": "5B",
+          "defendingTeamId": "5B",
+          "attackingTeamId": "3A",
           "judgeIds": [
-            "J2.2",
-            "J7.1"
+            "J1.2",
+            "J6.2"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1680,10 +1688,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 89,
-            "attackingScore": 83,
-            "winnerTeamId": "6B",
-            "recordedAt": "2026-12-03T16:48:16.893Z"
+            "defendingScore": 94,
+            "attackingScore": 102,
+            "winnerTeamId": "3A",
+            "recordedAt": "2026-12-03T16:50:31.775Z"
           }
         },
         {
@@ -1696,10 +1704,10 @@
           "matchType": "group",
           "language": "EN",
           "defendingTeamId": "6A",
-          "attackingTeamId": "1B",
+          "attackingTeamId": "2B",
           "judgeIds": [
             "J3.1",
-            "J8.1"
+            "J7.1"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1719,10 +1727,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 90,
-            "attackingScore": 92,
-            "winnerTeamId": "1B",
-            "recordedAt": "2026-12-03T16:48:16.893Z"
+            "defendingScore": 84,
+            "attackingScore": 91,
+            "winnerTeamId": "2B",
+            "recordedAt": "2026-12-03T16:50:31.775Z"
           }
         },
         {
@@ -1734,11 +1742,11 @@
           "matchLabel": "Liga R3 · Debate 6",
           "matchType": "group",
           "language": "ES",
-          "defendingTeamId": "3B",
-          "attackingTeamId": "7B",
+          "defendingTeamId": "7B",
+          "attackingTeamId": "4B",
           "judgeIds": [
-            "J4.1",
-            "J6.2"
+            "J3.2",
+            "J8.1"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1759,9 +1767,9 @@
           "result": {
             "completed": true,
             "defendingScore": 81,
-            "attackingScore": 93,
-            "winnerTeamId": "7B",
-            "recordedAt": "2026-12-03T16:48:16.893Z"
+            "attackingScore": 89,
+            "winnerTeamId": "4B",
+            "recordedAt": "2026-12-03T16:50:31.775Z"
           }
         },
         {
@@ -1776,7 +1784,7 @@
           "defendingTeamId": "5A",
           "attackingTeamId": "8B",
           "judgeIds": [
-            "J3.2",
+            "J4.1",
             "J7.2"
           ],
           "staffAllocation": {
@@ -1797,10 +1805,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 83,
-            "attackingScore": 93,
-            "winnerTeamId": "8B",
-            "recordedAt": "2026-12-03T16:48:16.893Z"
+            "defendingScore": 97,
+            "attackingScore": 95,
+            "winnerTeamId": "5A",
+            "recordedAt": "2026-12-03T16:50:31.775Z"
           }
         },
         {
@@ -1812,8 +1820,8 @@
           "matchLabel": "Liga R3 · Debate 8",
           "matchType": "group",
           "language": "ES",
-          "defendingTeamId": "2A",
-          "attackingTeamId": "4B",
+          "defendingTeamId": "4A",
+          "attackingTeamId": "2A",
           "judgeIds": [
             "J5.1",
             "J8.2"
@@ -1836,10 +1844,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 83,
-            "attackingScore": 86,
-            "winnerTeamId": "4B",
-            "recordedAt": "2026-12-03T16:48:16.893Z"
+            "defendingScore": 85,
+            "attackingScore": 82,
+            "winnerTeamId": "4A",
+            "recordedAt": "2026-12-03T16:50:31.775Z"
           }
         }
       ],
@@ -1867,13 +1875,13 @@
           "matchLabel": "Cuartos #1 vs #8",
           "matchType": "quarterfinal",
           "language": "EN",
-          "defendingTeamId": "6B",
-          "attackingTeamId": "4A",
+          "defendingTeamId": "1A",
+          "attackingTeamId": "2B",
           "judgeIds": [
-            "J1.1",
-            "J7.2",
-            "J5.2",
-            "J2.1"
+            "J3.1",
+            "J3.2",
+            "J6.1",
+            "J7.1"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1899,10 +1907,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 84,
-            "attackingScore": 85,
-            "winnerTeamId": "4A",
-            "recordedAt": "2026-12-03T16:48:17.776Z"
+            "defendingScore": 81,
+            "attackingScore": 79,
+            "winnerTeamId": "1A",
+            "recordedAt": "2026-12-03T16:50:32.674Z"
           }
         },
         {
@@ -1914,13 +1922,13 @@
           "matchLabel": "Cuartos #4 vs #5",
           "matchType": "quarterfinal",
           "language": "ES",
-          "defendingTeamId": "1B",
-          "attackingTeamId": "8A",
+          "defendingTeamId": "5B",
+          "attackingTeamId": "6B",
           "judgeIds": [
-            "J7.1",
-            "J4.2",
-            "J6.2",
-            "J2.2"
+            "J1.1",
+            "J2.1",
+            "J4.1",
+            "J7.2"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1946,10 +1954,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 89,
-            "attackingScore": 88,
-            "winnerTeamId": "1B",
-            "recordedAt": "2026-12-03T16:48:17.776Z"
+            "defendingScore": 92,
+            "attackingScore": 96,
+            "winnerTeamId": "6B",
+            "recordedAt": "2026-12-03T16:50:32.674Z"
           }
         },
         {
@@ -1961,13 +1969,13 @@
           "matchLabel": "Cuartos #2 vs #7",
           "matchType": "quarterfinal",
           "language": "EN",
-          "defendingTeamId": "7A",
-          "attackingTeamId": "5B",
+          "defendingTeamId": "3A",
+          "attackingTeamId": "5A",
           "judgeIds": [
             "J1.2",
-            "J6.1",
-            "J8.1",
-            "J3.1"
+            "J2.2",
+            "J6.2",
+            "J8.1"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -1993,10 +2001,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 99,
-            "attackingScore": 89,
-            "winnerTeamId": "7A",
-            "recordedAt": "2026-12-03T16:48:17.776Z"
+            "defendingScore": 87,
+            "attackingScore": 88,
+            "winnerTeamId": "5A",
+            "recordedAt": "2026-12-03T16:50:32.674Z"
           }
         },
         {
@@ -2008,13 +2016,13 @@
           "matchLabel": "Cuartos #3 vs #6",
           "matchType": "quarterfinal",
           "language": "ES",
-          "defendingTeamId": "1A",
-          "attackingTeamId": "7B",
+          "defendingTeamId": "3B",
+          "attackingTeamId": "1B",
           "judgeIds": [
-            "J4.1",
             "J5.1",
-            "J8.2",
-            "J3.2"
+            "J5.2",
+            "J4.2",
+            "J8.2"
           ],
           "staffAllocation": {
             "moderatorStaffIds": [
@@ -2040,10 +2048,10 @@
           },
           "result": {
             "completed": true,
-            "defendingScore": 98,
-            "attackingScore": 91,
-            "winnerTeamId": "1A",
-            "recordedAt": "2026-12-03T16:48:17.776Z"
+            "defendingScore": 92,
+            "attackingScore": 93,
+            "winnerTeamId": "1B",
+            "recordedAt": "2026-12-03T16:50:32.674Z"
           }
         },
         {
@@ -2154,15 +2162,15 @@
           "matchLabel": "Semifinal 1",
           "matchType": "semifinal",
           "language": "EN",
-          "defendingTeamId": "4A",
-          "attackingTeamId": "1B",
+          "defendingTeamId": "1A",
+          "attackingTeamId": "6B",
           "judgeIds": [
-            "J7.1",
-            "J7.2",
+            "J5.1",
+            "J5.2",
             "J2.1",
             "J3.1",
-            "J5.1",
-            "J6.1",
+            "J4.1",
+            "J7.1",
             "J8.1"
           ],
           "staffAllocation": {
@@ -2200,11 +2208,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 85,
-            "attackingScore": 81,
-            "winnerTeamId": "4A",
-            "recordedAt": "2026-12-03T16:48:18.643Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
@@ -2216,15 +2223,15 @@
           "matchLabel": "Semifinal 2",
           "matchType": "semifinal",
           "language": "ES",
-          "defendingTeamId": "7A",
-          "attackingTeamId": "1A",
+          "defendingTeamId": "5A",
+          "attackingTeamId": "1B",
           "judgeIds": [
-            "J4.1",
-            "J4.2",
+            "J6.1",
+            "J6.2",
             "J2.2",
             "J3.2",
-            "J5.2",
-            "J6.2",
+            "J4.2",
+            "J7.2",
             "J8.2"
           ],
           "staffAllocation": {
@@ -2262,11 +2269,10 @@
             ]
           },
           "result": {
-            "completed": true,
-            "defendingScore": 87,
-            "attackingScore": 85,
-            "winnerTeamId": "7A",
-            "recordedAt": "2026-12-03T16:48:18.643Z"
+            "completed": false,
+            "defendingScore": null,
+            "attackingScore": null,
+            "winnerTeamId": null
           }
         },
         {
