@@ -7,12 +7,12 @@
   <meta name="description" content="Tablero oficial en vivo de E.L.I.T.E. First Edition 2026: 8 Coliseos históricos, 16 equipos, 16 jueces neutrales, 24 staff, tabla de liga, Top 16 de premios y horario en tiempo real." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #0B1B34;
-      --bg-paper: #FDFCF9;
-      --bg-chamber: #FAF8F2;
+      --bg-page: #0A1830;
+      --bg-paper: #FDFCF8;
+      --bg-chamber: #FAF7F0;
       --bg-chamber-inactive: #ECEAE2;
       --bg-navy: #071224;
       --bg-navy-mid: #0E213C;
@@ -41,24 +41,37 @@
       --shadow-sm: 0 10px 26px rgba(3, 9, 20, 0.38);
       --shadow-md: 0 16px 38px rgba(3, 9, 20, 0.46);
       --shadow-lg: 0 26px 60px rgba(2, 7, 16, 0.64);
+      --font-display: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
       --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      /* Subtle Archival Laid Cotton Paper (Papel Verjurado) */
+      --laid-paper-tex:
+        repeating-linear-gradient(0deg, rgba(145, 118, 62, 0.032) 0px, rgba(145, 118, 62, 0.032) 1px, transparent 1px, transparent 13px),
+        repeating-linear-gradient(90deg, rgba(145, 118, 62, 0.022) 0px, rgba(145, 118, 62, 0.022) 1px, transparent 1px, transparent 74px);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 138px; }
+    .section-card, .room-card { scroll-margin-top: 138px; }
     html, body {
       margin: 0; padding: 0;
       min-height: 100%;
       background-color: var(--bg-page);
+      /* Bespoke Oxford Navy Woven Cloth + Classical Roman Amphitheater Rosette Watermark */
       background-image:
-        radial-gradient(ellipse 86% 480px at 50% 0%, rgba(220, 186, 77, 0.12) 0%, rgba(212, 175, 55, 0.03) 48%, transparent 75%),
-        radial-gradient(ellipse 55% 420px at 88% 22%, rgba(30, 64, 122, 0.24) 0%, transparent 70%),
-        linear-gradient(180deg, #11284C 0%, #0B1B34 42%, #071224 100%);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='680' height='680' viewBox='0 0 680 680'%3E%3Cg fill='none' stroke='%23E2BE52' stroke-opacity='0.045'%3E%3Ccircle cx='340' cy='340' r='310' stroke-width='1.1'/%3E%3Ccircle cx='340' cy='340' r='258' stroke-width='0.9' stroke-dasharray='6 8'/%3E%3Ccircle cx='340' cy='340' r='202' stroke-width='1'/%3E%3Ccircle cx='340' cy='340' r='138' stroke-width='0.8' stroke-dasharray='3 6'/%3E%3Cline x1='340' y1='18' x2='340' y2='662' stroke-width='0.7'/%3E%3Cline x1='18' y1='340' x2='662' y2='340' stroke-width='0.7'/%3E%3Cline x1='112' y1='112' x2='568' y2='568' stroke-width='0.6'/%3E%3Cline x1='568' y1='112' x2='112' y2='568' stroke-width='0.6'/%3E%3Cpolygon points='340,80 356,324 600,340 356,356 340,600 324,356 80,340 324,324' stroke-width='0.85'/%3E%3C/g%3E%3C/svg%3E"),
+        repeating-linear-gradient(45deg, rgba(255, 244, 196, 0.015) 0px, rgba(255, 244, 196, 0.015) 1px, transparent 1px, transparent 10px),
+        repeating-linear-gradient(-45deg, rgba(255, 244, 196, 0.013) 0px, rgba(255, 244, 196, 0.013) 1px, transparent 1px, transparent 10px),
+        radial-gradient(ellipse 88% 520px at 50% 0%, rgba(220, 186, 77, 0.13) 0%, rgba(212, 175, 55, 0.035) 48%, transparent 76%),
+        radial-gradient(ellipse 56% 420px at 88% 22%, rgba(30, 64, 122, 0.28) 0%, transparent 72%),
+        linear-gradient(180deg, #11284C 0%, #0A1931 44%, #061021 100%);
+      background-repeat: no-repeat, repeat, repeat, no-repeat, no-repeat, no-repeat;
+      background-position: 50% 96px, 0 0, 0 0, 50% 0, 100% 0, 0 0;
+      background-size: 680px 680px, auto, auto, auto, auto, auto;
       color: var(--ink-primary);
       font-family: var(--font-sans);
       font-size: 14px;
@@ -70,8 +83,8 @@
     /* Sticky Top Header + Subtle Persistent Phase Banner */
     .top-banner {
       background:
-        radial-gradient(ellipse 70% 90px at 50% 0%, rgba(243, 220, 140, 0.09) 0%, transparent 72%),
-        linear-gradient(180deg, #0A1830 0%, #071224 100%);
+        radial-gradient(ellipse 70% 90px at 50% 0%, rgba(243, 220, 140, 0.1) 0%, transparent 72%),
+        linear-gradient(180deg, #0B1B35 0%, #071224 100%);
       color: var(--ink-on-navy);
       border-bottom: 3px solid var(--gold-frame);
       border-image: var(--gold-rail) 1;
@@ -83,7 +96,10 @@
       transition: box-shadow 0.28s var(--ease-smooth);
     }
     .top-banner.scrolled {
-      box-shadow: 0 14px 34px rgba(2, 7, 16, 0.66);
+      box-shadow: 0 14px 34px rgba(2, 7, 16, 0.68);
+    }
+    @media (max-width: 640px) {
+      .top-banner { position: static; }
     }
     .scroll-progress-bar {
       position: absolute;
@@ -112,8 +128,8 @@
 
     .brand-block { display: flex; align-items: center; gap: 0.9rem; }
     .brand-crest {
-      width: 42px; height: 58px; object-fit: contain;
-      filter: drop-shadow(0 2px 9px rgba(235, 198, 92, 0.38));
+      width: 44px; height: 60px; object-fit: contain;
+      filter: drop-shadow(0 2px 10px rgba(235, 198, 92, 0.42));
       transition: transform 0.36s var(--ease-spring);
     }
     .brand-block:hover .brand-crest {
@@ -121,28 +137,30 @@
     }
     .brand-titles h1 {
       margin: 0;
-      font-family: var(--font-serif);
-      font-size: 1.56rem;
+      font-family: var(--font-display);
+      font-size: 1.38rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: #FBF0BA;
       background: linear-gradient(180deg, #FFF9DF 0%, #F4D984 48%, #C99A2E 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      line-height: 1.08;
-      filter: drop-shadow(0 1px 6px rgba(212, 175, 55, 0.18));
+      line-height: 1.14;
+      filter: drop-shadow(0 1px 6px rgba(212, 175, 55, 0.2));
     }
     .brand-acronym {
-      margin: 0.17rem 0 0.1rem;
-      font-size: 0.82rem;
+      margin: 0.16rem 0 0.08rem;
+      font-family: var(--font-serif);
+      font-size: 0.94rem;
       font-weight: 600;
+      font-style: italic;
       color: #F5E5B3;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.025em;
     }
-    .brand-subtitle { margin: 0.08rem 0 0; font-size: 0.75rem; color: var(--ink-on-navy-muted); }
+    .brand-subtitle { margin: 0.06rem 0 0; font-size: 0.74rem; color: var(--ink-on-navy-muted); }
 
-    .header-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 0.48rem; align-items: center; }
 
     .live-pill {
       display: inline-flex; align-items: center; gap: 0.46rem;
@@ -211,9 +229,15 @@
       box-shadow: 0 1px 2px rgba(20, 28, 38, 0.06), inset 0 1px 0 #FFF;
     }
     .btn-secondary:hover:not(:disabled) { background: #F4EFE0; border-color: var(--gold-primary); }
+    .btn-navy {
+      background: linear-gradient(180deg, #132C55 0%, #071224 100%);
+      color: #FFF3C4; border-color: #D4A93E;
+      box-shadow: 0 2px 8px rgba(7, 18, 36, 0.25), inset 0 1px 0 rgba(255, 246, 204, 0.25);
+    }
+    .btn-navy:hover:not(:disabled) { filter: brightness(1.1); border-color: #F6DC87; }
     .btn-sm { padding: 0.29rem 0.62rem; font-size: 0.73rem; }
 
-    /* Persistent Subtle Phase Ribbon (Always visible on scroll) */
+    /* Persistent Subtle Phase Ribbon */
     .phase-ribbon {
       background: linear-gradient(180deg, #0F2442 0%, #0C1E38 100%);
       border-top: 1px solid rgba(236, 202, 102, 0.34);
@@ -230,9 +254,10 @@
     }
     .phase-ribbon-left { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
     .phase-tag-label {
-      font-size: 0.69rem;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
       color: var(--gold-highlight);
     }
@@ -246,7 +271,7 @@
       border: 1px solid #E5C15C;
       box-shadow: inset 0 1px 0 rgba(255, 248, 214, 0.28);
       color: #FFF6DC;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 0.02em;
     }
@@ -295,13 +320,14 @@
     .workspace {
       max-width: 1540px;
       margin: 0 auto;
-      padding: 1.15rem 1.4rem 5.5rem;
+      padding: 1.18rem 1.4rem 5.5rem;
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: 1.15rem;
+      transition: max-width 0.35s var(--ease-out-expo);
     }
 
-    /* Entrance Choreography (One-time on initial render — 60 FPS GPU transform + opacity) */
+    /* Entrance & Scroll Reveal Choreography (60 FPS GPU transform + opacity) */
     @keyframes panelReveal {
       from { opacity: 0; transform: translateY(14px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -314,27 +340,156 @@
       from { opacity: 0; transform: translateY(6px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    .reveal-card {
-      animation: panelReveal 0.52s var(--ease-out-expo) both;
+    @keyframes sightlineFlow {
+      from { stroke-dashoffset: 0; }
+      to   { stroke-dashoffset: -28; }
     }
-    .reveal-d1 { animation-delay: 0.04s; }
-    .reveal-d2 { animation-delay: 0.09s; }
-    .reveal-d3 { animation-delay: 0.14s; }
-    .reveal-d4 { animation-delay: 0.19s; }
-    .reveal-d5 { animation-delay: 0.24s; }
+    .reveal-card {
+      animation: panelReveal 0.54s var(--ease-out-expo) both;
+    }
+    .reveal-d1 { animation-delay: 0.03s; }
+    .reveal-d2 { animation-delay: 0.08s; }
+    .reveal-d3 { animation-delay: 0.13s; }
+    .reveal-d4 { animation-delay: 0.18s; }
+    .reveal-d5 { animation-delay: 0.23s; }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.34s var(--ease-out-expo), transform 0.34s var(--ease-out-expo);
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
     .room-card.animate-enter {
       animation: roomCascade 0.44s var(--ease-out-expo) both;
       animation-delay: calc(var(--stagger, 0) * 34ms);
     }
     .rooms-grid.phase-transition {
-      animation: roundSwitchIn 0.26s var(--ease-out-expo) both;
+      animation: roundSwitchIn 0.28s var(--ease-out-expo) both;
     }
 
+    /* MODULE A: Pulso Oficial del Torneo — 4 Live Championship Telemetry Cards */
+    .telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+    @media (max-width: 1120px) { .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .telemetry-strip { grid-template-columns: 1fr; } }
+
+    .telemetry-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 11px;
+      padding: 0.86rem 1.05rem 0.9rem;
+      background:
+        radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(244, 217, 132, 0.15) 0%, transparent 65%),
+        linear-gradient(155deg, #112749 0%, #09162B 68%, #061022 100%);
+      border: 1.25px solid rgba(226, 190, 82, 0.48);
+      box-shadow:
+        0 10px 26px rgba(2, 7, 16, 0.44),
+        inset 0 1px 0 rgba(255, 248, 214, 0.18);
+      color: var(--ink-on-navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.34rem;
+      transition: transform 0.26s var(--ease-spring), border-color 0.22s ease, box-shadow 0.26s ease;
+    }
+    .telemetry-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2.5px;
+      background: var(--gold-rail);
+      opacity: 0.92;
+    }
+    .telemetry-card:hover {
+      transform: translateY(-2.5px);
+      border-color: #F4DC8B;
+      box-shadow: 0 14px 32px rgba(2, 7, 16, 0.56), inset 0 1px 0 rgba(255, 250, 224, 0.28);
+    }
+    .telemetry-card.clickable { cursor: pointer; }
+    .telemetry-card.champion-highlight {
+      border-color: #E8C55C;
+      background:
+        radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 238, 166, 0.24) 0%, transparent 65%),
+        linear-gradient(155deg, #192E52 0%, #10203C 56%, #1D1A12 100%);
+    }
+    .telemetry-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;
+    }
+    .telemetry-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #F3DA86;
+    }
+    .telemetry-pill {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.12rem 0.46rem;
+      border-radius: 999px;
+      background: rgba(236, 202, 102, 0.16);
+      border: 1px solid rgba(236, 202, 102, 0.42);
+      color: #FFF4CA;
+      white-space: nowrap;
+    }
+    .telemetry-pill.ok {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #BBF7D0;
+    }
+    .telemetry-value-row {
+      display: flex; align-items: center; gap: 0.5rem; min-height: 28px;
+    }
+    .telemetry-value {
+      font-family: var(--font-serif);
+      font-size: 1.46rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #FFF9E6;
+      letter-spacing: 0.015em;
+    }
+    .telemetry-value.mono {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+    .telemetry-sub {
+      font-size: 0.72rem;
+      color: var(--ink-on-navy-muted);
+      line-height: 1.34;
+    }
+    .telemetry-bar-track {
+      width: 100%; height: 6px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-top: 0.2rem;
+      border: 1px solid rgba(226, 190, 82, 0.34);
+    }
+    .telemetry-bar-fill {
+      height: 100%; width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #B5851E 0%, #F5DB86 55%, #FFF6CE 82%, #D4AF37 100%);
+      transition: width 0.7s var(--ease-out-expo);
+    }
+
+    /* Archival Laid Cotton Paper Cards */
     .card-box {
       position: relative;
-      background:
-        var(--gold-rail) top / 100% 3px no-repeat,
-        linear-gradient(180deg, #FFFDF9 0%, #FAF6EC 100%);
+      background-color: var(--bg-paper);
+      background-image:
+        var(--gold-rail),
+        var(--laid-paper-tex),
+        linear-gradient(180deg, #FFFDF9 0%, #F9F4E8 100%);
+      background-size: 100% 3px, auto, auto, 100% 100%;
+      background-position: top left, 0 0, 0 0, 0 0;
+      background-repeat: no-repeat, repeat, repeat, no-repeat;
       border: 1.5px solid #CFA135;
       border-radius: 12px;
       padding: 1.02rem 1.34rem;
@@ -345,8 +500,8 @@
       contain: layout style;
     }
     @media (max-width: 640px) {
-      .card-box { padding: 1.08rem 1.2rem; }
-      .section-card-header { padding: 1rem 1.2rem; }
+      .card-box { padding: 1.05rem 1.12rem; }
+      .section-card-header { padding: 0.96rem 1.12rem; }
     }
 
     /* Museum-Crafted Metallic Gold E.L.I.T.E. Corner Filigree */
@@ -367,11 +522,36 @@
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cg transform='translate(24,24) scale(-1,-1)'%3E%3Cpath d='M1.2 21V2.8C1.2 1.9 1.9 1.2 2.8 1.2H21' fill='none' stroke='%239A6F14' stroke-width='2.1'/%3E%3Cpath d='M1.2 21V2.8C1.2 1.9 1.9 1.2 2.8 1.2H21' fill='none' stroke='%23F5D97E' stroke-width='1.1'/%3E%3Cpath d='M4.8 15.5V4.8H15.5' fill='none' stroke='%23C99B2E' stroke-width='1.05'/%3E%3Cpolygon points='4.8,2.1 7.5,4.8 4.8,7.5 2.1,4.8' fill='%23F7DF8A' stroke='%237D5810' stroke-width='0.55'/%3E%3Ccircle cx='21' cy='1.3' r='1.35' fill='%23E5BE52' stroke='%237D5810' stroke-width='0.35'/%3E%3Ccircle cx='1.3' cy='21' r='1.35' fill='%23E5BE52' stroke='%237D5810' stroke-width='0.35'/%3E%3C/g%3E%3C/svg%3E");
     }
 
+    /* Phase Tabs with Physical Sliding Navy & Gold Indicator Pill */
     .phase-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; }
-    .round-tabs { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .round-tabs {
+      position: relative;
+      display: flex; flex-wrap: wrap; gap: 0.42rem;
+      padding: 0.24rem;
+      border-radius: 9px;
+      background: rgba(207, 162, 54, 0.11);
+      border: 1px solid rgba(207, 162, 54, 0.34);
+    }
+    .tab-glider {
+      position: absolute;
+      top: 0; left: 0;
+      width: 0; height: 0;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #132C55 0%, #071224 100%);
+      border: 1.25px solid #E5BE52;
+      box-shadow: 0 4px 12px rgba(7, 18, 36, 0.3), inset 0 1px 0 rgba(255, 246, 204, 0.42);
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.36s var(--ease-out-expo), width 0.36s var(--ease-out-expo), height 0.36s var(--ease-out-expo), opacity 0.2s ease;
+      will-change: transform, width, height;
+    }
     .round-tab {
-      padding: 0.42rem 0.84rem; border-radius: 7px;
-      border: 1px solid #CFB987; background: linear-gradient(180deg, #FBF8F0 0%, #EDE5D2 100%);
+      position: relative;
+      z-index: 1;
+      padding: 0.4rem 0.82rem; border-radius: 7px;
+      border: 1px solid rgba(207, 185, 135, 0.72);
+      background: linear-gradient(180deg, rgba(255, 253, 248, 0.9) 0%, rgba(238, 230, 211, 0.85) 100%);
       color: var(--ink-secondary); font-size: 0.77rem; font-weight: 600; cursor: pointer;
       transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
@@ -383,10 +563,10 @@
     }
     .round-tab:active:not(:disabled) { transform: scale(0.975); }
     .round-tab.active {
-      background: linear-gradient(180deg, #122B52 0%, #071224 100%);
-      color: #FFF3C4;
-      border-color: #E5BE52;
-      box-shadow: 0 3px 10px rgba(7, 18, 36, 0.28), inset 0 1px 0 rgba(255, 246, 204, 0.42);
+      background: transparent;
+      color: #FFF4C8;
+      border-color: transparent;
+      box-shadow: none;
     }
     .round-tab.locked { opacity: 0.42; cursor: not-allowed; }
 
@@ -459,15 +639,16 @@
     /* Primary Grid */
     .primary-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.42fr) minmax(380px, 1fr);
-      gap: 1.1rem;
+      grid-template-columns: minmax(0, 1.38fr) minmax(410px, 1fr);
+      gap: 1.15rem;
       align-items: start;
     }
-    @media (max-width: 1180px) { .primary-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 1220px) { .primary-layout { grid-template-columns: 1fr; } }
 
     .section-card {
       position: relative;
-      background: var(--bg-paper);
+      background-color: var(--bg-paper);
+      background-image: var(--laid-paper-tex);
       border: 1.5px solid #CFA135;
       border-radius: 12px;
       box-shadow:
@@ -482,7 +663,8 @@
       border-bottom: 1.5px solid #CFA544;
       background:
         var(--gold-rail) top / 100% 3px no-repeat,
-        linear-gradient(180deg, #FFFDF8 0%, #F3EAD4 100%);
+        var(--laid-paper-tex),
+        linear-gradient(180deg, #FFFDF8 0%, #F2E8D0 100%);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
     }
     .section-card-header h2 {
@@ -490,7 +672,7 @@
       margin: 0;
       padding-left: 0.78rem;
       font-family: var(--font-serif);
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 700;
       color: var(--bg-navy);
       letter-spacing: 0.015em;
@@ -537,6 +719,11 @@
       border-color: #E2BE52;
       box-shadow: 0 12px 24px rgba(11, 27, 52, 0.16), 0 0 0 1px rgba(226, 190, 82, 0.42);
     }
+    .room-card:hover:not(.inactive-room) .sightline-path {
+      animation: sightlineFlow 1.8s linear infinite;
+      stroke: #D6A532;
+      opacity: 0.98;
+    }
     .room-card.grand-final-card {
       grid-column: 1 / -1;
       border: 2px solid #CFA136;
@@ -563,9 +750,7 @@
       border-color: #C49830;
       box-shadow: 0 4px 14px rgba(15, 24, 38, 0.09), inset 0 0 0 1px rgba(212, 175, 55, 0.38);
     }
-    .room-card.completed-room:hover {
-      border-color: #E2BE52;
-    }
+    .room-card.completed-room:hover { border-color: #E2BE52; }
 
     .room-card-top {
       padding: 0.54rem 0.8rem;
@@ -591,7 +776,7 @@
     .coliseum-badge {
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       letter-spacing: 0.025em;
       padding: 0.16rem 0.6rem;
       border-radius: 5px;
@@ -606,17 +791,19 @@
       color: #EFE4C4;
     }
     .room-card.grand-final-card .coliseum-badge {
-      font-size: 1.06rem;
-      padding: 0.22rem 0.78rem;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      letter-spacing: 0.055em;
+      padding: 0.24rem 0.82rem;
       border-width: 1.6px;
     }
     .gf-crown-pill {
-      font-family: var(--font-sans);
-      font-size: 0.68rem;
+      font-family: var(--font-display);
+      font-size: 0.64rem;
       font-weight: 700;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      padding: 0.18rem 0.64rem;
+      padding: 0.2rem 0.66rem;
       border-radius: 999px;
       background: var(--gold-ingot);
       color: #0B192E;
@@ -628,6 +815,121 @@
       padding: 0.13rem 0.38rem; border-radius: 4px; background: #E3EAF2; color: #1B365D;
       border: 1px solid rgba(27, 54, 93, 0.18);
     }
+
+    /* Official Revealed Motion Plaque (Zero-Spoiler — renders only when published by Admin) */
+    .motion-plaque {
+      margin: 0.52rem 0.66rem 0.1rem;
+      padding: 0.56rem 0.78rem;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #FFFDF7 0%, #F7EFE0 100%);
+      border: 1px solid #D5B35D;
+      border-left: 3.5px solid #B68722;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 6px rgba(15, 24, 38, 0.05);
+    }
+    .motion-plaque-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+      margin-bottom: 0.22rem;
+    }
+    .motion-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #845D12;
+    }
+    .motion-scope-pill {
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0.08rem 0.44rem;
+      border-radius: 999px;
+      background: #0F2342;
+      color: #FBE9AC;
+      border: 1px solid #CFA136;
+    }
+    .motion-scope-pill.colombia {
+      background: #FBF1D4;
+      color: #714B08;
+      border-color: #C79A32;
+    }
+    .motion-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.28;
+      color: #142238;
+    }
+    .room-card.grand-final-card .motion-plaque {
+      margin: 0.7rem 0.9rem 0.15rem;
+      padding: 0.76rem 1.05rem;
+    }
+    .room-card.grand-final-card .motion-text {
+      font-size: 1.16rem;
+    }
+
+    /* Solemn Academic Champion Laurel Banner (Inside IX · Gran Auditorio Imperial when GF completes) */
+    .gf-champion-banner {
+      margin: 0.72rem 0.9rem 0.15rem;
+      padding: 0.95rem 1.2rem;
+      border-radius: 10px;
+      background:
+        radial-gradient(ellipse 64% 120% at 50% 0%, rgba(244, 217, 132, 0.22) 0%, transparent 72%),
+        linear-gradient(145deg, #102547 0%, #071326 65%, #16140E 100%);
+      border: 1.5px solid #E5C15C;
+      box-shadow:
+        0 10px 26px rgba(5, 13, 28, 0.34),
+        inset 0 1px 0 rgba(255, 249, 218, 0.34);
+      color: #FFF9E6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .gf-champion-left {
+      display: flex; align-items: center; gap: 0.82rem;
+    }
+    .gf-laurel-wrap {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      flex-shrink: 0;
+    }
+    .gf-champion-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F4DB88;
+    }
+    .gf-champion-title {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #FFF7D6;
+      margin: 0.12rem 0 0.06rem;
+      line-height: 1.15;
+    }
+    .gf-champion-sub {
+      font-size: 0.77rem;
+      color: #D2DCEB;
+    }
+    .gf-champion-actions {
+      display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;
+    }
+    .gf-score-seal {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 0.36rem 0.78rem;
+      border-radius: 7px;
+      background: rgba(255, 248, 214, 0.1);
+      border: 1px solid rgba(235, 200, 96, 0.56);
+      color: #FFF3C4;
+    }
+
     .room-svg-wrapper { width: 100%; padding: 0.32rem 0.44rem 0.2rem; }
     .room-card.grand-final-card .room-svg-wrapper { padding: 0.5rem 0.64rem 0.34rem; }
     .room-svg { width: 100%; height: auto; display: block; }
@@ -681,16 +983,104 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
     }
 
-    /* Tables (League Table + Top 16 Awards Table) */
+    /* Tables (League Table + Top 16 Awards Table) + Interactive Zooming Column Acronyms */
     .table-scroll { width: 100%; overflow-x: auto; }
     .standings-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
     .standings-table th {
-      text-align: left; padding: 0.6rem 0.54rem;
+      text-align: left; padding: 0.58rem 0.5rem;
       background: linear-gradient(180deg, #FCF7E8 0%, #EDE1C2 100%);
       color: #162946;
       font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.045em;
       border-bottom: 2px solid #C5962B; white-space: nowrap;
     }
+    .col-abbr {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.18rem;
+      padding: 0.16rem 0.38rem;
+      margin: -0.16rem -0.26rem;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: help;
+      border-bottom: 1.5px dotted rgba(164, 118, 22, 0.78);
+      transform-origin: center center;
+      transition: transform 0.24s var(--ease-spring), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    .col-abbr:hover,
+    .col-abbr:focus-visible,
+    .col-abbr.is-open {
+      transform: scale(1.24) translateY(-1.5px);
+      background: linear-gradient(180deg, #132C55 0%, #071224 100%);
+      color: #FFF4C8;
+      border-color: #E5C15C;
+      border-bottom-style: solid;
+      box-shadow: 0 5px 14px rgba(7, 18, 36, 0.34), 0 0 0 2px rgba(229, 193, 92, 0.35);
+      z-index: 8;
+      outline: none;
+    }
+
+    /* Viewport-Clamped Editorial Column Meaning Popover */
+    .col-popover {
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 130;
+      width: 266px;
+      max-width: calc(100vw - 20px);
+      padding: 0.68rem 0.84rem;
+      border-radius: 9px;
+      background: linear-gradient(160deg, #0F2343 0%, #071224 100%);
+      color: #F8F6F0;
+      border: 1.4px solid #E5C15C;
+      box-shadow: 0 16px 36px rgba(2, 7, 16, 0.56), inset 0 1px 0 rgba(255, 248, 214, 0.26);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate3d(0, 6px, 0) scale(0.95);
+      transition: opacity 0.16s var(--ease-smooth), visibility 0.16s var(--ease-smooth), transform 0.22s var(--ease-out-expo);
+      will-change: transform, opacity;
+    }
+    .col-popover.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .col-popover-head {
+      display: flex; align-items: center; gap: 0.48rem;
+      margin-bottom: 0.34rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid rgba(229, 193, 92, 0.32);
+    }
+    .col-popover-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.12rem 0.44rem;
+      border-radius: 4px;
+      background: var(--gold-ingot);
+      color: #0B192E;
+      border: 1px solid #FFF2BE;
+      flex-shrink: 0;
+    }
+    .col-popover-title {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #FFF4C8;
+      line-height: 1.12;
+    }
+    .col-popover-desc {
+      margin: 0;
+      font-size: 0.74rem;
+      line-height: 1.44;
+      color: #D9E2EE;
+    }
+
     .standings-table tbody tr {
       cursor: pointer;
       transition: background-color 0.16s ease, opacity 0.22s ease;
@@ -699,7 +1089,7 @@
     .standings-table tbody tr.filter-match-row { background-color: rgba(212, 175, 55, 0.2) !important; }
     .standings-table tbody tr.filter-match-row td:first-child { box-shadow: inset 3.5px 0 0 #C8982A; }
     .standings-table tbody tr.filter-dim-row { opacity: 0.4; }
-    .standings-table td { padding: 0.5rem 0.54rem; border-bottom: 1px solid var(--border-hairline); vertical-align: middle; }
+    .standings-table td { padding: 0.48rem 0.5rem; border-bottom: 1px solid var(--border-hairline); vertical-align: middle; }
     .standings-table tr.qualified-row { background: rgba(16, 185, 129, 0.045); }
     .standings-table tr.cutoff-row td { border-bottom: 2px solid #C89A2E; }
     .standings-table tr.award-elite-row {
@@ -709,15 +1099,44 @@
     .standings-table tr.award-finalist-row { background: rgba(27, 54, 93, 0.06); }
     .standings-table tr.award-semi-row { background: rgba(182, 141, 44, 0.08); }
 
+    .team-cell-flex {
+      display: inline-flex; align-items: center; gap: 0.36rem; white-space: nowrap;
+    }
+    .dossier-btn {
+      display: inline-flex; align-items: center; gap: 0.18rem;
+      padding: 0.14rem 0.42rem;
+      border-radius: 5px;
+      border: 1px solid #CFA647;
+      background: linear-gradient(180deg, #FFFDF8 0%, #F3E9D2 100%);
+      color: #102444;
+      font-family: var(--font-sans);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .dossier-btn:hover {
+      transform: translateY(-1px) scale(1.04);
+      background: linear-gradient(180deg, #132C55 0%, #071224 100%);
+      color: #FFF3C4;
+      border-color: #E5C15C;
+    }
+
     .team-badge-circle {
       width: 26px; height: 26px; border-radius: 50%;
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
       color: #FFF; font-family: var(--font-mono); font-weight: 700; flex-shrink: 0;
-      line-height: 1; vertical-align: middle; margin-right: 0.32rem;
+      line-height: 1; vertical-align: middle;
       border: 1.5px solid #E2BD54;
       box-shadow: 0 1px 4px rgba(7, 18, 36, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.34);
       transition: transform 0.22s var(--ease-spring);
     }
+    .team-badge-circle.lg {
+      width: 40px; height: 40px; border-width: 2px;
+    }
+    .team-badge-circle.lg .tb-code { font-size: 0.86rem; }
+    .team-badge-circle.lg .tb-sub { font-size: 0.62rem; }
     .standings-table tbody tr:hover .team-badge-circle { transform: scale(1.1); }
     .team-badge-circle .tb-code { font-size: 0.61rem; letter-spacing: -0.02em; }
     .team-badge-circle .tb-sub { font-size: 0.47rem; opacity: 0.94; margin-top: 1px; }
@@ -736,6 +1155,177 @@
       font-size: 0.72rem;
       color: var(--ink-muted);
     }
+
+    /* MODULE B: Llave Eliminatoria Monumental (Cuadro de Honor — Fase Final) */
+    .bracket-scroll {
+      width: 100%;
+      overflow-x: auto;
+      padding: 1.15rem 1.3rem 1.25rem;
+      background:
+        radial-gradient(ellipse 65% 85% at 50% 50%, rgba(226, 190, 82, 0.08) 0%, transparent 72%),
+        var(--laid-paper-tex);
+    }
+    .bracket-grid {
+      display: grid;
+      grid-template-columns: minmax(226px, 1.12fr) 32px minmax(226px, 1.08fr) 32px minmax(238px, 1.14fr) 30px minmax(218px, 1fr);
+      align-items: stretch;
+      min-width: 980px;
+    }
+    .bracket-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .bracket-col-head {
+      text-align: center;
+      padding: 0.42rem 0.6rem;
+      margin-bottom: 0.78rem;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #112749 0%, #071224 100%);
+      color: #FBE9AC;
+      border: 1px solid #CFA136;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      box-shadow: 0 3px 8px rgba(7, 18, 36, 0.16);
+    }
+    .bracket-col-head.gold-head {
+      background: var(--gold-ingot);
+      color: #0B192E;
+      border-color: #9A6F14;
+    }
+    .bracket-col-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 0.78rem;
+    }
+    .bracket-match {
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7F1E2 100%);
+      border: 1.35px solid #CFA544;
+      border-radius: 9px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(11, 27, 52, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.24s var(--ease-spring), border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+    .bracket-match:hover {
+      transform: translateY(-2px);
+      border-color: #E5C15C;
+      box-shadow: 0 9px 20px rgba(11, 27, 52, 0.15);
+    }
+    .bracket-match.gf-match {
+      border-width: 1.85px;
+      border-color: #C79628;
+      box-shadow: 0 8px 22px rgba(182, 141, 44, 0.2), inset 0 0 0 1px rgba(255, 245, 200, 0.75);
+    }
+    .bracket-match-head {
+      padding: 0.3rem 0.62rem;
+      background: linear-gradient(180deg, #FBF5E4 0%, #EDE2C6 100%);
+      border-bottom: 1px solid #D7C28D;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+      font-size: 0.66rem; font-weight: 700; color: #162B4A;
+    }
+    .bracket-proj-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      padding: 0.06rem 0.36rem;
+      border-radius: 4px;
+      background: #E8EEF6;
+      color: #244068;
+      border: 1px solid #B7C7DE;
+    }
+    .bracket-team-row {
+      width: 100%;
+      padding: 0.44rem 0.62rem;
+      border: none;
+      border-bottom: 1px solid rgba(215, 198, 158, 0.55);
+      background: transparent;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.45rem;
+      text-align: left;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: background-color 0.16s ease;
+    }
+    .bracket-team-row:last-child { border-bottom: none; }
+    .bracket-team-row:hover:not(:disabled) { background: rgba(226, 190, 82, 0.16); }
+    .bracket-team-row:disabled { cursor: default; opacity: 0.7; }
+    .bracket-team-row.winner {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12) 0%, rgba(244, 217, 132, 0.12) 100%);
+    }
+    .bracket-team-row.champion {
+      background: linear-gradient(90deg, rgba(244, 217, 132, 0.34) 0%, rgba(212, 175, 55, 0.12) 100%);
+    }
+    .bracket-team-row.loser { opacity: 0.58; }
+    .bracket-team-info {
+      display: flex; align-items: center; gap: 0.42rem; min-width: 0;
+    }
+    .bracket-team-name {
+      font-size: 0.77rem; font-weight: 700; color: var(--bg-navy);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bracket-team-sch {
+      display: block; font-size: 0.65rem; font-weight: 500; color: var(--ink-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 126px;
+    }
+    .bracket-score {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      padding: 0.12rem 0.42rem; border-radius: 4px;
+      background: #EFECE3; color: #364152;
+      flex-shrink: 0;
+    }
+    .bracket-team-row.winner .bracket-score,
+    .bracket-team-row.champion .bracket-score {
+      background: #0F2342; color: #FFF3C4; border: 1px solid #D4A93E;
+    }
+
+    /* Architectural Metallic Gold Bracket Connectors */
+    .bracket-conn-col {
+      display: flex;
+      flex-direction: column;
+      padding-top: 2.38rem;
+    }
+    .bracket-conn-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .bracket-champion-card {
+      position: relative;
+      border-radius: 11px;
+      padding: 1.15rem 0.95rem;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 80% 70% at 50% 0%, rgba(244, 217, 132, 0.25) 0%, transparent 72%),
+        linear-gradient(165deg, #11274A 0%, #071224 72%, #19150E 100%);
+      border: 1.8px solid #E5C15C;
+      box-shadow: 0 12px 28px rgba(7, 18, 36, 0.28), inset 0 1px 0 rgba(255, 248, 214, 0.34);
+      color: #FFF8E0;
+      display: flex; flex-direction: column; align-items: center; gap: 0.42rem;
+    }
+    .bracket-champion-card.pending {
+      background: linear-gradient(165deg, #FBF8EE 0%, #EFE6D0 100%);
+      color: var(--bg-navy);
+      border-style: dashed;
+      border-color: #C7A44B;
+      box-shadow: none;
+    }
+    .bracket-champion-eyebrow {
+      font-family: var(--font-display);
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em;
+      text-transform: uppercase; color: #F4DB88;
+    }
+    .bracket-champion-card.pending .bracket-champion-eyebrow { color: #876015; }
+    .bracket-champion-title {
+      font-family: var(--font-display);
+      font-size: 1.14rem; font-weight: 700; letter-spacing: 0.04em;
+      margin: 0.1rem 0 0; line-height: 1.15;
+    }
+    .bracket-champion-sch {
+      font-size: 0.76rem; color: #CFD9E8;
+    }
+    .bracket-champion-card.pending .bracket-champion-sch { color: var(--ink-secondary); }
 
     /* Awards Badges in Top 16 Table */
     .awards-summary-strip {
@@ -764,7 +1354,7 @@
     .award-pill.quarterfinalist { background: #EFECE3; color: #495464; border: 1px solid #CFC8B6; }
     .award-pill.group { background: transparent; color: var(--ink-muted); font-weight: 500; padding-left: 0; box-shadow: none; }
 
-    /* Floating Schedule Medallion Button (Always visible on screen) */
+    /* Floating Schedule Medallion Button */
     .schedule-fab {
       position: fixed;
       right: 24px;
@@ -817,10 +1407,48 @@
       line-height: 1;
     }
 
+    /* MODULE E: Modo Proyección / Pantalla de Auditorio */
+    .exit-projector-pill {
+      position: fixed;
+      top: 14px;
+      right: 18px;
+      z-index: 140;
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.92rem;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #132C55 0%, #071224 100%);
+      color: #FFF3C4;
+      border: 1.5px solid #E5C15C;
+      box-shadow: 0 10px 26px rgba(2, 7, 16, 0.58);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), filter 0.2s ease;
+    }
+    .exit-projector-pill:hover { transform: translateY(-1px); filter: brightness(1.12); }
+    body.projector-mode .exit-projector-pill { display: inline-flex; }
+    body.projector-mode .workspace {
+      max-width: 1860px;
+      padding: 1rem 1.8rem 3rem;
+    }
+    body.projector-mode .top-banner-main {
+      max-width: 1860px;
+      padding: 0.45rem 1.8rem;
+    }
+    body.projector-mode .phase-ribbon-inner { max-width: 1860px; }
+    body.projector-mode .brand-subtitle,
+    body.projector-mode .elite-footer,
+    body.projector-mode .schedule-fab { display: none; }
+    body.projector-mode .standings-table { font-size: 0.86rem; }
+    body.projector-mode .telemetry-value { font-size: 1.62rem; }
+
     /* Modals (Silky GPU Open/Close Transitions) */
     .modal-backdrop {
       position: fixed; inset: 0;
-      background: rgba(6, 15, 29, 0.68);
+      background: rgba(6, 15, 29, 0.72);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center;
@@ -836,12 +1464,13 @@
       pointer-events: auto;
     }
     .modal-dialog {
-      background: var(--bg-paper);
+      background-color: var(--bg-paper);
+      background-image: var(--laid-paper-tex);
       border: 2px solid #D4A93E;
       border-radius: 14px;
       width: 100%;
-      max-width: 720px;
-      max-height: 88vh;
+      max-width: 780px;
+      max-height: 89vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -863,8 +1492,8 @@
       border-bottom: 2.5px solid #CFA136;
       border-image: var(--gold-rail) 1;
     }
-    .modal-header h3 { margin: 0; font-family: var(--font-serif); font-size: 1.36rem; letter-spacing: 0.02em; }
-    .modal-body { padding: 1.15rem 1.25rem; overflow-y: auto; }
+    .modal-header h3 { margin: 0; font-family: var(--font-serif); font-size: 1.38rem; letter-spacing: 0.02em; }
+    .modal-body { padding: 1.15rem 1.28rem; overflow-y: auto; }
     .modal-footer {
       padding: 0.76rem 1.25rem;
       border-top: 1px solid var(--border-hairline);
@@ -872,21 +1501,132 @@
       display: flex; justify-content: flex-end; gap: 0.5rem;
     }
 
-    /* Table of Contents Guide Table */
+    /* Table of Contents Guide Table & Structured Glossary Cards */
+    .toc-section-title {
+      margin: 1.15rem 0 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #815B12;
+      display: flex; align-items: center; gap: 0.45rem;
+    }
+    .toc-section-title::after {
+      content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #D5B159, transparent);
+    }
     .toc-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
     .toc-table th {
-      text-align: left; padding: 0.58rem 0.68rem;
+      text-align: left; padding: 0.56rem 0.68rem;
       background: linear-gradient(180deg, #F7F2E4 0%, #EDE5D2 100%);
       color: var(--bg-navy);
-      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+      font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.04em;
       border-bottom: 2px solid #CCA343;
     }
     .toc-table td {
-      padding: 0.6rem 0.68rem;
+      padding: 0.58rem 0.68rem;
       border-bottom: 1px solid var(--border-hairline);
       vertical-align: top;
     }
-    .toc-table td:first-child { font-weight: 700; color: var(--bg-navy); width: 32%; }
+    .toc-table td:first-child { font-weight: 700; color: var(--bg-navy); width: 31%; }
+
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.56rem;
+      margin-top: 0.4rem;
+    }
+    @media (max-width: 620px) { .glossary-grid { grid-template-columns: 1fr; } }
+    .glossary-item {
+      padding: 0.6rem 0.74rem;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #F6F0E1 100%);
+      border: 1px solid #D9C491;
+      display: flex; align-items: flex-start; gap: 0.58rem;
+    }
+    .glossary-code {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0.16rem 0.46rem;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #132C55 0%, #071224 100%);
+      color: #FFF3C4;
+      border: 1px solid #DFB952;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .glossary-body { font-size: 0.75rem; color: var(--ink-secondary); line-height: 1.4; }
+    .glossary-body strong { display: block; color: var(--bg-navy); font-size: 0.79rem; margin-bottom: 0.08rem; }
+
+    /* MODULE C: Dossier Académico de Equipo */
+    .dossier-hero {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #102547 0%, #071224 100%);
+      border: 1.4px solid #D4A93E;
+      color: #FFF9E6;
+      margin-bottom: 0.95rem;
+    }
+    .dossier-hero-left { display: flex; align-items: center; gap: 0.78rem; }
+    .dossier-team-title {
+      font-family: var(--font-serif); font-size: 1.44rem; font-weight: 700; margin: 0; line-height: 1.12;
+      color: #FFF4CA;
+    }
+    .dossier-school-sub { font-size: 0.78rem; color: #C7D4E6; margin-top: 0.12rem; }
+    .dossier-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    @media (max-width: 640px) { .dossier-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .dossier-kpi {
+      padding: 0.58rem 0.64rem;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #FFFDF8 0%, #F5EEDB 100%);
+      border: 1px solid #D9C491;
+      text-align: center;
+    }
+    .dossier-kpi-lbl {
+      font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted);
+    }
+    .dossier-kpi-val {
+      font-family: var(--font-mono); font-size: 1.04rem; font-weight: 700; color: var(--bg-navy); margin-top: 0.14rem;
+    }
+    .dossier-history-list { display: flex; flex-direction: column; gap: 0.52rem; }
+    .dossier-match-card {
+      padding: 0.66rem 0.84rem;
+      border-radius: 9px;
+      background: #FFFDF9;
+      border: 1px solid #DDD1B3;
+      border-left: 3.5px solid #B68722;
+      display: flex; flex-direction: column; gap: 0.34rem;
+    }
+    .dossier-match-card.win { border-left-color: #0F6E4B; }
+    .dossier-match-card.loss { border-left-color: #B91C1C; }
+    .dossier-match-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.45rem;
+    }
+    .dossier-match-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.74rem; color: var(--ink-secondary); }
+    .dossier-phase-tag {
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      padding: 0.12rem 0.44rem; border-radius: 4px; background: #0E2242; color: #FFF3C4;
+    }
+    .dossier-match-body {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+    .dossier-rival-link {
+      background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: #163360;
+      text-decoration: underline; text-decoration-color: rgba(207, 161, 53, 0.7); cursor: pointer;
+    }
+    .dossier-rival-link:hover { color: #8D6210; }
+    .dossier-motion-note {
+      font-family: var(--font-serif); font-style: italic; font-size: 0.88rem; color: #364152;
+      padding-top: 0.28rem; border-top: 1px dashed #DFD4B8;
+    }
 
     /* Live Schedule Progress Bar & Timeline */
     .schedule-now-card {
@@ -995,7 +1735,8 @@
       text-align: center;
     }
     .elite-footer-eyebrow {
-      font-size: 0.71rem;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -1015,7 +1756,9 @@
     .elite-acronym-card {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(212, 175, 55, 0.03) 100%);
+      background:
+        radial-gradient(180px circle at var(--mx, 50%) var(--my, 0%), rgba(244, 217, 132, 0.18) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(212, 175, 55, 0.03) 100%);
       border: 1px solid rgba(229, 193, 92, 0.45);
       border-radius: 10px;
       padding: 0.95rem 0.7rem;
@@ -1036,11 +1779,11 @@
     .elite-acronym-card:hover {
       transform: translateY(-4px);
       border-color: #F5DC8B;
-      background: rgba(212, 175, 55, 0.1);
+      background-color: rgba(212, 175, 55, 0.1);
     }
     .elite-letter {
-      font-family: var(--font-serif);
-      font-size: 2.18rem;
+      font-family: var(--font-display);
+      font-size: 2.04rem;
       font-weight: 700;
       line-height: 1;
       color: #FCEEB8;
@@ -1068,23 +1811,31 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
+      .scroll-reveal { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
 <body>
+  <button type="button" class="exit-projector-pill" id="btn-exit-projector" title="Salir de Modo Auditorio (Esc)">
+    ✕ Salir de Modo Auditorio (Esc)
+  </button>
+
   <header class="top-banner" id="top-banner">
     <div class="top-banner-main">
       <div class="brand-block">
         <img src="./elite-crest.png" alt="Escudo E.L.I.T.E. 2026" class="brand-crest" />
         <div class="brand-titles">
           <h1>E.L.I.T.E. 2026 — CONTINUIDAD EN VIVO</h1>
-          <p class="brand-acronym">E.L.I.T.E. (Excellence League for Intelligence, Thought, and Expression)</p>
+          <p class="brand-acronym">E.L.I.T.E. · Excellence League for Intelligence, Thought, and Expression</p>
           <p class="brand-subtitle">Corporación Educativa American School · “Where excellence speaks” · 8 Colegios · 16 Equipos · 16 Jueces · 24 Staff</p>
         </div>
       </div>
       <div class="header-actions">
         <button type="button" class="btn btn-gold-outline" id="btn-open-toc">
           Tabla de Contenido
+        </button>
+        <button type="button" class="btn btn-outline-light" id="btn-projector-mode" title="Expandir tablero en formato pantalla de auditorio">
+          Modo Auditorio
         </button>
         <span class="live-pill"><span class="live-dot"></span><span id="sync-label">EN VIVO</span></span>
         <a id="drive-link" href="https://docs.google.com/document/d/1keLwSt_MlMb17Yh4A_ypL6o2cxvN3Phf3zLmo7PMtSY/edit" target="_blank" rel="noopener" class="btn btn-outline-light">Google Docs ↗</a>
@@ -1113,9 +1864,59 @@
   </header>
 
   <main class="workspace">
-    <section class="card-box reveal-card reveal-d1">
+    <!-- MODULE A: Pulso Oficial del Torneo (4 Live Animated Championship KPIs) -->
+    <section class="telemetry-strip reveal-card reveal-d1" aria-label="Pulso Oficial del Torneo">
+      <article class="telemetry-card">
+        <div class="telemetry-top">
+          <span class="telemetry-eyebrow">Progreso del Torneo</span>
+          <span class="telemetry-pill" id="kpi-pct-pill">0%</span>
+        </div>
+        <div class="telemetry-value-row">
+          <span class="telemetry-value mono" id="kpi-debates">0 / 31</span>
+        </div>
+        <div class="telemetry-sub" id="kpi-debates-sub">Debates Disputados (24 Grupos · 7 Eliminatoria)</div>
+        <div class="telemetry-bar-track" aria-hidden="true">
+          <div class="telemetry-bar-fill" id="kpi-progress-fill"></div>
+        </div>
+      </article>
+
+      <article class="telemetry-card">
+        <div class="telemetry-top">
+          <span class="telemetry-eyebrow">Fase Oficial</span>
+          <span class="telemetry-pill" id="kpi-phase-pill">EN VIVO</span>
+        </div>
+        <div class="telemetry-value-row">
+          <span class="telemetry-value" id="kpi-phase">Cargando…</span>
+        </div>
+        <div class="telemetry-sub" id="kpi-phase-sub">Sincronizando coliseos oficiales…</div>
+      </article>
+
+      <article class="telemetry-card clickable" id="kpi-leader-card" title="Abrir expediente académico del equipo líder">
+        <div class="telemetry-top">
+          <span class="telemetry-eyebrow" id="kpi-leader-eyebrow">Líder General</span>
+          <span class="telemetry-pill" id="kpi-leader-pill">Ver Ficha →</span>
+        </div>
+        <div class="telemetry-value-row" id="kpi-leader-row">
+          <span class="telemetry-value" id="kpi-leader">—</span>
+        </div>
+        <div class="telemetry-sub" id="kpi-leader-sub">Esperando primeros resultados oficiales</div>
+      </article>
+
+      <article class="telemetry-card">
+        <div class="telemetry-top">
+          <span class="telemetry-eyebrow">Auditoría e Integridad</span>
+          <span class="telemetry-pill ok" id="kpi-audit-pill">✓ Verificado</span>
+        </div>
+        <div class="telemetry-value-row">
+          <span class="telemetry-value mono" id="kpi-audit">0 Conflictos</span>
+        </div>
+        <div class="telemetry-sub" id="kpi-audit-sub">16 Jueces Neutrales · 24 Staff · 0 Cruces del mismo colegio</div>
+      </article>
+    </section>
+
+    <section class="card-box reveal-card reveal-d2">
       <div class="phase-row">
-        <div class="round-tabs" id="round-tabs"></div>
+        <div class="round-tabs" id="round-tabs"><span class="tab-glider" id="tab-glider" aria-hidden="true"></span></div>
         <span id="updated-time" style="font-size:0.75rem; color:var(--ink-muted); font-family:var(--font-mono);"></span>
       </div>
       <div class="audit-strip">
@@ -1124,7 +1925,7 @@
       </div>
     </section>
 
-    <section class="card-box reveal-card reveal-d2">
+    <section class="card-box reveal-card reveal-d3">
       <div class="legend-head-row">
         <div class="legend-head-title">
           Código de Colores (Debatientes = Tono Vivo · Jueces = Tono Oscuro · Staff = Negro) — Haz clic en un colegio o en cualquier fila de las tablas para resaltar:
@@ -1136,7 +1937,7 @@
 
     <!-- Primary Split: 8 Historic Coliseums + League Table -->
     <div class="primary-layout">
-      <section class="section-card reveal-card reveal-d3">
+      <section class="section-card reveal-card reveal-d4">
         <div class="section-card-header">
           <div>
             <h2 id="coliseums-heading">Disposición en Vivo de los 8 Coliseos de Debate</h2>
@@ -1147,39 +1948,50 @@
         <div id="reserve-box"></div>
       </section>
 
-      <section class="section-card reveal-card reveal-d4">
+      <section class="section-card reveal-card reveal-d5">
         <div class="section-card-header">
           <div>
             <h2>Tabla de Liga — Fase de Grupos</h2>
-            <div class="section-sub">3 debates garantizados · Top 8 clasifican a Cuartos de Final · Clic en una fila para destacar colegio</div>
+            <div class="section-sub">3 debates garantizados · Top 8 clasifican a Cuartos · Pasa el cursor sobre las siglas para ampliar su significado</div>
           </div>
         </div>
         <div class="table-scroll">
           <table class="standings-table">
             <thead>
               <tr>
-                <th>Pos</th>
+                <th><button type="button" class="col-abbr" data-abbr="Pos" data-full="Posición en Liga" data-desc="Ubicación del equipo en la Fase de Grupos (1° al 16°). Los primeros 8 lugares clasifican a Cuartos de Final.">Pos</button></th>
                 <th>Equipo</th>
                 <th>Colegio</th>
-                <th>Rondas</th>
-                <th class="num-col" title="Debates Jugados">DJ</th>
-                <th class="num-col" title="Debates Ganados">DG</th>
-                <th class="num-col" title="Debates Perdidos">DP</th>
-                <th class="num-col" title="Puntos a favor en Fase de Grupos">Pts</th>
-                <th class="num-col" title="Diferencia de puntos">Dif</th>
+                <th><button type="button" class="col-abbr" data-abbr="Rondas" data-full="Historial R1 · R2 · R3" data-desc="Resultado individual en las 3 rondas de Fase de Grupos: W = Victoria (Win), L = Derrota (Loss), · = Pendiente.">Rondas</button></th>
+                <th class="num-col"><button type="button" class="col-abbr" data-abbr="DD" data-full="Debates Disputados" data-desc="Cantidad total de debates oficiales completados por el equipo en la Fase de Grupos (hasta 3 debates garantizados).">DD</button></th>
+                <th class="num-col"><button type="button" class="col-abbr" data-abbr="DG" data-full="Debates Ganados" data-desc="Número de debates ganados en la Fase de Grupos. Es el criterio principal para clasificar al Top 8.">DG</button></th>
+                <th class="num-col"><button type="button" class="col-abbr" data-abbr="DP" data-full="Debates Perdidos" data-desc="Número de debates perdidos en la Fase de Grupos.">DP</button></th>
+                <th class="num-col"><button type="button" class="col-abbr" data-abbr="Pts" data-full="Puntos a Favor (Grupos)" data-desc="Suma total de puntos otorgados por los jueces al equipo en la Fase de Grupos. Es el 1° criterio de desempate.">Pts</button></th>
+                <th class="num-col"><button type="button" class="col-abbr" data-abbr="Dif" data-full="Diferencia de Puntos" data-desc="Margen neto de puntos: Puntos a favor menos puntos recibidos en contra. Es el 2° criterio de desempate.">Dif</button></th>
               </tr>
             </thead>
             <tbody id="standings-tbody"></tbody>
           </table>
         </div>
         <div class="table-footnote">
-          <strong>DJ:</strong> Debates Jugados · <strong>DG:</strong> Debates Ganados · <strong>DP:</strong> Debates Perdidos · <strong>Pts:</strong> Puntos acumulados en Liga · <strong>Dif:</strong> Diferencia de puntos.
+          <strong>DD:</strong> Debates Disputados · <strong>DG:</strong> Debates Ganados · <strong>DP:</strong> Debates Perdidos · <strong>Pts:</strong> Puntos en Grupos · <strong>Dif:</strong> Diferencia de puntos · Clic en <strong>Ficha</strong> para abrir el Expediente Académico.
         </div>
       </section>
     </div>
 
+    <!-- MODULE B: Llave Eliminatoria Monumental (Cuadro de Honor — Fase Final) -->
+    <section class="section-card scroll-reveal" id="bracket-section" aria-labelledby="bracket-heading">
+      <div class="section-card-header">
+        <div>
+          <h2 id="bracket-heading">Cuadro de Honor — Llave Eliminatoria Oficial</h2>
+          <div class="section-sub" id="bracket-sub">Camino oficial hacia el Premio E.L.I.T.E.: Cuartos de Final → Semifinales → Gran Final en IX · Gran Auditorio Imperial · Clic en cualquier equipo para ver su Expediente</div>
+        </div>
+      </div>
+      <div class="bracket-scroll" id="bracket-container"></div>
+    </section>
+
     <!-- Additional Table: Top 16 General Points & Official E.L.I.T.E. Awards Ranking -->
-    <section class="section-card reveal-card reveal-d5" aria-labelledby="top16-heading">
+    <section class="section-card scroll-reveal" aria-labelledby="top16-heading">
       <div class="section-card-header">
         <div>
           <h2 id="top16-heading">Tabla Top 16 — Clasificación General y Premios E.L.I.T.E.</h2>
@@ -1197,22 +2009,22 @@
         <table class="standings-table">
           <thead>
             <tr>
-              <th>Pos</th>
+              <th><button type="button" class="col-abbr" data-abbr="Pos" data-full="Posición General Final" data-desc="Ubicación oficial definitiva del equipo del 1° al 16° puesto considerando la fase alcanzada y los puntos totales acumulados.">Pos</button></th>
               <th>Equipo</th>
               <th>Colegio</th>
               <th>Distinción / Fase</th>
-              <th class="num-col" title="Debates Jugados en el Torneo">DJ</th>
-              <th class="num-col" title="Debates Ganados en el Torneo">DG</th>
-              <th class="num-col" title="Debates Perdidos en el Torneo">DP</th>
-              <th class="num-col" title="Puntos Totales Acumulados">Pts Acum.</th>
-              <th class="num-col" title="Diferencia Total de Puntos">Dif</th>
+              <th class="num-col"><button type="button" class="col-abbr" data-abbr="DD" data-full="Debates Disputados (Torneo)" data-desc="Total de debates oficiales disputados por el equipo a lo largo de todo el torneo (Fase de Grupos + Fase Eliminatoria).">DD</button></th>
+              <th class="num-col"><button type="button" class="col-abbr" data-abbr="DG" data-full="Debates Ganados (Torneo)" data-desc="Total de victorias conseguidas por el equipo sumando Fase de Grupos y rondas eliminatorias.">DG</button></th>
+              <th class="num-col"><button type="button" class="col-abbr" data-abbr="DP" data-full="Debates Perdidos (Torneo)" data-desc="Total de derrotas acumuladas por el equipo a lo largo del torneo.">DP</button></th>
+              <th class="num-col"><button type="button" class="col-abbr" data-abbr="Pts Acum." data-full="Puntos Totales Acumulados" data-desc="Suma global de puntos de equipo en todas las rondas jugadas. Define los puestos 3°–4°, 5°–8° y 9°–16° dentro de cada fase.">Pts Acum.</button></th>
+              <th class="num-col"><button type="button" class="col-abbr" data-abbr="Dif" data-full="Diferencia Total de Puntos" data-desc="Diferencia acumulada entre puntos a favor y puntos en contra en todos los debates disputados por el equipo.">Dif</button></th>
             </tr>
           </thead>
           <tbody id="top16-tbody"></tbody>
         </table>
       </div>
       <div class="table-footnote">
-        El <strong>1° puesto</strong> obtiene el <strong>Premio E.L.I.T.E.</strong> (los 3 integrantes del equipo campeón), el <strong>2° puesto</strong> recibe la distinción de <strong>Finalista</strong>, y el <strong>3° y 4° puesto (Semifinalistas)</strong>, así como los puestos <strong>5° al 8°</strong> y <strong>9° al 16°</strong>, se definen por <strong>puntos totales acumulados</strong>.
+        <strong>DD:</strong> Debates Disputados · <strong>DG:</strong> Debates Ganados · <strong>DP:</strong> Debates Perdidos · <strong>Pts Acum.:</strong> Puntos Totales Acumulados · <strong>Dif:</strong> Diferencia Total. El <strong>1° puesto</strong> recibe el <strong>Premio E.L.I.T.E.</strong>, el <strong>2°</strong> es <strong>Finalista</strong>, y <strong>3°–4°</strong>, <strong>5°–8°</strong> y <strong>9°–16°</strong> se ordenan por puntos acumulados.
       </div>
     </section>
   </main>
@@ -1264,62 +2076,136 @@
     <span class="schedule-fab-label">Horario</span>
   </button>
 
-  <!-- Modal: Tabla de Contenido (Guía rápida para participantes) -->
+  <!-- Modal: Tabla de Contenido (Guía Oficial y Glosario Completo — Versión Pública) -->
   <div class="modal-backdrop" id="toc-modal">
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="toc-title">
       <div class="modal-header">
-        <h3 id="toc-title">Tabla de Contenido — Guía del Sitio E.L.I.T.E.</h3>
+        <h3 id="toc-title">Tabla de Contenido — Guía Oficial y Glosario E.L.I.T.E.</h3>
         <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-toc">Cerrar ✕</button>
       </div>
       <div class="modal-body">
         <p style="margin-top:0; font-size:0.82rem; color:var(--ink-secondary);">
-          Resumen rápido de cada elemento del sitio oficial en vivo para participantes, jueces, colegios y acompañantes:
+          Manual interactivo de referencia para delegados, jueces neutrales, directivas, colegios e invitados. <strong>Consejo:</strong> en cualquier tabla puedes pasar el cursor (o tocar en celular) sobre siglas como <code>DD</code>, <code>DG</code>, <code>DP</code>, <code>Pts</code> o <code>Dif</code> para ampliarlas y ver su significado inmediato.
         </p>
+
+        <div class="toc-section-title">1. Estructura del Sitio y Herramientas en Vivo</div>
         <table class="toc-table">
           <thead>
             <tr>
-              <th>Elemento en el Sitio</th>
-              <th>Qué es y para qué sirve</th>
+              <th>Módulo / Elemento</th>
+              <th>Qué muestra y cómo se utiliza</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Barra Superior de Fase Actual</td>
-              <td>Permanece visible aunque deslices hacia abajo. Indica exactamente en qué ronda del torneo estamos (Ronda 1, 2, 3, Cuartos, Semifinales o Gran Final) y el bloque actual del horario.</td>
+              <td>Pulso Oficial del Torneo</td>
+              <td>Cuatro indicadores en tiempo real en la parte superior: <strong>Progreso de Debates Disputados</strong> (sobre los <strong>31 debates totales</strong>), <strong>Fase Oficial Activa</strong>, <strong>Líder General o 🏆 Campeón E.L.I.T.E.</strong> (con acceso directo a su Expediente) y <strong>Auditoría de Integridad</strong> (0 conflictos de colegio).</td>
             </tr>
             <tr>
-              <td>Los 8 Coliseos y el IX · Gran Auditorio Imperial</td>
-              <td>En Grupos, Cuartos y Semifinales se muestran los <strong>8 Coliseos históricos</strong>: <em>Coliseo de Roma, Arena de Verona, Anfiteatro de El Djem, Arena de Nîmes, Anfiteatro de Pula, Anfiteatro de Pompeya, Arena de Arlés y Anfiteatro de Capua</em>. En la <strong>Gran Final</strong> todo el panel se unifica en el <strong>IX · Gran Auditorio Imperial</strong> con el jurado en el estrado superior, los 2 equipos finalistas en el escenario central y los 42 delegados observadores e invitados en la platea.</td>
+              <td>Barra Superior y Modo Auditorio</td>
+              <td>La franja superior permanece fija al desplazarte indicando la fase activa y el bloque actual del horario. El botón <strong>Modo Auditorio</strong> expande la interfaz a formato pantalla panorámica ideal para proyectar en auditorios o salas comunes (presiona <code>Esc</code> para salir).</td>
             </tr>
             <tr>
-              <td>Mesas y Escenario dentro de cada Sala</td>
-              <td>En los 8 Coliseos, el <strong>cuadrado superior</strong> es la <strong>Mesa de los Jueces</strong> y las <strong>dos mesas de nogal</strong> orientan su <strong>lado más largo mirando hacia el jurado</strong> y enfrentadas entre sí. En la <strong>Gran Final</strong>, el jurado y el secretariado ocupan la mesa curva del estrado superior mirando hacia el escenario y las 4 zonas de espectadores.</td>
+              <td>Los 8 Coliseos y IX · Gran Auditorio Imperial</td>
+              <td>En Grupos, Cuartos y Semifinales se visualizan los <strong>8 Coliseos históricos</strong> (<em>Roma, Verona, El Djem, Nîmes, Pula, Pompeya, Arlés y Capua</em>). En la <strong>Gran Final</strong> todo el tablero se consagra al <strong>IX · Gran Auditorio Imperial</strong> con el jurado en el estrado superior, los 2 finalistas en escenario y los 42 delegados observadores e invitados en platea.</td>
+            </tr>
+            <tr>
+              <td>Placa de Moción Oficial</td>
+              <td>Cada vez que la Dirección Académica habilita públicamente la moción de una ronda, la sala exhibe una placa editorial con el tema oficial del debate (ámbito <strong>Mundial</strong> o <strong>Colombia</strong>) protegiendo la confidencialidad de las rondas futuras.</td>
             </tr>
             <tr>
               <td>Círculos y Código de Colores</td>
-              <td>Cada persona está representada como un círculo con las <strong>iniciales de su colegio</strong> (<code>LC</code>, <code>RR</code>, <code>AC</code>, <code>BI</code>, <code>CA</code>, <code>AI</code>, <code>MM</code>, <code>AS</code>): en <strong>tono vivo</strong> con <code>A</code> o <code>B</code> debajo para los 6 debatientes de sus 2 equipos, en <strong>tono oscuro con borde dorado</strong> y <code>J</code> debajo para sus 2 jueces neutrales (quienes nunca juzgan a su propio colegio), y en <strong>negro</strong> (<code>S1</code>–<code>S24</code>) para el Staff.</td>
+              <td>Cada persona aparece como un círculo con las iniciales de su colegio (<code>LC</code>, <code>RR</code>, <code>AC</code>, <code>BI</code>, <code>CA</code>, <code>AI</code>, <code>MM</code>, <code>AS</code>): <strong>tono vivo</strong> con <code>A</code>/<code>B</code> para los debatientes, <strong>tono oscuro con aro dorado</strong> y <code>J</code> para los 16 jueces neutrales (nunca juzgan a su propio colegio), y <strong>negro</strong> (<code>S1</code>–<code>S24</code>) para el Staff.</td>
             </tr>
             <tr>
-              <td>Total de Debates (31 en total)</td>
-              <td><strong>24 debates</strong> en Fase de Grupos (3 rondas garantizadas × 8 coliseos, sin cruces del mismo colegio), <strong>4 debates</strong> en Cuartos de Final, <strong>2 debates</strong> en Semifinales y <strong>1 Gran Final</strong> en el <strong>IX · Gran Auditorio Imperial</strong> = <strong>31 debates totales</strong>.</td>
+              <td>Cuadro de Honor — Llave Eliminatoria</td>
+              <td>Muestra la ruta completa de <strong>Cuartos de Final → Semifinales → Gran Final → 🏆 Premio E.L.I.T.E.</strong> (con proyección Top 8 en vivo durante Fase de Grupos). Haz clic sobre cualquier equipo de la llave para abrir su Expediente.</td>
             </tr>
             <tr>
-              <td>Tabla de Liga (Fase de Grupos)</td>
-              <td>Muestra el rendimiento de los 16 equipos durante sus 3 debates garantizados: <strong>DJ</strong> (Debates Jugados), <strong>DG</strong> (Debates Ganados), <strong>DP</strong> (Debates Perdidos), <strong>Pts</strong> (Puntos) y <strong>Dif</strong> (Diferencia). Los <strong>8 primeros</strong> clasifican a Cuartos de Final.</td>
+              <td>Expediente Académico (Botón «Ficha»)</td>
+              <td>Disponible en todas las filas de las tablas y en la Llave Eliminatoria: despliega el desempeño completo de un equipo, sus posiciones y su <strong>historial cronológico debate por debate</strong> (coliseo, idioma, rol Defensor/Atacante, rival y marcador).</td>
             </tr>
             <tr>
-              <td>Tabla Top 16 y Premios E.L.I.T.E.</td>
-              <td>Define la clasificación final del <strong>1° al 16° puesto</strong> y los premios oficiales: <strong>1° Premio E.L.I.T.E.</strong> (los 3 campeones), <strong>2° Finalista</strong>, <strong>3° y 4° Semifinalistas</strong> (definidos por puntos acumulados), <strong>5°–8° Cuartofinalistas</strong> y <strong>9°–16°</strong> ordenados por puntos.</td>
-            </tr>
-            <tr>
-              <td>Botón Circular de Horario (abajo a la derecha)</td>
-              <td>Despliega el cronograma completo de la jornada (<strong>7:15 AM – 4:00 PM</strong>) con una barra de progreso en vivo que muestra exactamente en qué momento del evento estamos.</td>
+              <td>Total de Debates (31) y Horario en Vivo</td>
+              <td><strong>24 debates</strong> en Fase de Grupos (3 rondas × 8 coliseos) + <strong>4</strong> en Cuartos + <strong>2</strong> en Semifinales + <strong>1 Gran Final</strong> = <strong>31 debates</strong>. El botón circular de <strong>Horario</strong> (abajo a la derecha) muestra el cronograma oficial <strong>7:15 AM – 4:00 PM</strong> con progreso en vivo.</td>
             </tr>
           </tbody>
         </table>
+
+        <div class="toc-section-title">2. Glosario — Tabla de Liga (Fase de Grupos)</div>
+        <p style="margin:0.15rem 0 0.45rem; font-size:0.76rem; color:var(--ink-secondary);">
+          Registra únicamente el desempeño en las <strong>3 rondas garantizadas de Fase de Grupos</strong>. Los <strong>8 mejores equipos</strong> clasifican a Cuartos de Final (desempate por: 1° <strong>DG</strong>, 2° <strong>Pts</strong>, 3° <strong>Dif</strong>).
+        </p>
+        <div class="glossary-grid">
+          <div class="glossary-item">
+            <span class="glossary-code">Pos</span>
+            <div class="glossary-body"><strong>Posición en Liga (1°–16°)</strong>Ubicación en la Fase de Grupos. La línea dorada separa al Top 8 clasificado a Cuartos.</div>
+          </div>
+          <div class="glossary-item">
+            <span class="glossary-code">Rondas</span>
+            <div class="glossary-body"><strong>Historial R1 · R2 · R3</strong>Secuencia de resultados por ronda: <code>W</code> (Victoria), <code>L</code> (Derrota) o <code>·</code> (Pendiente).</div>
+          </div>
+          <div class="glossary-item">
+            <span class="glossary-code">DD</span>
+            <div class="glossary-body"><strong>Debates Disputados</strong>Número de debates oficiales completados por el equipo en Fase de Grupos (máximo 3).</div>
+          </div>
+          <div class="glossary-item">
+            <span class="glossary-code">DG</span>
+            <div class="glossary-body"><strong>Debates Ganados</strong>Victorias obtenidas en Fase de Grupos. Criterio principal de clasificación al Top 8.</div>
+          </div>
+          <div class="glossary-item">
+            <span class="glossary-code">DP</span>
+            <div class="glossary-body"><strong>Debates Perdidos</strong>Derrotas registradas por el equipo durante las 3 rondas de Fase de Grupos.</div>
+          </div>
+          <div class="glossary-item">
+            <span class="glossary-code">Pts</span>
+            <div class="glossary-body"><strong>Puntos a Favor (Grupos)</strong>Puntaje total de equipo otorgado por los jueces en Fase de Grupos (1° criterio de desempate).</div>
+          </div>
+          <div class="glossary-item">
+            <span class="glossary-code">Dif</span>
+            <div class="glossary-body"><strong>Diferencia de Puntos</strong>Margen neto (<em>Puntos a favor − Puntos recibidos en contra</em>). Es el 2° criterio de desempate.</div>
+          </div>
+        </div>
+
+        <div class="toc-section-title">3. Glosario — Tabla Top 16 y Premios E.L.I.T.E.</div>
+        <p style="margin:0.15rem 0 0.45rem; font-size:0.76rem; color:var(--ink-secondary);">
+          Consolida el rendimiento <strong>global del torneo completo</strong> (Grupos + Eliminatoria) para asignar las distinciones oficiales del 1° al 16° lugar: <strong>1° 🏆 Premio E.L.I.T.E.</strong>, <strong>2° 🥈 Finalista</strong>, <strong>3° y 4° 🥉 Semifinalistas</strong>, <strong>5°–8° Cuartofinalistas</strong> y <strong>9°–16° Fase de Grupos</strong>.
+        </p>
+        <div class="glossary-grid">
+          <div class="glossary-item">
+            <span class="glossary-code">DD</span>
+            <div class="glossary-body"><strong>Debates Disputados (Total)</strong>Total de debates jugados en todo el campeonato (entre 3 en Grupos y 6 si llega a Gran Final).</div>
+          </div>
+          <div class="glossary-item">
+            <span class="glossary-code">DG / DP</span>
+            <div class="glossary-body"><strong>Debates Ganados y Perdidos</strong>Récord acumulado total del equipo sumando Fase de Grupos y rondas eliminatorias.</div>
+          </div>
+          <div class="glossary-item">
+            <span class="glossary-code">Pts Acum.</span>
+            <div class="glossary-body"><strong>Puntos Totales Acumulados</strong>Suma global de puntos en todas las rondas disputadas. Define el orden exacto de 3°–4°, 5°–8° y 9°–16°.</div>
+          </div>
+          <div class="glossary-item">
+            <span class="glossary-code">Dif</span>
+            <div class="glossary-body"><strong>Diferencia Total de Puntos</strong>Margen neto acumulado de puntos a favor menos puntos en contra en todo el torneo.</div>
+          </div>
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" id="btn-ok-toc">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: MODULE C — Expediente / Dossier Académico de Equipo -->
+  <div class="modal-backdrop" id="dossier-modal">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="dossier-title">
+      <div class="modal-header">
+        <h3 id="dossier-title">Expediente Académico de Equipo</h3>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-dossier">Cerrar ✕</button>
+      </div>
+      <div class="modal-body" id="dossier-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-ok-dossier">Cerrar</button>
       </div>
     </div>
   </div>
@@ -1357,6 +2243,13 @@
   </div>
 
   <div class="person-tooltip" id="tooltip"></div>
+  <div class="col-popover" id="col-popover" role="tooltip" aria-hidden="true">
+    <div class="col-popover-head">
+      <span class="col-popover-badge" id="col-pop-badge">DD</span>
+      <span class="col-popover-title" id="col-pop-title">Debates Disputados</span>
+    </div>
+    <p class="col-popover-desc" id="col-pop-desc"></p>
+  </div>
 
   <script>
   (function () {
@@ -1700,6 +2593,486 @@
       return list;
     }
 
+    let lastKpiDebates = null;
+    let lastKpiPct = null;
+    function animateCounter(el, fromVal, toVal, formatter, duration = 620) {
+      if (!el) return;
+      if (fromVal === null || fromVal === toVal || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        el.textContent = formatter(toVal);
+        return;
+      }
+      const start = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(fromVal + (toVal - fromVal) * eased);
+        el.textContent = formatter(val);
+        if (t < 1) window.requestAnimationFrame(step);
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    function positionTabGlider(instant = false) {
+      const tabsEl = document.getElementById('round-tabs');
+      const glider = document.getElementById('tab-glider');
+      if (!tabsEl || !glider) return;
+      const active = tabsEl.querySelector('.round-tab.active');
+      if (!active) { glider.style.opacity = '0'; return; }
+      if (instant) glider.style.transition = 'none';
+      glider.style.width = `${active.offsetWidth}px`;
+      glider.style.height = `${active.offsetHeight}px`;
+      glider.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+      glider.style.opacity = '1';
+      if (instant) {
+        void glider.offsetWidth;
+        glider.style.transition = '';
+      }
+    }
+
+    function getPublishedMotion(st, rc, roomNum) {
+      const pm = st?.publishedMotions;
+      if (!pm || !pm[rc]) return null;
+      return pm[rc][roomNum] || pm[rc][String(roomNum)] || null;
+    }
+
+    function renderMotionPlaqueHtml(st, rc, roomNum) {
+      const m = getPublishedMotion(st, rc, roomNum);
+      if (!m || !m.text) return '';
+      const isCol = String(m.scope || '').toLowerCase().includes('colombia');
+      const scopeLabel = isCol ? '🇨🇴 Colombia' : '🌐 Mundial';
+      return `
+        <div class="motion-plaque">
+          <div class="motion-plaque-meta">
+            <span class="motion-eyebrow">Moción Oficial · ${escHtml(rc)}</span>
+            <span class="motion-scope-pill${isCol ? ' colombia' : ''}">${scopeLabel}</span>
+          </div>
+          <p class="motion-text">“${escHtml(m.text)}”</p>
+        </div>`;
+    }
+
+    function laurelSvg(flip = false) {
+      const tf = flip ? ' transform="translate(26,0) scale(-1,1)"' : '';
+      return `<svg width="24" height="36" viewBox="0 0 26 38" fill="none" aria-hidden="true"><g${tf} stroke="#E8C65E" stroke-width="1.4" stroke-linecap="round"><path d="M18 35 C7 29, 5 15, 16 4"/><path d="M12 31 C6 30, 3 26, 5 22 C8 23, 11 26, 12 31 Z" fill="rgba(244,217,132,0.28)"/><path d="M9 24 C3 22, 1 17, 4 13 C7 15, 9 19, 9 24 Z" fill="rgba(244,217,132,0.28)"/><path d="M9.5 16 C4.5 13, 4 8, 8 5 C10 8, 11 12, 9.5 16 Z" fill="rgba(244,217,132,0.28)"/><path d="M13 10 C10 6, 12 2.5, 16 2 C16.5 5.5, 15.5 8.5, 13 10 Z" fill="rgba(244,217,132,0.34)"/></g></svg>`;
+    }
+
+    function renderChampionBannerHtml(gfRoom, tMap, sMap) {
+      if (!gfRoom?.active || !gfRoom?.result?.completed) return '';
+      const wId = gfRoom.result.winnerTeamId;
+      const wT = tMap[wId];
+      if (!wT) return '';
+      const wS = sMap[wT.schoolId];
+      const wSchoolCode = getSchoolCode(wS);
+      const wCode = `${wSchoolCode}-${wT.suffix}`;
+      const wTxt = getContrastText(wS.teamColor, wS.textOnTeam);
+      const dCode = getTeamCode(gfRoom.defendingTeamId, tMap, sMap);
+      const aCode = getTeamCode(gfRoom.attackingTeamId, tMap, sMap);
+      return `
+        <div class="gf-champion-banner">
+          <div class="gf-champion-left">
+            <div class="gf-laurel-wrap">
+              ${laurelSvg(false)}
+              <span class="team-badge-circle lg" style="background:${wS.teamColor}; color:${wTxt}">
+                <span class="tb-code">${escHtml(wSchoolCode)}</span>
+                <span class="tb-sub">${escHtml(wT.suffix)}</span>
+              </span>
+              ${laurelSvg(true)}
+            </div>
+            <div>
+              <div class="gf-champion-eyebrow">Premio E.L.I.T.E. 2026 · Campeón Oficial</div>
+              <div class="gf-champion-title">Equipo ${escHtml(wCode)} — ${escHtml(wS.name)}</div>
+              <div class="gf-champion-sub">Coronado en el IX · Gran Auditorio Imperial ante el Jurado Neutral y las 8 delegaciones</div>
+            </div>
+          </div>
+          <div class="gf-champion-actions">
+            <span class="gf-score-seal">${escHtml(dCode)} ${gfRoom.result.defendingScore} — ${gfRoom.result.attackingScore} ${escHtml(aCode)}</span>
+            <button type="button" class="btn btn-gold-outline btn-sm" data-open-dossier="${escHtml(wId)}">Ver Expediente →</button>
+          </div>
+        </div>`;
+    }
+
+    function renderTelemetry(st, stList, top16, sMap) {
+      let totalCompleted = 0;
+      let groupCompleted = 0;
+      let koCompleted = 0;
+      for (const rc of ROUND_ORDER) {
+        const r = st.rounds[rc];
+        if (!r) continue;
+        const done = r.rooms.filter(x => x.active && x.result?.completed).length;
+        totalCompleted += done;
+        if (rc === 'R1' || rc === 'R2' || rc === 'R3') groupCompleted += done;
+        else koCompleted += done;
+      }
+      const totalTarget = 31;
+      const pct = Math.min(100, Math.round((totalCompleted / totalTarget) * 100));
+
+      animateCounter(document.getElementById('kpi-debates'), lastKpiDebates, totalCompleted, v => `${v} / ${totalTarget}`);
+      animateCounter(document.getElementById('kpi-pct-pill'), lastKpiPct, pct, v => `${v}%`);
+      lastKpiDebates = totalCompleted;
+      lastKpiPct = pct;
+      const fill = document.getElementById('kpi-progress-fill');
+      if (fill) fill.style.width = `${pct}%`;
+      const debSub = document.getElementById('kpi-debates-sub');
+      if (debSub) debSub.textContent = `${groupCompleted}/24 Grupos · ${koCompleted}/7 Fase Eliminatoria`;
+
+      const activeRound = st.rounds[st.currentRoundCode];
+      const activeDone = activeRound ? activeRound.rooms.filter(x => x.active && x.result?.completed).length : 0;
+      const activeTotal = activeRound ? activeRound.activeRoomCount : 0;
+      const isFinished = st.currentRoundCode === 'GF' && activeDone >= 1;
+      document.getElementById('kpi-phase').textContent = ROUND_FULL_NAMES[st.currentRoundCode] || st.currentRoundCode;
+      document.getElementById('kpi-phase-pill').textContent = isFinished ? 'FINALIZADO' : 'EN VIVO';
+      document.getElementById('kpi-phase-sub').textContent = isFinished
+        ? 'IX · Gran Auditorio Imperial · Ceremonia de Premiación'
+        : `${activeTotal} ${activeTotal === 1 ? 'Coliseo activo' : 'Coliseos activos'} · ${activeDone}/${activeTotal} debates cerrados`;
+
+      const leaderCard = document.getElementById('kpi-leader-card');
+      const champion = top16.find(x => x.tier === 6);
+      const lead = champion || (totalCompleted > 0 ? top16[0] : null);
+      if (lead) {
+        document.getElementById('kpi-leader-eyebrow').textContent = champion ? '🏆 Campeón E.L.I.T.E.' : 'Líder General';
+        document.getElementById('kpi-leader-row').innerHTML = `
+          ${teamBadgeHtml(lead.schoolCode, lead.suffix, lead.teamColor, lead.textOnTeam)}
+          <span class="telemetry-value" id="kpi-leader">Eq. ${escHtml(lead.teamCode)}</span>`;
+        document.getElementById('kpi-leader-sub').textContent = `${lead.schoolName} · ${lead.wins}G–${lead.losses}P · ${lead.pf} Pts Acum.`;
+        leaderCard.classList.toggle('champion-highlight', Boolean(champion));
+        leaderCard.dataset.teamId = lead.teamId;
+      } else {
+        document.getElementById('kpi-leader-eyebrow').textContent = 'Líder General';
+        document.getElementById('kpi-leader-row').innerHTML = `<span class="telemetry-value" id="kpi-leader">Por definirse</span>`;
+        document.getElementById('kpi-leader-sub').textContent = 'Esperando primeros resultados oficiales de Ronda 1';
+        leaderCard.classList.remove('champion-highlight');
+        leaderCard.dataset.teamId = '';
+      }
+
+      const curAudit = activeRound?.audit || {};
+      const conflicts = curAudit.judgeConflictCount || 0;
+      document.getElementById('kpi-audit').textContent = `${conflicts} Conflictos`;
+      const pill = document.getElementById('kpi-audit-pill');
+      pill.textContent = conflicts === 0 ? '✓ Verificado' : '⚠ Revisar';
+      pill.classList.toggle('ok', conflicts === 0);
+      document.getElementById('kpi-audit-sub').textContent = `${curAudit.totalJudgesAssignedToRooms ?? 16}/16 Jueces Neutrales · ${curAudit.totalStaffAccounted || 24}/24 Staff`;
+    }
+
+    function renderBracket(st, stList, top16, sMap, tMap) {
+      const container = document.getElementById('bracket-container');
+      const subEl = document.getElementById('bracket-sub');
+      if (!container) return;
+
+      const qfRooms = (st.rounds.QF?.rooms || []).filter(r => r.active);
+      const sfRooms = (st.rounds.SF?.rooms || []).filter(r => r.active);
+      const gfRoom = (st.rounds.GF?.rooms || []).find(r => r.active && r.matchType !== 'third_place') || null;
+      const isProjection = qfRooms.length === 0;
+
+      if (subEl) {
+        subEl.textContent = isProjection
+          ? 'Proyección en vivo según Top 8 actual de Fase de Grupos · Se oficializa automáticamente al concluir Ronda 3'
+          : 'Cuadro oficial de eliminación directa: Cuartos de Final → Semifinales → Gran Final en IX · Gran Auditorio Imperial · Clic en cualquier equipo para abrir su Expediente';
+      }
+
+      // Build 4 QF slots dynamically aligned with SF pairings (handling same-school anti-conflict swaps cleanly!)
+      let qfSlots = [];
+      if (isProjection) {
+        const top8 = stList.slice(0, 8);
+        const projPairs = [[0, 7], [3, 4], [1, 6], [2, 5]]; // Top half -> SF1, Bottom half -> SF2
+        qfSlots = projPairs.map(([i, j], idx) => ({
+          title: `Cuarto ${idx + 1}`,
+          tag: `#${i + 1} vs #${j + 1}`,
+          isProjection: true,
+          defId: top8[i]?.teamId || null,
+          atkId: top8[j]?.teamId || null,
+          defScore: null, atkScore: null, winnerId: null, completed: false
+        }));
+      } else {
+        const ordered = [];
+        const used = new Set();
+        const findFeeder = teamId => qfRooms.find(r => !used.has(r.roomNumber) && (r.result?.winnerTeamId === teamId || r.defendingTeamId === teamId || r.attackingTeamId === teamId));
+        if (sfRooms.length >= 2) {
+          for (const sf of sfRooms.slice(0, 2)) {
+            for (const tid of [sf.defendingTeamId, sf.attackingTeamId]) {
+              const hit = findFeeder(tid);
+              if (hit) { ordered.push(hit); used.add(hit.roomNumber); }
+            }
+          }
+        }
+        for (const r of qfRooms) { if (!used.has(r.roomNumber)) ordered.push(r); }
+        qfSlots = ordered.slice(0, 4).map(rm => {
+          const col = getColiseum(rm.roomNumber);
+          return {
+            title: `${col.roman} · ${col.name}`,
+            tag: rm.language || 'QF',
+            isProjection: false,
+            defId: rm.defendingTeamId,
+            atkId: rm.attackingTeamId,
+            defScore: rm.result?.completed ? rm.result.defendingScore : null,
+            atkScore: rm.result?.completed ? rm.result.attackingScore : null,
+            winnerId: rm.result?.completed ? rm.result.winnerTeamId : null,
+            completed: Boolean(rm.result?.completed)
+          };
+        });
+      }
+
+      const sfSlots = [0, 1].map(idx => {
+        const rm = sfRooms[idx];
+        if (!rm) {
+          return {
+            title: `Semifinal ${idx + 1}`,
+            tag: 'Pendiente',
+            isProjection: true,
+            defId: qfSlots[idx * 2]?.winnerId || null,
+            atkId: qfSlots[idx * 2 + 1]?.winnerId || null,
+            defScore: null, atkScore: null, winnerId: null, completed: false
+          };
+        }
+        const col = getColiseum(rm.roomNumber);
+        return {
+          title: `${col.roman} · ${col.name}`,
+          tag: rm.language || 'SF',
+          isProjection: false,
+          defId: rm.defendingTeamId,
+          atkId: rm.attackingTeamId,
+          defScore: rm.result?.completed ? rm.result.defendingScore : null,
+          atkScore: rm.result?.completed ? rm.result.attackingScore : null,
+          winnerId: rm.result?.completed ? rm.result.winnerTeamId : null,
+          completed: Boolean(rm.result?.completed)
+        };
+      });
+
+      const gfSlot = gfRoom ? {
+        title: 'IX · Gran Auditorio Imperial',
+        tag: gfRoom.language || 'FINAL',
+        isProjection: false,
+        defId: gfRoom.defendingTeamId,
+        atkId: gfRoom.attackingTeamId,
+        defScore: gfRoom.result?.completed ? gfRoom.result.defendingScore : null,
+        atkScore: gfRoom.result?.completed ? gfRoom.result.attackingScore : null,
+        winnerId: gfRoom.result?.completed ? gfRoom.result.winnerTeamId : null,
+        completed: Boolean(gfRoom.result?.completed)
+      } : {
+        title: 'IX · Gran Auditorio Imperial',
+        tag: 'Gran Final',
+        isProjection: true,
+        defId: sfSlots[0]?.winnerId || null,
+        atkId: sfSlots[1]?.winnerId || null,
+        defScore: null, atkScore: null, winnerId: null, completed: false
+      };
+
+      const renderTeamRow = (tid, score, isWin, isLoss, isChamp, placeholder) => {
+        if (!tid || !tMap[tid]) {
+          return `<button type="button" class="bracket-team-row" disabled><span class="bracket-team-info"><span class="bracket-team-name" style="color:var(--ink-muted); font-weight:500;">${escHtml(placeholder)}</span></span><span class="bracket-score">—</span></button>`;
+        }
+        const t = tMap[tid];
+        const sc = sMap[t.schoolId];
+        const sCode = getSchoolCode(sc);
+        const tCode = `${sCode}-${t.suffix}`;
+        const fg = getContrastText(sc.teamColor, sc.textOnTeam);
+        const rowCls = isChamp ? ' champion' : isWin ? ' winner' : isLoss ? ' loser' : '';
+        return `
+          <button type="button" class="bracket-team-row${rowCls}" data-open-dossier="${escHtml(tid)}" title="Abrir Expediente Académico de Eq. ${escHtml(tCode)}">
+            <span class="bracket-team-info">
+              ${teamBadgeHtml(sCode, t.suffix, sc.teamColor, fg)}
+              <span>
+                <span class="bracket-team-name">Eq. ${escHtml(tCode)}</span>
+                <span class="bracket-team-sch">${escHtml(sc.name)}</span>
+              </span>
+            </span>
+            <span class="bracket-score">${score !== null && score !== undefined ? score : '—'}</span>
+          </button>`;
+      };
+
+      const renderMatchCard = (slot, isFinal = false) => {
+        const dWin = slot.completed && slot.winnerId === slot.defId;
+        const aWin = slot.completed && slot.winnerId === slot.atkId;
+        return `
+          <div class="bracket-match${isFinal ? ' gf-match' : ''}">
+            <div class="bracket-match-head">
+              <span>${escHtml(slot.title)}</span>
+              <span class="bracket-proj-tag">${escHtml(slot.isProjection && isProjection ? 'Proyección · ' + slot.tag : slot.tag)}</span>
+            </div>
+            ${renderTeamRow(slot.defId, slot.defScore, dWin, aWin, isFinal && dWin, 'Por definirse')}
+            ${renderTeamRow(slot.atkId, slot.atkScore, aWin, dWin, isFinal && aWin, 'Por definirse')}
+          </div>`;
+      };
+
+      const champId = gfSlot.completed ? gfSlot.winnerId : null;
+      let champHtml = `
+        <div class="bracket-champion-card pending">
+          ${laurelSvg(false)}
+          <div class="bracket-champion-eyebrow">Premio E.L.I.T.E. 2026</div>
+          <div class="bracket-champion-title">Por Definirse</div>
+          <div class="bracket-champion-sch">El campeón será coronado en el IX · Gran Auditorio Imperial</div>
+        </div>`;
+      if (champId && tMap[champId]) {
+        const ct = tMap[champId];
+        const cs = sMap[ct.schoolId];
+        const cCode = getSchoolCode(cs);
+        const cFg = getContrastText(cs.teamColor, cs.textOnTeam);
+        const cStats = top16.find(x => x.teamId === champId);
+        champHtml = `
+          <div class="bracket-champion-card">
+            <div class="gf-laurel-wrap">
+              ${laurelSvg(false)}
+              <span class="team-badge-circle lg" style="background:${cs.teamColor}; color:${cFg}">
+                <span class="tb-code">${escHtml(cCode)}</span>
+                <span class="tb-sub">${escHtml(ct.suffix)}</span>
+              </span>
+              ${laurelSvg(true)}
+            </div>
+            <div class="bracket-champion-eyebrow">🏆 Campeón Oficial</div>
+            <div class="bracket-champion-title">Equipo ${escHtml(cCode)}-${escHtml(ct.suffix)}</div>
+            <div class="bracket-champion-sch">${escHtml(cs.name)}${cStats ? ` · ${cStats.wins}G–${cStats.losses}P · ${cStats.pf} Pts` : ''}</div>
+            <button type="button" class="btn btn-gold-outline btn-sm" style="margin-top:0.35rem;" data-open-dossier="${escHtml(champId)}">Abrir Expediente →</button>
+          </div>`;
+      }
+
+      container.innerHTML = `
+        <div class="bracket-grid">
+          <div class="bracket-col">
+            <div class="bracket-col-head">Cuartos de Final (Top 8)</div>
+            <div class="bracket-col-body">${qfSlots.map(s => renderMatchCard(s, false)).join('')}</div>
+          </div>
+          <div class="bracket-conn-col" aria-hidden="true">
+            <svg class="bracket-conn-svg" viewBox="0 0 32 400" preserveAspectRatio="none">
+              <path d="M0 50 H16 V150 H0 M16 100 H32 M0 250 H16 V350 H0 M16 300 H32" fill="none" stroke="#CFA136" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="bracket-col">
+            <div class="bracket-col-head">Semifinales (Top 4)</div>
+            <div class="bracket-col-body">${sfSlots.map(s => renderMatchCard(s, false)).join('')}</div>
+          </div>
+          <div class="bracket-conn-col" aria-hidden="true">
+            <svg class="bracket-conn-svg" viewBox="0 0 32 400" preserveAspectRatio="none">
+              <path d="M0 100 H16 V300 H0 M16 200 H32" fill="none" stroke="#CFA136" stroke-width="2" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="bracket-col">
+            <div class="bracket-col-head">Gran Final</div>
+            <div class="bracket-col-body">${renderMatchCard(gfSlot, true)}</div>
+          </div>
+          <div class="bracket-conn-col" aria-hidden="true">
+            <svg class="bracket-conn-svg" viewBox="0 0 30 400" preserveAspectRatio="none">
+              <path d="M0 200 H30" fill="none" stroke="#D4A93E" stroke-width="2.4" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="bracket-col">
+            <div class="bracket-col-head gold-head">🏆 Premio E.L.I.T.E.</div>
+            <div class="bracket-col-body">${champHtml}</div>
+          </div>
+        </div>`;
+    }
+
+    function openTeamDossier(teamId) {
+      if (!state || !teamId) return;
+      const sMap = Object.fromEntries(state.schools.map(s => [s.id, s]));
+      const tMap = Object.fromEntries(state.teams.map(t => [t.id, t]));
+      const team = tMap[teamId];
+      if (!team) return;
+      const sc = sMap[team.schoolId];
+      const sCode = getSchoolCode(sc);
+      const tCode = `${sCode}-${team.suffix}`;
+      const fg = getContrastText(sc.teamColor, sc.textOnTeam);
+
+      const stList = computeLeagueStandings(state);
+      const top16 = computeTop16Awards(state);
+      const lg = stList.find(x => x.teamId === teamId) || {};
+      const gen = top16.find(x => x.teamId === teamId) || {};
+
+      const history = [];
+      for (const rc of ROUND_ORDER) {
+        const rd = state.rounds[rc];
+        if (!rd) continue;
+        for (const rm of rd.rooms) {
+          if (!rm.active) continue;
+          if (rm.defendingTeamId !== teamId && rm.attackingTeamId !== teamId) continue;
+          const isDef = rm.defendingTeamId === teamId;
+          const rivalId = isDef ? rm.attackingTeamId : rm.defendingTeamId;
+          const rivalCode = getTeamCode(rivalId, tMap, sMap);
+          const rivalSchool = sMap[tMap[rivalId]?.schoolId]?.name || '';
+          const col = rc === 'GF' ? GRAND_FINAL_ARENA : getColiseum(rm.roomNumber);
+          const done = Boolean(rm.result?.completed);
+          const myScore = done ? (isDef ? rm.result.defendingScore : rm.result.attackingScore) : null;
+          const oppScore = done ? (isDef ? rm.result.attackingScore : rm.result.defendingScore) : null;
+          const won = done && rm.result.winnerTeamId === teamId;
+          const motion = getPublishedMotion(state, rc, rm.roomNumber);
+          history.push({ rc, roundName: ROUND_FULL_NAMES[rc] || rc, col, lang: rm.language, isDef, rivalId, rivalCode, rivalSchool, done, myScore, oppScore, won, motion });
+        }
+      }
+
+      document.getElementById('dossier-title').textContent = `Expediente Académico · Equipo ${tCode}`;
+      document.getElementById('dossier-body').innerHTML = `
+        <div class="dossier-hero">
+          <div class="dossier-hero-left">
+            <span class="team-badge-circle lg" style="background:${sc.teamColor}; color:${fg}">
+              <span class="tb-code">${escHtml(sCode)}</span>
+              <span class="tb-sub">${escHtml(team.suffix)}</span>
+            </span>
+            <div>
+              <h4 class="dossier-team-title">Equipo ${escHtml(tCode)}</h4>
+              <div class="dossier-school-sub">${escHtml(sc.name)} · Delegación Oficial E.L.I.T.E. 2026</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+            <span class="award-pill ${gen.awardClass || 'group'}">${gen.awardText || 'En Competencia'}</span>
+            <button type="button" class="btn btn-gold-outline btn-sm" id="dossier-filter-school">Destacar colegio</button>
+          </div>
+        </div>
+
+        <div class="dossier-kpi-grid">
+          <div class="dossier-kpi">
+            <div class="dossier-kpi-lbl">Pos. Liga</div>
+            <div class="dossier-kpi-val">${lg.rank ? lg.rank + '°' : '—'}</div>
+          </div>
+          <div class="dossier-kpi">
+            <div class="dossier-kpi-lbl">Pos. Top 16</div>
+            <div class="dossier-kpi-val">${gen.finalRank ? gen.finalRank + '°' : '—'}</div>
+          </div>
+          <div class="dossier-kpi">
+            <div class="dossier-kpi-lbl">DD (Disputados)</div>
+            <div class="dossier-kpi-val">${gen.played ?? 0}</div>
+          </div>
+          <div class="dossier-kpi">
+            <div class="dossier-kpi-lbl">DG – DP</div>
+            <div class="dossier-kpi-val">${gen.wins ?? 0}G – ${gen.losses ?? 0}P</div>
+          </div>
+          <div class="dossier-kpi">
+            <div class="dossier-kpi-lbl">Pts Acum. / Dif</div>
+            <div class="dossier-kpi-val">${gen.pf ?? 0} (${(gen.diff ?? 0) > 0 ? '+' + gen.diff : (gen.diff ?? 0)})</div>
+          </div>
+        </div>
+
+        <div class="toc-section-title" style="margin-top:0.2rem;">Historial Cronológico de Debates (${history.length})</div>
+        <div class="dossier-history-list">
+          ${history.length === 0 ? '<p style="font-size:0.8rem; color:var(--ink-muted);">Aún no registra debates asignados.</p>' : history.map(h => `
+            <div class="dossier-match-card ${h.done ? (h.won ? 'win' : 'loss') : ''}">
+              <div class="dossier-match-top">
+                <div class="dossier-match-meta">
+                  <span class="dossier-phase-tag">${escHtml(h.rc)}</span>
+                  <strong>${escHtml(h.col.roman)} · ${escHtml(h.col.name)}</strong>
+                  ${h.lang ? `<span class="lang-tag">${escHtml(h.lang)}</span>` : ''}
+                  <span>· Rol: <strong>${h.isDef ? 'Defensor' : 'Atacante'}</strong></span>
+                </div>
+                <div>
+                  ${h.done
+                    ? `<span class="r-chip ${h.won ? 'win' : 'loss'}" style="font-size:0.72rem; padding:2px 7px;">${h.won ? '✓ Victoria' : '✕ Derrota'} · ${h.myScore} – ${h.oppScore}</span>`
+                    : `<span class="r-chip pending" style="font-size:0.72rem; padding:2px 7px;">En disputa / Pendiente</span>`}
+                </div>
+              </div>
+              <div class="dossier-match-body">
+                <span>Rival: <button type="button" class="dossier-rival-link" data-open-dossier="${escHtml(h.rivalId)}">Equipo ${escHtml(h.rivalCode)}</button> <span style="color:var(--ink-muted); font-size:0.74rem;">(${escHtml(h.rivalSchool)})</span></span>
+              </div>
+              ${h.motion?.text ? `<div class="dossier-motion-note">Moción: “${escHtml(h.motion.text)}”</div>` : ''}
+            </div>`).join('')}
+        </div>`;
+
+      const filterBtn = document.getElementById('dossier-filter-school');
+      if (filterBtn) {
+        filterBtn.onclick = () => {
+          selectedFilter = team.schoolId;
+          applySchoolFilter();
+          document.getElementById('dossier-modal').classList.remove('open');
+        };
+      }
+      document.getElementById('dossier-modal').classList.add('open');
+    }
+
     function triggerRoundTransition() {
       const grid = document.getElementById('rooms-grid');
       if (!grid) return;
@@ -1796,17 +3169,34 @@
       const rd = state.rounds[viewingRoundCode] || activeRound;
       const isGF = rd.code === 'GF';
       const tabsEl = document.getElementById('round-tabs');
-      tabsEl.innerHTML = ROUND_ORDER.map(rc => {
+      let glider = document.getElementById('tab-glider');
+      if (!glider) {
+        glider = document.createElement('span');
+        glider.className = 'tab-glider';
+        glider.id = 'tab-glider';
+        glider.setAttribute('aria-hidden', 'true');
+      }
+      tabsEl.querySelectorAll('button[data-rc]').forEach(n => n.remove());
+      if (!glider.parentNode) tabsEl.prepend(glider);
+      const frag = document.createDocumentFragment();
+      for (const rc of ROUND_ORDER) {
         const r = state.rounds[rc];
         const done = r ? r.rooms.filter(x => x.active && x.result?.completed).length : 0;
-        const cls = rc === rd.code ? 'active' : r ? '' : 'locked';
-        return `<button class="round-tab ${cls}" data-rc="${rc}" ${r ? '' : 'disabled'}>${ROUND_LABELS[rc]}${r ? ` (${done}/${r.activeRoomCount})` : ''}</button>`;
-      }).join('');
-      tabsEl.querySelectorAll('button[data-rc]').forEach(b => b.onclick = () => {
-        if (viewingRoundCode === b.dataset.rc) return;
-        viewingRoundCode = b.dataset.rc;
-        render({ roundSwitch: true });
-      });
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `round-tab ${rc === rd.code ? 'active' : r ? '' : 'locked'}`;
+        btn.dataset.rc = rc;
+        if (!r) btn.disabled = true;
+        btn.textContent = `${ROUND_LABELS[rc]}${r ? ` (${done}/${r.activeRoomCount})` : ''}`;
+        btn.onclick = () => {
+          if (viewingRoundCode === rc) return;
+          viewingRoundCode = rc;
+          render({ roundSwitch: true });
+        };
+        frag.appendChild(btn);
+      }
+      tabsEl.appendChild(frag);
+      window.requestAnimationFrame(() => positionTabGlider(isInitial));
 
       const audit = rd.audit || {};
       const venueWord = isGF ? 'en Gran Auditorio' : 'en coliseos';
@@ -1865,6 +3255,8 @@
               </div>
               <span style="font-size:0.74rem; color:var(--ink-secondary); font-weight:600;">${escHtml(GRAND_FINAL_ARENA.sub)} · Auditorio Completo</span>
             </div>
+            ${renderChampionBannerHtml(gfRoom, tMap, sMap)}
+            ${renderMotionPlaqueHtml(state, rd.code, gfRoom.roomNumber)}
             <div class="room-svg-wrapper">${buildGrandFinalSVG(gfRoom, rd, sMap, tMap, jMap)}</div>
             <div class="room-card-footer">
               ${done
@@ -1890,6 +3282,7 @@
                 </div>
                 <span style="font-size:0.72rem; color:var(--ink-secondary); font-weight:600;">${rm.active ? (rm.matchLabel || '') : 'Sin debate en esta fase'}</span>
               </div>
+              ${rm.active ? renderMotionPlaqueHtml(state, rd.code, rm.roomNumber) : ''}
               <div class="room-svg-wrapper">${buildSVG(rm, col, sMap, tMap, jMap)}</div>
               <div class="room-card-footer">
                 ${!rm.active ? '<span style="color:var(--ink-muted);">Jueces y Staff redistribuidos en coliseos activos</span>'
@@ -1906,13 +3299,13 @@
       document.getElementById('reserve-box').innerHTML = reserveLabels.length
         ? `<div class="reserve-box"><strong>Zona de Reserva por Objetividad (${reserveLabels.length} Jueces):</strong> ${escHtml(reserveLabels.join(', '))} ${isGF ? 'asisten desde la primera fila de honor (sin voto) porque su colegio disputa la Gran Final.' : 'permanecen en espera neutral porque su colegio participa en todos los coliseos activos de esta fase.'}</div>` : '';
 
-      // 1. League Standings Table (DJ, DG, DP) — clickable rows cross-filter school smoothly!
+      // 1. League Standings Table (DD, DG, DP) — row click filters school; Ficha opens Team Dossier!
       const stList = computeLeagueStandings(state);
       const stBody = document.getElementById('standings-tbody');
       stBody.innerHTML = stList.map((x, idx) => `
         <tr data-sch="${x.schoolId}" title="Haz clic para destacar a ${escHtml(x.schoolName)} en los coliseos" class="${idx < 8 ? 'qualified-row' : ''} ${idx === 7 ? 'cutoff-row' : ''}">
           <td style="font-family:var(--font-mono); font-weight:700; color:${idx < 8 ? 'var(--status-ok)' : 'inherit'}">${x.rank}°</td>
-          <td style="white-space:nowrap;">${teamBadgeHtml(x.schoolCode, x.suffix, x.teamColor, x.textOnTeam)}<strong>Eq. ${escHtml(x.teamCode)}</strong></td>
+          <td><span class="team-cell-flex">${teamBadgeHtml(x.schoolCode, x.suffix, x.teamColor, x.textOnTeam)}<strong>Eq. ${escHtml(x.teamCode)}</strong><button type="button" class="dossier-btn" data-open-dossier="${escHtml(x.teamId)}" title="Abrir Expediente Académico de Eq. ${escHtml(x.teamCode)}">Ficha</button></span></td>
           <td style="font-size:0.74rem; color:var(--ink-secondary);">${escHtml(x.schoolName)}</td>
           <td>${['R1','R2','R3'].map(k => `<span class="r-chip ${x.rr[k] === 'W' ? 'win' : x.rr[k] === 'L' ? 'loss' : 'pending'}">${x.rr[k] || '·'}</span>`).join('')}</td>
           <td class="num-col">${x.played}</td>
@@ -1922,13 +3315,13 @@
           <td class="num-col">${x.diff > 0 ? '+' + x.diff : x.diff}</td>
         </tr>`).join('');
 
-      // 2. Top 16 Awards Ranking Table (DJ, DG, DP, Pts Acum.)
+      // 2. Top 16 Awards Ranking Table (DD, DG, DP, Pts Acum.)
       const top16 = computeTop16Awards(state);
       const top16Body = document.getElementById('top16-tbody');
       top16Body.innerHTML = top16.map(x => `
         <tr data-sch="${x.schoolId}" title="Haz clic para destacar a ${escHtml(x.schoolName)} en los coliseos" class="${x.rowClass}">
           <td style="font-family:var(--font-mono); font-weight:700;">${x.finalRank}°</td>
-          <td style="white-space:nowrap;">${teamBadgeHtml(x.schoolCode, x.suffix, x.teamColor, x.textOnTeam)}<strong>Equipo ${escHtml(x.teamCode)}</strong></td>
+          <td><span class="team-cell-flex">${teamBadgeHtml(x.schoolCode, x.suffix, x.teamColor, x.textOnTeam)}<strong>Equipo ${escHtml(x.teamCode)}</strong><button type="button" class="dossier-btn" data-open-dossier="${escHtml(x.teamId)}" title="Abrir Expediente Académico de Eq. ${escHtml(x.teamCode)}">Ficha</button></span></td>
           <td style="font-size:0.76rem; color:var(--ink-secondary);">${escHtml(x.schoolName)}</td>
           <td><span class="award-pill ${x.awardClass}">${x.awardText}</span></td>
           <td class="num-col">${x.played}</td>
@@ -1937,6 +3330,10 @@
           <td class="num-col" style="font-weight:700; color:var(--bg-navy);">${x.pf}</td>
           <td class="num-col">${x.diff > 0 ? '+' + x.diff : x.diff}</td>
         </tr>`).join('');
+
+      // 3. Telemetry & Monumental Bracket
+      renderTelemetry(state, stList, top16, sMap);
+      renderBracket(state, stList, top16, sMap, tMap);
 
       document.querySelectorAll('#standings-tbody tr[data-sch], #top16-tbody tr[data-sch]').forEach(tr => {
         tr.onclick = () => {
@@ -2012,18 +3409,17 @@
     function buildSVG(rm, col, sMap, tMap, jMap) {
       const uid = rm.roomNumber;
       if (!rm.active) {
-        const idleTeamTable = (cx, cy, ang) => `
+        const idleTeamTable = (cx, cy, ang, flipGrain) => `
           <g transform="translate(${(cx + 1.5).toFixed(1)},${(cy + 2).toFixed(1)}) rotate(${ang})">
             <rect x="-46" y="-12" width="92" height="24" rx="3.8" fill="rgba(40,30,18,0.1)"/>
           </g>
           <g transform="translate(${cx},${cy}) rotate(${ang})">
             <rect x="-46" y="-12" width="92" height="24" rx="3.8" fill="url(#idle-oak-rim-${uid})" stroke="#7A6852" stroke-width="1.2"/>
             <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.8" fill="url(#idle-oak-top-${uid})"/>
-            <g clip-path="url(#idle-clip-t-${uid})">
-              <line x1="-45" y1="-3.4" x2="45" y2="-3.4" stroke="#5E4D39" stroke-width="0.55" opacity="0.34"/>
-              <line x1="-45" y1="3.4" x2="45" y2="3.4" stroke="#5E4D39" stroke-width="0.55" opacity="0.34"/>
-              <path d="M-45 -7.8 Q -22 -9.4, 2 -7.2 T 45 -8.0 M-45 -5.4 Q -16 -3.8, 14 -5.8 T 45 -5.1 M-45 -0.8 Q -18 -2.3, 10 -0.2 T 45 -1.1 M-45 1.6 Q -12 3.1, 18 1.0 T 45 1.8 M-45 5.8 Q -20 4.3, 8 6.4 T 45 5.5 M-45 8.3 Q -14 9.6, 16 7.7 T 45 8.4" fill="none" stroke="#534331" stroke-width="0.68" opacity="0.38"/>
-              <path d="M-45 -6.6 Q -18 -8.0, 12 -6.2 T 45 -6.8 M-45 0.4 Q -15 1.8, 15 0.1 T 45 0.6 M-45 7.0 Q -16 5.8, 14 7.4 T 45 6.9" fill="none" stroke="#C5B296" stroke-width="0.55" opacity="0.38"/>
+            <g clip-path="url(#idle-clip-t-${uid})"${flipGrain ? ' transform="scale(-1,1)"' : ''}>
+              <path d="M-45 -8.2 C-24 -10.5, -4 -6.0, 18 -8.6 S 40 -7.2, 46 -8.4 M-45 -3.6 C-18 -5.4, 8 -1.2, 32 -4.2 S 44 -3.0, 46 -3.5 M-45 2.4 C-20 0.6, 4 5.2, 26 2.1 S 42 3.8, 46 2.2 M-45 7.6 C-16 9.6, 10 5.4, 34 8.2 S 44 7.0, 46 7.8" fill="none" stroke="#534331" stroke-width="0.68" opacity="0.38"/>
+              <path d="M-24 -1.2 C-12 -5.8, 8 -5.2, 16 -0.8 C8 3.6, -12 3.2, -24 -1.2 Z" fill="none" stroke="#534331" stroke-width="0.55" opacity="0.28"/>
+              <path d="M-45 -6.0 C-18 -7.8, 12 -4.2, 46 -6.4 M-45 4.8 C-14 3.2, 14 6.6, 46 4.6" fill="none" stroke="#C8B69A" stroke-width="0.55" opacity="0.36"/>
             </g>
             <rect x="-41.6" y="-7.6" width="83.2" height="15.2" rx="1.9" fill="none" stroke="url(#idle-bronze-${uid})" stroke-width="0.85" opacity="0.85"/>
           </g>`;
@@ -2067,16 +3463,15 @@
             <rect x="175" y="48" width="50" height="50" rx="4.6" fill="url(#idle-oak-rim-${uid})" stroke="#6E5D48" stroke-width="1.25"/>
             <rect x="176.6" y="49.6" width="46.8" height="46.8" rx="3.4" fill="url(#idle-oak-top-${uid})"/>
             <g clip-path="url(#idle-clip-j-${uid})">
-              <line x1="175" y1="65" x2="225" y2="65" stroke="#5A4936" stroke-width="0.55" opacity="0.34"/>
-              <line x1="175" y1="81" x2="225" y2="81" stroke="#5A4936" stroke-width="0.55" opacity="0.34"/>
-              <path d="M175 54 Q 192 52, 208 54.5 T 225 53.8 M175 60 Q 196 62, 212 59.5 T 225 60.4 M175 70 Q 190 68, 206 70.8 T 225 69.8 M175 76 Q 198 78, 214 75.5 T 225 76.2 M175 86 Q 192 84, 208 86.6 T 225 85.8 M175 92 Q 196 94, 212 91.6 T 225 92.2" fill="none" stroke="#51412F" stroke-width="0.68" opacity="0.38"/>
-              <path d="M175 57 Q 194 55.5, 210 57.4 T 225 56.8 M175 73 Q 195 74.5, 211 72.6 T 225 73.2 M175 89 Q 194 87.6, 210 89.4 T 225 88.8" fill="none" stroke="#C5B296" stroke-width="0.52" opacity="0.36"/>
+              <path d="M174 55 C188 51.5, 206 58.2, 226 54.0 M174 67 C192 63.5, 208 71.2, 226 66.4 M174 79 C190 83.0, 210 75.5, 226 79.6 M174 91 C194 87.8, 212 94.2, 226 90.4" fill="none" stroke="#51412F" stroke-width="0.68" opacity="0.38"/>
+              <path d="M184 73 C194 68.5, 208 69.2, 216 73.5 C208 78.2, 194 77.5, 184 73 Z" fill="none" stroke="#51412F" stroke-width="0.55" opacity="0.28"/>
+              <path d="M174 61 C192 59.0, 210 62.6, 226 60.5 M174 85 C192 83.2, 210 86.8, 226 84.8" fill="none" stroke="#C5B296" stroke-width="0.52" opacity="0.36"/>
             </g>
             <rect x="180" y="53" width="40" height="40" rx="2.3" fill="none" stroke="url(#idle-bronze-${uid})" stroke-width="0.9" opacity="0.88"/>
             <text x="200" y="71" text-anchor="middle" font-size="7.2" font-weight="700" fill="#F2EAD9" opacity="0.88" letter-spacing="0.45">MESA</text>
             <text x="200" y="80.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#F2EAD9" opacity="0.88" letter-spacing="0.45">JUECES</text>
-            ${idleTeamTable(106, 160, 47)}
-            ${idleTeamTable(294, 160, -47)}
+            ${idleTeamTable(106, 160, 47, false)}
+            ${idleTeamTable(294, 160, -47, true)}
             <text x="200" y="225" text-anchor="middle" font-size="10.5" font-weight="600" fill="#635B4C" letter-spacing="0.2">${escHtml(col.name)} — en reposo en esta fase</text>
           </svg>`;
       }
@@ -2102,21 +3497,20 @@
         return renderPersonCircleNode(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#09090B', id, null, 'staff', 0, `${id} · ${roleTip}`, { stroke: '#EFE5CC', strokeWidth: 1.3, textFill: '#FFFFFF' });
       }).join('');
 
-      const activeTeamTable = (cx, cy, ang, accentColor, labelText) => `
+      // Organic Figured Flamed Walnut (Unique Cathedral Arch Grain + Micro Pin-Knot + Satin Varnish Sheen)
+      const activeTeamTable = (cx, cy, ang, accentColor, labelText, flipGrain) => `
         <g transform="translate(${(cx + 2.0).toFixed(1)},${(cy + 2.6).toFixed(1)}) rotate(${ang})">
-          <rect x="-46" y="-12" width="92" height="24" rx="4" fill="rgba(22,12,4,0.22)"/>
+          <rect x="-46" y="-12" width="92" height="24" rx="4" fill="rgba(22,12,4,0.24)"/>
         </g>
         <g transform="translate(${cx},${cy}) rotate(${ang})">
           <rect x="-46" y="-12" width="92" height="24" rx="4" fill="url(#walnut-bevel-${uid})" stroke="#261407" stroke-width="1.35"/>
           <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.9" fill="url(#walnut-t-${uid})"/>
-          <g clip-path="url(#clip-t-${uid})">
-            <line x1="-45" y1="-3.3" x2="45" y2="-3.3" stroke="#281406" stroke-width="0.65" opacity="0.42"/>
-            <line x1="-45" y1="-2.7" x2="45" y2="-2.7" stroke="#BA8850" stroke-width="0.45" opacity="0.28"/>
-            <line x1="-45" y1="3.5" x2="45" y2="3.5" stroke="#281406" stroke-width="0.65" opacity="0.42"/>
-            <line x1="-45" y1="4.1" x2="45" y2="4.1" stroke="#BA8850" stroke-width="0.45" opacity="0.28"/>
-            <path d="M-45 -8.0 Q -20 -9.8, 4 -7.4 T 45 -8.2 M-45 -5.2 Q -14 -3.6, 16 -5.8 T 45 -4.9 M-45 -0.9 Q -22 -2.6, 6 -0.2 T 45 -1.1 M-45 1.6 Q -12 3.2, 18 0.9 T 45 1.8 M-45 5.9 Q -18 4.4, 10 6.6 T 45 5.6 M-45 8.6 Q -15 10.1, 16 7.9 T 45 8.7" fill="none" stroke="#261305" stroke-width="0.78" opacity="0.46"/>
-            <path d="M-45 -6.6 Q -16 -8.2, 14 -6.0 T 45 -6.8 M-45 0.3 Q -15 1.9, 15 -0.1 T 45 0.5 M-45 7.2 Q -18 5.8, 12 7.7 T 45 7.1" fill="none" stroke="#CC985E" stroke-width="0.62" opacity="0.38"/>
-            <path d="M-16 -2.2 Q 0 -4.8, 16 -2.2 Q 0 0.4, -16 -2.2 Z" fill="none" stroke="#311A08" stroke-width="0.6" opacity="0.32"/>
+          <g clip-path="url(#clip-t-${uid})"${flipGrain ? ' transform="scale(-1,1)"' : ''}>
+            <path d="M-46 -8.8 C-26 -11.4, -10 -6.4, 8 -9.2 C24 -11.2, 36 -7.2, 46 -8.6 M-46 -5.0 C-24 -7.4, -4 -2.6, 16 -5.6 C30 -7.4, 39 -4.0, 46 -5.2 M-46 0.6 C-28 -1.8, -12 3.2, 6 0.2 C22 -2.0, 35 2.4, 46 0.4 M-46 5.4 C-22 3.0, -2 7.8, 18 4.8 C32 3.0, 40 6.8, 46 5.2 M-46 8.8 C-20 10.6, 4 6.6, 26 9.4 C36 10.2, 42 8.2, 46 8.9" fill="none" stroke="#241104" stroke-width="0.82" opacity="0.48"/>
+            <path d="M-28 -1.4 C-16 -6.2, 2 -6.0, 12 -1.0 C2 4.0, -16 3.6, -28 -1.4 Z M-21 -1.3 C-13 -4.0, -1 -3.9, 5 -1.1 C-1 1.7, -13 1.5, -21 -1.3 Z" fill="none" stroke="#291406" stroke-width="0.68" opacity="0.4"/>
+            <ellipse cx="26.5" cy="2.6" rx="3.4" ry="1.6" fill="#2A1406" opacity="0.34"/>
+            <ellipse cx="26.5" cy="2.6" rx="5.6" ry="2.6" fill="none" stroke="#261205" stroke-width="0.52" opacity="0.32"/>
+            <path d="M-46 -7.0 C-22 -9.0, 2 -4.8, 22 -7.4 S 40 -5.8, 46 -7.0 M-46 2.8 C-18 0.8, 6 5.0, 28 2.2 S 42 4.0, 46 2.8 M-46 7.2 C-20 5.6, 8 8.8, 46 7.0" fill="none" stroke="#D19D62" stroke-width="0.62" opacity="0.36"/>
             <rect x="-44.2" y="-10.2" width="88.4" height="20.4" fill="url(#wood-sheen-${uid})"/>
           </g>
           <rect x="-44.3" y="-11.5" width="88.6" height="3.0" rx="1.3" fill="${accentColor}"/>
@@ -2130,7 +3524,7 @@
           <rect x="-5" y="5.0" width="10" height="3.3" rx="0.75" fill="#FCF8ED" stroke="#C69B34" stroke-width="0.45" opacity="0.92"/>
           <rect x="23" y="5.0" width="10" height="3.3" rx="0.75" fill="#FCF8ED" stroke="#C69B34" stroke-width="0.45" opacity="0.92"/>
           <polygon points="0,-16.8 -4.3,-11.7 4.3,-11.7" fill="url(#gold-metal-${uid})" stroke="#75520E" stroke-width="0.5"/>
-          <rect x="-27.5" y="-5.2" width="55" height="9.2" rx="1.8" fill="rgba(28,15,6,0.72)" stroke="url(#gold-metal-${uid})" stroke-width="0.65"/>
+          <rect x="-27.5" y="-5.2" width="55" height="9.2" rx="1.8" fill="rgba(28,15,6,0.74)" stroke="url(#gold-metal-${uid})" stroke-width="0.65"/>
           <text x="0" y="1.6" text-anchor="middle" font-size="7.3" font-weight="700" fill="#FFF6D6" letter-spacing="0.34">${labelText}</text>
         </g>`;
 
@@ -2139,8 +3533,8 @@
           <defs>
             <radialGradient id="floor-${uid}" cx="50%" cy="46%" r="68%">
               <stop offset="0%" stop-color="#FFFDF9"/>
-              <stop offset="65%" stop-color="#F7F1E3"/>
-              <stop offset="100%" stop-color="#ECE3CE"/>
+              <stop offset="65%" stop-color="#F6EFE0"/>
+              <stop offset="100%" stop-color="#EAE0CA"/>
             </radialGradient>
             <linearGradient id="gold-metal-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#78530D"/>
@@ -2163,21 +3557,21 @@
               <stop offset="100%" stop-color="#1E1006"/>
             </linearGradient>
             <linearGradient id="walnut-j-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#875931"/>
-              <stop offset="38%" stop-color="#684220"/>
-              <stop offset="72%" stop-color="#4D2E15"/>
-              <stop offset="100%" stop-color="#633E1E"/>
+              <stop offset="0%" stop-color="#8B5C33"/>
+              <stop offset="34%" stop-color="#6B4422"/>
+              <stop offset="68%" stop-color="#4B2D14"/>
+              <stop offset="100%" stop-color="#684120"/>
             </linearGradient>
             <linearGradient id="walnut-t-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#8F6037"/>
-              <stop offset="36%" stop-color="#6F4826"/>
-              <stop offset="72%" stop-color="#523319"/>
-              <stop offset="100%" stop-color="#6A4524"/>
+              <stop offset="0%" stop-color="#936339"/>
+              <stop offset="34%" stop-color="#714A27"/>
+              <stop offset="68%" stop-color="#4F3017"/>
+              <stop offset="100%" stop-color="#6E4726"/>
             </linearGradient>
             <linearGradient id="wood-sheen-${uid}" x1="0%" y1="0%" x2="85%" y2="100%">
-              <stop offset="0%" stop-color="#FFF6DC" stop-opacity="0.16"/>
-              <stop offset="45%" stop-color="#FFF6DC" stop-opacity="0.03"/>
-              <stop offset="100%" stop-color="#1A0D04" stop-opacity="0.12"/>
+              <stop offset="0%" stop-color="#FFF6DC" stop-opacity="0.18"/>
+              <stop offset="44%" stop-color="#FFF6DC" stop-opacity="0.03"/>
+              <stop offset="100%" stop-color="#1A0D04" stop-opacity="0.14"/>
             </linearGradient>
             <clipPath id="clip-j-${uid}">
               <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3.6"/>
@@ -2187,8 +3581,20 @@
             </clipPath>
           </defs>
 
-          <!-- Coliseum Chamber Floor & Double Metallic Gold Moulding -->
+          <!-- Coliseum Chamber Floor: Classical Travertine Stone Veining & Ashlar Joints -->
           <rect x="4" y="4" width="392" height="256" rx="8" fill="url(#floor-${uid})" stroke="url(#gold-metal-${uid})" stroke-width="1.75"/>
+          <g opacity="0.34" stroke="#D2C099" fill="none">
+            <line x1="12" y1="88" x2="388" y2="88" stroke-width="0.55"/>
+            <line x1="12" y1="176" x2="388" y2="176" stroke-width="0.55"/>
+            <line x1="134" y1="12" x2="134" y2="88" stroke-width="0.55"/>
+            <line x1="266" y1="12" x2="266" y2="88" stroke-width="0.55"/>
+            <line x1="200" y1="88" x2="200" y2="176" stroke-width="0.55"/>
+            <line x1="134" y1="176" x2="134" y2="252" stroke-width="0.55"/>
+            <line x1="266" y1="176" x2="266" y2="252" stroke-width="0.55"/>
+            <path d="M18 42 C72 34, 108 58, 162 46 S 260 28, 378 52" stroke="#CBB68A" stroke-width="0.7" opacity="0.6"/>
+            <path d="M26 218 C92 204, 146 232, 224 212 S 322 198, 376 226" stroke="#CBB68A" stroke-width="0.65" opacity="0.55"/>
+            <path d="M44 128 C98 118, 126 142, 174 132" stroke="#FFFDF6" stroke-width="0.8" opacity="0.75"/>
+          </g>
           <rect x="9.5" y="9.5" width="381" height="245" rx="5.2" fill="none" stroke="url(#gold-metal-${uid})" stroke-width="1.0" opacity="0.82"/>
           <polygon points="13,10.8 15.2,13 13,15.2 10.8,13" fill="url(#gold-metal-${uid})"/>
           <polygon points="387,10.8 389.2,13 387,15.2 384.8,13" fill="url(#gold-metal-${uid})"/>
@@ -2196,27 +3602,25 @@
           <polygon points="387,248.8 389.2,251 387,253.2 384.8,251" fill="url(#gold-metal-${uid})"/>
 
           <!-- Subtle Classical Amphitheater Floor Medallion & Judicial Halo -->
-          <circle cx="200" cy="146" r="34" fill="none" stroke="#DECFA8" stroke-width="0.75" opacity="0.42"/>
-          <circle cx="200" cy="146" r="24" fill="none" stroke="#DECFA8" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.42"/>
+          <circle cx="200" cy="146" r="35" fill="none" stroke="#D8C69C" stroke-width="0.8" opacity="0.46"/>
+          <circle cx="200" cy="146" r="24" fill="none" stroke="#D8C69C" stroke-width="0.65" stroke-dasharray="2 3" opacity="0.46"/>
           <circle cx="200" cy="77" r="46" fill="none" stroke="#CCA952" stroke-width="0.95" stroke-dasharray="2.5 3.5" opacity="0.78"/>
 
-          <!-- Metallic Gold Sightlines: Long Side of Both Team Tables Facing Judges + Direct Inter-Team Line of Sight -->
-          <line x1="119" y1="156" x2="174" y2="104" stroke="#C59F45" stroke-width="1.2" stroke-dasharray="3.2 3" opacity="0.86"/>
-          <line x1="281" y1="156" x2="226" y2="104" stroke="#C59F45" stroke-width="1.2" stroke-dasharray="3.2 3" opacity="0.86"/>
-          <line x1="128" y1="168" x2="272" y2="168" stroke="#CCA954" stroke-width="1.1" stroke-dasharray="2.6 3.4" opacity="0.82"/>
+          <!-- Metallic Gold Sightlines (Animated on Hover) -->
+          <line class="sightline-path" x1="119" y1="156" x2="174" y2="104" stroke="#C59F45" stroke-width="1.2" stroke-dasharray="3.2 3" opacity="0.86"/>
+          <line class="sightline-path" x1="281" y1="156" x2="226" y2="104" stroke="#C59F45" stroke-width="1.2" stroke-dasharray="3.2 3" opacity="0.86"/>
+          <line class="sightline-path" x1="128" y1="168" x2="272" y2="168" stroke="#CCA954" stroke-width="1.1" stroke-dasharray="2.6 3.4" opacity="0.82"/>
 
-          <!-- Judges' Square Table (100% Continuous Carved Walnut + Double Metallic Gold Inlay) -->
-          <rect x="176.2" y="54.2" width="52" height="52" rx="5" fill="rgba(22,12,4,0.22)"/>
+          <!-- Judges' Square Table (Organic Figured Flamed Walnut + Double Metallic Gold Inlay) -->
+          <rect x="176.2" y="54.2" width="52" height="52" rx="5" fill="rgba(22,12,4,0.24)"/>
           <g>
             <rect x="174" y="51" width="52" height="52" rx="5" fill="url(#walnut-bevel-${uid})" stroke="#241306" stroke-width="1.4"/>
             <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3.6" fill="url(#walnut-j-${uid})"/>
             <g clip-path="url(#clip-j-${uid})">
-              <line x1="175" y1="69" x2="225" y2="69" stroke="#261305" stroke-width="0.65" opacity="0.42"/>
-              <line x1="175" y1="69.6" x2="225" y2="69.6" stroke="#BA8850" stroke-width="0.45" opacity="0.28"/>
-              <line x1="175" y1="85" x2="225" y2="85" stroke="#261305" stroke-width="0.65" opacity="0.42"/>
-              <line x1="175" y1="85.6" x2="225" y2="85.6" stroke="#BA8850" stroke-width="0.45" opacity="0.28"/>
-              <path d="M175 57.5 Q 191 55.4, 207 58.0 T 225 57.2 M175 63.5 Q 196 65.5, 212 62.8 T 225 63.8 M175 73.2 Q 190 71.2, 206 73.9 T 225 72.9 M175 79.8 Q 198 81.8, 214 79.1 T 225 80.0 M175 89.4 Q 192 87.4, 208 90.0 T 225 89.2 M175 95.8 Q 196 97.6, 212 95.0 T 225 96.0" fill="none" stroke="#241205" stroke-width="0.8" opacity="0.46"/>
-              <path d="M175 60.4 Q 193 58.8, 209 60.9 T 225 60.2 M175 76.4 Q 195 78.0, 211 75.8 T 225 76.6 M175 92.6 Q 194 91.1, 210 93.1 T 225 92.4" fill="none" stroke="#CA965C" stroke-width="0.62" opacity="0.38"/>
+              <path d="M174 58.2 C188 54.0, 202 62.2, 214 57.6 S 223 59.8, 226 57.5 M174 66.5 C186 63.2, 204 69.8, 216 65.4 S 223 67.2, 226 66.0 M174 75.8 C189 79.4, 205 71.8, 218 76.2 S 224 74.8, 226 75.6 M174 85.4 C188 82.0, 206 89.0, 218 84.6 S 224 86.2, 226 85.2 M174 94.6 C190 97.6, 208 91.6, 226 95.0" fill="none" stroke="#241104" stroke-width="0.82" opacity="0.48"/>
+              <path d="M182 76.5 C192 69.5, 208 69.8, 217 77.0 C208 83.8, 192 83.2, 182 76.5 Z" fill="none" stroke="#291406" stroke-width="0.65" opacity="0.38"/>
+              <ellipse cx="211.5" cy="61.8" rx="2.8" ry="1.4" fill="#2A1406" opacity="0.32"/>
+              <path d="M174 62.2 C192 59.5, 208 64.2, 226 61.6 M174 80.6 C192 78.2, 208 83.0, 226 80.2 M174 90.2 C192 88.2, 208 92.2, 226 89.8" fill="none" stroke="#CF9B60" stroke-width="0.62" opacity="0.36"/>
               <rect x="176.2" y="53.2" width="47.6" height="47.6" fill="url(#wood-sheen-${uid})"/>
             </g>
             <rect x="176.4" y="53.4" width="47.2" height="47.2" rx="3.6" fill="none" stroke="url(#gold-metal-${uid})" stroke-width="0.9" opacity="0.88"/>
@@ -2225,14 +3629,14 @@
             <circle cx="217.5" cy="59.5" r="1.25" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
             <circle cx="182.5" cy="94.5" r="1.25" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
             <circle cx="217.5" cy="94.5" r="1.25" fill="#FFF5C8" stroke="#7A5510" stroke-width="0.4"/>
-            <rect x="182.6" y="66.6" width="34.8" height="20.8" rx="2.2" fill="rgba(26,14,5,0.72)" stroke="url(#gold-metal-${uid})" stroke-width="0.65"/>
+            <rect x="182.6" y="66.6" width="34.8" height="20.8" rx="2.2" fill="rgba(26,14,5,0.74)" stroke="url(#gold-metal-${uid})" stroke-width="0.65"/>
             <text x="200" y="75.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF4C6" letter-spacing="0.55">MESA</text>
             <text x="200" y="84.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF4C6" letter-spacing="0.55">JUECES</text>
           </g>
 
-          <!-- Defending & Attacking Team Tables (Complete Edge-to-Edge Walnut Planks + Metallic Gold Trim) -->
-          ${activeTeamTable(106, 168, 47, dS.teamColor, 'DEF · ' + escHtml(dTeamCode))}
-          ${activeTeamTable(294, 168, -47, aS.teamColor, 'ATK · ' + escHtml(aTeamCode))}
+          <!-- Defending & Attacking Team Tables (Organic Figured Walnut + Metallic Gold Trim) -->
+          ${activeTeamTable(106, 168, 47, dS.teamColor, 'DEF · ' + escHtml(dTeamCode), false)}
+          ${activeTeamTable(294, 168, -47, aS.teamColor, 'ATK · ' + escHtml(aTeamCode), true)}
 
           ${jSvg}${dSvg}${aSvg}${cluster(rm.staffAllocation?.moderatorStaffIds, 200, 120, 'Staff de Sala · ' + col.name)}${cluster(rm.staffAllocation?.defendingStaffIds, 49, 228, 'Staff Eq. ' + dTeamCode)}${cluster(rm.staffAllocation?.attackingStaffIds, 351, 228, 'Staff Eq. ' + aTeamCode)}
         </svg>`;
@@ -2283,7 +3687,7 @@
         });
       }).join('');
 
-      // 3. 24 Staff in Realistic Auditorium Positions (S1..S4 Secretariat, S5..S6 Stage, S7..S15 Left Aisle, S16..S24 Right Aisle)
+      // 3. 24 Staff in Realistic Auditorium Positions
       const rawStaff = (rm.staffAllocation?.allStaffIds && rm.staffAllocation.allStaffIds.length)
         ? [...rm.staffAllocation.allStaffIds]
         : (state.staff || []).map(s => s.id);
@@ -2310,7 +3714,7 @@
         });
       }).join('');
 
-      // 4. Auditorium Platea: 14 Non-Finalist Teams (42 Delegates) in Front 3 Rows + Reserve Judges + Walnut & Ivory Guest Armchairs
+      // 4. Auditorium Platea: 14 Non-Finalist Teams (42 Delegates) + Reserve Judges + Guest Armchairs
       const leftCols = [129, 161, 193, 225, 257, 289, 321];
       const rightCols = [439, 471, 503, 535, 567, 599, 631];
       const upperRows = [394, 424.5, 455, 485.5, 516];
@@ -2378,21 +3782,19 @@
         }
       }
 
-      const gfFinalistTable = (cx, cy, ang, accentColor, labelText) => `
+      const gfFinalistTable = (cx, cy, ang, accentColor, labelText, flipGrain) => `
         <g transform="translate(${(cx + 2.6).toFixed(1)},${(cy + 3.2).toFixed(1)}) rotate(${ang})">
-          <rect x="-72" y="-18" width="144" height="36" rx="5.5" fill="rgba(22,12,4,0.22)"/>
+          <rect x="-72" y="-18" width="144" height="36" rx="5.5" fill="rgba(22,12,4,0.24)"/>
         </g>
         <g transform="translate(${cx},${cy}) rotate(${ang})">
           <rect x="-72" y="-18" width="144" height="36" rx="5.5" fill="url(#gf-walnut-bevel)" stroke="#241306" stroke-width="1.6"/>
           <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="4" fill="url(#gf-walnut-team)"/>
-          <g clip-path="url(#gf-clip-team)">
-            <line x1="-71" y1="-5.2" x2="71" y2="-5.2" stroke="#261305" stroke-width="0.75" opacity="0.44"/>
-            <line x1="-71" y1="-4.5" x2="71" y2="-4.5" stroke="#BA8850" stroke-width="0.5" opacity="0.3"/>
-            <line x1="-71" y1="5.2" x2="71" y2="5.2" stroke="#261305" stroke-width="0.75" opacity="0.44"/>
-            <line x1="-71" y1="5.9" x2="71" y2="5.9" stroke="#BA8850" stroke-width="0.5" opacity="0.3"/>
-            <path d="M-71 -12.6 Q -34 -15.2, 4 -11.8 T 71 -12.8 M-71 -8.4 Q -22 -6.0, 24 -9.2 T 71 -8.0 M-71 -1.8 Q -30 -4.2, 12 -0.8 T 71 -2.0 M-71 2.2 Q -18 4.6, 28 1.2 T 71 2.5 M-71 9.0 Q -28 6.8, 16 9.8 T 71 8.8 M-71 13.0 Q -20 15.2, 26 12.2 T 71 13.2" fill="none" stroke="#241205" stroke-width="0.9" opacity="0.46"/>
-            <path d="M-71 -10.5 Q -26 -12.6, 18 -9.8 T 71 -10.6 M-71 0.2 Q -22 2.4, 24 -0.4 T 71 0.4 M-71 11.0 Q -26 9.2, 20 11.6 T 71 10.8" fill="none" stroke="#CC985E" stroke-width="0.7" opacity="0.4"/>
-            <path d="M-26 -3.5 Q 0 -7.2, 26 -3.5 Q 0 0.2, -26 -3.5 Z" fill="none" stroke="#2E1808" stroke-width="0.7" opacity="0.32"/>
+          <g clip-path="url(#gf-clip-team)"${flipGrain ? ' transform="scale(-1,1)"' : ''}>
+            <path d="M-71 -13.2 C-38 -16.8, -12 -9.8, 16 -13.6 C40 -16.4, 58 -10.8, 71 -12.8 M-71 -7.2 C-34 -10.8, -4 -3.6, 24 -8.0 C44 -10.4, 60 -5.6, 71 -7.6 M-71 0.8 C-40 -2.6, -14 4.8, 12 0.4 C34 -2.8, 54 3.6, 71 0.8 M-71 8.2 C-34 4.8, -2 11.8, 28 7.6 C48 5.0, 62 10.2, 71 8.0 M-71 13.4 C-28 16.0, 10 10.0, 42 14.2 C56 15.2, 64 12.6, 71 13.6" fill="none" stroke="#241104" stroke-width="0.94" opacity="0.48"/>
+            <path d="M-44 -2.2 C-24 -9.6, 4 -9.2, 18 -1.6 C4 6.2, -24 5.6, -44 -2.2 Z M-32 -2.0 C-20 -6.4, -2 -6.2, 8 -1.8 C-2 2.8, -20 2.4, -32 -2.0 Z" fill="none" stroke="#2A1506" stroke-width="0.76" opacity="0.4"/>
+            <ellipse cx="42" cy="4.2" rx="5.2" ry="2.4" fill="#2A1406" opacity="0.34"/>
+            <ellipse cx="42" cy="4.2" rx="8.4" ry="3.8" fill="none" stroke="#261205" stroke-width="0.62" opacity="0.32"/>
+            <path d="M-71 -10.4 C-32 -13.4, 4 -7.2, 34 -11.0 S 60 -8.4, 71 -10.4 M-71 4.2 C-28 1.2, 10 7.6, 42 3.4 S 62 6.0, 71 4.2 M-71 11.0 C-28 8.6, 12 13.2, 71 10.8" fill="none" stroke="#D19D62" stroke-width="0.72" opacity="0.38"/>
             <rect x="-69.6" y="-15.6" width="139.2" height="31.2" fill="url(#gf-wood-sheen)"/>
           </g>
           <rect x="-70" y="-17.3" width="140" height="4.2" rx="1.9" fill="${accentColor}"/>
@@ -2415,8 +3817,8 @@
           <defs>
             <radialGradient id="gf-floor" cx="50%" cy="38%" r="70%">
               <stop offset="0%" stop-color="#FFFDF9"/>
-              <stop offset="62%" stop-color="#F6F0E2"/>
-              <stop offset="100%" stop-color="#EBE1CC"/>
+              <stop offset="62%" stop-color="#F6EFE0"/>
+              <stop offset="100%" stop-color="#EAE0CA"/>
             </radialGradient>
             <linearGradient id="gf-gold" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#78530D"/>
@@ -2443,7 +3845,7 @@
               <stop offset="100%" stop-color="#F2D478"/>
             </linearGradient>
             <linearGradient id="gf-dais" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#F5EFE0"/>
+              <stop offset="0%" stop-color="#F6F0E2"/>
               <stop offset="68%" stop-color="#E7D8BA"/>
               <stop offset="100%" stop-color="#DAC7A1"/>
             </linearGradient>
@@ -2453,17 +3855,17 @@
               <stop offset="100%" stop-color="#1C0F05"/>
             </linearGradient>
             <linearGradient id="gf-walnut-jury" x1="0%" y1="0%" x2="100%" y2="18%">
-              <stop offset="0%" stop-color="#7A4F2B"/>
+              <stop offset="0%" stop-color="#7D522D"/>
               <stop offset="28%" stop-color="#5B391D"/>
-              <stop offset="50%" stop-color="#6E4725"/>
-              <stop offset="72%" stop-color="#523319"/>
-              <stop offset="100%" stop-color="#754B28"/>
+              <stop offset="50%" stop-color="#704927"/>
+              <stop offset="72%" stop-color="#513218"/>
+              <stop offset="100%" stop-color="#784E2A"/>
             </linearGradient>
             <linearGradient id="gf-walnut-team" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#8F6037"/>
-              <stop offset="36%" stop-color="#6F4826"/>
-              <stop offset="72%" stop-color="#523319"/>
-              <stop offset="100%" stop-color="#6B4625"/>
+              <stop offset="0%" stop-color="#936339"/>
+              <stop offset="36%" stop-color="#714A27"/>
+              <stop offset="72%" stop-color="#503118"/>
+              <stop offset="100%" stop-color="#6E4726"/>
             </linearGradient>
             <linearGradient id="gf-walnut-rail" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stop-color="#5A391D"/>
@@ -2475,7 +3877,7 @@
               <stop offset="100%" stop-color="#E1D6C0"/>
             </linearGradient>
             <linearGradient id="gf-wood-sheen" x1="0%" y1="0%" x2="80%" y2="100%">
-              <stop offset="0%" stop-color="#FFF6DC" stop-opacity="0.15"/>
+              <stop offset="0%" stop-color="#FFF6DC" stop-opacity="0.17"/>
               <stop offset="50%" stop-color="#FFF6DC" stop-opacity="0.02"/>
               <stop offset="100%" stop-color="#1A0D04" stop-opacity="0.14"/>
             </linearGradient>
@@ -2490,24 +3892,30 @@
             </clipPath>
           </defs>
 
-          <!-- Outer Auditorium Floor & Double Metallic Gold Moulding -->
+          <!-- Outer Auditorium Floor: Travertine Marble Veining & Double Metallic Gold Moulding -->
           <rect x="6" y="6" width="748" height="680" rx="11" fill="url(#gf-floor)" stroke="url(#gf-gold)" stroke-width="2.2"/>
+          <g opacity="0.28" fill="none" stroke="#CBB78C">
+            <path d="M22 232 C128 214, 210 248, 326 226 S 544 210, 732 238" stroke-width="0.9"/>
+            <path d="M28 318 C164 334, 272 296, 412 318 S 610 332, 728 310" stroke-width="0.8"/>
+            <path d="M40 546 C188 538, 304 556, 466 544 S 632 536, 722 552" stroke-width="0.75"/>
+          </g>
           <rect x="13" y="13" width="734" height="666" rx="8" fill="none" stroke="url(#gf-gold)" stroke-width="1.2" opacity="0.86"/>
           <polygon points="18,14.5 21.5,18 18,21.5 14.5,18" fill="url(#gf-gold)"/>
           <polygon points="742,14.5 745.5,18 742,21.5 738.5,18" fill="url(#gf-gold)"/>
           <polygon points="18,670.5 21.5,674 18,677.5 14.5,674" fill="url(#gf-gold)"/>
           <polygon points="742,670.5 745.5,674 742,677.5 738.5,674" fill="url(#gf-gold)"/>
 
-          <!-- 1. UPPER TRAPEZOID ESTRADO (12–14 Neutral Voting Judges + 4 Secretariat Staff) -->
+          <!-- 1. UPPER TRAPEZOID ESTRADO (Travertine Marble Dais) -->
           <path d="M122 29 L642 29 L700 185 Q380 202 64 185 Z" fill="rgba(24,14,5,0.14)"/>
           <path d="M118 24 L642 24 L698 182 Q380 198 62 182 Z" fill="#D5BE92" stroke="url(#gf-gold)" stroke-width="1.4"/>
           <path d="M120 24 L640 24 L696 177 Q380 193 64 177 Z" fill="url(#gf-dais)" stroke="url(#gf-gold)" stroke-width="2.2"/>
           <path d="M125 29 L635 29 L688 172 Q380 187 72 172 Z" fill="none" stroke="#FFF9E6" stroke-width="1.05" opacity="0.85"/>
-          <line x1="250" y1="26" x2="225" y2="180" stroke="#D5C39C" stroke-width="0.7" opacity="0.45"/>
-          <line x1="380" y1="26" x2="380" y2="184" stroke="#D5C39C" stroke-width="0.7" opacity="0.45"/>
-          <line x1="510" y1="26" x2="535" y2="180" stroke="#D5C39C" stroke-width="0.7" opacity="0.45"/>
+          <line x1="250" y1="26" x2="225" y2="180" stroke="#D5C39C" stroke-width="0.7" opacity="0.48"/>
+          <line x1="380" y1="26" x2="380" y2="184" stroke="#D5C39C" stroke-width="0.7" opacity="0.48"/>
+          <line x1="510" y1="26" x2="535" y2="180" stroke="#D5C39C" stroke-width="0.7" opacity="0.48"/>
+          <path d="M116 96 C210 86, 304 102, 422 92 S 586 84, 654 102" fill="none" stroke="#CBB68A" stroke-width="0.7" opacity="0.34"/>
 
-          <!-- Curved Walnut MESA DEL JURADO (100% Continuous Concentric Curved Walnut Planks — Zero Vertical Seams) -->
+          <!-- Curved Organic Figured Walnut MESA DEL JURADO -->
           <path d="M167 112.5 Q380 84.5 597 112.5 L589 154.5 Q380 128.5 175 154.5 Z" fill="rgba(22,12,4,0.24)"/>
           <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-walnut-jury)" stroke="#241306" stroke-width="2.0"/>
           <g clip-path="url(#gf-clip-jury)">
@@ -2515,8 +3923,9 @@
             <path d="M162 122.3 Q380 95.3 598 122.3" fill="none" stroke="#C29058" stroke-width="0.52" opacity="0.3"/>
             <path d="M166 135.5 Q380 109.2 594 135.5" fill="none" stroke="#241205" stroke-width="0.8" opacity="0.45"/>
             <path d="M166 136.3 Q380 110.0 594 136.3" fill="none" stroke="#C29058" stroke-width="0.52" opacity="0.3"/>
-            <path d="M160 113 Q270 98 380 99.5 Q490 101 600 113 M162 117.5 Q272 103.5 380 104 Q488 104.5 598 117.5 M164 126.2 Q270 112.2 380 113 Q490 113.8 596 126.2 M166 131.0 Q274 117.8 380 118.2 Q486 118.6 594 131.0 M168 140.2 Q274 127.0 380 127.6 Q486 128.2 592 140.2 M170 145.4 Q276 132.4 380 132.8 Q484 133.2 590 145.4" fill="none" stroke="#231104" stroke-width="0.92" opacity="0.46"/>
-            <path d="M161 115.2 Q270 101.2 380 101.8 Q490 102.4 599 115.2 M165 128.6 Q272 115.0 380 115.6 Q488 116.2 595 128.6 M169 142.8 Q275 129.8 380 130.2 Q485 130.6 591 142.8" fill="none" stroke="#CA965C" stroke-width="0.72" opacity="0.38"/>
+            <path d="M160 113 C232 100, 312 103, 380 98.5 C448 94, 526 104, 600 113 M162 117.8 C240 104, 316 108, 380 104 C446 100, 522 108, 598 117.8 M164 126.4 C242 113, 318 117, 380 112.5 C444 109, 520 117, 596 126.4 M167 132.0 C246 119, 320 122, 380 118.4 C442 115, 518 122, 594 132.0 M169 141.2 C250 128, 322 131, 380 127.6 C440 124, 514 131, 592 141.2 M170 146.2 C254 133, 324 135, 380 132.8 C438 130, 512 136, 590 146.2" fill="none" stroke="#231104" stroke-width="0.94" opacity="0.48"/>
+            <path d="M214 114 C236 107, 266 106, 286 112 C266 118, 236 119, 214 114 Z M472 112 C494 106, 524 107, 546 114 C524 119, 494 118, 472 112 Z" fill="none" stroke="#291406" stroke-width="0.72" opacity="0.38"/>
+            <path d="M161 115.2 Q270 101.2 380 101.8 Q490 102.4 599 115.2 M165 128.6 Q272 115.0 380 115.6 Q488 116.2 595 128.6 M169 142.8 Q275 129.8 380 130.2 Q485 130.6 591 142.8" fill="none" stroke="#CE9B60" stroke-width="0.72" opacity="0.38"/>
             <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-wood-sheen)"/>
           </g>
           <path d="M166.5 110 Q380 82.6 593.5 110 L586 147.8 Q380 122 174 147.8 Z" fill="none" stroke="url(#gf-gold-horiz)" stroke-width="0.9" opacity="0.82"/>
@@ -2530,29 +3939,29 @@
           <text x="380" y="124.2" text-anchor="middle" font-size="11.2" font-weight="700" fill="#FFF5CA" letter-spacing="1.45">MESA DEL JURADO</text>
           <text x="380" y="171.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#785614" letter-spacing="1.25">ESTRADO DEL JURADO Y SECRETARIADO</text>
 
-          <!-- 2. MAIN DEBATE STAGE: Classical Floor Medallion, Golden Sightlines, Finalist Walnut Tables & Podium -->
-          <g opacity="0.38">
+          <!-- 2. MAIN DEBATE STAGE: Classical Floor Medallion, Animated Golden Sightlines, Finalist Tables & Podium -->
+          <g opacity="0.42">
             <circle cx="380" cy="252" r="46" fill="none" stroke="#D2BE90" stroke-width="1"/>
             <circle cx="380" cy="252" r="34" fill="none" stroke="#C9AE6E" stroke-width="0.8" stroke-dasharray="3 3"/>
-            <polygon points="380,214 385,247 418,252 385,257 380,290 375,257 342,252 375,247" fill="#E3D2AA" opacity="0.55"/>
+            <polygon points="380,214 385,247 418,252 385,257 380,290 375,257 342,252 375,247" fill="#E3D2AA" opacity="0.58"/>
           </g>
-          <line x1="234" y1="246" x2="294" y2="145" stroke="#C59F45" stroke-width="1.35" stroke-dasharray="4 4" opacity="0.84"/>
-          <line x1="244" y1="252" x2="438" y2="142" stroke="#C59F45" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.66"/>
-          <line x1="526" y1="246" x2="466" y2="145" stroke="#C59F45" stroke-width="1.35" stroke-dasharray="4 4" opacity="0.84"/>
-          <line x1="516" y1="252" x2="322" y2="142" stroke="#C59F45" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.66"/>
-          <line x1="258" y1="268" x2="502" y2="268" stroke="#CCA954" stroke-width="1.25" stroke-dasharray="3.5 4" opacity="0.82"/>
+          <line class="sightline-path" x1="234" y1="246" x2="294" y2="145" stroke="#C59F45" stroke-width="1.35" stroke-dasharray="4 4" opacity="0.84"/>
+          <line class="sightline-path" x1="244" y1="252" x2="438" y2="142" stroke="#C59F45" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.66"/>
+          <line class="sightline-path" x1="526" y1="246" x2="466" y2="145" stroke="#C59F45" stroke-width="1.35" stroke-dasharray="4 4" opacity="0.84"/>
+          <line class="sightline-path" x1="516" y1="252" x2="322" y2="142" stroke="#C59F45" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.66"/>
+          <line class="sightline-path" x1="258" y1="268" x2="502" y2="268" stroke="#CCA954" stroke-width="1.25" stroke-dasharray="3.5 4" opacity="0.82"/>
 
           <!-- Defending & Attacking Finalist Walnut Tables -->
-          ${gfFinalistTable(210, 268, 46, dS.teamColor, 'DEF · ' + escHtml(dTeamCode))}
-          ${gfFinalistTable(550, 268, -46, aS.teamColor, 'ATK · ' + escHtml(aTeamCode))}
+          ${gfFinalistTable(210, 268, 46, dS.teamColor, 'DEF · ' + escHtml(dTeamCode), false)}
+          ${gfFinalistTable(550, 268, -46, aS.teamColor, 'ATK · ' + escHtml(aTeamCode), true)}
 
           <!-- Central Ceremonial Podium (Atril — Seamless Carved Walnut + Metallic Gold Emblem) -->
           <g transform="translate(380,308)">
             <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="rgba(22,12,4,0.22)" transform="translate(2,2.8)"/>
             <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-walnut-team)" stroke="#241306" stroke-width="1.6"/>
             <g clip-path="url(#gf-clip-podium)">
-              <path d="M-28 -10 Q 0 -13, 28 -10 M-28 -4 Q 0 -1, 28 -4 M-29 3 Q 0 0, 29 3 M-29 9 Q 0 11.5, 29 9" fill="none" stroke="#241205" stroke-width="0.82" opacity="0.46"/>
-              <path d="M-28 -7 Q 0 -9.5, 28 -7 M-29 6 Q 0 8.2, 29 6" fill="none" stroke="#CA965C" stroke-width="0.65" opacity="0.38"/>
+              <path d="M-28 -10 C-10 -14, 10 -8, 28 -11 M-28 -3 C-8 1, 12 -6, 28 -2 M-29 4 C-12 0, 8 7, 29 3 M-29 9.5 C-6 12, 12 7.5, 29 9.5" fill="none" stroke="#241205" stroke-width="0.84" opacity="0.48"/>
+              <path d="M-28 -7 Q 0 -9.5, 28 -7 M-29 6 Q 0 8.2, 29 6" fill="none" stroke="#CE9B60" stroke-width="0.65" opacity="0.38"/>
               <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-wood-sheen)"/>
             </g>
             <path d="M-20.2 -11.5 L20.2 -11.5 L24.2 8.6 L-24.2 8.6 Z" fill="none" stroke="url(#gf-gold)" stroke-width="1.15"/>
@@ -2591,14 +4000,114 @@
         </svg>`;
     }
 
+    // Interactive Zooming Column Acronym Popover (Viewport-Clamped, Desktop Hover + Focus + Mobile Tap)
+    const colPopover = document.getElementById('col-popover');
+    const colPopBadge = document.getElementById('col-pop-badge');
+    const colPopTitle = document.getElementById('col-pop-title');
+    const colPopDesc = document.getElementById('col-pop-desc');
+    let activeAbbrBtn = null;
+
+    function showColPopover(btn) {
+      if (!btn || !colPopover) return;
+      if (activeAbbrBtn && activeAbbrBtn !== btn) activeAbbrBtn.classList.remove('is-open');
+      activeAbbrBtn = btn;
+      btn.classList.add('is-open');
+      colPopBadge.textContent = btn.dataset.abbr || btn.textContent.trim();
+      colPopTitle.textContent = btn.dataset.full || '';
+      colPopDesc.textContent = btn.dataset.desc || '';
+      colPopover.setAttribute('aria-hidden', 'false');
+      colPopover.classList.add('visible');
+
+      const rect = btn.getBoundingClientRect();
+      const popW = colPopover.offsetWidth || 266;
+      const popH = colPopover.offsetHeight || 88;
+      const pad = 10;
+      let x = rect.left + rect.width / 2 - popW / 2;
+      x = Math.max(pad, Math.min(window.innerWidth - popW - pad, x));
+      const bannerBottom = document.getElementById('top-banner')?.getBoundingClientRect().bottom || 0;
+      const topGuard = Math.max(12, bannerBottom > 0 ? bannerBottom + 8 : 12);
+      let y = rect.top - popH - 12;
+      if (y < topGuard) y = rect.bottom + 12;
+      if (y + popH + pad > window.innerHeight) y = Math.max(pad, window.innerHeight - popH - pad);
+      colPopover.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0) scale(1)`;
+    }
+
+    function hideColPopover() {
+      if (activeAbbrBtn) {
+        activeAbbrBtn.classList.remove('is-open');
+        activeAbbrBtn = null;
+      }
+      if (colPopover) {
+        colPopover.classList.remove('visible');
+        colPopover.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    document.querySelectorAll('.col-abbr').forEach(btn => {
+      btn.addEventListener('pointerenter', e => {
+        if (e.pointerType === 'mouse') showColPopover(btn);
+      });
+      btn.addEventListener('pointerleave', e => {
+        if (e.pointerType === 'mouse') hideColPopover();
+      });
+      btn.addEventListener('focus', () => {
+        if (btn.matches(':focus-visible')) showColPopover(btn);
+      });
+      btn.addEventListener('blur', hideColPopover);
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        if (activeAbbrBtn === btn && colPopover.classList.contains('visible')) hideColPopover();
+        else showColPopover(btn);
+      });
+    });
+    document.addEventListener('click', e => {
+      if (activeAbbrBtn && !e.target.closest('.col-abbr')) hideColPopover();
+    });
+
+    // Global delegation for Dossier buttons (Tables, Bracket, Champion Banner, Rival Links)
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-open-dossier]');
+      if (!btn) return;
+      e.stopPropagation();
+      openTeamDossier(btn.dataset.openDossier);
+    });
+    document.getElementById('kpi-leader-card').onclick = function () {
+      if (this.dataset.teamId) openTeamDossier(this.dataset.teamId);
+    };
+
+    // Modo Auditorio / Projector Mode (Fullscreen API + Safe CSS Fallback)
+    function setProjectorMode(active) {
+      document.body.classList.toggle('projector-mode', active);
+      const btn = document.getElementById('btn-projector-mode');
+      if (btn) btn.textContent = active ? 'Salir Auditorio' : 'Modo Auditorio';
+      if (active) {
+        if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      window.requestAnimationFrame(() => positionTabGlider(true));
+    }
+    document.getElementById('btn-projector-mode').onclick = () => setProjectorMode(!document.body.classList.contains('projector-mode'));
+    document.getElementById('btn-exit-projector').onclick = () => setProjectorMode(false);
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && document.body.classList.contains('projector-mode')) {
+        // Keep CSS mode if user only toggled CSS, or exit cleanly when leaving OS fullscreen
+        setProjectorMode(false);
+      }
+    });
+
     // Modal, Filter Badge, Keyboard & Scroll Bindings
     const tocModal = document.getElementById('toc-modal');
     const schModal = document.getElementById('schedule-modal');
+    const dosModal = document.getElementById('dossier-modal');
     document.getElementById('btn-open-toc').onclick = () => tocModal.classList.add('open');
     document.getElementById('btn-close-toc').onclick = document.getElementById('btn-ok-toc').onclick = () => tocModal.classList.remove('open');
+    document.getElementById('btn-close-dossier').onclick = document.getElementById('btn-ok-dossier').onclick = () => dosModal.classList.remove('open');
     document.getElementById('btn-open-schedule').onclick = document.getElementById('btn-ribbon-schedule').onclick = () => { renderSchedule(); schModal.classList.add('open'); };
     document.getElementById('btn-close-schedule').onclick = document.getElementById('btn-ok-schedule').onclick = () => schModal.classList.remove('open');
-    [tocModal, schModal].forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+    [tocModal, schModal, dosModal].forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
 
     document.getElementById('filter-active-badge').onclick = () => {
       selectedFilter = null;
@@ -2607,9 +4116,13 @@
 
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape') return;
-      if (tocModal.classList.contains('open') || schModal.classList.contains('open')) {
+      hideColPopover();
+      if (tocModal.classList.contains('open') || schModal.classList.contains('open') || dosModal.classList.contains('open')) {
         tocModal.classList.remove('open');
         schModal.classList.remove('open');
+        dosModal.classList.remove('open');
+      } else if (document.body.classList.contains('projector-mode')) {
+        setProjectorMode(false);
       } else if (selectedFilter !== null) {
         selectedFilter = null;
         applySchoolFilter();
@@ -2619,6 +4132,36 @@
     document.getElementById('btn-return-current').onclick = () => {
       if (state) { viewingRoundCode = state.currentRoundCode; render({ roundSwitch: true }); }
     };
+
+    // Subtle Mouse-Aware Metallic Specular Glint on Telemetry & Acronym Cards (rAF throttled)
+    document.querySelectorAll('.telemetry-card, .elite-acronym-card').forEach(card => {
+      let rafId = 0;
+      card.addEventListener('mousemove', e => {
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(() => {
+          rafId = 0;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
+          card.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
+        });
+      }, { passive: true });
+    });
+
+    // Scroll-Triggered Section Reveal (IntersectionObserver with instant fallback)
+    const revealEls = document.querySelectorAll('.scroll-reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        }
+      }, { rootMargin: '0px 0px 80px 0px', threshold: 0.01 });
+      revealEls.forEach(el => obs.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-visible'));
+    }
 
     // GPU-Composited Scroll Progress Bar + Sticky Header Elevation (rAF throttled)
     const topBanner = document.getElementById('top-banner');
@@ -2635,12 +4178,25 @@
       }
     }
     window.addEventListener('scroll', () => {
+      if (activeAbbrBtn) {
+        const r = activeAbbrBtn.getBoundingClientRect();
+        const topGuard = (topBanner?.getBoundingClientRect().bottom || 120);
+        if (r.top < topGuard || r.bottom > window.innerHeight) hideColPopover();
+        else showColPopover(activeAbbrBtn);
+      }
       if (!scrollTicking) {
         scrollTicking = true;
         window.requestAnimationFrame(updateScrollChrome);
       }
     }, { passive: true });
-    window.addEventListener('resize', updateScrollChrome, { passive: true });
+    window.addEventListener('resize', () => {
+      updateScrollChrome();
+      positionTabGlider(true);
+      hideColPopover();
+    }, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => positionTabGlider(true));
+    }
     updateScrollChrome();
 
     renderSchedule();
