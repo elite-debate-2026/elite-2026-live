@@ -5,9 +5,9 @@
   "motto": "Where excellence speaks",
   "pairingMode": "swiss_league",
   "includeThirdPlace": false,
-  "currentRoundCode": "GF",
-  "updatedAt": "2026-12-03T16:48:19.060Z",
-  "lastActionSummary": "Avance a Gran Final E.L.I.T.E. con 0 conflictos de colegio y jueces.",
+  "currentRoundCode": "R1",
+  "updatedAt": "2026-12-03T16:49:54.777Z",
+  "lastActionSummary": "Mociones oficiales reveladas al público: R1, R2, R3, QF, SF, GF.",
   "driveSync": {
     "enabled": true,
     "folderId": "1YznOTNztI1Cb4oqPKLVfsAWo1EoYEV_1",
@@ -2502,10 +2502,11 @@
             ]
           },
           "result": {
-            "completed": false,
-            "defendingScore": null,
-            "attackingScore": null,
-            "winnerTeamId": null
+            "completed": true,
+            "defendingScore": 83,
+            "attackingScore": 89,
+            "winnerTeamId": "7A",
+            "recordedAt": "2026-12-03T16:48:19.509Z"
           }
         },
         {
@@ -2669,5 +2670,143 @@
     "mode": "auto",
     "offsetMinutes": 0,
     "manualBlockId": null
+  },
+  "publishedMotions": {
+    "R1": {
+      "1": {
+        "text": "¿Deberían los colegios permitir el uso regulado de teléfonos inteligentes como herramienta pedagógica, o prohibirlos por completo en la jornada escolar?",
+        "scope": "Mundial"
+      },
+      "2": {
+        "text": "¿Debería priorizarse la regulación estatal estricta de la inteligencia artificial frente a la autorregulación de la industria tecnológica para no frenar la innovación?",
+        "scope": "Mundial"
+      },
+      "3": {
+        "text": "¿Debe Colombia mantener la exploración de petróleo y gas para financiar su transición social y energética, o detener nuevos contratos desde ya?",
+        "scope": "Colombia"
+      },
+      "4": {
+        "text": "¿Deberían las plataformas digitales moderar activamente el contenido político polémico o limitarse a garantizar la libertad de expresión sin intervención editorial?",
+        "scope": "Mundial"
+      },
+      "5": {
+        "text": "¿Es mejor reemplazar los subsidios focalizados tradicionales por una renta básica universal, o mantener ayudas condicionadas a población vulnerable?",
+        "scope": "Mundial"
+      },
+      "6": {
+        "text": "¿Es más efectivo financiar directamente a las universidades públicas o ampliar créditos y becas para que el estudiante elija entre universidad pública y privada?",
+        "scope": "Colombia"
+      },
+      "7": {
+        "text": "¿Debería la energía nuclear expandirse como pilar de la transición climática o descartarse en favor exclusivo de energías renovables?",
+        "scope": "Mundial"
+      },
+      "8": {
+        "text": "¿Justifican las ganancias en seguridad ciudadana el uso de cámaras con reconocimiento facial en espacios públicos frente al derecho a la privacidad?",
+        "scope": "Mundial"
+      }
+    },
+    "R2": {
+      "1": {
+        "text": "¿Debe priorizar Colombia la salida negociada con todos los grupos armados ilegales o condicionar cualquier diálogo a un cese previo y verificación estricta?",
+        "scope": "Colombia"
+      },
+      "2": {
+        "text": "¿Debería estandarizarse la semana laboral de cuatro días o mantenerse el esquema de cinco días con flexibilidad horaria por sector?",
+        "scope": "Mundial"
+      },
+      "3": {
+        "text": "¿Deberían los museos internacionales repatriar piezas arqueológicas a sus países de origen o conservarlas bajo acuerdos de préstamo y acceso global compartido?",
+        "scope": "Mundial"
+      },
+      "4": {
+        "text": "¿Conviene que el sistema de salud colombiano sea administrado en su totalidad por el Estado o mantener un modelo mixto con aseguradoras privadas reguladas?",
+        "scope": "Colombia"
+      },
+      "5": {
+        "text": "¿Es más justo fijar topes legales al precio de los alquileres en grandes ciudades o incentivar la construcción privada para ampliar la oferta de vivienda?",
+        "scope": "Mundial"
+      },
+      "6": {
+        "text": "¿Debería ser obligatorio el voto en las democracias para fortalecer la legitimidad, o mantenerse voluntario para respetar la libertad de abstención?",
+        "scope": "Mundial"
+      },
+      "7": {
+        "text": "¿Debería mantenerse el examen Saber 11 (ICFES) como criterio principal de acceso universitario o complementarse con admisiones propias y trayectorias escolares?",
+        "scope": "Colombia"
+      },
+      "8": {
+        "text": "¿Deberían los gobiernos invertir fondos públicos en exploración espacial avanzada o destinar esos recursos exclusivamente a resolver necesidades terrestres inmediatas?",
+        "scope": "Mundial"
+      }
+    },
+    "R3": {
+      "1": {
+        "text": "¿Es más efectivo combatir el cambio climático mediante impuestos al carbono o mediante subsidios directos a tecnologías limpias?",
+        "scope": "Mundial"
+      },
+      "2": {
+        "text": "¿Debe Colombia aumentar la autonomía fiscal de departamentos y municipios o mantener una distribución centralizada desde el gobierno nacional?",
+        "scope": "Colombia"
+      },
+      "3": {
+        "text": "¿Debería permitirse la edición genética en humanos para erradicar enfermedades hereditarias graves o prohibirse por sus riesgos éticos y de desigualdad?",
+        "scope": "Mundial"
+      },
+      "4": {
+        "text": "¿Deberían los países aplicar aranceles proteccionistas para defender su industria local o sostener tratados de libre comercio sin barreras?",
+        "scope": "Mundial"
+      },
+      "5": {
+        "text": "¿Debe prohibirse toda actividad agropecuaria tradicional en zonas de páramo o permitir prácticas sostenibles reguladas para proteger el sustento campesino?",
+        "scope": "Colombia"
+      },
+      "6": {
+        "text": "¿Es preferible la educación estandarizada con evaluaciones nacionales únicas o un currículo flexible adaptado a las capacidades e intereses de cada estudiante?",
+        "scope": "Mundial"
+      },
+      "7": {
+        "text": "¿Deberían los deportes profesionales permitir el uso de tecnología avanzada (como el VAR y análisis biométrico total) o limitar su intervención para preservar el criterio humano?",
+        "scope": "Mundial"
+      },
+      "8": {
+        "text": "¿Deberían los países ricos priorizar la recepción directa de migrantes y refugiados o financiar programas de estabilización e integración en los países vecinos de origen?",
+        "scope": "Mundial"
+      }
+    },
+    "QF": {
+      "1": {
+        "text": "¿Es compatible el crecimiento económico continuo con la sostenibilidad ambiental, o deben las economías avanzadas adoptar metas de desaceleración del consumo?",
+        "scope": "Mundial"
+      },
+      "2": {
+        "text": "¿Debe fortalecerse el pilar público de pensiones (Colpensiones) como eje principal del sistema o incentivarse el ahorro individual en fondos privados?",
+        "scope": "Colombia"
+      },
+      "3": {
+        "text": "¿Debería obligarse por ley a las empresas tecnológicas a abrir el código de sus algoritmos de recomendación o protegerlos como propiedad intelectual?",
+        "scope": "Mundial"
+      },
+      "4": {
+        "text": "¿Debería eliminarse el derecho de veto en el Consejo de Seguridad de la ONU o mantenerse como mecanismo para evitar conflictos directos entre grandes potencias?",
+        "scope": "Mundial"
+      }
+    },
+    "SF": {
+      "1": {
+        "text": "¿Debe prevalecer el principio de no intervención y soberanía nacional o la responsabilidad internacional de intervenir ante crisis humanitarias graves?",
+        "scope": "Mundial"
+      },
+      "2": {
+        "text": "¿Debe Colombia priorizar la inversión pública en infraestructura física (vías, trenes y puertos) o en ciencia, tecnología y capital humano para impulsar su desarrollo?",
+        "scope": "Colombia"
+      }
+    },
+    "GF": {
+      "1": {
+        "text": "¿Es la democracia liberal tradicional el mejor sistema para responder a las crisis del siglo XXI, o requiere reformas estructurales profundas hacia modelos más tecnocráticos o participativos?",
+        "scope": "Mundial"
+      }
+    }
   }
 }
