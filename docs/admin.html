@@ -7,11 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="./assets/tex-navy-cloth.webp" />
-  <link rel="preload" as="image" href="./assets/tex-cotton-paper.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202604" />
+  <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
+  <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202605" />
   <style>
-    /* Admin-Exclusive Controls, Grading Modals, Private 48 Table & Motions Manager */
+    /* Admin-Exclusive Controls, Smart Point Entry, Private 48 Table & Motions Manager */
     .top-banner-main {
       gap: 0.75rem 1rem;
     }
@@ -21,6 +21,18 @@
     .header-actions .btn-sm {
       padding: 0.34rem 0.62rem;
       font-size: 0.72rem;
+    }
+    .chapter-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.92rem;
+      scroll-margin-top: 132px;
+    }
+    .chapter-nav-roman {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      opacity: 0.88;
+      margin-right: 0.14rem;
     }
     .admin-status-row {
       display: flex;
@@ -38,27 +50,32 @@
       gap: 0.5rem;
       line-height: 1.4;
     }
+
+    /* Smart Dictation Engine */
     .dictation-form {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
     .dictation-label {
-      font-family: var(--font-inscribed);
-      font-size: 0.69rem;
+      font-family: var(--font-display);
+      font-size: 0.67rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--navy-accent);
+      color: var(--gold-deep);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
     }
     .dictation-input {
       flex: 1 1 320px;
-      padding: 0.52rem 0.8rem;
+      padding: 0.52rem 0.85rem;
       border-radius: var(--radius-ctrl);
-      border: 1px solid var(--hairline-paper-strong);
-      background: #FFFDF9;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
       font-family: var(--font-sans);
       font-size: 0.8rem;
       color: var(--ink-primary);
@@ -66,19 +83,183 @@
     }
     .dictation-input:focus {
       outline: none;
-      border-color: var(--brass);
-      box-shadow: 0 0 0 3px rgba(159, 125, 56, 0.15);
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(212, 166, 52, 0.2);
+    }
+    .dictation-mic-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      padding: 0.48rem 0.72rem;
+      border-radius: var(--radius-ctrl);
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--navy-accent);
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-spring);
+    }
+    .dictation-mic-btn:hover {
+      border-color: var(--gold-primary);
+      background: var(--gold-soft);
+      transform: translateY(-1px);
+    }
+    .dictation-mic-btn.listening {
+      background: #9E2424;
+      color: #FFFFFF;
+      border-color: #DC2626;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.22);
+      animation: micPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22); }
+      50%      { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0.08); }
+    }
+    .dictation-preview {
+      margin-top: 0.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.36rem;
+    }
+    .dictation-preview:empty {
+      display: none;
+    }
+    .dict-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem 0.8rem;
+      padding: 0.48rem 0.78rem;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      line-height: 1.38;
+      border: 1px solid var(--status-ok-border);
+      background: var(--status-ok-bg);
+      color: var(--status-ok);
+      animation: gentleReveal 0.22s var(--ease-expo) both;
+    }
+    .dict-preview-row.warn {
+      border-color: #E2BE74;
+      background: var(--status-warn-bg);
+      color: var(--status-warn);
+    }
+    .dict-preview-row.err {
+      border-color: var(--status-loss-border);
+      background: var(--status-loss-bg);
+      color: var(--status-loss);
+    }
+    .dict-preview-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .dictation-help-row {
+      margin-top: 0.48rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem 0.85rem;
     }
     .dictation-help {
-      margin-top: 0.45rem;
       font-size: 0.75rem;
       color: var(--ink-muted);
+    }
+    .dict-examples {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.36rem;
+    }
+    .dict-example-chip {
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      border: 1px solid #DFC686;
+      background: #FFFDF7;
+      color: var(--navy-accent);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .dict-example-chip:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Quick-Jump Pending Rooms Bar inside Escenarios */
+    .pending-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem 0.9rem;
+      padding: 0.72rem 0.95rem;
+      margin-bottom: 1.15rem;
+      border-radius: var(--radius-inner);
+      background: linear-gradient(135deg, #FCF8EC 0%, #FFFFFF 55%, #F8F1DD 100%);
+      border: 1.5px solid #DEC277;
+      box-shadow: 0 3px 12px rgba(123, 85, 13, 0.08);
+    }
+    .pending-bar.all-done {
+      background: linear-gradient(135deg, #E8F8F0 0%, #FFFFFF 65%, #EDF9F3 100%);
+      border-color: var(--status-ok-border);
+    }
+    .pending-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.42rem;
+      flex: 1 1 360px;
+    }
+    .pending-bar-label {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-right: 0.2rem;
+    }
+    .pending-bar.all-done .pending-bar-label {
+      color: var(--status-ok);
+    }
+    .pending-room-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #D7B458;
+      background: #FFFFFF;
+      color: var(--bg-navy);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-spring);
+    }
+    .pending-room-chip:hover {
+      background: linear-gradient(135deg, #FFF7D6 0%, #F4DA84 100%);
+      border-color: #B6851E;
+      transform: translateY(-1.5px);
+      box-shadow: 0 4px 12px rgba(182, 133, 30, 0.24);
+    }
+    .pending-room-chip .pr-vs {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      color: var(--ink-secondary);
+      font-weight: 600;
     }
 
     /* Admin Motion Plaque visibility badge */
     .motion-plaque.is-hidden-pub {
       border-left-color: var(--ink-muted);
-      background-color: rgba(239, 232, 218, 0.72);
+      background: #F4F5F7;
     }
     .motion-pills-right {
       display: inline-flex;
@@ -93,10 +274,10 @@
       font-size: 0.67rem;
       font-weight: 700;
       padding: 0.14rem 0.5rem;
-      border-radius: 3px;
+      border-radius: 5px;
       background: rgba(75, 85, 101, 0.12);
       color: var(--ink-secondary);
-      border: 1px solid rgba(75, 85, 101, 0.28);
+      border: 1px solid rgba(75, 85, 101, 0.26);
     }
     .motion-vis-pill.public {
       background: var(--status-ok-bg);
@@ -114,14 +295,12 @@
       align-items: center;
       gap: 0.58rem;
       max-width: min(460px, calc(100vw - 140px));
-      padding: 0.68rem 1rem;
+      padding: 0.7rem 1.05rem;
       border-radius: var(--radius-inner);
-      background-color: var(--bg-navy);
-      background-image: url('./assets/tex-navy-cloth.webp');
-      background-size: 200px 200px;
+      background: linear-gradient(155deg, #132C55 0%, #061226 100%);
       color: var(--ink-on-navy);
-      border: 1px solid rgba(213, 186, 120, 0.56);
-      box-shadow: 0 14px 36px rgba(3, 8, 18, 0.56);
+      border: 1.5px solid #E8C55B;
+      box-shadow: 0 14px 36px rgba(3, 8, 18, 0.58), 0 0 18px rgba(232, 197, 91, 0.2);
       font-size: 0.79rem;
       font-weight: 600;
       opacity: 0;
@@ -132,7 +311,7 @@
     }
     .admin-toast.visible { opacity: 1; visibility: visible; transform: translate3d(0, 0, 0); }
     .toast-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: #4CD49A; }
-    .admin-toast.warn .toast-dot { background: #E5A93C; }
+    .admin-toast.warn .toast-dot { background: #F0B429; }
     .admin-toast.err .toast-dot { background: #E05A5A; }
 
     /* Admin Dossier Private Debaters Grid */
@@ -144,11 +323,10 @@
     }
     @media (max-width: 660px) { .dossier-debaters-grid { grid-template-columns: 1fr; } }
     .dossier-debater-card {
-      padding: 0.75rem 0.85rem;
-      border-radius: 3px;
-      background-color: var(--bg-parchment);
-      background-image: url('./assets/tex-parchment-warm.webp');
-      border: 1px solid var(--hairline-paper-strong);
+      padding: 0.78rem 0.88rem;
+      border-radius: 8px;
+      background: var(--bg-surface-warm);
+      border: 1px solid #DEC990;
     }
     .dossier-debater-name { font-size: 0.81rem; font-weight: 700; color: var(--bg-navy); margin-bottom: 0.25rem; }
     .dossier-debater-stats { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-secondary); margin-bottom: 0.32rem; }
@@ -163,25 +341,22 @@
       padding: 0.85rem 1.05rem;
       border-radius: var(--radius-inner);
       margin-bottom: 1rem;
-      background-color: var(--bg-navy);
-      background-image: url('./assets/tex-navy-cloth.webp');
-      background-size: 220px 220px;
+      background: linear-gradient(155deg, #132C55 0%, #071429 100%);
       color: var(--ink-on-navy);
-      border: 1px solid rgba(213, 186, 120, 0.44);
+      border: 1.5px solid rgba(232, 197, 91, 0.55);
       font-size: 0.78rem;
     }
     .motion-round-group {
-      border: 1px solid var(--hairline-paper-strong);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius-inner);
       overflow: hidden;
       margin-bottom: 0.95rem;
-      background: var(--bg-paper-bright);
+      background: #FFFFFF;
     }
     .motion-round-head {
       padding: 0.68rem 0.95rem;
-      background-color: var(--bg-parchment);
-      background-image: url('./assets/tex-parchment-warm.webp');
-      border-bottom: 1px solid var(--hairline-paper);
+      background: var(--bg-surface-warm);
+      border-bottom: 1px solid var(--border-hairline);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -190,15 +365,15 @@
     }
     .motion-round-title { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 700; color: var(--bg-navy); }
     .motion-toggle-btn {
-      padding: 0.3rem 0.74rem;
-      border-radius: 3px;
+      padding: 0.32rem 0.76rem;
+      border-radius: 6px;
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid var(--hairline-paper-strong);
-      background: var(--bg-paper-bright);
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       color: var(--ink-secondary);
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: all 0.2s ease;
     }
     .motion-toggle-btn.is-public {
       background: var(--status-ok-bg);
@@ -213,22 +388,21 @@
       width: 100%;
       min-height: 52px;
       padding: 0.45rem 0.62rem;
-      border-radius: 3px;
-      border: 1px solid var(--hairline-paper-strong);
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
       font-family: var(--font-sans);
       font-size: 0.77rem;
       line-height: 1.42;
       resize: vertical;
-      background: #FFFDF9;
+      background: #FFFFFF;
       color: var(--ink-primary);
     }
-    .motion-textarea:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(159, 125, 56, 0.14); }
+    .motion-textarea:focus { outline: none; border-color: var(--gold-primary); box-shadow: 0 0 0 3px rgba(212, 166, 52, 0.16); }
 
     /* Admin Schedule Controls */
     .admin-sched-box {
-      background-color: var(--bg-parchment);
-      background-image: url('./assets/tex-parchment-warm.webp');
-      border: 1px solid var(--hairline-paper-strong);
+      background: var(--bg-surface-warm);
+      border: 1px solid #DEC990;
       border-radius: var(--radius-inner);
       padding: 0.85rem 1rem;
       margin-bottom: 1rem;
@@ -236,72 +410,206 @@
     }
     .offset-btns { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem; }
 
-    /* 3 + 3 Individual Room Grading Modal */
+    /* Supercharged 3 + 3 Individual Room Grading Modal */
+    .modal-quick-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.82rem;
+      margin-bottom: 0.95rem;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #FCF7E6 0%, #FFFFFF 60%, #F7EFD7 100%);
+      border: 1.5px solid #DEC277;
+    }
+    .modal-quick-strip label {
+      font-family: var(--font-display);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      white-space: nowrap;
+    }
+    .modal-quick-input {
+      flex: 1 1 210px;
+      padding: 0.4rem 0.68rem;
+      border-radius: 6px;
+      border: 1px solid #D4B563;
+      background: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--bg-navy);
+    }
+    .modal-quick-input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(212, 166, 52, 0.2);
+    }
+    .modal-quick-hint {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.71rem;
+      color: var(--ink-secondary);
+    }
+    .auto-jump-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.34rem;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--navy-accent);
+      cursor: pointer;
+      user-select: none;
+    }
+    .auto-jump-toggle input { accent-color: var(--gold-primary); cursor: pointer; }
     .score-sides-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    @media (max-width: 620px) { .score-sides-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .score-sides-grid { grid-template-columns: 1fr; } }
     .score-side-card {
-      background: var(--bg-paper-bright);
-      border: 1px solid var(--hairline-paper-strong);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-inner);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
     }
     .score-side-card.leading {
       border-color: var(--status-ok);
-      box-shadow: 0 6px 18px rgba(29, 94, 71, 0.14), 0 0 0 1px var(--status-ok);
+      box-shadow: 0 8px 20px rgba(15, 110, 75, 0.16), 0 0 0 1px var(--status-ok);
     }
-    .score-side-accent { height: 4px; width: 100%; }
+    .score-side-accent { height: 4.5px; width: 100%; }
     .score-side-head {
-      padding: 0.72rem 0.9rem;
-      border-bottom: 1px solid var(--hairline-paper);
-      background-color: var(--bg-parchment);
-      background-image: url('./assets/tex-parchment-warm.webp');
+      padding: 0.72rem 0.88rem;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-surface-warm);
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
-    .score-side-title { font-weight: 700; font-size: 0.88rem; color: var(--bg-navy); line-height: 1.2; }
-    .score-side-school { font-size: 0.73rem; color: var(--ink-secondary); }
-    .score-members-list { padding: 0.8rem 0.9rem; display: flex; flex-direction: column; gap: 0.62rem; }
-    .member-score-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
-    .member-score-label { flex: 1 1 auto; min-width: 0; }
-    .member-score-name { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .member-score-meta { display: block; font-size: 0.69rem; color: var(--ink-muted); }
-    .member-score-input {
-      width: 78px;
-      flex: 0 0 78px;
-      padding: 0.44rem 0.5rem;
-      border-radius: 3px;
-      border: 1px solid var(--hairline-paper-strong);
-      background: #FFFDF9;
+    .score-side-head-left {
+      display: flex;
+      align-items: center;
+      gap: 0.62rem;
+      min-width: 0;
+    }
+    .score-side-title { font-weight: 700; font-size: 0.86rem; color: var(--bg-navy); line-height: 1.2; }
+    .score-side-school { font-size: 0.72rem; color: var(--ink-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .side-split-btn {
+      padding: 0.2rem 0.5rem;
+      border-radius: 5px;
+      border: 1px solid #D7B866;
+      background: #FFFFFF;
+      color: var(--gold-deep);
+      font-size: 0.66rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .side-split-btn:hover { background: var(--gold-soft); border-color: var(--gold-primary); }
+    .side-split-inline {
+      display: none;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.88rem;
+      background: #FDF8EA;
+      border-bottom: 1px solid #E5D29D;
+      font-size: 0.72rem;
+    }
+    .side-split-inline.open { display: flex; }
+    .side-split-inline input {
+      width: 68px;
+      padding: 0.25rem 0.4rem;
+      border-radius: 5px;
+      border: 1px solid #C89B32;
       font-family: var(--font-mono);
-      font-size: 0.95rem;
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+    .score-members-list { padding: 0.78rem 0.88rem; display: flex; flex-direction: column; gap: 0.58rem; }
+    .member-score-row { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; }
+    .member-score-label { flex: 1 1 auto; min-width: 0; }
+    .member-score-name { display: block; font-size: 0.79rem; font-weight: 600; color: var(--ink-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .member-score-meta { display: block; font-size: 0.68rem; color: var(--ink-muted); }
+    .score-input-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.24rem;
+      flex-shrink: 0;
+    }
+    .nudge-btn {
+      width: 24px;
+      height: 32px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-warm);
+      color: var(--bg-navy);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+    .nudge-btn:hover { background: var(--gold-soft); border-color: var(--gold-primary); color: var(--gold-deep); }
+    .member-score-input {
+      width: 68px;
+      flex: 0 0 68px;
+      padding: 0.38rem 0.35rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
       font-weight: 700;
       text-align: center;
       color: var(--bg-navy);
     }
-    .member-score-input:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(159, 125, 56, 0.16); }
+    .member-score-input:focus { outline: none; border-color: var(--gold-primary); box-shadow: 0 0 0 3px rgba(212, 166, 52, 0.2); }
     .member-score-input.invalid { border-color: var(--status-loss); background: #FEF4F4; }
+    .member-score-input.anomaly { border-color: #D97706; background: #FFFBEB; }
     .score-total-box {
       margin-top: auto;
       padding: 0.68rem 0.9rem;
-      background-color: var(--bg-parchment);
-      background-image: url('./assets/tex-parchment-warm.webp');
-      border-top: 1px solid var(--hairline-paper);
+      background: var(--bg-surface-warm);
+      border-top: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
     .score-total-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-secondary); }
-    .score-total-val { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 700; color: var(--bg-navy); }
+    .score-total-val { font-family: var(--font-mono); font-size: 1.34rem; font-weight: 700; color: var(--bg-navy); transition: transform 0.2s var(--ease-spring); }
+    .score-total-val.pop { transform: scale(1.16); color: var(--gold-deep); }
+    .score-anomaly-banner {
+      display: none;
+      margin-top: 0.72rem;
+      padding: 0.56rem 0.85rem;
+      border-radius: 7px;
+      background: #FFFBEB;
+      border: 1px solid #F59E0B;
+      color: #92400E;
+      font-size: 0.76rem;
+      font-weight: 600;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .score-anomaly-banner.visible { display: flex; }
     .score-verdict-bar {
-      margin-top: 0.95rem;
+      margin-top: 0.85rem;
       padding: 0.78rem 0.98rem;
-      border-radius: 3px;
-      border: 1px solid var(--hairline-paper-strong);
-      background: var(--bg-parchment);
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-warm);
       font-size: 0.81rem;
       display: flex;
       flex-wrap: wrap;
@@ -310,34 +618,34 @@
       gap: 0.6rem;
     }
     .score-verdict-bar.win { background: var(--status-ok-bg); border-color: var(--status-ok-border); color: var(--status-ok); }
-    .score-verdict-bar.tie { background: var(--status-warn-bg); border-color: rgba(139, 87, 24, 0.34); color: var(--status-warn); }
+    .score-verdict-bar.tie { background: var(--status-warn-bg); border-color: #E2BE74; color: var(--status-warn); }
     .score-verdict-bar.err { background: var(--status-loss-bg); border-color: var(--status-loss-border); color: var(--status-loss); }
     .tie-pick-group { display: flex; flex-wrap: wrap; gap: 0.42rem; }
     .tie-pick-btn {
       padding: 0.32rem 0.72rem;
-      border-radius: 3px;
-      border: 1px solid var(--hairline-paper-strong);
-      background: #FFFDF9;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       color: var(--ink-primary);
       font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
-    .tie-pick-btn.selected { background: var(--bg-navy-elevated); color: #F4E4B7; border-color: var(--brass-mid); }
-    .score-privacy-note { margin-top: 0.72rem; font-size: 0.73rem; color: var(--ink-muted); }
+    .tie-pick-btn.selected { background: var(--bg-navy-elevated); color: #FFF4C6; border-color: var(--gold-bright); }
+    .score-privacy-note { margin-top: 0.7rem; font-size: 0.73rem; color: var(--ink-muted); display: flex; align-items: flex-start; gap: 0.35rem; }
 
     /* Private 48-Debater Table Controls */
     .private-lock-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.36rem;
-      padding: 0.24rem 0.66rem;
-      border-radius: 3px;
-      background: rgba(185, 151, 78, 0.14);
-      color: #F0DFB3;
-      border: 1px solid rgba(213, 186, 120, 0.42);
-      font-family: var(--font-inscribed);
-      font-size: 0.64rem;
+      padding: 0.24rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(232, 197, 91, 0.16);
+      color: #FFF4C6;
+      border: 1px solid rgba(232, 197, 91, 0.48);
+      font-family: var(--font-display);
+      font-size: 0.63rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -349,37 +657,42 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem 1.25rem;
-      padding: 0.95rem 1.5rem;
-      background-color: var(--bg-parchment);
-      background-image: url('./assets/tex-parchment-warm.webp');
-      border-bottom: 1px solid var(--hairline-paper);
+      padding: 0.95rem 1.45rem;
+      background: var(--bg-surface-warm);
+      border-bottom: 1px solid var(--border-hairline);
     }
     .sort-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
     .sort-pill {
-      padding: 0.34rem 0.72rem;
-      border-radius: 3px;
-      border: 1px solid var(--hairline-paper-strong);
-      background: var(--bg-paper-bright);
+      padding: 0.34rem 0.74rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       color: var(--ink-secondary);
       font-family: var(--font-sans);
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: all 0.18s ease;
     }
-    .sort-pill:hover:not(.active) { border-color: var(--brass); color: var(--bg-navy); }
-    .sort-pill.active { background: var(--bg-navy-elevated); color: #F2DFAC; border-color: rgba(213, 186, 120, 0.56); }
+    .sort-pill:hover:not(.active) { border-color: var(--gold-primary); color: var(--bg-navy); }
+    .sort-pill.active {
+      background-image: url('./assets/tex-gold-luxury.webp');
+      background-size: 240px 100%;
+      color: #101928;
+      border-color: #B6851E;
+      font-weight: 700;
+    }
     .private-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
     .private-select, .private-search {
       padding: 0.38rem 0.68rem;
-      border-radius: 3px;
-      border: 1px solid var(--hairline-paper-strong);
-      background: #FFFDF9;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
       font-family: var(--font-sans);
       font-size: 0.76rem;
       color: var(--ink-primary);
     }
-    .private-select:focus, .private-search:focus { outline: none; border-color: var(--brass); box-shadow: 0 0 0 3px rgba(159, 125, 56, 0.14); }
+    .private-select:focus, .private-search:focus { outline: none; border-color: var(--gold-primary); box-shadow: 0 0 0 3px rgba(212, 166, 52, 0.18); }
     .private-search { min-width: 220px; }
     .debater-round-chip {
       display: inline-block;
@@ -387,34 +700,49 @@
       font-size: 0.68rem;
       font-weight: 600;
       padding: 1px 6px;
-      border-radius: 3px;
-      background: rgba(27, 51, 88, 0.08);
+      border-radius: 4px;
+      background: rgba(24, 52, 94, 0.08);
       color: var(--navy-accent);
       margin-right: 4px;
       margin-bottom: 2px;
       white-space: nowrap;
     }
     .debater-sub-tag { display: block; font-size: 0.69rem; color: var(--ink-muted); font-weight: 500; }
-    .standings-table tr.podium-1 { background-color: rgba(185, 151, 78, 0.12); }
-    .standings-table tr.podium-2 { background-color: rgba(27, 51, 88, 0.055); }
-    .standings-table tr.podium-3 { background-color: rgba(159, 125, 56, 0.065); }
+    .standings-table tr.podium-1 { background-color: rgba(232, 197, 91, 0.16); }
+    .standings-table tr.podium-2 { background-color: rgba(24, 52, 94, 0.055); }
+    .standings-table tr.podium-3 { background-color: rgba(196, 150, 44, 0.08); }
 
     /* Members & Schools Modals */
-    .members-school-card { background: var(--bg-paper-bright); border: 1px solid var(--hairline-paper-strong); border-radius: var(--radius-inner); margin-bottom: 0.85rem; overflow: hidden; }
-    .members-school-head { padding: 0.58rem 0.9rem; background: var(--bg-parchment); border-bottom: 1px solid var(--hairline-paper); display: flex; align-items: center; gap: 0.48rem; font-weight: 700; font-size: 0.83rem; color: var(--bg-navy); }
+    .members-school-card { background: #FFFFFF; border: 1px solid var(--border-strong); border-radius: var(--radius-inner); margin-bottom: 0.85rem; overflow: hidden; }
+    .members-school-head { padding: 0.58rem 0.9rem; background: var(--bg-surface-warm); border-bottom: 1px solid var(--border-hairline); display: flex; align-items: center; gap: 0.48rem; font-weight: 700; font-size: 0.83rem; color: var(--bg-navy); }
     .members-teams-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; padding: 0.8rem 0.9rem; }
     @media (max-width: 620px) { .members-teams-grid { grid-template-columns: 1fr; } }
     .members-team-col h4 { margin: 0 0 0.48rem; font-size: 0.76rem; color: var(--ink-secondary); display: flex; align-items: center; gap: 0.35rem; }
     .member-name-field { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.42rem; }
     .member-name-field span { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); width: 24px; flex: 0 0 24px; }
-    .member-name-field input { flex: 1 1 auto; padding: 0.4rem 0.62rem; border-radius: 3px; border: 1px solid var(--hairline-paper-strong); font-size: 0.78rem; background: #FFFDF9; }
-    .member-name-field input:focus { outline: none; border-color: var(--brass); }
-    .school-edit-card { display: flex; flex-direction: column; gap: 0.48rem; padding: 0.7rem 0.85rem; background: var(--bg-paper-bright); border: 1px solid var(--hairline-paper-strong); border-radius: 3px; }
+    .member-name-field input { flex: 1 1 auto; padding: 0.4rem 0.62rem; border-radius: 6px; border: 1px solid var(--border-strong); font-size: 0.78rem; background: #FFFFFF; }
+    .member-name-field input:focus { outline: none; border-color: var(--gold-primary); }
+    .school-edit-card { display: flex; flex-direction: column; gap: 0.48rem; padding: 0.7rem 0.85rem; background: #FFFFFF; border: 1px solid var(--border-strong); border-radius: 7px; }
     .school-color-pickers { display: flex; align-items: center; gap: 0.8rem; font-size: 0.72rem; color: var(--ink-secondary); }
     .school-color-pickers label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
-    .school-color-pickers input[type="color"] { width: 24px; height: 20px; padding: 0; border: 1px solid var(--hairline-paper-strong); border-radius: 3px; background: none; cursor: pointer; }
-    .glossary-item.private-item { border-left: 3px solid var(--brass); }
+    .school-color-pickers input[type="color"] { width: 24px; height: 20px; padding: 0; border: 1px solid var(--border-strong); border-radius: 4px; background: none; cursor: pointer; }
+    .glossary-item.private-item { border-left: 3.5px solid var(--gold-primary); }
     .room-svg-wrapper[data-eval] { cursor: pointer; }
+    .btn-save-next {
+      background: linear-gradient(155deg, #163464 0%, #0A1D3B 100%);
+      color: #FFF4C6;
+      border: 1.5px solid #E8C55B;
+    }
+    .btn-save-next:hover:not(:disabled) {
+      background: linear-gradient(155deg, #1E4480 0%, #0E274E 100%);
+      border-color: #FFF4C6;
+      box-shadow: 0 6px 18px rgba(14, 39, 78, 0.34);
+    }
+    @media (max-width: 640px) {
+      .chapter-section { scroll-margin-top: 16px; }
+      .private-controls-bar { padding: 0.85rem 0.95rem; }
+      .private-search { min-width: 0; width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -460,12 +788,13 @@
           <span class="phase-progress-meta" id="sticky-phase-meta"></span>
         </div>
 
-        <nav class="chapter-nav" aria-label="Navegación por capítulos">
-          <a href="#sec-arenas" class="chapter-nav-link active" data-chapter="sec-arenas"><span class="chapter-nav-roman">I</span>Escenarios</a>
-          <a href="#sec-league" class="chapter-nav-link" data-chapter="sec-league"><span class="chapter-nav-roman">II</span>Liga</a>
-          <a href="#bracket-section" class="chapter-nav-link" data-chapter="bracket-section"><span class="chapter-nav-roman">III</span>Llave</a>
-          <a href="#sec-top16" class="chapter-nav-link" data-chapter="sec-top16"><span class="chapter-nav-roman">IV</span>Top 16</a>
-          <a href="#private-leaderboard-section" class="chapter-nav-link" data-chapter="private-leaderboard-section"><span class="chapter-nav-roman">V</span>Privado 48</a>
+        <nav class="view-nav" aria-label="Navegación por capítulos">
+          <a href="#sec-arenas" class="view-nav-btn active" data-chapter="sec-arenas"><span class="chapter-nav-roman">I</span>Escenarios</a>
+          <a href="#sec-league" class="view-nav-btn" data-chapter="sec-league"><span class="chapter-nav-roman">II</span>Liga</a>
+          <a href="#bracket-section" class="view-nav-btn" data-chapter="bracket-section"><span class="chapter-nav-roman">III</span>Llave</a>
+          <a href="#sec-top16" class="view-nav-btn" data-chapter="sec-top16"><span class="chapter-nav-roman">IV</span>Top 16</a>
+          <a href="#sec-schools" class="view-nav-btn" data-chapter="sec-schools"><span class="chapter-nav-roman">V</span>Colegios</a>
+          <a href="#private-leaderboard-section" class="view-nav-btn" data-chapter="private-leaderboard-section"><span class="chapter-nav-roman">VI</span>Privado 48</a>
         </nav>
 
         <button type="button" class="schedule-mini-chip" id="btn-ribbon-schedule" title="Abrir Control y Horario en Vivo">
@@ -553,13 +882,24 @@
       </div>
 
       <div class="control-band">
-        <form class="dictation-form" id="dictation-form">
-          <label for="dictation-input" class="dictation-label">Dictado Rápido</label>
-          <input type="text" id="dictation-input" class="dictation-input" placeholder="Ej: Coliseo de Roma LC-A 31 32 30 vs RR-B 28 29 30 (6 puntajes) o Coliseo de Roma ganó LC-A 93 a 87" />
-          <button type="submit" class="btn btn-navy btn-sm">Aplicar y Publicar</button>
+        <form class="dictation-form" id="dictation-form" autocomplete="off">
+          <label for="dictation-input" class="dictation-label">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Dictado Inteligente
+          </label>
+          <input type="text" id="dictation-input" class="dictation-input" placeholder="Ej: LC-A 31 32 30 vs RR-B 28 29 30  |  1 31 32 30 28 29 30  |  roma 93 87; verona 89 91" />
+          <button type="button" class="dictation-mic-btn" id="btn-voice-dictate" style="display:none;" title="Dictar puntajes por voz (es-CO)">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            <span id="voice-mic-label">Voz</span>
+          </button>
+          <button type="submit" class="btn btn-navy btn-sm" id="btn-dictation-apply">Aplicar y Publicar</button>
         </form>
-        <div id="dictation-msg" class="dictation-help">
-          Haz clic en cualquier coliseo activo para calificar a los 3 integrantes de cada equipo (la suma define el puntaje y ganador). En el sitio público solo se muestran totales por equipo.
+        <div id="dictation-preview" class="dictation-preview" aria-live="polite"></div>
+        <div class="dictation-help-row">
+          <div id="dictation-msg" class="dictation-help">
+            Detecta automáticamente el coliseo por <strong>sigla de equipo</strong>, <strong>número de sala</strong> o <strong>nombre</strong>; admite múltiples salas separadas por <code>;</code> y previsualiza el ganador al instante.
+          </div>
+          <div id="dict-examples" class="dict-examples"></div>
         </div>
       </div>
 
@@ -581,16 +921,17 @@
         <div class="chapter-kicker">
           <span class="chapter-roman">I</span>
           <span class="chapter-rule"></span>
-          <span class="chapter-label">Escenarios Oficiales · Calificación 3 + 3 en Vivo</span>
+          <span class="chapter-label">Escenarios Oficiales · Calificación Inteligente 3 + 3 en Vivo</span>
         </div>
         <div class="chapter-title-row">
           <h2 id="coliseums-heading">Disposición en Vivo de los 8 Coliseos de Debate</h2>
-          <p class="chapter-lead" id="coliseums-sub">Haz clic en cualquier coliseo activo para ingresar los 3 + 3 puntajes individuales y publicar el resultado al instante</p>
+          <p class="chapter-lead" id="coliseums-sub">Haz clic en cualquier coliseo activo (o usa la barra de salas pendientes / Alt+N) para ingresar los 3 + 3 puntajes y avanzar de sala en sala</p>
         </div>
       </div>
 
       <div class="section-card">
         <div class="arenas-folio-body">
+          <div id="pending-rooms-bar"></div>
           <div class="rooms-grid" id="rooms-grid"></div>
           <div id="reserve-box"></div>
         </div>
@@ -701,11 +1042,50 @@
       </div>
     </section>
 
-    <!-- CHAPTER V · TABLA PRIVADA DE PUNTOS POR PERSONA (48 DELEGADOS — SOLO ADMIN) -->
-    <section class="chapter-section scroll-reveal" id="private-leaderboard-section" aria-labelledby="private-lb-heading">
+    <!-- CHAPTER V · PUNTOS POR COLEGIO (CONSOLIDADO EQUIPO A + EQUIPO B) -->
+    <section class="chapter-section scroll-reveal" id="sec-schools" aria-labelledby="schools-points-heading">
       <div class="chapter-header">
         <div class="chapter-kicker">
           <span class="chapter-roman">V</span>
+          <span class="chapter-rule"></span>
+          <span class="chapter-label">Clasificación Institucional · 8 Delegaciones</span>
+        </div>
+        <div class="chapter-title-row">
+          <h2 id="schools-points-heading">Puntos por Colegio — Consolidado Equipo A + Equipo B</h2>
+          <p class="chapter-lead">Haz clic en cualquier colegio para desplegar el aporte individual de su Equipo A y Equipo B (idéntico a la vista pública)</p>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="table-scroll">
+          <table class="standings-table">
+            <thead>
+              <tr>
+                <th><button type="button" class="col-abbr" data-abbr="Pos" data-full="Posición por Colegio" data-desc="Ranking institucional de los 8 colegios sumando los puntos acumulados de su Equipo A y Equipo B.">Pos</button></th>
+                <th>Colegio</th>
+                <th>Equipos</th>
+                <th class="num-col"><button type="button" class="col-abbr" data-abbr="DD" data-full="Debates Disputados (Colegio)" data-desc="Suma total de debates oficiales disputados entre Equipo A y Equipo B del colegio.">DD</button></th>
+                <th class="num-col"><button type="button" class="col-abbr" data-abbr="DG" data-full="Debates Ganados (Colegio)" data-desc="Suma de victorias obtenidas por Equipo A y Equipo B del colegio.">DG</button></th>
+                <th class="num-col"><button type="button" class="col-abbr" data-abbr="DP" data-full="Debates Perdidos (Colegio)" data-desc="Suma de derrotas acumuladas por Equipo A y Equipo B del colegio.">DP</button></th>
+                <th class="num-col"><button type="button" class="col-abbr" data-abbr="Pts Col." data-full="Puntos Totales del Colegio" data-desc="Suma combinada de puntos acumulados por Equipo A + Equipo B en todo el torneo.">Pts Col.</button></th>
+                <th class="num-col"><button type="button" class="col-abbr" data-abbr="Dif" data-full="Diferencia Combinada" data-desc="Margen neto combinado (puntos a favor menos en contra) entre ambos equipos del colegio.">Dif</button></th>
+                <th>Comparativa</th>
+              </tr>
+            </thead>
+            <tbody id="schools-points-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footnote">
+          <strong>Puntos por Colegio:</strong> Consolidado de <strong>Equipo A + Equipo B</strong> visible también en el sitio público bajo «Tabla de puntos».
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER VI · TABLA PRIVADA DE PUNTOS POR PERSONA (48 DELEGADOS — SOLO ADMIN) -->
+    <section class="chapter-section scroll-reveal" id="private-leaderboard-section" aria-labelledby="private-lb-heading">
+      <div class="chapter-header">
+        <div class="chapter-kicker">
+          <span class="chapter-roman">VI</span>
           <span class="chapter-rule"></span>
           <span class="chapter-label">Registro Confidencial · Respaldo Cifrado AES-256-GCM</span>
         </div>
@@ -839,16 +1219,16 @@
               <td>Cuatro indicadores en tiempo real: <strong>Debates Disputados (sobre 31)</strong>, <strong>Fase Oficial Activa</strong>, <strong>Líder General / Campeón E.L.I.T.E.</strong> y <strong>Auditoría de Integridad</strong> (0 conflictos de colegio).</td>
             </tr>
             <tr>
-              <td>Calificación 3 + 3 y Dictado Rápido</td>
-              <td>Haz clic en cualquier coliseo activo para ingresar los <strong>3 + 3 puntajes individuales</strong> (se suman automáticamente para el total del equipo y el ganador) o utiliza el <strong>Dictado Rápido</strong>. Solo los totales por equipo se publican en <code>state.json</code>.</td>
+              <td>Ingreso Inteligente 3 + 3 y Dictado en Vivo</td>
+              <td>Usa la <strong>barra de salas pendientes</strong> (o <code>Alt+N</code>), pega los <strong>6 puntajes de una vez</strong> dentro del modal, ajusta con <code>-1 / +1</code>, reparte totales si lo necesitas y pulsa <strong>Guardar y Siguiente Sala →</strong>. El <strong>Dictado Inteligente</strong> detecta automáticamente la sala por sigla de equipo, muestra vista previa en vivo, alerta posibles errores de digitación y admite lotes con <code>;</code> o voz.</td>
             </tr>
             <tr>
               <td>Cuadro de Honor — Llave Eliminatoria</td>
               <td>Ruta arquitectónica <strong>Cuartos → Semifinales → Gran Final → Premio E.L.I.T.E.</strong> alineada dinámicamente ante cruces anti-conflicto de colegio. Haz clic en cualquier equipo para abrir su Expediente.</td>
             </tr>
             <tr>
-              <td>Expediente Académico (Botón «Ficha»)</td>
-              <td>Abre el perfil completo del equipo: posiciones en Liga y Top 16, <strong>desglose privado de sus 3 delegados</strong> (solo visible en Admin) e historial cronológico de debates con enlaces entre rivales.</td>
+              <td>Puntos por Colegio y Expediente Académico</td>
+              <td>El capítulo V consolida automáticamente <strong>Equipo A + Equipo B</strong> por colegio con desglose expandible (igual que en el sitio público). El botón «Ficha» abre el Expediente completo con <strong>desglose privado de 3 delegados</strong>.</td>
             </tr>
             <tr>
               <td>Total de Debates (31) y Horario</td>
@@ -980,16 +1360,18 @@
     </div>
   </div>
 
-  <!-- Room Score Modal (3 + 3 Individual Scores) -->
+  <!-- Room Score Modal (Smart 3 + 3 Individual Scores) -->
   <div class="modal-backdrop" id="room-modal">
-    <div class="modal-dialog">
+    <div class="modal-dialog" style="max-width:820px;">
       <div class="modal-header">
         <h3 id="modal-title">Calificar Coliseo</h3>
         <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-modal">Cerrar</button>
       </div>
       <div class="modal-body" id="modal-body"></div>
       <div class="modal-footer">
+        <span id="modal-pending-counter" style="margin-right:auto; font-size:0.74rem; color:var(--ink-secondary); font-weight:600;"></span>
         <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancelar</button>
+        <button type="button" class="btn btn-save-next" id="btn-save-next-modal" style="display:none;">Guardar y Siguiente Sala →</button>
         <button type="button" class="btn btn-gold" id="btn-save-modal">Guardar y Publicar en Vivo</button>
       </div>
     </div>
@@ -1056,7 +1438,7 @@
       <div class="modal-body">
         <div class="schedule-now-card">
           <div class="schedule-now-top">
-            <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--brass-light); font-weight:700;" id="schedule-status-eyebrow">Progreso del Día</span>
+            <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--gold-bright); font-weight:700;" id="schedule-status-eyebrow">Progreso del Día</span>
             <span class="schedule-clock" id="schedule-live-clock">--:--</span>
           </div>
           <div class="schedule-now-title" id="schedule-now-title">Calculando…</div>
@@ -1239,6 +1621,8 @@
     let privateFilterSchool = 'ALL';
     let privateSearchQuery = '';
     let membersModalSchoolFilter = 'ALL';
+    let expandedSchoolId = null;
+    let autoAdvanceTwoDigits = localStorage.getItem('elite_2026_auto_jump_2d') === '1';
     let toastTimer = null;
 
     function showToast(msg, variant = 'ok') {
@@ -2063,6 +2447,102 @@
       list.sort((a, b) => (b.tier - a.tier) || (b.pf - a.pf) || (b.diff - a.diff) || (b.wins - a.wins) || a.teamId.localeCompare(b.teamId));
       list.forEach((x, i) => x.finalRank = i + 1);
       return list;
+    }
+
+    function computeSchoolStandings(st, top16) {
+      const bySchool = {};
+      for (const sc of st.schools) {
+        const sCode = getSchoolCode(sc);
+        bySchool[sc.id] = {
+          schoolId: sc.id, schoolName: sc.name, schoolCode: sCode,
+          teamColor: sc.teamColor, judgeColor: sc.judgeColor,
+          textOnTeam: getContrastText(sc.teamColor, sc.textOnTeam),
+          played: 0, wins: 0, losses: 0, pf: 0, diff: 0, teams: []
+        };
+      }
+      for (const t of top16) {
+        const row = bySchool[t.schoolId];
+        if (!row) continue;
+        row.played += t.played;
+        row.wins += t.wins;
+        row.losses += t.losses;
+        row.pf = Math.round((row.pf + t.pf) * 100) / 100;
+        row.diff = Math.round((row.diff + t.diff) * 100) / 100;
+        row.teams.push(t);
+      }
+      const list = Object.values(bySchool);
+      list.forEach(s => s.teams.sort((a, b) => a.suffix.localeCompare(b.suffix)));
+      list.sort((a, b) => (b.pf - a.pf) || (b.wins - a.wins) || (b.diff - a.diff) || a.schoolName.localeCompare(b.schoolName));
+      list.forEach((x, i) => x.rank = i + 1);
+      return list;
+    }
+
+    function renderSchoolStandings(st, top16) {
+      const schTbody = document.getElementById('schools-points-tbody');
+      if (!schTbody) return;
+      const schoolList = computeSchoolStandings(st, top16);
+      const maxSchoolPts = Math.max(1, ...schoolList.map(s => s.pf));
+      schTbody.innerHTML = schoolList.map((s, idx) => {
+        const barPct = Math.round((s.pf / maxSchoolPts) * 100);
+        const isOpen = expandedSchoolId === s.schoolId;
+        const mainRow = `
+          <tr data-sch="${s.schoolId}" data-toggle-school="${s.schoolId}" class="${idx === 0 ? 'award-elite-row' : ''}" title="Haz clic para ver el desglose de Equipo ${escHtml(s.schoolCode)}-A y ${escHtml(s.schoolCode)}-B">
+            <td style="font-family:var(--font-mono); font-weight:700; color:${idx === 0 ? 'var(--gold-deep)' : 'inherit'};">${s.rank}°</td>
+            <td>
+              <span class="team-cell-flex">
+                <span class="school-swatch-pair">
+                  <span class="school-swatch-lg" style="background:${s.teamColor}"></span>
+                  <span class="school-swatch-lg judge" style="background:${s.judgeColor}"></span>
+                </span>
+                <strong>${escHtml(s.schoolName)}</strong>
+                <span style="font-size:0.68rem; color:var(--ink-muted);">${isOpen ? '▲' : '▼'}</span>
+              </span>
+            </td>
+            <td style="font-family:var(--font-mono); font-size:0.76rem; color:var(--ink-secondary);">${escHtml(s.schoolCode)}-A · ${escHtml(s.schoolCode)}-B</td>
+            <td class="num-col">${s.played}</td>
+            <td class="num-col" style="font-weight:700;">${s.wins}</td>
+            <td class="num-col">${s.losses}</td>
+            <td class="num-col" style="font-weight:700; color:var(--bg-navy);">${s.pf}</td>
+            <td class="num-col">${s.diff > 0 ? '+' + s.diff : s.diff}</td>
+            <td>
+              <div class="school-pts-bar-wrap">
+                <div class="school-pts-track"><div class="school-pts-fill" style="width:${barPct}%;"></div></div>
+                <span style="font-family:var(--font-mono); font-size:0.69rem; color:var(--ink-muted); width:32px; text-align:right;">${barPct}%</span>
+              </div>
+            </td>
+          </tr>`;
+        if (!isOpen) return mainRow;
+        const detailRow = `
+          <tr class="school-breakdown-row">
+            <td colspan="9">
+              <div class="school-breakdown-flex">
+                ${s.teams.map(tm => `
+                  <div class="school-breakdown-chip" data-open-dossier="${escHtml(tm.teamId)}">
+                    <span class="team-cell-flex">
+                      ${teamBadgeHtml(tm.schoolCode, tm.suffix, tm.teamColor, tm.textOnTeam)}
+                      <span>
+                        <strong style="display:block; font-size:0.8rem; color:var(--bg-navy);">Equipo ${escHtml(tm.teamCode)}</strong>
+                        <span style="font-size:0.71rem; color:var(--ink-secondary);">${tm.wins}G–${tm.losses}P · ${tm.played} DD · Pos. #${tm.finalRank}</span>
+                      </span>
+                    </span>
+                    <span style="text-align:right;">
+                      <strong style="display:block; font-family:var(--font-mono); font-size:0.88rem; color:var(--bg-navy);">${tm.pf} Pts</strong>
+                      <span style="font-size:0.69rem; color:var(--gold-deep); font-weight:700;">Ver Expediente →</span>
+                    </span>
+                  </div>`).join('')}
+              </div>
+            </td>
+          </tr>`;
+        return mainRow + detailRow;
+      }).join('');
+
+      schTbody.querySelectorAll('tr[data-toggle-school]').forEach(tr => {
+        tr.onclick = () => {
+          const sid = Number(tr.dataset.toggleSchool);
+          expandedSchoolId = expandedSchoolId === sid ? null : sid;
+          renderSchoolStandings(st, top16);
+        };
+      });
     }
 
     function computeIndividualLeaderboard(st) {
@@ -2952,6 +3432,71 @@
         headingEl.textContent = isGF ? 'IX · Gran Auditorio Imperial — Escenario de la Gran Final' : 'Disposición en Vivo de los 8 Coliseos de Debate';
         subEl.textContent = isGF ? 'Estrado superior = Mesa del Jurado y Secretariado · Escenario central = Equipos Finalistas · Platea = 42 Delegados observadores' : 'Cuadrado superior = Mesa de Jueces · Mesas laterales enfrentadas, lado largo hacia los jueces · Clic en un coliseo para calificar 3 + 3';
       }
+      // Quick-Jump Pending Rooms Bar & Smart Dictation Dynamic Examples
+      const activeRooms = rd.rooms.filter(r => r.active);
+      const pendingRooms = activeRooms.filter(r => !r.result?.completed);
+      const pendingBarEl = document.getElementById('pending-rooms-bar');
+      if (pendingBarEl) {
+        if (pendingRooms.length === 0) {
+          const nextIdxBar = ROUND_ORDER.indexOf(rd.code) + 1;
+          pendingBarEl.innerHTML = `
+            <div class="pending-bar all-done">
+              <div class="pending-bar-left">
+                <span class="pending-bar-label">${ICON_CHECK} Ronda Completa (${activeRooms.length}/${activeRooms.length})</span>
+                <span style="font-size:0.76rem; color:var(--status-ok); font-weight:600;">Todos los escenarios de ${escHtml(ROUND_NAMES[rd.code] || rd.code)} ya tienen resultado oficial.</span>
+              </div>
+              ${nextIdxBar < ROUND_ORDER.length ? `<button type="button" class="btn btn-gold btn-sm" id="btn-bar-next-round">Generar ${escHtml(ROUND_LABELS[ROUND_ORDER[nextIdxBar]])} →</button>` : ''}
+            </div>`;
+          const barNext = document.getElementById('btn-bar-next-round');
+          if (barNext) barNext.onclick = () => document.getElementById('btn-next-round').click();
+        } else {
+          pendingBarEl.innerHTML = `
+            <div class="pending-bar">
+              <div class="pending-bar-left">
+                <span class="pending-bar-label">Pendientes (${pendingRooms.length}/${activeRooms.length}):</span>
+                ${pendingRooms.map(prm => {
+                  const pcol = isGF ? GRAND_FINAL_ARENA : getColiseum(prm.roomNumber);
+                  const pd = getTeamCode(prm.defendingTeamId, tMap, sMap);
+                  const pa = getTeamCode(prm.attackingTeamId, tMap, sMap);
+                  return `<button type="button" class="pending-room-chip" data-quick-open="${prm.roomNumber}" title="Abrir calificación inteligente 3+3 para ${escHtml(pcol.name)}">${escHtml(pcol.roman)} · ${escHtml(pcol.name.replace(/^(Coliseo|Arena|Anfiteatro)\s+de\s+/i, ''))} <span class="pr-vs">${escHtml(pd)} vs ${escHtml(pa)}</span></button>`;
+                }).join('')}
+              </div>
+              <button type="button" class="btn btn-gold btn-sm" id="btn-open-next-pending" title="Atajo de teclado: Alt + N">Calificar Siguiente Pendiente →</button>
+            </div>`;
+          pendingBarEl.querySelectorAll('[data-quick-open]').forEach(btn => {
+            btn.onclick = () => {
+              const target = rd.rooms.find(r => r.roomNumber === Number(btn.dataset.quickOpen));
+              if (target && target.active) openModal(target);
+            };
+          });
+          const nextPendBtn = document.getElementById('btn-open-next-pending');
+          if (nextPendBtn) nextPendBtn.onclick = () => openModal(pendingRooms[0]);
+        }
+      }
+
+      const exBox = document.getElementById('dict-examples');
+      if (exBox) {
+        const sampleRm = pendingRooms[0] || activeRooms[0];
+        if (sampleRm) {
+          const sd = getTeamCode(sampleRm.defendingTeamId, tMap, sMap);
+          const sa = getTeamCode(sampleRm.attackingTeamId, tMap, sMap);
+          const ex1 = `${sd} 31 32 30 vs ${sa} 28 29 30`;
+          const ex2 = `${sampleRm.roomNumber} 92 88`;
+          exBox.innerHTML = `
+            <span style="font-size:0.69rem; color:var(--ink-muted);">Probar:</span>
+            <button type="button" class="dict-example-chip" data-fill-dict="${escHtml(ex1)}">${escHtml(ex1)}</button>
+            <button type="button" class="dict-example-chip" data-fill-dict="${escHtml(ex2)}">Sala ${escHtml(ex2)}</button>`;
+          exBox.querySelectorAll('[data-fill-dict]').forEach(btn => {
+            btn.onclick = () => {
+              const inp = document.getElementById('dictation-input');
+              inp.value = btn.dataset.fillDict;
+              inp.focus();
+              renderDictationPreview();
+            };
+          });
+        }
+      }
+
       const grid = document.getElementById('rooms-grid');
       grid.classList.toggle('gf-single-arena', isGF);
       const gfRoom = isGF ? (rd.rooms.find(r => r.active) || rd.rooms[0]) : null;
@@ -3025,9 +3570,10 @@
           <td class="num-col">${x.diff > 0 ? '+' + x.diff : x.diff}</td>
         </tr>`).join('');
 
-      // 3. Telemetry & Monumental Bracket
+      // 3. Telemetry, Monumental Bracket & School Aggregate Points
       renderTelemetry(state, stList, top16, sMap);
       renderBracket(state, stList, top16, sMap, tMap);
+      renderSchoolStandings(state, top16);
 
       document.querySelectorAll('#standings-tbody tr[data-sch], #top16-tbody tr[data-sch]').forEach(tr => {
         tr.onclick = () => {
@@ -3055,6 +3601,7 @@
       applySchoolFilter();
       hasInitialRendered = true;
       renderSchedule();
+      renderDictationPreview();
     }
 
     function computeJudgeCoords(count) {
@@ -3086,7 +3633,7 @@
         cls += hit ? ' highlighted' : ' dimmed';
       }
       const stroke = opts.stroke || '#FFFFFF';
-      const strokeWidth = opts.strokeWidth || 1.4;
+      const strokeWidth = opts.strokeWidth || 1.45;
       const dashAttr = opts.dashArray ? ` stroke-dasharray="${opts.dashArray}"` : '';
       const textFill = opts.textFill || '#FFFFFF';
       const subFill = opts.subFill || textFill;
@@ -3103,6 +3650,7 @@
       return `<g ${attrs}><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"${dashAttr}/><text x="${x.toFixed(1)}" y="${txtY}" text-anchor="middle" font-size="${fSize}" font-weight="700" fill="${textFill}" font-family="monospace">${escHtml(topLbl)}</text></g>`;
     }
 
+    // IX · GRAN AUDITORIO IMPERIAL: PURE CLEAN WHITE FLOOR + LUXURY WALNUT + 24K GOLD (WITH ADMIN PRIVATE TOOLTIPS)
     function buildGrandFinalSVG(rm, rd, sMap, tMap, jMap) {
       const dT = tMap[rm.defendingTeamId], aT = tMap[rm.attackingTeamId];
       const dS = sMap[dT.schoolId], aS = sMap[aT.schoolId];
@@ -3123,11 +3671,11 @@
         const bt = (bx - 170.5) / 419;
         const by = 117.6 - 53 * bt * (1 - bt);
         const slopeDeg = (-(1 - 2 * bt) * 7.2).toFixed(2);
-        judgeBlottersSvg += `<rect x="-5.5" y="-1.7" width="11" height="3.4" rx="0.6" fill="#FBF7EC" stroke="#B6934A" stroke-width="0.45" opacity="0.92" transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${slopeDeg})"/>`;
+        judgeBlottersSvg += `<rect x="-5.5" y="-1.7" width="11" height="3.4" rx="0.7" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.5" opacity="0.94" transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${slopeDeg})"/>`;
         const j = jMap[jid], sc = sMap[j.schoolId];
         const jCode = getSchoolCode(sc);
         return renderPersonCircleNode(x, y, jR, sc.judgeColor, jCode, 'J', 'judge', j.schoolId, `Juez ${jCode}-${j.index} (${sc.name} · Jurado Neutral Gran Final · ${GRAND_FINAL_ARENA.name})`, {
-          stroke: '#D9BC76', strokeWidth: 2.0, textFill: '#FFFFFF', subFill: '#F8EBC3'
+          stroke: 'url(#gf-gold-rim)', strokeWidth: 2.1, textFill: '#FFFFFF', subFill: '#FFF4C4'
         });
       }).join('');
 
@@ -3138,7 +3686,7 @@
         const name = getDisplayMemberName(m, dT, dS);
         const ptsSuffix = privEntry ? ` · ${privEntry.defending[i]} pts en GF` : ' · Finalista en Escenario';
         return renderPersonCircleNode(x, y, 14.8, dS.teamColor, dSchoolCode, dT.suffix, 'deb', dT.schoolId, `${name} (${dTeamCode})${ptsSuffix}`, {
-          stroke: '#FFFFFF', strokeWidth: 1.75, textFill: dTxt
+          stroke: '#FFFFFF', strokeWidth: 1.8, textFill: dTxt
         });
       }).join('');
 
@@ -3149,7 +3697,7 @@
         const name = getDisplayMemberName(m, aT, aS);
         const ptsSuffix = privEntry ? ` · ${privEntry.attacking[i]} pts en GF` : ' · Finalista en Escenario';
         return renderPersonCircleNode(x, y, 14.8, aS.teamColor, aSchoolCode, aT.suffix, 'deb', aT.schoolId, `${name} (${aTeamCode})${ptsSuffix}`, {
-          stroke: '#FFFFFF', strokeWidth: 1.75, textFill: aTxt
+          stroke: '#FFFFFF', strokeWidth: 1.8, textFill: aTxt
         });
       }).join('');
 
@@ -3170,8 +3718,8 @@
       for (let i = 0; i < 9; i++) staffPlacements.push({ x: 702, y: 394 + i * 31, r: 10.5, role: 'Staff de Logística · Pasillo Oriental' });
       const staffSvg = rawStaff.slice(0, 24).map((sid, idx) => {
         const p = staffPlacements[idx];
-        return renderPersonCircleNode(p.x, p.y, p.r, '#10141B', sid, null, 'staff', 0, `${sid} · ${p.role}`, {
-          stroke: '#ECE2CA', strokeWidth: 1.4, textFill: '#FFFFFF'
+        return renderPersonCircleNode(p.x, p.y, p.r, '#0E121A', sid, null, 'staff', 0, `${sid} · ${p.role}`, {
+          stroke: '#E8C55B', strokeWidth: 1.4, textFill: '#FFFFFF'
         });
       }).join('');
 
@@ -3218,17 +3766,17 @@
         occupiedSeats.set(`${c.x},${c.y}`, renderPersonCircleNode(
           c.x, c.y, 11.5, sc.judgeColor, jCode, 'J', 'judge', j.schoolId,
           `Juez ${jCode}-${j.index} (${sc.name} · Reserva por Neutralidad — Observador sin voto en Gran Final)`,
-          { stroke: '#D9BC76', strokeWidth: 1.65, dashArray: '3 1.8', textFill: '#FFFFFF', subFill: '#F8EBC3' }
+          { stroke: '#E8C55B', strokeWidth: 1.75, dashArray: '3 1.8', textFill: '#FFFFFF', subFill: '#FFF4C4' }
         ));
       });
 
       const guestSeatSvg = (x, y) => `
         <g transform="translate(${x},${y})">
-          <rect x="-10.8" y="-5.5" width="2.2" height="11.2" rx="1" fill="#5A3A1E" stroke="#36200D" stroke-width="0.45"/>
-          <rect x="8.6" y="-5.5" width="2.2" height="11.2" rx="1" fill="#5A3A1E" stroke="#36200D" stroke-width="0.45"/>
-          <rect x="-9.0" y="-7.2" width="18.0" height="13.2" rx="3.4" fill="url(#gf-seat-cushion)" stroke="#B8A47E" stroke-width="0.8"/>
-          <path d="M-9.8 4.2 Q 0 7.4 9.8 4.2 L 9.8 7.4 Q 0 10.6 -9.8 7.4 Z" fill="#53351A" stroke="#301C0B" stroke-width="0.7"/>
-          <path d="M-8.6 4.8 Q 0 7.6 8.6 4.8" fill="none" stroke="#CFAF67" stroke-width="0.55" opacity="0.76"/>
+          <rect x="-10.8" y="-5.5" width="2.2" height="11.2" rx="1" fill="#5A361A" stroke="#361E0C" stroke-width="0.45"/>
+          <rect x="8.6" y="-5.5" width="2.2" height="11.2" rx="1" fill="#5A361A" stroke="#361E0C" stroke-width="0.45"/>
+          <rect x="-9.0" y="-7.2" width="18.0" height="13.2" rx="3.4" fill="#FAF8F2" stroke="#D2BD8E" stroke-width="0.8"/>
+          <path d="M-9.8 4.2 Q 0 7.4 9.8 4.2 L 9.8 7.4 Q 0 10.6 -9.8 7.4 Z" fill="#5A361A" stroke="#301A0A" stroke-width="0.7"/>
+          <path d="M-8.6 4.8 Q 0 7.6 8.6 4.8" fill="none" stroke="#E8C55B" stroke-width="0.6" opacity="0.85"/>
         </g>`;
 
       let plateaItems = '';
@@ -3245,117 +3793,107 @@
       }
 
       const gfFinalistTable = (cx, cy, ang, accentColor, labelText) => `
-        <g transform="translate(${(cx + 2.6).toFixed(1)},${(cy + 3.2).toFixed(1)}) rotate(${ang})">
-          <rect x="-72" y="-18" width="144" height="36" rx="4.8" fill="rgba(18,10,4,0.22)"/>
+        <g transform="translate(${(cx + 2.8).toFixed(1)},${(cy + 3.4).toFixed(1)}) rotate(${ang})">
+          <rect x="-72" y="-18" width="144" height="36" rx="5.2" fill="rgba(16,10,4,0.22)"/>
         </g>
         <g transform="translate(${cx},${cy}) rotate(${ang})">
-          <rect x="-72" y="-18" width="144" height="36" rx="4.8" fill="#2B1A0D" stroke="#1E1107" stroke-width="1.5"/>
-          <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="3.5" fill="url(#gf-walnut-pat)"/>
-          <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="3.5" fill="url(#gf-wood-sheen)"/>
-          <rect x="-70" y="-17.3" width="140" height="4.0" rx="1.6" fill="${accentColor}"/>
-          <line x1="-69.2" y1="-13.0" x2="69.2" y2="-13.0" stroke="url(#gf-brass)" stroke-width="0.95"/>
-          <rect x="-66.2" y="-11.8" width="132.4" height="24.6" rx="2.4" fill="none" stroke="url(#gf-brass)" stroke-width="1.1"/>
-          <rect x="-51" y="7.6" width="16" height="4.8" rx="0.9" fill="#FBF7EC" stroke="#B6934A" stroke-width="0.55" opacity="0.94"/>
-          <rect x="-8" y="7.6" width="16" height="4.8" rx="0.9" fill="#FBF7EC" stroke="#B6934A" stroke-width="0.55" opacity="0.94"/>
-          <rect x="35" y="7.6" width="16" height="4.8" rx="0.9" fill="#FBF7EC" stroke="#B6934A" stroke-width="0.55" opacity="0.94"/>
-          <polygon points="0,-24.4 -5.8,-17.5 5.8,-17.5" fill="url(#gf-brass)" stroke="#6B4F1C" stroke-width="0.55"/>
-          <rect x="-41" y="-6.8" width="82" height="13.2" rx="2.0" fill="rgba(18,11,5,0.8)" stroke="url(#gf-brass)" stroke-width="0.75"/>
-          <text x="0" y="2.2" text-anchor="middle" font-size="10.2" font-weight="700" fill="#F8EED3" letter-spacing="0.55">${labelText}</text>
+          <rect x="-72" y="-18" width="144" height="36" rx="5.2" fill="#2A1608" stroke="#1A0C04" stroke-width="1.6"/>
+          <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="3.8" fill="url(#gf-walnut-lux)"/>
+          <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="3.8" fill="url(#gf-wood-gloss)"/>
+          <rect x="-70" y="-17.3" width="140" height="4.2" rx="1.7" fill="${accentColor}"/>
+          <line x1="-69.2" y1="-12.9" x2="69.2" y2="-12.9" stroke="url(#gf-gold-24k)" stroke-width="1.1"/>
+          <rect x="-66.2" y="-11.8" width="132.4" height="24.6" rx="2.6" fill="none" stroke="url(#gf-gold-24k)" stroke-width="1.25"/>
+          <circle cx="-62.8" cy="-8.6" r="1.35" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
+          <circle cx="62.8" cy="-8.6" r="1.35" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
+          <circle cx="-62.8" cy="9.6" r="1.35" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
+          <circle cx="62.8" cy="9.6" r="1.35" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
+          <rect x="-51" y="7.6" width="16" height="4.8" rx="1" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.55" opacity="0.95"/>
+          <rect x="-8" y="7.6" width="16" height="4.8" rx="1" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.55" opacity="0.95"/>
+          <rect x="35" y="7.6" width="16" height="4.8" rx="1" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.55" opacity="0.95"/>
+          <polygon points="0,-24.6 -6.0,-17.5 6.0,-17.5" fill="url(#gf-gold-24k)" stroke="#75500D" stroke-width="0.6"/>
+          <rect x="-41" y="-6.8" width="82" height="13.2" rx="2.2" fill="rgba(18,10,4,0.8)" stroke="url(#gf-gold-24k)" stroke-width="0.8"/>
+          <text x="0" y="2.2" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFF6D6" letter-spacing="0.55">${labelText}</text>
         </g>`;
 
       return `
         <svg class="room-svg" viewBox="0 0 760 692" role="img" aria-label="Plano oficial del IX · Gran Auditorio Imperial — Gran Final E.L.I.T.E.">
           <defs>
-            <pattern id="gf-trav-pat" patternUnits="userSpaceOnUse" width="280" height="280">
-              <image href="./assets/tex-travertine.webp" width="280" height="280"/>
+            <pattern id="gf-walnut-lux" patternUnits="userSpaceOnUse" width="210" height="210">
+              <image href="./assets/tex-walnut-luxury.webp" width="210" height="210"/>
             </pattern>
-            <pattern id="gf-walnut-pat" patternUnits="userSpaceOnUse" width="200" height="200">
-              <image href="./assets/tex-walnut.webp" width="200" height="200"/>
-            </pattern>
-            <radialGradient id="gf-floor-vig" cx="50%" cy="38%" r="70%">
-              <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.22"/>
-              <stop offset="68%" stop-color="#F2E8D5" stop-opacity="0.06"/>
-              <stop offset="100%" stop-color="#C8B692" stop-opacity="0.26"/>
-            </radialGradient>
-            <linearGradient id="gf-brass" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#785A21"/>
-              <stop offset="35%" stop-color="#D7BE7E"/>
-              <stop offset="68%" stop-color="#A6843E"/>
-              <stop offset="100%" stop-color="#6E511B"/>
+            <linearGradient id="gf-gold-24k" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7B550D"/><stop offset="18%" stop-color="#D7A938"/><stop offset="35%" stop-color="#FFF7D0"/><stop offset="52%" stop-color="#B6861E"/><stop offset="70%" stop-color="#FAE28E"/><stop offset="88%" stop-color="#CC9B2D"/><stop offset="100%" stop-color="#734F0B"/>
             </linearGradient>
-            <linearGradient id="gf-dais" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#F3ECDC" stop-opacity="0.82"/>
-              <stop offset="100%" stop-color="#D9C8A6" stop-opacity="0.86"/>
+            <linearGradient id="gf-gold-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF9D8"/><stop offset="40%" stop-color="#ECC85C"/><stop offset="75%" stop-color="#A87A18"/><stop offset="100%" stop-color="#F7DB7F"/>
             </linearGradient>
-            <linearGradient id="gf-seat-cushion" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#F6F1E6"/>
-              <stop offset="100%" stop-color="#DFD4BD"/>
-            </linearGradient>
-            <linearGradient id="gf-wood-sheen" x1="0%" y1="0%" x2="80%" y2="100%">
-              <stop offset="0%" stop-color="#FFF4D8" stop-opacity="0.16"/>
-              <stop offset="50%" stop-color="#FFF4D8" stop-opacity="0.02"/>
-              <stop offset="100%" stop-color="#140A03" stop-opacity="0.18"/>
+            <linearGradient id="gf-wood-gloss" x1="0%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="#FFF7DF" stop-opacity="0.24"/><stop offset="42%" stop-color="#FFF7DF" stop-opacity="0.03"/><stop offset="100%" stop-color="#140902" stop-opacity="0.20"/>
             </linearGradient>
           </defs>
 
-          <rect x="6" y="6" width="748" height="680" rx="8" fill="url(#gf-trav-pat)" stroke="url(#gf-brass)" stroke-width="1.8"/>
-          <rect x="6" y="6" width="748" height="680" rx="8" fill="url(#gf-floor-vig)"/>
-          <rect x="13" y="13" width="734" height="666" rx="5" fill="none" stroke="url(#gf-brass)" stroke-width="0.95" opacity="0.78"/>
+          <rect x="6" y="6" width="748" height="680" rx="10" fill="#FFFFFF" stroke="url(#gf-gold-24k)" stroke-width="2.2"/>
+          <rect x="13" y="13" width="734" height="666" rx="7" fill="none" stroke="url(#gf-gold-24k)" stroke-width="1.2" opacity="0.88"/>
+          <polygon points="18,14.5 21.8,18.3 18,22.1 14.2,18.3" fill="url(#gf-gold-24k)"/>
+          <polygon points="742,14.5 745.8,18.3 742,22.1 738.2,18.3" fill="url(#gf-gold-24k)"/>
+          <polygon points="18,669.9 21.8,673.7 18,677.5 14.2,673.7" fill="url(#gf-gold-24k)"/>
+          <polygon points="742,669.9 745.8,673.7 742,677.5 738.2,673.7" fill="url(#gf-gold-24k)"/>
 
-          <path d="M122 29 L642 29 L700 185 Q380 202 64 185 Z" fill="rgba(22,14,6,0.14)"/>
-          <path d="M120 24 L640 24 L696 177 Q380 193 64 177 Z" fill="url(#gf-dais)" stroke="url(#gf-brass)" stroke-width="1.8"/>
-          <path d="M125 29 L635 29 L688 172 Q380 187 72 172 Z" fill="none" stroke="#FFF9E6" stroke-width="0.9" opacity="0.8"/>
-          <line x1="250" y1="26" x2="225" y2="180" stroke="#CBB78E" stroke-width="0.65" opacity="0.5"/>
-          <line x1="380" y1="26" x2="380" y2="184" stroke="#CBB78E" stroke-width="0.65" opacity="0.5"/>
-          <line x1="510" y1="26" x2="535" y2="180" stroke="#CBB78E" stroke-width="0.65" opacity="0.5"/>
+          <path d="M122 29 L642 29 L700 185 Q380 202 64 185 Z" fill="rgba(16,10,4,0.1)"/>
+          <path d="M120 24 L640 24 L696 177 Q380 193 64 177 Z" fill="#FDFCF9" stroke="url(#gf-gold-24k)" stroke-width="2.0"/>
+          <path d="M125 29 L635 29 L688 172 Q380 187 72 172 Z" fill="none" stroke="#E8D296" stroke-width="1.0" opacity="0.85"/>
 
-          <path d="M167 112.5 Q380 84.5 597 112.5 L589 154.5 Q380 128.5 175 154.5 Z" fill="rgba(18,10,4,0.22)"/>
-          <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-walnut-pat)" stroke="#1E1107" stroke-width="1.85"/>
-          <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-wood-sheen)"/>
-          <path d="M170.5 113 Q380 86.5 589.5 113 L583 144.8 Q380 119.5 177 144.8 Z" fill="none" stroke="url(#gf-brass)" stroke-width="1.15"/>
+          <path d="M167 112.5 Q380 84.5 597 112.5 L589 154.5 Q380 128.5 175 154.5 Z" fill="rgba(16,10,4,0.22)"/>
+          <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-walnut-lux)" stroke="#1A0C04" stroke-width="2.0"/>
+          <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-wood-gloss)"/>
+          <path d="M170.5 113 Q380 86.5 589.5 113 L583 144.8 Q380 119.5 177 144.8 Z" fill="none" stroke="url(#gf-gold-24k)" stroke-width="1.35"/>
           ${judgeBlottersSvg}
-          <path d="M298 113.5 Q380 107.5 462 113.5 L460 131.5 Q380 125.5 300 131.5 Z" fill="rgba(18,11,5,0.8)" stroke="url(#gf-brass)" stroke-width="0.75"/>
-          <text x="380" y="124.2" text-anchor="middle" font-size="11.2" font-weight="700" fill="#F8EED3" letter-spacing="1.45">MESA DEL JURADO</text>
-          <text x="380" y="171.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#6F531D" letter-spacing="1.25">ESTRADO DEL JURADO Y SECRETARIADO</text>
+          <circle cx="176" cy="116" r="1.7" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.45"/>
+          <circle cx="584" cy="116" r="1.7" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.45"/>
+          <circle cx="181" cy="141" r="1.7" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.45"/>
+          <circle cx="579" cy="141" r="1.7" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.45"/>
+          <path d="M298 113.5 Q380 107.5 462 113.5 L460 131.5 Q380 125.5 300 131.5 Z" fill="rgba(18,10,4,0.8)" stroke="url(#gf-gold-24k)" stroke-width="0.85"/>
+          <text x="380" y="124.2" text-anchor="middle" font-size="11.2" font-weight="700" fill="#FFF5CA" letter-spacing="1.45">MESA DEL JURADO</text>
+          <text x="380" y="171.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#78540E" letter-spacing="1.25">ESTRADO DEL JURADO Y SECRETARIADO</text>
 
-          <g opacity="0.42">
-            <circle cx="380" cy="252" r="46" fill="none" stroke="#CBB78D" stroke-width="0.95"/>
-            <circle cx="380" cy="252" r="34" fill="none" stroke="#C1A76D" stroke-width="0.75" stroke-dasharray="3 3"/>
-            <polygon points="380,214 385,247 418,252 385,257 380,290 375,257 342,252 375,247" fill="#DECBA2" opacity="0.54"/>
+          <g opacity="0.5">
+            <circle cx="380" cy="252" r="46" fill="none" stroke="#DEC57E" stroke-width="1"/>
+            <circle cx="380" cy="252" r="34" fill="none" stroke="#D2A744" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <polygon points="380,214 385,247 418,252 385,257 380,290 375,257 342,252 375,247" fill="#EFE1B6" opacity="0.65"/>
           </g>
-          <line class="sightline-path" x1="234" y1="246" x2="294" y2="145" stroke="#B6944A" stroke-width="1.25" stroke-dasharray="4 4" opacity="0.82"/>
-          <line class="sightline-path" x1="244" y1="252" x2="438" y2="142" stroke="#B6944A" stroke-width="1.05" stroke-dasharray="4 4" opacity="0.64"/>
-          <line class="sightline-path" x1="526" y1="246" x2="466" y2="145" stroke="#B6944A" stroke-width="1.25" stroke-dasharray="4 4" opacity="0.82"/>
-          <line class="sightline-path" x1="516" y1="252" x2="322" y2="142" stroke="#B6944A" stroke-width="1.05" stroke-dasharray="4 4" opacity="0.64"/>
-          <line class="sightline-path" x1="258" y1="268" x2="502" y2="268" stroke="#BC9A50" stroke-width="1.15" stroke-dasharray="3.5 4" opacity="0.8"/>
+          <line class="sightline-path" x1="234" y1="246" x2="294" y2="145" stroke="#CCA03A" stroke-width="1.35" stroke-dasharray="4 4" opacity="0.86"/>
+          <line class="sightline-path" x1="244" y1="252" x2="438" y2="142" stroke="#CCA03A" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.68"/>
+          <line class="sightline-path" x1="526" y1="246" x2="466" y2="145" stroke="#CCA03A" stroke-width="1.35" stroke-dasharray="4 4" opacity="0.86"/>
+          <line class="sightline-path" x1="516" y1="252" x2="322" y2="142" stroke="#CCA03A" stroke-width="1.15" stroke-dasharray="4 4" opacity="0.68"/>
+          <line class="sightline-path" x1="258" y1="268" x2="502" y2="268" stroke="#D2A744" stroke-width="1.25" stroke-dasharray="3.5 4" opacity="0.86"/>
 
           ${gfFinalistTable(210, 268, 46, dS.teamColor, 'DEF · ' + escHtml(dTeamCode))}
           ${gfFinalistTable(550, 268, -46, aS.teamColor, 'ATK · ' + escHtml(aTeamCode))}
 
           <g transform="translate(380,308)">
-            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="rgba(18,10,4,0.22)" transform="translate(2,2.8)"/>
-            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-walnut-pat)" stroke="#1E1107" stroke-width="1.5"/>
-            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-wood-sheen)"/>
-            <path d="M-20.2 -11.5 L20.2 -11.5 L24.2 8.6 L-24.2 8.6 Z" fill="none" stroke="url(#gf-brass)" stroke-width="1.05"/>
-            <rect x="-16" y="12" width="32" height="7.2" rx="2.2" fill="#2B1A0D" stroke="url(#gf-brass)" stroke-width="0.95"/>
-            <circle cx="0" cy="-1.4" r="6.2" fill="rgba(18,11,5,0.74)" stroke="url(#gf-brass)" stroke-width="0.7"/>
-            <polygon points="0,-5.4 4.0,-1.4 0,2.6 -4.0,-1.4" fill="url(#gf-brass)"/>
+            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="rgba(16,10,4,0.22)" transform="translate(2,2.8)"/>
+            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-walnut-lux)" stroke="#1A0C04" stroke-width="1.6"/>
+            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-wood-gloss)"/>
+            <path d="M-20.2 -11.5 L20.2 -11.5 L24.2 8.6 L-24.2 8.6 Z" fill="none" stroke="url(#gf-gold-24k)" stroke-width="1.2"/>
+            <rect x="-16" y="12" width="32" height="7.2" rx="2.5" fill="#2A1608" stroke="url(#gf-gold-24k)" stroke-width="1.1"/>
+            <circle cx="0" cy="-1.4" r="6.2" fill="rgba(18,10,4,0.74)" stroke="url(#gf-gold-24k)" stroke-width="0.8"/>
+            <polygon points="0,-5.4 4.0,-1.4 0,2.6 -4.0,-1.4" fill="url(#gf-gold-24k)"/>
           </g>
 
-          <rect x="42" y="353.5" width="676" height="6.8" rx="3" fill="url(#gf-walnut-pat)" stroke="#241408" stroke-width="0.85"/>
-          <line x1="44" y1="353.5" x2="716" y2="353.5" stroke="url(#gf-brass)" stroke-width="1.5"/>
-          <line x1="44" y1="360.5" x2="716" y2="360.5" stroke="url(#gf-brass)" stroke-width="1.1"/>
+          <rect x="42" y="353.5" width="676" height="6.8" rx="3.4" fill="url(#gf-walnut-lux)" stroke="#241206" stroke-width="0.9"/>
+          <line x1="44" y1="353.5" x2="716" y2="353.5" stroke="url(#gf-gold-24k)" stroke-width="1.8"/>
+          <line x1="44" y1="360.5" x2="716" y2="360.5" stroke="url(#gf-gold-24k)" stroke-width="1.3"/>
           <g>
-            <rect x="350" y="352.5" width="60" height="4.2" rx="1" fill="#E8DAC0" stroke="url(#gf-brass)" stroke-width="0.75"/>
-            <rect x="354" y="356.7" width="52" height="4.0" rx="1" fill="#DFCEA9" stroke="url(#gf-brass)" stroke-width="0.7"/>
-            <rect x="358" y="360.7" width="44" height="3.8" rx="1" fill="#D4C096" stroke="url(#gf-brass)" stroke-width="0.65"/>
+            <rect x="350" y="352.5" width="60" height="4.2" rx="1.2" fill="#FAF6EA" stroke="url(#gf-gold-24k)" stroke-width="0.85"/>
+            <rect x="354" y="356.7" width="52" height="4.0" rx="1.1" fill="#F2EAD4" stroke="url(#gf-gold-24k)" stroke-width="0.8"/>
+            <rect x="358" y="360.7" width="44" height="3.8" rx="1.0" fill="#E8DAB8" stroke="url(#gf-gold-24k)" stroke-width="0.75"/>
           </g>
 
-          <rect x="104" y="374" width="242" height="162" rx="5" fill="rgba(247,243,234,0.78)" stroke="#C4AE7A" stroke-width="1.1"/>
-          <rect x="414" y="374" width="242" height="162" rx="5" fill="rgba(247,243,234,0.78)" stroke="#C4AE7A" stroke-width="1.1"/>
-          <rect x="104" y="558" width="242" height="104" rx="5" fill="rgba(247,243,234,0.78)" stroke="#C4AE7A" stroke-width="1.1"/>
-          <rect x="414" y="558" width="242" height="104" rx="5" fill="rgba(247,243,234,0.78)" stroke="#C4AE7A" stroke-width="1.1"/>
-          <text x="380" y="550" text-anchor="middle" font-size="8.4" font-weight="700" fill="#6F531D" letter-spacing="1.25">PLATEA · DELEGADOS OBSERVADORES E INVITADOS</text>
+          <rect x="104" y="374" width="242" height="162" rx="7" fill="#FDFCF9" stroke="#D4B56A" stroke-width="1.25"/>
+          <rect x="414" y="374" width="242" height="162" rx="7" fill="#FDFCF9" stroke="#D4B56A" stroke-width="1.25"/>
+          <rect x="104" y="558" width="242" height="104" rx="7" fill="#FDFCF9" stroke="#D4B56A" stroke-width="1.25"/>
+          <rect x="414" y="558" width="242" height="104" rx="7" fill="#FDFCF9" stroke="#D4B56A" stroke-width="1.25"/>
+          <text x="380" y="550" text-anchor="middle" font-size="8.4" font-weight="700" fill="#78540E" letter-spacing="1.25">PLATEA · DELEGADOS OBSERVADORES E INVITADOS</text>
 
           ${plateaItems}
           ${votingJudgesSvg}
@@ -3365,45 +3903,43 @@
         </svg>`;
     }
 
+    // COLISEUM SVG: PURE CLEAN WHITE FLOOR + LUXURY HAND-RUBBED WALNUT WOOD + REALISTIC 24K GOLD TRIM (ADMIN PRIVATE TOOLTIPS)
     function buildSVG(rm, col, sMap, tMap, jMap, roundCode) {
       const uid = rm.roomNumber;
       if (!rm.active) {
         const idleTeamTable = (cx, cy, ang) => `
           <g transform="translate(${(cx + 1.5).toFixed(1)},${(cy + 2).toFixed(1)}) rotate(${ang})">
-            <rect x="-46" y="-12" width="92" height="24" rx="3.4" fill="rgba(30,22,12,0.12)"/>
+            <rect x="-46" y="-12" width="92" height="24" rx="3.8" fill="rgba(22,14,6,0.12)"/>
           </g>
           <g transform="translate(${cx},${cy}) rotate(${ang})">
-            <rect x="-46" y="-12" width="92" height="24" rx="3.4" fill="#6F5D4A" stroke="#574736" stroke-width="1.1"/>
-            <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.4" fill="url(#idle-walnut-pat-${uid})" opacity="0.62"/>
-            <rect x="-41.6" y="-7.6" width="83.2" height="15.2" rx="1.6" fill="none" stroke="#BBA475" stroke-width="0.75" opacity="0.72"/>
+            <rect x="-46" y="-12" width="92" height="24" rx="3.8" fill="#4B311B" stroke="#362212" stroke-width="1.15"/>
+            <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.6" fill="url(#idle-walnut-${uid})" opacity="0.72"/>
+            <rect x="-41.6" y="-7.6" width="83.2" height="15.2" rx="1.8" fill="none" stroke="#CFA544" stroke-width="0.85" opacity="0.78"/>
           </g>`;
-        const idleChair = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.8" fill="#E1D9C8" stroke="#A8987A" stroke-width="0.95"/>`;
+        const idleChair = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.8" fill="#F2F2F2" stroke="#C5B594" stroke-width="1"/>`;
         return `
           <svg class="room-svg" viewBox="0 0 400 248">
             <defs>
-              <pattern id="idle-trav-${uid}" patternUnits="userSpaceOnUse" width="220" height="220">
-                <image href="./assets/tex-travertine.webp" width="220" height="220"/>
-              </pattern>
-              <pattern id="idle-walnut-pat-${uid}" patternUnits="userSpaceOnUse" width="128" height="128">
-                <image href="./assets/tex-walnut.webp" width="128" height="128"/>
+              <pattern id="idle-walnut-${uid}" patternUnits="userSpaceOnUse" width="136" height="136">
+                <image href="./assets/tex-walnut-luxury.webp" width="136" height="136"/>
               </pattern>
             </defs>
-            <rect x="6" y="6" width="388" height="236" rx="6" fill="url(#idle-trav-${uid})" opacity="0.88" stroke="#B6A480" stroke-width="1.2" stroke-dasharray="5 3.5"/>
-            <rect x="12" y="12" width="376" height="224" rx="4" fill="none" stroke="#C5B38D" stroke-width="0.8" opacity="0.62"/>
-            <line x1="122" y1="151" x2="175" y2="100" stroke="#C3B599" stroke-width="0.9" stroke-dasharray="3 3.5"/>
-            <line x1="278" y1="151" x2="225" y2="100" stroke="#C3B599" stroke-width="0.9" stroke-dasharray="3 3.5"/>
+            <rect x="6" y="6" width="388" height="236" rx="8" fill="#FFFFFF" stroke="#D2B670" stroke-width="1.35" stroke-dasharray="5 3.5"/>
+            <rect x="12" y="12" width="376" height="224" rx="5" fill="none" stroke="#E0C887" stroke-width="0.85" opacity="0.68"/>
+            <line x1="122" y1="151" x2="175" y2="100" stroke="#D8C9A6" stroke-width="0.95" stroke-dasharray="3 3.5"/>
+            <line x1="278" y1="151" x2="225" y2="100" stroke="#D8C9A6" stroke-width="0.95" stroke-dasharray="3 3.5"/>
             ${idleChair(184, 32)}${idleChair(216, 32)}
             ${[-24, 0, 24].map(t => idleChair(89 + t * 0.682, 178 + t * 0.731)).join('')}
             ${[24, 0, -24].map(t => idleChair(311 + t * 0.682, 178 - t * 0.731)).join('')}
-            <rect x="176.5" y="50" width="50" height="50" rx="4" fill="rgba(30,22,12,0.12)"/>
-            <rect x="175" y="48" width="50" height="50" rx="4" fill="#6F5D4A" stroke="#574736" stroke-width="1.15"/>
-            <rect x="176.6" y="49.6" width="46.8" height="46.8" rx="3" fill="url(#idle-walnut-pat-${uid})" opacity="0.62"/>
-            <rect x="180" y="53" width="40" height="40" rx="2" fill="none" stroke="#BBA475" stroke-width="0.85" opacity="0.78"/>
-            <text x="200" y="71" text-anchor="middle" font-size="7.2" font-weight="700" fill="#F2EAD9" opacity="0.9" letter-spacing="0.45">MESA</text>
-            <text x="200" y="80.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#F2EAD9" opacity="0.9" letter-spacing="0.45">JUECES</text>
+            <rect x="176.5" y="50" width="50" height="50" rx="4.5" fill="rgba(22,14,6,0.12)"/>
+            <rect x="175" y="48" width="50" height="50" rx="4.5" fill="#4B311B" stroke="#362212" stroke-width="1.2"/>
+            <rect x="176.6" y="49.6" width="46.8" height="46.8" rx="3.2" fill="url(#idle-walnut-${uid})" opacity="0.72"/>
+            <rect x="180" y="53" width="40" height="40" rx="2.2" fill="none" stroke="#CFA544" stroke-width="0.9" opacity="0.82"/>
+            <text x="200" y="71" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFF4D0" letter-spacing="0.45">MESA</text>
+            <text x="200" y="80.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFF4D0" letter-spacing="0.45">JUECES</text>
             ${idleTeamTable(106, 160, 47)}
             ${idleTeamTable(294, 160, -47)}
-            <text x="200" y="225" text-anchor="middle" font-size="10.2" font-weight="600" fill="#5D5546" letter-spacing="0.2">${escHtml(col.name)} — en reposo en esta fase</text>
+            <text x="200" y="225" text-anchor="middle" font-size="10.2" font-weight="600" fill="#6B7280" letter-spacing="0.2">${escHtml(col.name)} — en reposo en esta fase</text>
           </svg>`;
       }
 
@@ -3418,7 +3954,7 @@
         const j = jMap[rm.judgeIds[i]], sc = sMap[j.schoolId];
         const jCode = getSchoolCode(sc);
         return renderPersonCircleNode(p.x, p.y, p.r, sc.judgeColor, jCode, 'J', 'judge', j.schoolId, `Juez ${jCode}-${j.index} (${sc.name} · Juez Neutral · ${col.name})`, {
-          stroke: '#D9BC76', strokeWidth: 1.85, textFill: '#FFFFFF', subFill: '#F8EBC3'
+          stroke: `url(#gold-rim-${uid})`, strokeWidth: 2.0, textFill: '#FFFFFF', subFill: '#FFF4C4'
         });
       }).join('');
       const dSvg = [-28, 0, 28].map((t, i) => {
@@ -3437,85 +3973,77 @@
         const colIdx = i % 4, rowIdx = Math.floor(i / 4), inR = Math.min(4, ids.length - rowIdx * 4);
         const step = ids.length <= 2 ? 17 : ids.length <= 4 ? 15 : 14.2;
         const r = ids.length <= 2 ? 8.8 : ids.length <= 4 ? 7.6 : 6.9;
-        return renderPersonCircleNode(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#10141B', id, null, 'staff', 0, `${id} · ${roleTip}`, { stroke: '#ECE2CA', strokeWidth: 1.3, textFill: '#FFFFFF' });
+        return renderPersonCircleNode(cx + (colIdx - (inR - 1) / 2) * step, cy + rowIdx * 13.8, r, '#0E121A', id, null, 'staff', 0, `${id} · ${roleTip}`, { stroke: '#E8C55B', strokeWidth: 1.3, textFill: '#FFFFFF' });
       }).join('');
 
       const activeTeamTable = (cx, cy, ang, accentColor, labelText) => `
-        <g transform="translate(${(cx + 2.0).toFixed(1)},${(cy + 2.8).toFixed(1)}) rotate(${ang})">
-          <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="rgba(18,10,4,0.22)"/>
+        <g transform="translate(${(cx + 2.2).toFixed(1)},${(cy + 3.0).toFixed(1)}) rotate(${ang})">
+          <rect x="-46" y="-12" width="92" height="24" rx="4" fill="rgba(16,10,4,0.22)"/>
         </g>
         <g transform="translate(${cx},${cy}) rotate(${ang})">
-          <rect x="-46" y="-12" width="92" height="24" rx="3.5" fill="#2B1A0D" stroke="#1E1107" stroke-width="1.25"/>
-          <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.5" fill="url(#walnut-pat-${uid})"/>
-          <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.5" fill="url(#wood-sheen-${uid})"/>
-          <rect x="-44.2" y="-11.2" width="88.4" height="2.8" rx="1.1" fill="${accentColor}"/>
-          <line x1="-44" y1="-8.2" x2="44" y2="-8.2" stroke="url(#brass-line-${uid})" stroke-width="0.85"/>
-          <rect x="-41.6" y="-7.3" width="83.2" height="15.6" rx="1.7" fill="none" stroke="url(#brass-line-${uid})" stroke-width="0.9"/>
-          <rect x="-33" y="5.1" width="10" height="3.1" rx="0.6" fill="#FBF7EC" stroke="#B6934A" stroke-width="0.45" opacity="0.92"/>
-          <rect x="-5" y="5.1" width="10" height="3.1" rx="0.6" fill="#FBF7EC" stroke="#B6934A" stroke-width="0.45" opacity="0.92"/>
-          <rect x="23" y="5.1" width="10" height="3.1" rx="0.6" fill="#FBF7EC" stroke="#B6934A" stroke-width="0.45" opacity="0.92"/>
-          <polygon points="0,-16.5 -4.1,-11.7 4.1,-11.7" fill="url(#brass-line-${uid})" stroke="#6B4F1C" stroke-width="0.45"/>
-          <rect x="-27.5" y="-5.2" width="55" height="9.2" rx="1.6" fill="rgba(18,11,5,0.78)" stroke="url(#brass-line-${uid})" stroke-width="0.6"/>
-          <text x="0" y="1.6" text-anchor="middle" font-size="7.2" font-weight="700" fill="#F8EED3" letter-spacing="0.34">${labelText}</text>
+          <rect x="-46" y="-12" width="92" height="24" rx="4" fill="#2A1608" stroke="#1A0C04" stroke-width="1.35"/>
+          <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.9" fill="url(#walnut-lux-${uid})"/>
+          <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.9" fill="url(#wood-gloss-${uid})"/>
+          <rect x="-44.2" y="-11.4" width="88.4" height="3.0" rx="1.2" fill="${accentColor}"/>
+          <line x1="-44" y1="-8.2" x2="44" y2="-8.2" stroke="url(#gold-24k-${uid})" stroke-width="1.05"/>
+          <rect x="-41.6" y="-7.4" width="83.2" height="15.8" rx="1.9" fill="none" stroke="url(#gold-24k-${uid})" stroke-width="1.05"/>
+          <circle cx="-39.2" cy="-5.1" r="1.05" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.35"/>
+          <circle cx="39.2" cy="-5.1" r="1.05" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.35"/>
+          <circle cx="-39.2" cy="6.1" r="1.05" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.35"/>
+          <circle cx="39.2" cy="6.1" r="1.05" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.35"/>
+          <rect x="-33" y="5.0" width="10" height="3.2" rx="0.7" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.48" opacity="0.94"/>
+          <rect x="-5" y="5.0" width="10" height="3.2" rx="0.7" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.48" opacity="0.94"/>
+          <rect x="23" y="5.0" width="10" height="3.2" rx="0.7" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.48" opacity="0.94"/>
+          <polygon points="0,-16.8 -4.2,-11.7 4.2,-11.7" fill="url(#gold-24k-${uid})" stroke="#75500D" stroke-width="0.5"/>
+          <rect x="-27.5" y="-5.2" width="55" height="9.2" rx="1.8" fill="rgba(18,10,4,0.78)" stroke="url(#gold-24k-${uid})" stroke-width="0.7"/>
+          <text x="0" y="1.6" text-anchor="middle" font-size="7.3" font-weight="700" fill="#FFF6D6" letter-spacing="0.35">${labelText}</text>
         </g>`;
 
       return `
         <svg class="room-svg" viewBox="0 0 400 264">
           <defs>
-            <pattern id="trav-pat-${uid}" patternUnits="userSpaceOnUse" width="220" height="220">
-              <image href="./assets/tex-travertine.webp" width="220" height="220"/>
+            <pattern id="walnut-lux-${uid}" patternUnits="userSpaceOnUse" width="144" height="144" patternTransform="rotate(${(uid % 2) * 180})">
+              <image href="./assets/tex-walnut-luxury.webp" width="144" height="144"/>
             </pattern>
-            <pattern id="walnut-pat-${uid}" patternUnits="userSpaceOnUse" width="136" height="136" patternTransform="rotate(${(uid % 2) * 180})">
-              <image href="./assets/tex-walnut.webp" width="136" height="136"/>
-            </pattern>
-            <radialGradient id="floor-vignette-${uid}" cx="50%" cy="46%" r="68%">
-              <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.24"/>
-              <stop offset="68%" stop-color="#F2E8D5" stop-opacity="0.06"/>
-              <stop offset="100%" stop-color="#C8B692" stop-opacity="0.26"/>
-            </radialGradient>
-            <linearGradient id="brass-line-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#7B5E24"/>
-              <stop offset="35%" stop-color="#D7BE7E"/>
-              <stop offset="68%" stop-color="#A6843E"/>
-              <stop offset="100%" stop-color="#73561E"/>
+            <linearGradient id="gold-24k-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7B550D"/><stop offset="18%" stop-color="#D7A938"/><stop offset="35%" stop-color="#FFF7D0"/><stop offset="52%" stop-color="#B6861E"/><stop offset="70%" stop-color="#FAE28E"/><stop offset="88%" stop-color="#CC9B2D"/><stop offset="100%" stop-color="#734F0B"/>
             </linearGradient>
-            <linearGradient id="wood-sheen-${uid}" x1="0%" y1="0%" x2="85%" y2="100%">
-              <stop offset="0%" stop-color="#FFF4D8" stop-opacity="0.16"/>
-              <stop offset="48%" stop-color="#FFF4D8" stop-opacity="0.02"/>
-              <stop offset="100%" stop-color="#140A03" stop-opacity="0.18"/>
+            <linearGradient id="gold-rim-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF9D8"/><stop offset="40%" stop-color="#ECC85C"/><stop offset="74%" stop-color="#A87A18"/><stop offset="100%" stop-color="#F7DB7F"/>
+            </linearGradient>
+            <linearGradient id="wood-gloss-${uid}" x1="0%" y1="0%" x2="82%" y2="100%">
+              <stop offset="0%" stop-color="#FFF7DF" stop-opacity="0.24"/><stop offset="40%" stop-color="#FFF7DF" stop-opacity="0.04"/><stop offset="100%" stop-color="#140902" stop-opacity="0.20"/>
             </linearGradient>
           </defs>
 
-          <rect x="4" y="4" width="392" height="256" rx="6" fill="url(#trav-pat-${uid})" stroke="url(#brass-line-${uid})" stroke-width="1.45"/>
-          <rect x="4" y="4" width="392" height="256" rx="6" fill="url(#floor-vignette-${uid})"/>
-          <g opacity="0.34" stroke="#C5B38D" fill="none">
-            <line x1="12" y1="88" x2="388" y2="88" stroke-width="0.5"/>
-            <line x1="12" y1="176" x2="388" y2="176" stroke-width="0.5"/>
-            <line x1="134" y1="12" x2="134" y2="88" stroke-width="0.5"/>
-            <line x1="266" y1="12" x2="266" y2="88" stroke-width="0.5"/>
-            <line x1="200" y1="88" x2="200" y2="176" stroke-width="0.5"/>
-            <line x1="134" y1="176" x2="134" y2="252" stroke-width="0.5"/>
-            <line x1="266" y1="176" x2="266" y2="252" stroke-width="0.5"/>
-          </g>
-          <rect x="9.5" y="9.5" width="381" height="245" rx="4" fill="none" stroke="url(#brass-line-${uid})" stroke-width="0.85" opacity="0.72"/>
+          <rect x="4" y="4" width="392" height="256" rx="8" fill="#FFFFFF" stroke="url(#gold-24k-${uid})" stroke-width="2.0"/>
+          <rect x="9.5" y="9.5" width="381" height="245" rx="5.2" fill="none" stroke="url(#gold-24k-${uid})" stroke-width="1.05" opacity="0.88"/>
+          <polygon points="13,10.8 15.4,13.2 13,15.6 10.6,13.2" fill="url(#gold-24k-${uid})"/>
+          <polygon points="387,10.8 389.4,13.2 387,15.6 384.6,13.2" fill="url(#gold-24k-${uid})"/>
+          <polygon points="13,248.4 15.4,250.8 13,253.2 10.6,250.8" fill="url(#gold-24k-${uid})"/>
+          <polygon points="387,248.4 389.4,250.8 387,253.2 384.6,250.8" fill="url(#gold-24k-${uid})"/>
 
-          <circle cx="200" cy="146" r="34" fill="none" stroke="#CBB78D" stroke-width="0.75" opacity="0.52"/>
-          <circle cx="200" cy="146" r="23" fill="none" stroke="#CBB78D" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.52"/>
-          <circle cx="200" cy="77" r="46" fill="none" stroke="#BC9C54" stroke-width="0.85" stroke-dasharray="2.5 3.5" opacity="0.74"/>
+          <circle cx="200" cy="146" r="34" fill="none" stroke="#DFC785" stroke-width="0.85" opacity="0.62"/>
+          <circle cx="200" cy="146" r="23" fill="none" stroke="#DFC785" stroke-width="0.65" stroke-dasharray="2 3" opacity="0.62"/>
+          <circle cx="200" cy="77" r="46" fill="none" stroke="#D2A744" stroke-width="1.0" stroke-dasharray="2.5 3.5" opacity="0.82"/>
 
-          <line class="sightline-path" x1="119" y1="156" x2="174" y2="104" stroke="#B6944A" stroke-width="1.1" stroke-dasharray="3.2 3" opacity="0.84"/>
-          <line class="sightline-path" x1="281" y1="156" x2="226" y2="104" stroke="#B6944A" stroke-width="1.1" stroke-dasharray="3.2 3" opacity="0.84"/>
-          <line class="sightline-path" x1="128" y1="168" x2="272" y2="168" stroke="#BC9A50" stroke-width="1.0" stroke-dasharray="2.6 3.4" opacity="0.78"/>
+          <line class="sightline-path" x1="119" y1="156" x2="174" y2="104" stroke="#CCA03A" stroke-width="1.25" stroke-dasharray="3.2 3" opacity="0.9"/>
+          <line class="sightline-path" x1="281" y1="156" x2="226" y2="104" stroke="#CCA03A" stroke-width="1.25" stroke-dasharray="3.2 3" opacity="0.9"/>
+          <line class="sightline-path" x1="128" y1="168" x2="272" y2="168" stroke="#D2A744" stroke-width="1.15" stroke-dasharray="2.6 3.4" opacity="0.86"/>
 
-          <rect x="176.2" y="54.2" width="52" height="52" rx="4.2" fill="rgba(18,10,4,0.22)"/>
+          <rect x="176.4" y="54.6" width="52" height="52" rx="5" fill="rgba(16,10,4,0.22)"/>
           <g>
-            <rect x="174" y="51" width="52" height="52" rx="4.2" fill="#2B1A0D" stroke="#1E1107" stroke-width="1.3"/>
-            <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3" fill="url(#walnut-pat-${uid})"/>
-            <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3" fill="url(#wood-sheen-${uid})"/>
-            <rect x="179.8" y="56.8" width="40.4" height="40.4" rx="2" fill="none" stroke="url(#brass-line-${uid})" stroke-width="1.05"/>
-            <rect x="182.6" y="66.6" width="34.8" height="20.8" rx="1.8" fill="rgba(18,11,5,0.78)" stroke="url(#brass-line-${uid})" stroke-width="0.6"/>
-            <text x="200" y="75.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8EED3" letter-spacing="0.55">MESA</text>
-            <text x="200" y="84.8" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8EED3" letter-spacing="0.55">JUECES</text>
+            <rect x="174" y="51" width="52" height="52" rx="5" fill="#2A1608" stroke="#1A0C04" stroke-width="1.4"/>
+            <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3.5" fill="url(#walnut-lux-${uid})"/>
+            <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3.5" fill="url(#wood-gloss-${uid})"/>
+            <rect x="179.8" y="56.8" width="40.4" height="40.4" rx="2.4" fill="none" stroke="url(#gold-24k-${uid})" stroke-width="1.2"/>
+            <circle cx="182.5" cy="59.5" r="1.25" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
+            <circle cx="217.5" cy="59.5" r="1.25" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
+            <circle cx="182.5" cy="94.5" r="1.25" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
+            <circle cx="217.5" cy="94.5" r="1.25" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
+            <rect x="182.6" y="66.6" width="34.8" height="20.8" rx="2.2" fill="rgba(18,10,4,0.8)" stroke="url(#gold-24k-${uid})" stroke-width="0.72"/>
+            <text x="200" y="75.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF5CA" letter-spacing="0.55">MESA</text>
+            <text x="200" y="84.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF5CA" letter-spacing="0.55">JUECES</text>
           </g>
 
           ${activeTeamTable(106, 168, 47, dS.teamColor, 'DEF · ' + escHtml(dTeamCode))}
@@ -3525,7 +4053,20 @@
         </svg>`;
     }
 
-    // --- 3 + 3 Individual Room Grading Modal ---
+    // --- Smart 3 + 3 Individual Room Grading Modal ---
+    function getNextPendingRoom(afterRoomNum = null) {
+      if (!state) return null;
+      const rd = state.rounds[state.currentRoundCode];
+      if (!rd) return null;
+      const pending = rd.rooms.filter(r => r.active && !r.result?.completed && r.roomNumber !== afterRoomNum);
+      if (!pending.length) return null;
+      if (afterRoomNum != null) {
+        const after = pending.find(r => r.roomNumber > afterRoomNum);
+        if (after) return after;
+      }
+      return pending[0];
+    }
+
     function openModal(rm) {
       modalRoomNum = rm.roomNumber;
       const rc = state.currentRoundCode;
@@ -3550,7 +4091,7 @@
       } else if (rm.result?.completed) {
         dInit = splitIntegerEvenly(rm.result.defendingScore, 3).map(String);
         aInit = splitIntegerEvenly(rm.result.attackingScore, 3).map(String);
-        fallbackNote = `<div style="margin-bottom:0.65rem; padding:0.45rem 0.65rem; border-radius:6px; background:#FDF5DF; border:1px solid #E2C675; font-size:0.73rem; color:#7C580B;">Desglose inicial distribuido del total previo (${rm.result.defendingScore}–${rm.result.attackingScore}). Ajusta los 3 puntajes por equipo y guarda.</div>`;
+        fallbackNote = `<div style="margin-bottom:0.65rem; padding:0.48rem 0.72rem; border-radius:7px; background:#FDF5DF; border:1px solid #E2C675; font-size:0.74rem; color:#7C580B;">Desglose inicial distribuido del total previo (${rm.result.defendingScore}–${rm.result.attackingScore}). Ajusta los 3 puntajes por equipo y guarda.</div>`;
       }
 
       modalTieWinner = (rm.result?.completed && (rm.result.winnerTeamId === dT.id || rm.result.winnerTeamId === aT.id))
@@ -3569,21 +4110,45 @@
               <label for="m-${sidePrefix}-${i}" class="member-score-name" title="${escHtml(custom || defaultMemberLabel(m, team, school))}">${escHtml(primary)}</label>
               <span class="member-score-meta">${escHtml(meta)}</span>
             </div>
-            <input type="number" step="1" min="0" inputmode="numeric" id="m-${sidePrefix}-${i}" class="member-score-input" data-side="${sidePrefix}" data-idx="${i}" placeholder="0" value="${escHtml(initVals[i])}" />
+            <div class="score-input-cluster">
+              <button type="button" class="nudge-btn" data-nudge-target="m-${sidePrefix}-${i}" data-nudge-delta="-1" tabindex="-1" aria-label="Restar 1 punto">−</button>
+              <input type="number" step="1" min="0" inputmode="numeric" id="m-${sidePrefix}-${i}" class="member-score-input" data-side="${sidePrefix}" data-idx="${i}" placeholder="0" value="${escHtml(initVals[i])}" />
+              <button type="button" class="nudge-btn" data-nudge-target="m-${sidePrefix}-${i}" data-nudge-delta="1" tabindex="-1" aria-label="Sumar 1 punto">+</button>
+            </div>
           </div>`;
       }).join('');
 
       document.getElementById('modal-body').innerHTML = `
         ${fallbackNote}
+        <div class="modal-quick-strip">
+          <label for="modal-quick-paste">Ingreso en 1 línea</label>
+          <input type="text" id="modal-quick-paste" class="modal-quick-input" placeholder="6 puntajes (ej. 31 32 30 28 29 30) o 2 totales (ej. 93 87)" autocomplete="off" />
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-modal-quick-apply">Rellenar</button>
+          <div class="modal-quick-hint">
+            <span id="modal-quick-status">Presiona <strong>Enter</strong> o <strong>Espacio</strong> en cada casilla para saltar al siguiente delegado.</span>
+            <label class="auto-jump-toggle" title="Al escribir 2 dígitos (ej. 31), salta automáticamente al siguiente orador">
+              <input type="checkbox" id="chk-auto-jump-2d" ${autoAdvanceTwoDigits ? 'checked' : ''} />
+              Auto-saltar cada 2 dígitos
+            </label>
+          </div>
+        </div>
         <div class="score-sides-grid">
           <div class="score-side-card" id="side-card-d">
             <div class="score-side-accent" style="background:${dS.teamColor};"></div>
             <div class="score-side-head">
-              ${teamBadgeHtml(dSchoolCode, dT.suffix, dS.teamColor, dTxt, 'lg')}
-              <div>
-                <div class="score-side-title">Defensor · Equipo ${escHtml(dTeamCode)}</div>
-                <div class="score-side-school">${escHtml(dS.name)}</div>
+              <div class="score-side-head-left">
+                ${teamBadgeHtml(dSchoolCode, dT.suffix, dS.teamColor, dTxt, 'lg')}
+                <div style="min-width:0;">
+                  <div class="score-side-title">Defensor · Equipo ${escHtml(dTeamCode)}</div>
+                  <div class="score-side-school">${escHtml(dS.name)}</div>
+                </div>
               </div>
+              <button type="button" class="side-split-btn" data-toggle-split="d" title="Si los jueces entregaron solo el total del equipo, repártelo entre los 3 delegados">Repartir total</button>
+            </div>
+            <div class="side-split-inline" id="split-inline-d">
+              <span>Total ${escHtml(dTeamCode)}:</span>
+              <input type="number" min="0" step="1" id="split-inp-d" placeholder="90" inputmode="numeric" />
+              <button type="button" class="btn btn-navy btn-sm" data-apply-split="d" style="padding:0.22rem 0.55rem; font-size:0.7rem;">Distribuir</button>
             </div>
             <div class="score-members-list">${renderSideRows(dT, dS, 'd', dInit)}</div>
             <div class="score-total-box">
@@ -3595,11 +4160,19 @@
           <div class="score-side-card" id="side-card-a">
             <div class="score-side-accent" style="background:${aS.teamColor};"></div>
             <div class="score-side-head">
-              ${teamBadgeHtml(aSchoolCode, aT.suffix, aS.teamColor, aTxt, 'lg')}
-              <div>
-                <div class="score-side-title">Atacante · Equipo ${escHtml(aTeamCode)}</div>
-                <div class="score-side-school">${escHtml(aS.name)}</div>
+              <div class="score-side-head-left">
+                ${teamBadgeHtml(aSchoolCode, aT.suffix, aS.teamColor, aTxt, 'lg')}
+                <div style="min-width:0;">
+                  <div class="score-side-title">Atacante · Equipo ${escHtml(aTeamCode)}</div>
+                  <div class="score-side-school">${escHtml(aS.name)}</div>
+                </div>
               </div>
+              <button type="button" class="side-split-btn" data-toggle-split="a" title="Si los jueces entregaron solo el total del equipo, repártelo entre los 3 delegados">Repartir total</button>
+            </div>
+            <div class="side-split-inline" id="split-inline-a">
+              <span>Total ${escHtml(aTeamCode)}:</span>
+              <input type="number" min="0" step="1" id="split-inp-a" placeholder="88" inputmode="numeric" />
+              <button type="button" class="btn btn-navy btn-sm" data-apply-split="a" style="padding:0.22rem 0.55rem; font-size:0.7rem;">Distribuir</button>
             </div>
             <div class="score-members-list">${renderSideRows(aT, aS, 'a', aInit)}</div>
             <div class="score-total-box">
@@ -3608,21 +4181,167 @@
             </div>
           </div>
         </div>
+        <div class="score-anomaly-banner" id="m-anomaly-box" role="alert"></div>
         <div class="score-verdict-bar" id="m-verdict-box"></div>
         <div class="score-privacy-note">${ICON_LOCK} <span>Los puntajes individuales son <strong>privados (solo Admin)</strong> y alimentan la Tabla de Puntos por Persona. En el sitio de participantes solo se publica el total del equipo.</span></div>
       `;
 
       const inputs = [...document.querySelectorAll('#modal-body .member-score-input')];
-      inputs.forEach((inp, idx) => {
-        inp.addEventListener('input', () => recalcModalScores(rm, false));
-        inp.addEventListener('keydown', e => {
+
+      const applyQuickPasteString = (raw, triggerFocus = false) => {
+        const nums = [...String(raw || '').matchAll(/\d+/g)].map(m => Number(m[0]));
+        const statusEl = document.getElementById('modal-quick-status');
+        if (nums.length === 6) {
+          nums.forEach((n, i) => { inputs[i].value = String(n); });
+          recalcModalScores(rm, false);
+          if (statusEl) statusEl.innerHTML = `<strong style="color:var(--status-ok);">${ICON_CHECK} 6 puntajes rellenados (${nums[0]}+${nums[1]}+${nums[2]} vs ${nums[3]}+${nums[4]}+${nums[5]}).</strong>`;
+          if (triggerFocus) document.getElementById('btn-save-modal').focus();
+          return true;
+        }
+        if (nums.length === 2) {
+          const dSplit = splitIntegerEvenly(nums[0], 3);
+          const aSplit = splitIntegerEvenly(nums[1], 3);
+          [...dSplit, ...aSplit].forEach((n, i) => { inputs[i].value = String(n); });
+          recalcModalScores(rm, false);
+          if (statusEl) statusEl.innerHTML = `<strong style="color:var(--status-ok);">${ICON_CHECK} Totales ${nums[0]} y ${nums[1]} distribuidos en 3+3 (puedes ajustar cada orador).</strong>`;
+          if (triggerFocus) inputs[0].focus();
+          return true;
+        }
+        return false;
+      };
+
+      const quickInp = document.getElementById('modal-quick-paste');
+      if (quickInp) {
+        quickInp.addEventListener('input', () => {
+          const nums = [...quickInp.value.matchAll(/\d+/g)];
+          if (nums.length === 6) applyQuickPasteString(quickInp.value, false);
+        });
+        quickInp.addEventListener('keydown', e => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            if (idx < inputs.length - 1) inputs[idx + 1].focus();
-            else document.getElementById('btn-save-modal').click();
+            if (!applyQuickPasteString(quickInp.value, true)) {
+              const st = document.getElementById('modal-quick-status');
+              if (st) st.innerHTML = '<strong style="color:var(--status-warn);">Ingresa 6 números (3+3) o 2 totales separados por espacios.</strong>';
+            }
+          }
+        });
+      }
+      const quickApplyBtn = document.getElementById('btn-modal-quick-apply');
+      if (quickApplyBtn) {
+        quickApplyBtn.onclick = () => {
+          if (!applyQuickPasteString(quickInp.value, true)) {
+            const st = document.getElementById('modal-quick-status');
+            if (st) st.innerHTML = '<strong style="color:var(--status-warn);">Ingresa 6 números (3+3) o 2 totales separados por espacios.</strong>';
+            quickInp.focus();
+          }
+        };
+      }
+
+      const chkAuto = document.getElementById('chk-auto-jump-2d');
+      if (chkAuto) {
+        chkAuto.onchange = () => {
+          autoAdvanceTwoDigits = chkAuto.checked;
+          try { localStorage.setItem('elite_2026_auto_jump_2d', autoAdvanceTwoDigits ? '1' : '0'); } catch (_) {}
+        };
+      }
+
+      // Per-team inline total split controls
+      document.querySelectorAll('[data-toggle-split]').forEach(btn => {
+        btn.onclick = () => {
+          const side = btn.dataset.toggleSplit;
+          const bar = document.getElementById(`split-inline-${side}`);
+          if (!bar) return;
+          bar.classList.toggle('open');
+          if (bar.classList.contains('open')) {
+            const inp = document.getElementById(`split-inp-${side}`);
+            if (inp) { inp.value = document.getElementById(`m-${side}-total`)?.textContent || ''; inp.focus(); inp.select(); }
+          }
+        };
+      });
+      document.querySelectorAll('[data-apply-split]').forEach(btn => {
+        btn.onclick = () => {
+          const side = btn.dataset.applySplit;
+          const inp = document.getElementById(`split-inp-${side}`);
+          const tot = parseStrictInt(inp?.value);
+          if (tot === null) { inp?.focus(); return; }
+          const parts = splitIntegerEvenly(tot, 3);
+          parts.forEach((v, idx) => {
+            const target = document.getElementById(`m-${side}-${idx}`);
+            if (target) target.value = String(v);
+          });
+          document.getElementById(`split-inline-${side}`)?.classList.remove('open');
+          recalcModalScores(rm, false);
+        };
+      });
+      ['d', 'a'].forEach(side => {
+        const sInp = document.getElementById(`split-inp-${side}`);
+        if (sInp) {
+          sInp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              document.querySelector(`[data-apply-split="${side}"]`)?.click();
+            }
+          });
+        }
+      });
+
+      // -1 / +1 quick nudge buttons
+      document.querySelectorAll('[data-nudge-target]').forEach(btn => {
+        btn.onclick = () => {
+          const target = document.getElementById(btn.dataset.nudgeTarget);
+          if (!target) return;
+          const cur = parseStrictInt(target.value);
+          const next = Math.max(0, (cur ?? 0) + Number(btn.dataset.nudgeDelta));
+          target.value = String(next);
+          recalcModalScores(rm, false);
+        };
+      });
+
+      inputs.forEach((inp, idx) => {
+        inp.addEventListener('input', () => {
+          recalcModalScores(rm, false);
+          if (autoAdvanceTwoDigits) {
+            const vStr = String(inp.value || '').trim();
+            if (/^\d{2}$/.test(vStr) && idx < inputs.length - 1) {
+              inputs[idx + 1].focus();
+              inputs[idx + 1].select();
+            }
+          }
+        });
+        inp.addEventListener('focus', () => inp.select());
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ' || e.key === ',') {
+            e.preventDefault();
+            if (idx < inputs.length - 1) {
+              inputs[idx + 1].focus();
+            } else if (e.key === 'Enter') {
+              const nextBtn = document.getElementById('btn-save-next-modal');
+              if (e.shiftKey && nextBtn && nextBtn.style.display !== 'none') nextBtn.click();
+              else document.getElementById('btn-save-modal').click();
+            }
           }
         });
       });
+
+      // Configure "Save & Next Room" button & pending count badge
+      const nextPending = getNextPendingRoom(rm.roomNumber);
+      const pendingAll = state.rounds[rc].rooms.filter(r => r.active && !r.result?.completed);
+      const saveNextBtn = document.getElementById('btn-save-next-modal');
+      const counterEl = document.getElementById('modal-pending-counter');
+      if (saveNextBtn) {
+        if (nextPending) {
+          const nCol = rc === 'GF' ? GRAND_FINAL_ARENA : getColiseum(nextPending.roomNumber);
+          saveNextBtn.style.display = 'inline-flex';
+          saveNextBtn.textContent = `Guardar y Siguiente (${nCol.roman} · ${nCol.name.replace(/^(Coliseo|Arena|Anfiteatro)\s+de\s+/i, '')}) →`;
+        } else {
+          saveNextBtn.style.display = 'none';
+        }
+      }
+      if (counterEl) {
+        counterEl.textContent = pendingAll.length > 0
+          ? `${pendingAll.length} ${pendingAll.length === 1 ? 'sala pendiente' : 'salas pendientes'} en ${ROUND_LABELS[rc]}`
+          : `Editando resultado · Ronda completa`;
+      }
 
       recalcModalScores(rm, false);
       document.getElementById('room-modal').classList.add('open');
@@ -3641,14 +4360,56 @@
 
       let hasNonEmptyInvalid = false;
       let allValid = true;
-      [...dInputs, ...aInputs].forEach((el, idx) => {
-        const val = idx < 3 ? dVals[idx] : aVals[idx - 3];
+      const allInputs = [...dInputs, ...aInputs];
+      const allVals = [...dVals, ...aVals];
+      allInputs.forEach((el, idx) => {
+        const val = allVals[idx];
         const raw = String(el.value || '').trim();
         const bad = val === null && (showValidationErrors || raw.length > 0);
         el.classList.toggle('invalid', bad);
+        el.classList.remove('anomaly');
         if (val === null) allValid = false;
         if (val === null && raw.length > 0) hasNonEmptyInvalid = true;
       });
+
+      // Smart Typo & Anomaly Guard (non-blocking amber alert)
+      const anomalies = [];
+      allInputs.forEach((el, idx) => {
+        const v = allVals[idx];
+        if (v !== null && v > 100) {
+          el.classList.add('anomaly');
+          anomalies.push(`${v} pts en casilla ${idx + 1} (¿quisiste escribir ${Math.floor(v / 10)}?)`);
+        }
+      });
+      const checkTeamOutlier = (vals, inps, code) => {
+        if (vals.every(v => v !== null)) {
+          const sorted = [...vals].sort((x, y) => x - y);
+          const med = sorted[1];
+          vals.forEach((v, i) => {
+            if (med >= 15 && v === 0) {
+              inps[i].classList.add('anomaly');
+              anomalies.push(`0 pts en Delegado ${i + 1} de ${code}`);
+            } else if (med >= 10 && Math.abs(v - med) >= 22 && (v > med * 2 || v < med * 0.35)) {
+              inps[i].classList.add('anomaly');
+              anomalies.push(`${v} pts atípico en Delegado ${i + 1} de ${code}`);
+            }
+          });
+        }
+      };
+      if (anomalies.length === 0) {
+        checkTeamOutlier(dVals, dInputs, dCode);
+        checkTeamOutlier(aVals, aInputs, aCode);
+      }
+      const anomalyBox = document.getElementById('m-anomaly-box');
+      if (anomalyBox) {
+        if (anomalies.length > 0) {
+          anomalyBox.classList.add('visible');
+          anomalyBox.innerHTML = `${ICON_WARN} <span><strong>Revisa posible error de digitación:</strong> ${escHtml(anomalies[0])}</span>`;
+        } else {
+          anomalyBox.classList.remove('visible');
+          anomalyBox.innerHTML = '';
+        }
+      }
 
       const dSum = dVals.reduce((acc, v) => acc + (v ?? 0), 0);
       const aSum = aVals.reduce((acc, v) => acc + (v ?? 0), 0);
@@ -3677,17 +4438,17 @@
       }
       if (!allValid) {
         verdictEl.className = 'score-verdict-bar';
-        verdictEl.innerHTML = '<span>Ingresa los <strong>3 puntajes enteros</strong> de cada equipo para calcular el resultado del debate.</span>';
+        verdictEl.innerHTML = '<span>Ingresa los <strong>3 puntajes enteros</strong> de cada equipo (o usa «Ingreso en 1 línea») para calcular el resultado.</span>';
         return { valid: false };
       }
       if (dSum > aSum) {
         verdictEl.className = 'score-verdict-bar win';
-        verdictEl.innerHTML = `<strong>${ICON_MEDAL} Ganador automático: Equipo ${escHtml(dCode)}</strong><span style="font-family:var(--font-mono); font-weight:700;">${dSum} – ${aSum}</span>`;
+        verdictEl.innerHTML = `<strong>${ICON_MEDAL} Ganador automático: Equipo ${escHtml(dCode)}</strong><span style="font-family:var(--font-mono); font-weight:700;">${dSum} – ${aSum} (+${dSum - aSum})</span>`;
         return { valid: true, dVals, aVals, dSum, aSum, winner: rm.defendingTeamId };
       }
       if (aSum > dSum) {
         verdictEl.className = 'score-verdict-bar win';
-        verdictEl.innerHTML = `<strong>${ICON_MEDAL} Ganador automático: Equipo ${escHtml(aCode)}</strong><span style="font-family:var(--font-mono); font-weight:700;">${dSum} – ${aSum}</span>`;
+        verdictEl.innerHTML = `<strong>${ICON_MEDAL} Ganador automático: Equipo ${escHtml(aCode)}</strong><span style="font-family:var(--font-mono); font-weight:700;">${dSum} – ${aSum} (+${aSum - dSum})</span>`;
         return { valid: true, dVals, aVals, dSum, aSum, winner: rm.attackingTeamId };
       }
 
@@ -3714,7 +4475,7 @@
       return { valid: true, dVals, aVals, dSum, aSum, winner: modalTieWinner };
     }
 
-    document.getElementById('btn-save-modal').onclick = async () => {
+    async function saveModalRoom(advanceToNext = false) {
       const rc = state.currentRoundCode;
       const rm = state.rounds[rc].rooms.find(x => x.roomNumber === modalRoomNum);
       if (!rm) return;
@@ -3736,11 +4497,24 @@
       };
       state.updatedAt = nowIso;
       state.lastActionSummary = `${ROUND_LABELS[rc]} · ${col.name}: Victoria de Equipo ${getTeamCode(check.winner)} (${check.dSum}–${check.aSum}).`;
-      document.getElementById('room-modal').classList.remove('open');
+
+      const nextPending = advanceToNext ? getNextPendingRoom(rm.roomNumber) : null;
+      if (!nextPending) {
+        document.getElementById('room-modal').classList.remove('open');
+      }
       render();
       showToast(`✓ ${col.name}: Ganó Eq. ${getTeamCode(check.winner)} (${check.dSum}–${check.aSum})`);
-      await publishToGitHub(state.lastActionSummary);
-    };
+      if (nextPending) {
+        openModal(nextPending);
+        // Fire publish asynchronously while operator grades the next room (coalescing queue prevents race drops!)
+        publishToGitHub(state.lastActionSummary);
+      } else {
+        await publishToGitHub(state.lastActionSummary);
+      }
+    }
+
+    document.getElementById('btn-save-modal').onclick = () => saveModalRoom(false);
+    document.getElementById('btn-save-next-modal').onclick = () => saveModalRoom(true);
     document.getElementById('btn-close-modal').onclick = document.getElementById('btn-cancel-modal').onclick = () => document.getElementById('room-modal').classList.remove('open');
 
     document.getElementById('btn-sim-round').onclick = async () => {
@@ -3807,18 +4581,18 @@
         const code = getSchoolCode(sc);
         map[`${code}-${t.suffix}`] = t.id;
         map[`${code}${t.suffix}`] = t.id;
+        map[`${code} ${t.suffix}`] = t.id;
         map[t.id.toUpperCase()] = t.id;
       }
       return map;
     }
 
-    document.getElementById('dictation-form').onsubmit = async e => {
-      e.preventDefault();
-      const txt = document.getElementById('dictation-input').value.trim();
-      if (!txt) return;
+    // Smart Real-Time Dictation Parser (Supports Team-Code Auto-Room Detection, Shorthand Room #, Multi-Room Batch & Anomaly Warnings)
+    function parseSmartDictation(rawTxt) {
+      if (!state || !rawTxt || !rawTxt.trim()) return [];
       const rc = state.currentRoundCode;
       const rd = state.rounds[rc];
-      const nowIso = new Date().toISOString();
+      if (!rd) return [];
       const tokenMap = buildTeamTokenMap(state);
       const tokenPattern = Object.keys(tokenMap)
         .sort((a, b) => b.length - a.length)
@@ -3827,59 +4601,195 @@
       const teamRx = new RegExp(`\\b(${tokenPattern})\\b`, 'gi');
       const winRx = new RegExp(`(?:gan[oó]|venci[oó])\\s*(?:equipo\\s*|eq\\.?\\s*)?(${tokenPattern})\\b`, 'i');
 
-      let applied = 0;
-      let usedAutoSplit = false;
-      for (const seg of txt.split(/[;\n]+/).map(s => s.trim()).filter(Boolean)) {
-        const rmM = seg.match(/sala\s*(\d)/i);
+      const results = [];
+      for (const seg of rawTxt.split(/[;\n]+/).map(s => s.trim()).filter(Boolean)) {
+        const rmM = seg.match(/(?:sala|coliseo|arena)\s*#?\s*(\d)/i);
         const colMatch = COLISEUMS.find(c => c.rx.test(seg));
-        const teams = [...seg.matchAll(teamRx)].map(m => tokenMap[m[1].toUpperCase()]).filter(Boolean);
-        const cleanedForNums = seg.replace(/sala\s*\d/gi, ' ').replace(teamRx, ' ');
-        const nums = [...cleanedForNums.matchAll(/\b(\d{1,3})\b/g)].map(m => Math.round(Number(m[1])));
-        let rm = null;
-        if (rc === 'GF' && (GRAND_FINAL_ARENA.rx.test(seg) || (rmM && Number(rmM[1]) === 9))) rm = rd.rooms.find(r => r.active);
-        else if (rmM) rm = rd.rooms.find(r => r.active && r.roomNumber === Number(rmM[1]));
-        else if (colMatch) rm = rd.rooms.find(r => r.active && r.roomNumber === colMatch.num);
-        else rm = rd.rooms.find(r => r.active && (teams.includes(r.defendingTeamId) || teams.includes(r.attackingTeamId)));
-        if (!rm) continue;
+        const teams = [...seg.matchAll(teamRx)].map(m => tokenMap[m[1].toUpperCase().replace(/\s+/g, ' ')]).filter(Boolean);
+        let cleaned = seg.replace(/(?:sala|coliseo|arena)\s*#?\s*\d/gi, ' ').replace(teamRx, ' ');
 
+        // Leading room number shorthand: e.g. "1 31 32 30 28 29 30" or "2 93 87"
+        let leadingRoomNum = null;
+        if (!rmM && !colMatch && teams.length === 0) {
+          const leadM = cleaned.match(/^\s*#?([1-9])(?:\s*[:.\-–]|\s+)/);
+          if (leadM) {
+            const restNums = [...cleaned.slice(leadM[0].length).matchAll(/\b(\d{1,3})\b/g)];
+            if (restNums.length === 6 || restNums.length === 2) {
+              leadingRoomNum = Number(leadM[1]);
+              cleaned = cleaned.slice(leadM[0].length);
+            }
+          }
+        }
+        const nums = [...cleaned.matchAll(/\b(\d{1,3})\b/g)].map(m => Math.round(Number(m[1])));
+
+        let rm = null;
+        if (rc === 'GF' && (GRAND_FINAL_ARENA.rx.test(seg) || (rmM && Number(rmM[1]) === 9) || leadingRoomNum === 9)) {
+          rm = rd.rooms.find(r => r.active);
+        } else if (rmM) {
+          rm = rd.rooms.find(r => r.active && r.roomNumber === Number(rmM[1]));
+        } else if (leadingRoomNum !== null) {
+          rm = rd.rooms.find(r => r.active && r.roomNumber === leadingRoomNum);
+        } else if (colMatch) {
+          rm = rd.rooms.find(r => r.active && r.roomNumber === colMatch.num);
+        } else if (teams.length >= 2) {
+          rm = rd.rooms.find(r => r.active && teams.includes(r.defendingTeamId) && teams.includes(r.attackingTeamId))
+            || rd.rooms.find(r => r.active && (teams.includes(r.defendingTeamId) || teams.includes(r.attackingTeamId)));
+        } else if (teams.length === 1) {
+          rm = rd.rooms.find(r => r.active && (r.defendingTeamId === teams[0] || r.attackingTeamId === teams[0]));
+        } else if (rd.activeRoomCount === 1 && (nums.length >= 2)) {
+          rm = rd.rooms.find(r => r.active);
+        }
+
+        if (!rm) {
+          results.push({ ok: false, seg, reason: 'No se encontró un coliseo activo para este tramo (indica sigla de equipo, nombre del coliseo o # de sala).' });
+          continue;
+        }
+
+        const col = rc === 'GF' ? GRAND_FINAL_ARENA : getColiseum(rm.roomNumber);
         const winM = seg.match(winRx);
-        const parsedWinner = winM ? tokenMap[winM[1].toUpperCase()] : null;
+        const parsedWinner = winM ? tokenMap[winM[1].toUpperCase().replace(/\s+/g, ' ')] : null;
+        const firstIsAtk = teams[0] === rm.attackingTeamId;
 
         if (nums.length >= 6) {
-          // 3 + 3 individual integer scores dictated!
-          const firstIsAtk = teams[0] === rm.attackingTeamId;
           const dArr = firstIsAtk ? nums.slice(3, 6) : nums.slice(0, 3);
           const aArr = firstIsAtk ? nums.slice(0, 3) : nums.slice(3, 6);
           const ds = dArr[0] + dArr[1] + dArr[2];
           const as = aArr[0] + aArr[1] + aArr[2];
-          const w = parsedWinner || (ds >= as ? rm.defendingTeamId : rm.attackingTeamId);
-          setRoomMemberScores(rc, rm.roomNumber, rm.defendingTeamId, rm.attackingTeamId, dArr, aArr, nowIso);
-          rm.result = { completed: true, defendingScore: ds, attackingScore: as, winnerTeamId: w, recordedAt: nowIso };
-          applied++;
+          const winner = parsedWinner || (ds >= as ? rm.defendingTeamId : rm.attackingTeamId);
+          const anomaly = [...dArr, ...aArr].some(v => v > 100);
+          results.push({ ok: true, seg, rm, col, mode: '6scores', dArr, aArr, ds, as, winner, anomaly });
         } else if (nums.length >= 2) {
-          const w = parsedWinner || (teams[0] === rm.attackingTeamId ? (nums[0] >= nums[1] ? rm.attackingTeamId : rm.defendingTeamId) : (nums[0] >= nums[1] ? rm.defendingTeamId : rm.attackingTeamId));
-          const hi = Math.max(nums[0], nums[1]), lo = Math.min(nums[0], nums[1]);
-          const ds = w === rm.defendingTeamId ? hi : lo;
-          const as = w === rm.attackingTeamId ? hi : lo;
-          setRoomMemberScores(rc, rm.roomNumber, rm.defendingTeamId, rm.attackingTeamId, splitIntegerEvenly(ds, 3), splitIntegerEvenly(as, 3), nowIso);
-          rm.result = { completed: true, defendingScore: ds, attackingScore: as, winnerTeamId: w, recordedAt: nowIso };
-          usedAutoSplit = true;
-          applied++;
+          let ds, as, winner;
+          if (parsedWinner) {
+            const hi = Math.max(nums[0], nums[1]), lo = Math.min(nums[0], nums[1]);
+            winner = parsedWinner;
+            ds = winner === rm.defendingTeamId ? hi : lo;
+            as = winner === rm.attackingTeamId ? hi : lo;
+          } else {
+            ds = firstIsAtk ? nums[1] : nums[0];
+            as = firstIsAtk ? nums[0] : nums[1];
+            winner = ds >= as ? rm.defendingTeamId : rm.attackingTeamId;
+          }
+          const dArr = splitIntegerEvenly(ds, 3);
+          const aArr = splitIntegerEvenly(as, 3);
+          const anomaly = ds > 300 || as > 300;
+          results.push({ ok: true, seg, rm, col, mode: 'totals', dArr, aArr, ds, as, winner, anomaly });
+        } else {
+          results.push({ ok: false, seg, rm, col, reason: `Detectado ${col.roman} · ${col.name} (${getTeamCode(rm.defendingTeamId)} vs ${getTeamCode(rm.attackingTeamId)}): faltan 6 puntajes individuales o 2 totales.` });
         }
       }
+      return results;
+    }
+
+    function renderDictationPreview() {
+      const box = document.getElementById('dictation-preview');
+      const inp = document.getElementById('dictation-input');
+      if (!box || !inp) return;
+      const raw = inp.value.trim();
+      if (!raw || !state) {
+        box.innerHTML = '';
+        return;
+      }
+      const parsed = parseSmartDictation(raw);
+      box.innerHTML = parsed.map(item => {
+        if (!item.ok) {
+          return `<div class="dict-preview-row ${item.rm ? 'warn' : 'err'}"><span>${ICON_WARN} ${escHtml(item.reason)}</span></div>`;
+        }
+        const dCode = getTeamCode(item.rm.defendingTeamId);
+        const aCode = getTeamCode(item.rm.attackingTeamId);
+        const wCode = getTeamCode(item.winner);
+        const detail = item.mode === '6scores'
+          ? `Def ${escHtml(dCode)} (${item.dArr.join('+')} = ${item.ds}) vs Atk ${escHtml(aCode)} (${item.aArr.join('+')} = ${item.as})`
+          : `Def ${escHtml(dCode)} ${item.ds} vs Atk ${escHtml(aCode)} ${item.as} (auto-reparto 3+3)`;
+        const warnNote = item.anomaly ? ' · ⚠ Revisa puntaje alto' : '';
+        return `
+          <div class="dict-preview-row${item.anomaly ? ' warn' : ''}">
+            <span>${item.anomaly ? ICON_WARN : ICON_CHECK} <strong>${escHtml(item.col.roman)} · ${escHtml(item.col.name)}</strong> · ${detail}${warnNote}</span>
+            <span class="dict-preview-meta">→ Ganó ${escHtml(wCode)} (${item.ds}–${item.as})</span>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('dictation-input').addEventListener('input', renderDictationPreview);
+
+    // Optional Browser Voice Dictation (Web Speech API es-CO)
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const voiceBtn = document.getElementById('btn-voice-dictate');
+    if (SpeechRec && voiceBtn) {
+      voiceBtn.style.display = 'inline-flex';
+      let rec = null;
+      let listening = false;
+      voiceBtn.onclick = () => {
+        if (listening && rec) {
+          rec.stop();
+          return;
+        }
+        rec = new SpeechRec();
+        rec.lang = 'es-CO';
+        rec.interimResults = true;
+        rec.maxAlternatives = 1;
+        listening = true;
+        voiceBtn.classList.add('listening');
+        document.getElementById('voice-mic-label').textContent = 'Escuchando…';
+        rec.onresult = ev => {
+          const transcript = Array.from(ev.results).map(r => r[0].transcript).join(' ').trim();
+          const inp = document.getElementById('dictation-input');
+          inp.value = transcript;
+          renderDictationPreview();
+        };
+        rec.onerror = () => {
+          listening = false;
+          voiceBtn.classList.remove('listening');
+          document.getElementById('voice-mic-label').textContent = 'Voz';
+        };
+        rec.onend = () => {
+          listening = false;
+          voiceBtn.classList.remove('listening');
+          document.getElementById('voice-mic-label').textContent = 'Voz';
+        };
+        try { rec.start(); } catch (_) { listening = false; voiceBtn.classList.remove('listening'); }
+      };
+    }
+
+    document.getElementById('dictation-form').onsubmit = async e => {
+      e.preventDefault();
+      const inp = document.getElementById('dictation-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const rc = state.currentRoundCode;
+      const nowIso = new Date().toISOString();
+      const parsed = parseSmartDictation(txt);
+      const validItems = parsed.filter(p => p.ok);
+
+      let applied = 0;
+      let usedAutoSplit = false;
+      for (const item of validItems) {
+        setRoomMemberScores(rc, item.rm.roomNumber, item.rm.defendingTeamId, item.rm.attackingTeamId, item.dArr, item.aArr, nowIso);
+        item.rm.result = {
+          completed: true,
+          defendingScore: item.ds,
+          attackingScore: item.as,
+          winnerTeamId: item.winner,
+          recordedAt: nowIso
+        };
+        if (item.mode === 'totals') usedAutoSplit = true;
+        applied++;
+      }
+
       if (applied) {
         state.updatedAt = nowIso;
         state.lastActionSummary = `${applied} resultado(s) aplicado(s) en ${ROUND_LABELS[rc]}.`;
         document.getElementById('dictation-msg').textContent = usedAutoSplit
-          ? `✓ ${applied} resultado(s) aplicado(s). Nota: al dictar solo totales, el desglose individual se repartió equitativamente (puedes afinarlo haciendo clic en la sala).`
+          ? `✓ ${applied} resultado(s) aplicado(s). Nota: al dictar totales, el desglose individual se repartió equitativamente (puedes afinarlo haciendo clic en la sala).`
           : `✓ ${applied} resultado(s) aplicado(s) con sus 3 + 3 puntajes individuales.`;
-        document.getElementById('dictation-input').value = '';
+        inp.value = '';
         render();
-        showToast(`✓ ${applied} resultado(s) aplicado(s) por dictado rápido`);
+        showToast(`✓ ${applied} resultado(s) aplicado(s) por dictado inteligente`);
         await publishToGitHub(state.lastActionSummary);
       } else {
-        document.getElementById('dictation-msg').textContent = 'Formato sugerido: Coliseo de Roma LC-A 31 32 30 vs RR-B 28 29 30  (o por totales: Coliseo de Roma ganó LC-A 93 a 87)';
-        showToast('Revisa el formato del dictado rápido', 'warn');
+        renderDictationPreview();
+        document.getElementById('dictation-msg').textContent = 'Ejemplos válidos: LC-A 31 32 30 vs RR-B 28 29 30  |  1 31 32 30 28 29 30  |  roma 93 87; verona 89 91';
+        showToast('Revisa la vista previa del dictado inteligente', 'warn');
       }
     };
 
@@ -4369,6 +5279,19 @@
       m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
     });
     document.addEventListener('keydown', e => {
+      if (e.altKey && (e.key === 'n' || e.key === 'N')) {
+        const hadOpen = allModals.some(m => m.classList.contains('open'));
+        if (!hadOpen) {
+          const nextRm = getNextPendingRoom(null);
+          if (nextRm) {
+            e.preventDefault();
+            openModal(nextRm);
+          } else {
+            showToast('Todos los coliseos de esta ronda ya están calificados');
+          }
+        }
+        return;
+      }
       if (e.key !== 'Escape') return;
       hideColPopover();
       const hadOpen = allModals.some(m => m.classList.contains('open'));
@@ -4380,8 +5303,8 @@
       }
     });
 
-    // Subtle Mouse-Aware Metallic Specular Glint on Telemetry & Acronym Cards (rAF throttled)
-    document.querySelectorAll('.telemetry-card, .elite-acronym-card').forEach(card => {
+    // Mouse-Aware 24k Gold Specular Glint on Telemetry & Acronym Cards (rAF throttled)
+    document.querySelectorAll('.ledger-cell, .elite-acronym-card').forEach(card => {
       let rafId = 0;
       card.addEventListener('mousemove', e => {
         if (rafId) return;
@@ -4413,7 +5336,7 @@
     // GPU-Composited Scroll Progress Bar + Sticky Header Elevation (rAF throttled)
     const topBanner = document.getElementById('top-banner');
     const scrollProgressBar = document.getElementById('scroll-progress-bar');
-    const chapterNavLinks = Array.from(document.querySelectorAll('.chapter-nav-link'));
+    const chapterNavLinks = Array.from(document.querySelectorAll('.view-nav-btn[data-chapter]'));
     const chapterIds = chapterNavLinks.map(a => a.dataset.chapter);
     let scrollTicking = false;
     function updateScrollChrome() {
