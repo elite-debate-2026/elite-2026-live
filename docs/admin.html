@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202606" />
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202607" />
   <style>
     /* Admin-Exclusive Controls, Smart Point Entry, Private 48 Table & Motions Manager */
     .top-banner-main {
@@ -5361,6 +5361,12 @@
         };
         card.addEventListener('pointerleave', clearGlint, { passive: true });
         card.addEventListener('pointercancel', clearGlint, { passive: true });
+        card.addEventListener('transitionend', e => {
+          if (e.target === card && e.propertyName === 'transform' && card.classList.contains('is-glint')) {
+            rect = card.getBoundingClientRect();
+            rectEpoch = glintRectEpoch;
+          }
+        }, { passive: true });
       });
     }
     bindGlintCards(document);

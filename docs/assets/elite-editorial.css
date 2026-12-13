@@ -417,8 +417,8 @@ body::before {
 
 .portal-square-frame {
   position: relative;
-  padding: 3.5px;
-  border-radius: 19px;
+  padding: 3px;
+  border-radius: 21px;
   background-image: url('./tex-gold-luxury.webp');
   background-size: 420px 210px;
   box-shadow:
@@ -435,7 +435,7 @@ body::before {
   background: var(--gold-ingot);
   border: 1px solid #6E4B0A;
   transform: rotate(45deg);
-  z-index: 9;
+  z-index: 6;
   box-shadow: 0 0 10px rgba(255, 244, 198, 0.65);
   pointer-events: none;
 }
@@ -444,39 +444,39 @@ body::before {
 .portal-corner.bl { bottom: -5px; left: -5px; }
 .portal-corner.br { bottom: -5px; right: -5px; }
 
-/* Overflow visible lets each quadrant physically LIFT cleanly above the golden frame on hover! */
+/* Deep royal velvet tray inside the golden square so all 4 tiles enlarge & lift freely without clipping! */
 .portal-grid {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: 1fr 1fr;
   aspect-ratio: 1 / 1;
-  background: #07152B;
-  border-radius: 15px;
+  padding: 14px;
+  gap: 14px;
+  background: linear-gradient(160deg, #07162E 0%, #040D1E 100%);
+  border-radius: 18px;
   overflow: visible;
-  gap: 3px;
-  background-image: url('./tex-gold-luxury.webp');
-  background-size: 380px 190px;
+  box-shadow: inset 0 0 28px rgba(2, 7, 18, 0.72);
 }
 
-/* Center golden diamond emblem at the intersection of the 4 quadrants */
+/* Center golden diamond emblem nestled in the cross-channel between the 4 squares */
 .portal-center-jewel {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 34px;
-  height: 34px;
+  width: 24px;
+  height: 24px;
   transform: translate3d(-50%, -50%, 0) rotate(45deg);
   background: linear-gradient(135deg, #10264A 0%, #061226 100%);
-  border: 2px solid #F2D478;
-  border-radius: 5px;
-  z-index: 8;
+  border: 1.5px solid #F2D478;
+  border-radius: 4px;
+  z-index: 4;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 0 0 3px rgba(6, 17, 34, 0.92),
-    0 0 18px rgba(232, 197, 91, 0.5);
+    0 0 0 3px rgba(5, 14, 30, 0.94),
+    0 0 14px rgba(232, 197, 91, 0.45);
   pointer-events: none;
   transition: transform 0.42s var(--ease-spring);
   will-change: transform;
@@ -484,103 +484,83 @@ body::before {
 
 .portal-center-jewel::after {
   content: '';
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   background: var(--gold-ingot);
-  border-radius: 2px;
-  box-shadow: 0 0 8px rgba(255, 244, 198, 0.85);
+  border-radius: 1.5px;
+  box-shadow: 0 0 7px rgba(255, 244, 198, 0.85);
 }
 
 .portal-grid:hover .portal-center-jewel {
-  transform: translate3d(-50%, -50%, 0) rotate(135deg) scale3d(1.1, 1.1, 1);
+  transform: translate3d(-50%, -50%, 0) rotate(135deg) scale3d(1.08, 1.08, 1);
 }
 
-/* Individual Interactive Lifting + Gleaming Quadrant Tile (120Hz Pure GPU!) */
+/* Individual Quadrant Square — EXACT same enlargement, spring lift, 24k diagonal flash & golden cursor orb as Admin E.L.I.T.E. cards! */
 .portal-tile {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(1rem, 2.8vw, 1.65rem);
+  padding: clamp(1rem, 2.5vw, 1.55rem);
   text-decoration: none;
-  border: 1.5px solid rgba(232, 197, 91, 0.22);
-  border-radius: 6px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(232, 197, 91, 0.46);
   cursor: pointer;
   color: var(--ink-on-navy);
   font-family: var(--font-sans);
-  background: linear-gradient(155deg, #10274B 0%, #091934 58%, #061226 100%);
-  transition: transform 0.3s var(--ease-spring), border-color 0.22s ease, background-color 0.22s ease;
+  background: linear-gradient(160deg, rgba(20, 44, 84, 0.64) 0%, rgba(8, 20, 42, 0.8) 100%);
+  box-shadow: 0 6px 18px rgba(2, 7, 18, 0.34);
+  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
   will-change: transform;
   contain: layout style;
 }
 
-#tile-torneo  { border-top-left-radius: 14px; }
-#tile-equipos { border-top-right-radius: 14px; }
-#tile-reglas  { border-bottom-left-radius: 14px; }
-#tile-puntos  { border-bottom-right-radius: 14px; }
-
-/* Inner etched gold hairline border */
+/* Bright 24k metallic diagonal light sweep on hover (IDENTICAL to .elite-acronym-card::before!) */
 .portal-tile::before {
   content: '';
   position: absolute;
-  inset: 9px;
-  border-radius: 8px;
-  border: 1px solid rgba(232, 197, 91, 0.18);
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 248, 210, 0.34) 50%, transparent 80%);
+  transform: translate3d(-135%, 0, 0);
+  transition: transform 0.56s var(--ease-expo);
   pointer-events: none;
   z-index: 3;
-  transition: border-color 0.22s ease;
+  will-change: transform;
 }
 
-/* Brighter 120Hz golden mouse-tracking spotlight ("el brillito") inside each square */
+/* Luminous 120Hz golden mouse-tracking spotlight ("el brillito") inside each square (IDENTICAL to .elite-acronym-card::after!) */
 .portal-tile::after {
   width: 320px;
   height: 320px;
   transform: translate3d(calc(var(--gx, 160px) - 160px), calc(var(--gy, 160px) - 160px), 0);
-  background: radial-gradient(circle, rgba(255, 245, 186, 0.38) 0%, rgba(232, 197, 91, 0.16) 40%, transparent 72%);
-}
-
-/* GPU-composited diagonal metallic 24k sheen sweep on hover */
-.tile-sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  background: linear-gradient(118deg, transparent 24%, rgba(255, 248, 212, 0.22) 48%, rgba(248, 224, 138, 0.08) 56%, transparent 76%);
-  transform: translate3d(-125%, 0, 0);
-  transition: transform 0.62s var(--ease-expo);
-  will-change: transform;
-}
-
-.portal-tile:hover .tile-sheen,
-.portal-tile:focus-visible .tile-sheen {
-  transform: translate3d(125%, 0, 0);
+  background: radial-gradient(circle, rgba(255, 246, 196, 0.44) 0%, rgba(232, 197, 91, 0.18) 44%, transparent 74%);
 }
 
 .portal-tile:hover,
 .portal-tile:focus-visible {
   outline: none;
-  z-index: 6;
-  transform: translate3d(0, -9px, 0) scale3d(1.032, 1.032, 1);
+  z-index: 12;
+  transform: translate3d(0, -8px, 0) scale3d(1.055, 1.055, 1);
   border-color: #FFF4C6;
-  background: linear-gradient(155deg, #18396B 0%, #0E264D 58%, #091A38 100%);
+  background: linear-gradient(160deg, rgba(28, 62, 114, 0.92) 0%, rgba(12, 31, 64, 0.96) 100%);
   box-shadow:
-    0 20px 42px rgba(2, 6, 16, 0.68),
-    0 0 28px rgba(248, 224, 138, 0.36);
+    0 20px 44px rgba(2, 7, 18, 0.64),
+    0 0 30px rgba(248, 224, 138, 0.38);
 }
 
 .portal-tile:hover::before,
 .portal-tile:focus-visible::before {
-  border-color: rgba(255, 244, 198, 0.72);
+  transform: translate3d(135%, 0, 0);
 }
 
 .portal-tile:active {
-  transform: translate3d(0, -2px, 0) scale3d(0.99, 0.99, 1);
+  transform: translate3d(0, -3px, 0) scale3d(1.01, 1.01, 1);
 }
 
-.portal-tile > *:not(.tile-sheen) {
+.portal-tile > * {
   position: relative;
   z-index: 4;
 }
@@ -592,51 +572,53 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.72rem;
   background: radial-gradient(circle at 32% 28%, rgba(248, 224, 138, 0.24) 0%, rgba(12, 30, 60, 0.85) 75%);
   border: 1.5px solid rgba(232, 197, 91, 0.6);
   color: #FCE89F;
   box-shadow:
     0 6px 18px rgba(2, 7, 18, 0.42),
     0 0 14px rgba(232, 197, 91, 0.16);
-  transition: transform 0.3s var(--ease-spring), border-color 0.22s ease;
+  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease;
   will-change: transform;
 }
 
 .portal-tile:hover .portal-tile-icon,
 .portal-tile:focus-visible .portal-tile-icon {
-  transform: translate3d(0, -4px, 0) scale3d(1.1, 1.1, 1);
+  transform: translate3d(0, -4px, 0) scale3d(1.12, 1.12, 1);
   border-color: #FFF6CE;
   box-shadow:
     0 10px 24px rgba(2, 7, 18, 0.52),
-    0 0 24px rgba(248, 224, 138, 0.48);
+    0 0 24px rgba(248, 224, 138, 0.5);
 }
 
 .portal-tile-title {
   font-family: var(--font-display);
-  font-size: clamp(0.92rem, 2.1vw, 1.14rem);
+  font-size: clamp(0.92rem, 2.05vw, 1.12rem);
   font-weight: 700;
   letter-spacing: 0.06em;
   color: #FCF0C4;
   line-height: 1.2;
-  transition: color 0.18s ease, transform 0.26s var(--ease-expo);
+  transition: color 0.18s ease, transform 0.28s var(--ease-spring);
+  will-change: transform;
 }
 
-.portal-tile:hover .portal-tile-title {
-  color: #FFFBE4;
-  transform: translate3d(0, -1px, 0);
+.portal-tile:hover .portal-tile-title,
+.portal-tile:focus-visible .portal-tile-title {
+  color: #FFFCE6;
+  transform: translate3d(0, -1.5px, 0) scale3d(1.04, 1.04, 1);
 }
 
 .portal-tile-desc {
-  margin-top: 0.32rem;
-  font-size: clamp(0.69rem, 1.5vw, 0.76rem);
+  margin-top: 0.3rem;
+  font-size: clamp(0.68rem, 1.45vw, 0.75rem);
   color: var(--ink-on-navy-soft);
   line-height: 1.38;
   max-width: 22ch;
 }
 
 .portal-tile-meta {
-  margin-top: 0.62rem;
+  margin-top: 0.58rem;
   display: inline-flex;
   align-items: center;
   gap: 0.32rem;
@@ -651,8 +633,9 @@ body::before {
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.26s var(--ease-spring);
 }
 
-.portal-tile:hover .portal-tile-meta {
-  background: rgba(232, 197, 91, 0.26);
+.portal-tile:hover .portal-tile-meta,
+.portal-tile:focus-visible .portal-tile-meta {
+  background: rgba(232, 197, 91, 0.28);
   border-color: #FFF4C6;
   color: #FFFBE4;
   transform: translate3d(0, -1px, 0);
@@ -2774,17 +2757,18 @@ body::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 22%, rgba(255, 248, 210, 0.28) 50%, transparent 78%);
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 248, 210, 0.34) 50%, transparent 80%);
   transform: translate3d(-135%, 0, 0);
   transition: transform 0.56s var(--ease-expo);
   pointer-events: none;
   z-index: 3;
+  will-change: transform;
 }
 .elite-acronym-card::after {
   width: 240px;
   height: 240px;
   transform: translate3d(calc(var(--gx, 120px) - 120px), calc(var(--gy, 120px) - 120px), 0);
-  background: radial-gradient(circle, rgba(255, 246, 196, 0.42) 0%, rgba(232, 197, 91, 0.16) 44%, transparent 74%);
+  background: radial-gradient(circle, rgba(255, 246, 196, 0.44) 0%, rgba(232, 197, 91, 0.18) 44%, transparent 74%);
 }
 .elite-acronym-card > * {
   position: relative;
@@ -2793,10 +2777,11 @@ body::before {
 .elite-acronym-card:hover,
 .elite-acronym-card:focus-visible {
   outline: none;
-  transform: translate3d(0, -7px, 0) scale3d(1.035, 1.035, 1);
+  z-index: 6;
+  transform: translate3d(0, -8px, 0) scale3d(1.055, 1.055, 1);
   border-color: #FFF4C6;
-  background: linear-gradient(160deg, rgba(26, 58, 108, 0.88) 0%, rgba(12, 30, 62, 0.94) 100%);
-  box-shadow: 0 14px 30px rgba(2, 7, 18, 0.56), 0 0 22px rgba(248, 224, 138, 0.3);
+  background: linear-gradient(160deg, rgba(28, 62, 114, 0.92) 0%, rgba(12, 31, 64, 0.96) 100%);
+  box-shadow: 0 16px 34px rgba(2, 7, 18, 0.6), 0 0 26px rgba(248, 224, 138, 0.34);
 }
 .elite-acronym-card:hover::before,
 .elite-acronym-card:focus-visible::before {
@@ -2811,7 +2796,7 @@ body::before {
 }
 .elite-acronym-card:hover .elite-letter,
 .elite-acronym-card:focus-visible .elite-letter {
-  transform: translate3d(0, -2px, 0) scale3d(1.08, 1.08, 1);
+  transform: translate3d(0, -2px, 0) scale3d(1.1, 1.1, 1);
 }
 .elite-word-en { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 700; color: #FFFFFF; }
 .elite-word-es { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-on-navy-dim); }
@@ -2993,10 +2978,11 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   .workspace { gap: 1.7rem; padding: 1.25rem 0.85rem 4.6rem; }
   .portal-title { gap: 0.24rem; }
   .portal-letter { min-width: 2.3rem; padding: 0.2rem 0.24rem 0.16rem; border-radius: 8px; }
-  .portal-grid { aspect-ratio: auto; min-height: 360px; }
-  .portal-tile { padding: 1.05rem 0.72rem; }
+  .portal-grid { aspect-ratio: auto; min-height: 360px; padding: 10px; gap: 10px; }
+  .portal-tile { padding: 1rem 0.56rem; }
   .portal-tile-icon { width: 44px; height: 44px; margin-bottom: 0.55rem; }
   .portal-tile-desc { display: none; }
+  .portal-tile-meta { font-size: 0.58rem; padding: 0.16rem 0.42rem; white-space: nowrap; }
   .editorial-ledger { grid-template-columns: 1fr; }
   .ledger-cell::before { display: none !important; }
   .ledger-cell:not(:last-child) { border-bottom: 1px solid rgba(232, 197, 91, 0.22); }

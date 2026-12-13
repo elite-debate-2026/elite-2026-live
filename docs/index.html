@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202606" />
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202607" />
 </head>
 <body>
   <button type="button" class="exit-projector-pill" id="btn-exit-projector" title="Salir de Modo Auditorio (Esc)">
@@ -80,7 +80,6 @@
 
             <!-- TOP-LEFT: TORNEO E.L.I.T.E. -->
             <button type="button" class="portal-tile glint-card" id="tile-torneo" data-enter-view="torneo">
-              <span class="tile-sheen" aria-hidden="true"></span>
               <span class="portal-tile-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 21h18"/>
@@ -96,7 +95,6 @@
 
             <!-- TOP-RIGHT: EQUIPOS -->
             <button type="button" class="portal-tile glint-card" id="tile-equipos" data-enter-view="equipos">
-              <span class="tile-sheen" aria-hidden="true"></span>
               <span class="portal-tile-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -110,7 +108,6 @@
 
             <!-- BOTTOM-LEFT: LIBRO DE REGLAS (Official Handbook Google Doc) -->
             <a class="portal-tile glint-card" id="tile-reglas" href="https://docs.google.com/document/d/1fU8sIvWNkP8Z0FLhj7HWyj6v-m9Re0YvCRW1PBRQCqY/edit" target="_blank" rel="noopener">
-              <span class="tile-sheen" aria-hidden="true"></span>
               <span class="portal-tile-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
@@ -124,7 +121,6 @@
 
             <!-- BOTTOM-RIGHT: TABLA DE PUNTOS -->
             <button type="button" class="portal-tile glint-card" id="tile-puntos" data-enter-view="puntos">
-              <span class="tile-sheen" aria-hidden="true"></span>
               <span class="portal-tile-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
@@ -917,9 +913,17 @@
         };
         card.addEventListener('pointerleave', clearGlint, { passive: true });
         card.addEventListener('pointercancel', clearGlint, { passive: true });
+        card.addEventListener('transitionend', e => {
+          if (e.target === card && e.propertyName === 'transform' && card.classList.contains('is-glint')) {
+            rect = card.getBoundingClientRect();
+            rectEpoch = glintRectEpoch;
+          }
+        }, { passive: true });
       });
     }
     bindGlintCards(document);
+    const portalSquareWrap = document.querySelector('.portal-square-wrap');
+    if (portalSquareWrap) portalSquareWrap.addEventListener('animationend', invalidateGlintRects, { passive: true });
 
     function getColiseum(num) {
       if (Number(num) === 9) return GRAND_FINAL_ARENA;
