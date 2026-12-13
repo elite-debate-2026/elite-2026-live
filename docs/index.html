@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202605" />
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202606" />
 </head>
 <body>
   <button type="button" class="exit-projector-pill" id="btn-exit-projector" title="Salir de Modo Auditorio (Esc)">
@@ -37,18 +37,14 @@
       </g>
     </svg>
 
-    <!-- Soft Floating Golden Dust Motes -->
+    <!-- Soft Floating Golden Dust Motes (Lean 6-layer GPU budget for 120Hz) -->
     <div class="portal-motes" aria-hidden="true">
       <span class="portal-mote" style="--x:14%;--y:78%;--sz:4px;--dur:11s;--del:0s;--dx:16px;"></span>
-      <span class="portal-mote" style="--x:26%;--y:34%;--sz:3px;--dur:9s;--del:2s;--dx:-12px;"></span>
-      <span class="portal-mote" style="--x:38%;--y:85%;--sz:5px;--dur:13s;--del:1s;--dx:18px;"></span>
-      <span class="portal-mote" style="--x:54%;--y:22%;--sz:3px;--dur:10s;--del:3.5s;--dx:-10px;"></span>
-      <span class="portal-mote" style="--x:68%;--y:76%;--sz:4px;--dur:12s;--del:0.8s;--dx:14px;"></span>
-      <span class="portal-mote" style="--x:82%;--y:36%;--sz:5px;--dur:14s;--del:2.4s;--dx:-16px;"></span>
-      <span class="portal-mote" style="--x:88%;--y:72%;--sz:3px;--dur:9.5s;--del:4.2s;--dx:-10px;"></span>
-      <span class="portal-mote" style="--x:20%;--y:58%;--sz:3.5px;--dur:11.5s;--del:3s;--dx:12px;"></span>
-      <span class="portal-mote" style="--x:75%;--y:18%;--sz:4px;--dur:10.5s;--del:1.6s;--dx:10px;"></span>
-      <span class="portal-mote" style="--x:46%;--y:90%;--sz:3.5px;--dur:12.5s;--del:4.8s;--dx:-14px;"></span>
+      <span class="portal-mote" style="--x:28%;--y:34%;--sz:3.5px;--dur:9.5s;--del:1.8s;--dx:-12px;"></span>
+      <span class="portal-mote" style="--x:42%;--y:86%;--sz:4.5px;--dur:13s;--del:0.9s;--dx:16px;"></span>
+      <span class="portal-mote" style="--x:66%;--y:76%;--sz:4px;--dur:12s;--del:2.2s;--dx:14px;"></span>
+      <span class="portal-mote" style="--x:82%;--y:32%;--sz:4.5px;--dur:14s;--del:1.2s;--dx:-14px;"></span>
+      <span class="portal-mote" style="--x:74%;--y:18%;--sz:3.5px;--dur:10.5s;--del:3.1s;--dx:10px;"></span>
     </div>
 
     <div class="portal-content">
@@ -57,7 +53,13 @@
           <span class="portal-crest-halo" aria-hidden="true"></span>
           <img src="./elite-crest.png" alt="Escudo Oficial E.L.I.T.E. 2026" class="portal-crest" />
         </div>
-        <h1 class="portal-title">E.L.I.T.E.</h1>
+        <h1 class="portal-title" aria-label="E.L.I.T.E.">
+          <span class="portal-letter glint-card" tabindex="0" title="Excellence · Excelencia"><span class="portal-letter-glyph">E.</span></span>
+          <span class="portal-letter glint-card" tabindex="0" title="League · Liga"><span class="portal-letter-glyph">L.</span></span>
+          <span class="portal-letter glint-card" tabindex="0" title="Intelligence · Inteligencia"><span class="portal-letter-glyph">I.</span></span>
+          <span class="portal-letter glint-card" tabindex="0" title="Thought · Pensamiento"><span class="portal-letter-glyph">T.</span></span>
+          <span class="portal-letter glint-card" tabindex="0" title="Expression · Expresión"><span class="portal-letter-glyph">E.</span></span>
+        </h1>
         <p class="portal-acronym">Excellence League for Intelligence, Thought, and Expression · 2026</p>
         <div class="portal-live-chip">
           <span class="live-dot"></span>
@@ -78,6 +80,7 @@
 
             <!-- TOP-LEFT: TORNEO E.L.I.T.E. -->
             <button type="button" class="portal-tile glint-card" id="tile-torneo" data-enter-view="torneo">
+              <span class="tile-sheen" aria-hidden="true"></span>
               <span class="portal-tile-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 21h18"/>
@@ -93,6 +96,7 @@
 
             <!-- TOP-RIGHT: EQUIPOS -->
             <button type="button" class="portal-tile glint-card" id="tile-equipos" data-enter-view="equipos">
+              <span class="tile-sheen" aria-hidden="true"></span>
               <span class="portal-tile-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -106,6 +110,7 @@
 
             <!-- BOTTOM-LEFT: LIBRO DE REGLAS (Official Handbook Google Doc) -->
             <a class="portal-tile glint-card" id="tile-reglas" href="https://docs.google.com/document/d/1fU8sIvWNkP8Z0FLhj7HWyj6v-m9Re0YvCRW1PBRQCqY/edit" target="_blank" rel="noopener">
+              <span class="tile-sheen" aria-hidden="true"></span>
               <span class="portal-tile-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
@@ -119,6 +124,7 @@
 
             <!-- BOTTOM-RIGHT: TABLA DE PUNTOS -->
             <button type="button" class="portal-tile glint-card" id="tile-puntos" data-enter-view="puntos">
+              <span class="tile-sheen" aria-hidden="true"></span>
               <span class="portal-tile-icon" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
@@ -165,7 +171,7 @@
         <button type="button" class="brand-block" id="btn-brand-home" title="Volver al Portal Principal E.L.I.T.E.">
           <img src="./elite-crest.png" alt="Escudo E.L.I.T.E. 2026" class="brand-crest" />
           <div class="brand-titles">
-            <h1>E.L.I.T.E. 2026 · CONTINUIDAD EN VIVO</h1>
+            <h1 aria-label="E.L.I.T.E. 2026 · CONTINUIDAD EN VIVO"><span class="brand-letter">E.</span><span class="brand-letter">L.</span><span class="brand-letter">I.</span><span class="brand-letter">T.</span><span class="brand-letter">E.</span><span class="brand-title-rest">&nbsp;2026 · CONTINUIDAD EN VIVO</span></h1>
             <p class="brand-acronym">Excellence League for Intelligence, Thought, and Expression</p>
             <p class="brand-subtitle">Corporación Educativa American School · “Where excellence speaks” · 8 Colegios · 16 Equipos · 16 Jueces · 24 Staff</p>
           </div>
@@ -544,27 +550,27 @@
       <div class="elite-footer-inner">
         <div class="elite-footer-eyebrow">Significado Oficial · E.L.I.T.E. First Edition Handbook</div>
         <div class="elite-acronym-grid">
-          <div class="elite-acronym-card glint-card">
+          <div class="elite-acronym-card glint-card" tabindex="0">
             <span class="elite-letter">E.</span>
             <span class="elite-word-en">Excellence</span>
             <span class="elite-word-es">Excelencia</span>
           </div>
-          <div class="elite-acronym-card glint-card">
+          <div class="elite-acronym-card glint-card" tabindex="0">
             <span class="elite-letter">L.</span>
             <span class="elite-word-en">League</span>
             <span class="elite-word-es">Liga</span>
           </div>
-          <div class="elite-acronym-card glint-card">
+          <div class="elite-acronym-card glint-card" tabindex="0">
             <span class="elite-letter">I.</span>
             <span class="elite-word-en">Intelligence</span>
             <span class="elite-word-es">Inteligencia</span>
           </div>
-          <div class="elite-acronym-card glint-card">
+          <div class="elite-acronym-card glint-card" tabindex="0">
             <span class="elite-letter">T.</span>
             <span class="elite-word-en">Thought</span>
             <span class="elite-word-es">Pensamiento</span>
           </div>
-          <div class="elite-acronym-card glint-card">
+          <div class="elite-acronym-card glint-card" tabindex="0">
             <span class="elite-letter">E.</span>
             <span class="elite-word-en">Expression</span>
             <span class="elite-word-es">Expresión</span>
@@ -835,11 +841,13 @@
           shellEl.classList.remove('is-hidden');
           window.scrollTo({ top: 0, behavior: 'instant' });
           if (viewName === 'torneo') window.requestAnimationFrame(() => positionTabGlider(true));
+          refreshScrollMetrics();
           updateScrollChrome();
         }, 280);
       } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (viewName === 'torneo') window.requestAnimationFrame(() => positionTabGlider(true));
+        refreshScrollMetrics();
         updateScrollChrome();
       }
     }
@@ -862,21 +870,53 @@
     document.getElementById('btn-back-portal').onclick = returnToPortal;
     document.getElementById('btn-brand-home').onclick = returnToPortal;
 
-    // Mouse-Aware Specular Gold Glint Engine (delegated & rAF throttled)
+    // 120Hz Zero-Reflow Pure-GPU Golden Mouse Glint Engine ("El Brillito")
+    // Caches bounding rect on pointerenter; zero getBoundingClientRect() calls during pointermove!
+    let glintRectEpoch = 0;
+    function invalidateGlintRects() { glintRectEpoch++; }
+
     function bindGlintCards(root = document) {
       root.querySelectorAll('.glint-card').forEach(card => {
         if (card.dataset.glintBound) return;
         card.dataset.glintBound = '1';
+        let rect = null;
+        let rectEpoch = -1;
         let rafId = 0;
-        card.addEventListener('mousemove', e => {
-          if (rafId) return;
-          rafId = window.requestAnimationFrame(() => {
-            rafId = 0;
-            const r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
-            card.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
-          });
+        let lastX = 0;
+        let lastY = 0;
+
+        const applyPos = () => {
+          rafId = 0;
+          if (!rect || rectEpoch !== glintRectEpoch) {
+            rect = card.getBoundingClientRect();
+            rectEpoch = glintRectEpoch;
+          }
+          card.style.setProperty('--gx', `${Math.round(lastX - rect.left)}px`);
+          card.style.setProperty('--gy', `${Math.round(lastY - rect.top)}px`);
+        };
+
+        card.addEventListener('pointerenter', e => {
+          rect = card.getBoundingClientRect();
+          rectEpoch = glintRectEpoch;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          card.classList.add('is-glint');
+          applyPos();
         }, { passive: true });
+
+        card.addEventListener('pointermove', e => {
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (!rafId) rafId = window.requestAnimationFrame(applyPos);
+        }, { passive: true });
+
+        const clearGlint = () => {
+          if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
+          card.classList.remove('is-glint');
+          rect = null;
+        };
+        card.addEventListener('pointerleave', clearGlint, { passive: true });
+        card.addEventListener('pointercancel', clearGlint, { passive: true });
       });
     }
     bindGlintCards(document);
@@ -2003,13 +2043,25 @@
     }
 
     const tip = document.getElementById('tooltip');
-    function positionTooltip(e) {
+    let tipW = 220, tipH = 34, tipRaf = 0, tipClientX = 0, tipClientY = 0;
+    function applyTooltipPos() {
+      tipRaf = 0;
       const pad = 12, offset = 14;
-      const tw = tip.offsetWidth || 220, th = tip.offsetHeight || 34;
-      let x = e.clientX + offset, y = e.clientY + offset;
-      if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - offset);
-      if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - offset);
+      let x = tipClientX + offset, y = tipClientY + offset;
+      if (x + tipW + pad > window.innerWidth) x = Math.max(pad, tipClientX - tipW - offset);
+      if (y + tipH + pad > window.innerHeight) y = Math.max(pad, tipClientY - tipH - offset);
       tip.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+    }
+    function positionTooltip(e, measure = false) {
+      tipClientX = e.clientX;
+      tipClientY = e.clientY;
+      if (measure) {
+        tipW = tip.offsetWidth || 220;
+        tipH = tip.offsetHeight || 34;
+        applyTooltipPos();
+        return;
+      }
+      if (!tipRaf) tipRaf = window.requestAnimationFrame(applyTooltipPos);
     }
 
     function render(opts = {}) {
@@ -2173,14 +2225,15 @@
 
       tip.classList.remove('visible');
       document.querySelectorAll('.person-node').forEach(el => {
-        el.onmouseenter = e => { tip.textContent = el.dataset.tip; positionTooltip(e); tip.classList.add('visible'); };
+        el.onmouseenter = e => { tip.textContent = el.dataset.tip; positionTooltip(e, true); tip.classList.add('visible'); };
         el.onmousemove = positionTooltip;
-        el.onmouseleave = () => tip.classList.remove('visible');
+        el.onmouseleave = () => { if (tipRaf) { window.cancelAnimationFrame(tipRaf); tipRaf = 0; } tip.classList.remove('visible'); };
       });
 
       applySchoolFilter();
       hasInitialRendered = true;
       renderSchedule();
+      window.requestAnimationFrame(refreshScrollMetrics);
     }
 
     function renderPersonCircleNode(x, y, r, fill, topLbl, subLbl, role, sch, tipText, opts = {}) {
@@ -2683,20 +2736,31 @@
       }
     });
 
-    // GPU Scroll Progress Bar + Sticky Header Elevation
+    // 120Hz Zero-Reflow GPU Scroll Progress Bar + Sticky Header Elevation
     const topBanner = document.getElementById('top-banner');
     const scrollProgressBar = document.getElementById('scroll-progress-bar');
     let scrollTicking = false;
+    let cachedMaxScroll = 0;
+    let lastScrolled = false;
+    function refreshScrollMetrics() {
+      cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      invalidateGlintRects();
+    }
     function updateScrollChrome() {
       scrollTicking = false;
-      const y = window.scrollY || document.documentElement.scrollTop || 0;
-      if (topBanner) topBanner.classList.toggle('scrolled', y > 10);
+      const y = window.scrollY || 0;
+      const isScrolled = y > 10;
+      if (topBanner && isScrolled !== lastScrolled) {
+        lastScrolled = isScrolled;
+        topBanner.classList.toggle('scrolled', isScrolled);
+      }
       if (scrollProgressBar) {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        scrollProgressBar.style.transform = `scaleX(${(docH > 0 ? Math.max(0, Math.min(1, y / docH)) : 0).toFixed(4)})`;
+        const ratio = cachedMaxScroll > 0 ? Math.max(0, Math.min(1, y / cachedMaxScroll)) : 0;
+        scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
     }
     window.addEventListener('scroll', () => {
+      invalidateGlintRects();
       if (activeAbbrBtn) {
         const r = activeAbbrBtn.getBoundingClientRect();
         const topGuard = (topBanner?.getBoundingClientRect().bottom || 120);
@@ -2705,8 +2769,9 @@
       }
       if (!scrollTicking) { scrollTicking = true; window.requestAnimationFrame(updateScrollChrome); }
     }, { passive: true });
-    window.addEventListener('resize', () => { updateScrollChrome(); positionTabGlider(true); hideColPopover(); }, { passive: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => positionTabGlider(true));
+    window.addEventListener('resize', () => { refreshScrollMetrics(); updateScrollChrome(); positionTabGlider(true); hideColPopover(); }, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { refreshScrollMetrics(); positionTabGlider(true); });
+    refreshScrollMetrics();
     updateScrollChrome();
 
     // Boot Sequence: Always starts on Royal Blue 4-Quadrant Portal + Ultra-Fast Live Sync!

@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202605" />
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202606" />
   <style>
     /* Admin-Exclusive Controls, Smart Point Entry, Private 48 Table & Motions Manager */
     .top-banner-main {
@@ -751,7 +751,7 @@
       <div class="brand-block">
         <img src="./elite-crest.png" alt="Escudo E.L.I.T.E. 2026" class="brand-crest" />
         <div class="brand-titles">
-          <h1>E.L.I.T.E. 2026 · PANEL ADMIN</h1>
+          <h1 aria-label="E.L.I.T.E. 2026 · PANEL ADMIN"><span class="brand-letter">E.</span><span class="brand-letter">L.</span><span class="brand-letter">I.</span><span class="brand-letter">T.</span><span class="brand-letter">E.</span><span class="brand-title-rest">&nbsp;2026 · PANEL ADMIN</span></h1>
           <p class="brand-acronym">Excellence League for Intelligence, Thought, and Expression</p>
           <p class="brand-subtitle">Corporación Educativa American School · Control exclusivo de Dirección · Publicación acelerada en vivo</p>
         </div>
@@ -809,7 +809,7 @@
   <main class="workspace">
     <!-- ARCHITECTURAL BOLETÍN OFICIAL DEL TORNEO -->
     <section class="editorial-ledger reveal-card reveal-d1" aria-label="Pulso Oficial del Torneo">
-      <div class="ledger-cell">
+      <div class="ledger-cell glint-card">
         <div class="ledger-top">
           <span class="ledger-eyebrow">Progreso del Torneo</span>
           <span class="ledger-meta-tag" id="kpi-pct-pill">0%</span>
@@ -823,7 +823,7 @@
         </div>
       </div>
 
-      <div class="ledger-cell">
+      <div class="ledger-cell glint-card">
         <div class="ledger-top">
           <span class="ledger-eyebrow">Fase Oficial</span>
           <span class="ledger-meta-tag" id="kpi-phase-pill">EN VIVO</span>
@@ -834,7 +834,7 @@
         <div class="ledger-sub" id="kpi-phase-sub">Sincronizando coliseos oficiales…</div>
       </div>
 
-      <div class="ledger-cell clickable" id="kpi-leader-card" title="Abrir expediente académico (con desglose privado) del equipo líder">
+      <div class="ledger-cell clickable glint-card" id="kpi-leader-card" title="Abrir expediente académico (con desglose privado) del equipo líder">
         <div class="ledger-top">
           <span class="ledger-eyebrow" id="kpi-leader-eyebrow">Líder General</span>
           <span class="ledger-meta-tag link-hint" id="kpi-leader-pill">Ver Ficha →</span>
@@ -845,7 +845,7 @@
         <div class="ledger-sub" id="kpi-leader-sub">Esperando primeros resultados oficiales</div>
       </div>
 
-      <div class="ledger-cell">
+      <div class="ledger-cell glint-card">
         <div class="ledger-top">
           <span class="ledger-eyebrow">Auditoría e Integridad</span>
           <span class="ledger-meta-tag ok" id="kpi-audit-pill">Verificado</span>
@@ -1147,27 +1147,27 @@
     <div class="elite-footer-inner">
       <div class="elite-footer-eyebrow">Panel Oficial de Control · E.L.I.T.E. First Edition Handbook</div>
       <div class="elite-acronym-grid">
-        <div class="elite-acronym-card">
+        <div class="elite-acronym-card glint-card" tabindex="0">
           <span class="elite-letter">E.</span>
           <span class="elite-word-en">Excellence</span>
           <span class="elite-word-es">Excelencia</span>
         </div>
-        <div class="elite-acronym-card">
+        <div class="elite-acronym-card glint-card" tabindex="0">
           <span class="elite-letter">L.</span>
           <span class="elite-word-en">League</span>
           <span class="elite-word-es">Liga</span>
         </div>
-        <div class="elite-acronym-card">
+        <div class="elite-acronym-card glint-card" tabindex="0">
           <span class="elite-letter">I.</span>
           <span class="elite-word-en">Intelligence</span>
           <span class="elite-word-es">Inteligencia</span>
         </div>
-        <div class="elite-acronym-card">
+        <div class="elite-acronym-card glint-card" tabindex="0">
           <span class="elite-letter">T.</span>
           <span class="elite-word-en">Thought</span>
           <span class="elite-word-es">Pensamiento</span>
         </div>
-        <div class="elite-acronym-card">
+        <div class="elite-acronym-card glint-card" tabindex="0">
           <span class="elite-letter">E.</span>
           <span class="elite-word-en">Expression</span>
           <span class="elite-word-es">Expresión</span>
@@ -2849,16 +2849,27 @@
     }
 
     const tip = document.getElementById('tooltip');
-    function positionTooltip(e) {
+    let tipW = 220, tipH = 34, tipRaf = 0, tipClientX = 0, tipClientY = 0;
+    function applyTooltipPos() {
+      tipRaf = 0;
       const pad = 12;
       const offset = 14;
-      const tw = tip.offsetWidth || 220;
-      const th = tip.offsetHeight || 34;
-      let x = e.clientX + offset;
-      let y = e.clientY + offset;
-      if (x + tw + pad > window.innerWidth) x = Math.max(pad, e.clientX - tw - offset);
-      if (y + th + pad > window.innerHeight) y = Math.max(pad, e.clientY - th - offset);
+      let x = tipClientX + offset;
+      let y = tipClientY + offset;
+      if (x + tipW + pad > window.innerWidth) x = Math.max(pad, tipClientX - tipW - offset);
+      if (y + tipH + pad > window.innerHeight) y = Math.max(pad, tipClientY - tipH - offset);
       tip.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
+    }
+    function positionTooltip(e, measure = false) {
+      tipClientX = e.clientX;
+      tipClientY = e.clientY;
+      if (measure) {
+        tipW = tip.offsetWidth || 220;
+        tipH = tip.offsetHeight || 34;
+        applyTooltipPos();
+        return;
+      }
+      if (!tipRaf) tipRaf = window.requestAnimationFrame(applyTooltipPos);
     }
 
     let lastKpiDebates = null;
@@ -3591,17 +3602,18 @@
       document.querySelectorAll('.person-node').forEach(el => {
         el.onmouseenter = e => {
           tip.textContent = el.dataset.tip;
-          positionTooltip(e);
+          positionTooltip(e, true);
           tip.classList.add('visible');
         };
         el.onmousemove = positionTooltip;
-        el.onmouseleave = () => tip.classList.remove('visible');
+        el.onmouseleave = () => { if (tipRaf) { window.cancelAnimationFrame(tipRaf); tipRaf = 0; } tip.classList.remove('visible'); };
       });
 
       applySchoolFilter();
       hasInitialRendered = true;
       renderSchedule();
       renderDictationPreview();
+      window.requestAnimationFrame(refreshScrollMetrics);
     }
 
     function computeJudgeCoords(count) {
@@ -5303,19 +5315,55 @@
       }
     });
 
-    // Mouse-Aware 24k Gold Specular Glint on Telemetry & Acronym Cards (rAF throttled)
-    document.querySelectorAll('.ledger-cell, .elite-acronym-card').forEach(card => {
-      let rafId = 0;
-      card.addEventListener('mousemove', e => {
-        if (rafId) return;
-        rafId = window.requestAnimationFrame(() => {
+    // 120Hz Zero-Reflow Pure-GPU Golden Mouse Glint Engine ("El Brillito")
+    let glintRectEpoch = 0;
+    function invalidateGlintRects() { glintRectEpoch++; }
+
+    function bindGlintCards(root = document) {
+      root.querySelectorAll('.glint-card').forEach(card => {
+        if (card.dataset.glintBound) return;
+        card.dataset.glintBound = '1';
+        let rect = null;
+        let rectEpoch = -1;
+        let rafId = 0;
+        let lastX = 0;
+        let lastY = 0;
+
+        const applyPos = () => {
           rafId = 0;
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
-          card.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
-        });
-      }, { passive: true });
-    });
+          if (!rect || rectEpoch !== glintRectEpoch) {
+            rect = card.getBoundingClientRect();
+            rectEpoch = glintRectEpoch;
+          }
+          card.style.setProperty('--gx', `${Math.round(lastX - rect.left)}px`);
+          card.style.setProperty('--gy', `${Math.round(lastY - rect.top)}px`);
+        };
+
+        card.addEventListener('pointerenter', e => {
+          rect = card.getBoundingClientRect();
+          rectEpoch = glintRectEpoch;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          card.classList.add('is-glint');
+          applyPos();
+        }, { passive: true });
+
+        card.addEventListener('pointermove', e => {
+          lastX = e.clientX;
+          lastY = e.clientY;
+          if (!rafId) rafId = window.requestAnimationFrame(applyPos);
+        }, { passive: true });
+
+        const clearGlint = () => {
+          if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
+          card.classList.remove('is-glint');
+          rect = null;
+        };
+        card.addEventListener('pointerleave', clearGlint, { passive: true });
+        card.addEventListener('pointercancel', clearGlint, { passive: true });
+      });
+    }
+    bindGlintCards(document);
 
     // Scroll-Triggered Section Reveal (IntersectionObserver with instant fallback)
     const revealEls = document.querySelectorAll('.scroll-reveal');
@@ -5333,30 +5381,54 @@
       revealEls.forEach(el => el.classList.add('is-visible'));
     }
 
-    // GPU-Composited Scroll Progress Bar + Sticky Header Elevation (rAF throttled)
+    // 120Hz Zero-Reflow GPU Scroll Progress Bar + Cached Chapter Offsets
     const topBanner = document.getElementById('top-banner');
     const scrollProgressBar = document.getElementById('scroll-progress-bar');
     const chapterNavLinks = Array.from(document.querySelectorAll('.view-nav-btn[data-chapter]'));
     const chapterIds = chapterNavLinks.map(a => a.dataset.chapter);
     let scrollTicking = false;
+    let cachedMaxScroll = 0;
+    let cachedPivotOffset = 168;
+    let cachedChapterTops = [];
+    let lastScrolled = false;
+    let lastActiveChapter = '';
+
+    function refreshScrollMetrics() {
+      cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const bannerH = topBanner ? topBanner.offsetHeight : 120;
+      cachedPivotOffset = bannerH + 48;
+      const scrollY = window.scrollY || 0;
+      cachedChapterTops = chapterIds.map(cid => {
+        const el = document.getElementById(cid);
+        return { cid, top: el ? (el.getBoundingClientRect().top + scrollY) : Infinity };
+      });
+      invalidateGlintRects();
+    }
+
     function updateScrollChrome() {
       scrollTicking = false;
-      const y = window.scrollY || document.documentElement.scrollTop || 0;
-      if (topBanner) topBanner.classList.toggle('scrolled', y > 10);
+      const y = window.scrollY || 0;
+      const isScrolled = y > 10;
+      if (topBanner && isScrolled !== lastScrolled) {
+        lastScrolled = isScrolled;
+        topBanner.classList.toggle('scrolled', isScrolled);
+      }
       if (scrollProgressBar) {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const ratio = docH > 0 ? Math.max(0, Math.min(1, y / docH)) : 0;
+        const ratio = cachedMaxScroll > 0 ? Math.max(0, Math.min(1, y / cachedMaxScroll)) : 0;
         scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
       let activeId = chapterIds[0];
-      const pivot = (topBanner?.getBoundingClientRect().bottom || 120) + 48;
-      for (const cid of chapterIds) {
-        const el = document.getElementById(cid);
-        if (el && el.getBoundingClientRect().top <= pivot) activeId = cid;
+      const pivotY = y + cachedPivotOffset;
+      for (let i = 0; i < cachedChapterTops.length; i++) {
+        if (cachedChapterTops[i].top <= pivotY) activeId = cachedChapterTops[i].cid;
       }
-      chapterNavLinks.forEach(a => a.classList.toggle('active', a.dataset.chapter === activeId));
+      if (activeId !== lastActiveChapter) {
+        lastActiveChapter = activeId;
+        chapterNavLinks.forEach(a => a.classList.toggle('active', a.dataset.chapter === activeId));
+      }
     }
     window.addEventListener('scroll', () => {
+      invalidateGlintRects();
       if (activeAbbrBtn) {
         const r = activeAbbrBtn.getBoundingClientRect();
         const topGuard = (topBanner?.getBoundingClientRect().bottom || 120);
@@ -5369,13 +5441,15 @@
       }
     }, { passive: true });
     window.addEventListener('resize', () => {
+      refreshScrollMetrics();
       updateScrollChrome();
       positionTabGlider(true);
       hideColPopover();
     }, { passive: true });
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => positionTabGlider(true));
+      document.fonts.ready.then(() => { refreshScrollMetrics(); positionTabGlider(true); });
     }
+    refreshScrollMetrics();
     updateScrollChrome();
 
     loadInitialState();
