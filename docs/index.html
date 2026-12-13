@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202607" />
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202608" />
 </head>
 <body>
   <button type="button" class="exit-projector-pill" id="btn-exit-projector" title="Salir de Modo Auditorio (Esc)">
@@ -18,7 +18,7 @@
   </button>
 
   <!-- =========================================================================
-       ROYAL BLUE ENTRANCE PORTAL — 4-QUADRANT GOLDEN SQUARE HUB
+       ROYAL BLUE ENTRANCE PORTAL — 6-TILE 3x2 (DESKTOP) / 2x3 (MOBILE) HUB
        (Always shown on initial visit or reload)
        ========================================================================= -->
   <section class="portal-screen" id="portal-screen" aria-label="Portada Oficial E.L.I.T.E. 2026">
@@ -67,7 +67,7 @@
         </div>
       </div>
 
-      <!-- THE FRAMED 2x2 GOLDEN SQUARE -->
+      <!-- THE FRAMED 3x2 (DESKTOP) / 2x3 (MOBILE) GOLDEN SHOWCASE WITH 6 TILES -->
       <div class="portal-square-wrap">
         <div class="portal-square-frame">
           <span class="portal-corner tl" aria-hidden="true"></span>
@@ -76,12 +76,10 @@
           <span class="portal-corner br" aria-hidden="true"></span>
 
           <div class="portal-grid">
-            <span class="portal-center-jewel" aria-hidden="true"></span>
-
-            <!-- TOP-LEFT: TORNEO E.L.I.T.E. -->
+            <!-- 1. TORNEO E.L.I.T.E. -->
             <button type="button" class="portal-tile glint-card" id="tile-torneo" data-enter-view="torneo">
               <span class="portal-tile-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 21h18"/>
                   <path d="M5 21V9l7-5 7 5v12"/>
                   <path d="M9 21v-6a3 3 0 0 1 6 0v6"/>
@@ -93,10 +91,10 @@
               <span class="portal-tile-meta" id="tile-meta-torneo">31 Debates · En vivo →</span>
             </button>
 
-            <!-- TOP-RIGHT: EQUIPOS -->
+            <!-- 2. EQUIPOS -->
             <button type="button" class="portal-tile glint-card" id="tile-equipos" data-enter-view="equipos">
               <span class="portal-tile-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                   <path d="M9 12l2 2 4-4"/>
                 </svg>
@@ -106,10 +104,25 @@
               <span class="portal-tile-meta" id="tile-meta-equipos">8 Colegios · 16 Equipos →</span>
             </button>
 
-            <!-- BOTTOM-LEFT: LIBRO DE REGLAS (Official Handbook Google Doc) -->
+            <!-- 3. ¿CÓMO VA TU EQUIPO? (NEW INTERACTIVE TEAM TRACKER!) -->
+            <button type="button" class="portal-tile glint-card" id="tile-mi-equipo" data-enter-view="mi-equipo">
+              <span class="portal-tile-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="12" r="5"/>
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                  <path d="M12 3v2M12 19v2M3 12h2M19 12h2"/>
+                </svg>
+              </span>
+              <span class="portal-tile-title">¿Cómo va tu equipo?</span>
+              <span class="portal-tile-desc">Puntos de equipo, victorias, jurado, Coliseos recorridos y comparador</span>
+              <span class="portal-tile-meta" id="tile-meta-mi-equipo">Elegir tu equipo →</span>
+            </button>
+
+            <!-- 4. LIBRO DE REGLAS (Official Handbook Google Doc) -->
             <a class="portal-tile glint-card" id="tile-reglas" href="https://docs.google.com/document/d/1fU8sIvWNkP8Z0FLhj7HWyj6v-m9Re0YvCRW1PBRQCqY/edit" target="_blank" rel="noopener">
               <span class="portal-tile-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
                   <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
                 </svg>
@@ -119,10 +132,10 @@
               <span class="portal-tile-meta">Abrir Handbook ↗</span>
             </a>
 
-            <!-- BOTTOM-RIGHT: TABLA DE PUNTOS -->
+            <!-- 5. TABLA DE PUNTOS -->
             <button type="button" class="portal-tile glint-card" id="tile-puntos" data-enter-view="puntos">
               <span class="portal-tile-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
                   <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
                   <path d="M4 22h16"/>
@@ -135,16 +148,26 @@
               <span class="portal-tile-desc">Mejores 8, puntos por equipo y puntos por colegio</span>
               <span class="portal-tile-meta" id="tile-meta-puntos">Ver Clasificación →</span>
             </button>
+
+            <!-- 6. TABLA DE CONTENIDO (MOVED INSIDE THE MAIN GOLDEN FRAME!) -->
+            <button type="button" class="portal-tile glint-card" id="tile-contenido" data-enter-view="contenido">
+              <span class="portal-tile-icon" aria-hidden="true">
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  <line x1="9" y1="7" x2="16" y2="7"/>
+                  <line x1="9" y1="11" x2="16" y2="11"/>
+                </svg>
+              </span>
+              <span class="portal-tile-title">Tabla de contenido</span>
+              <span class="portal-tile-desc">Guía interactiva, glosario de siglas (DD, DG, DP, Pts) y formato oficial</span>
+              <span class="portal-tile-meta">Guía y Glosario →</span>
+            </button>
           </div>
         </div>
 
-        <!-- Smaller Standalone Button OUTSIDE Bottom-Left of the Square -->
+        <!-- Centered Live Schedule Bar Beneath the 6-Square Frame -->
         <div class="portal-outer-bar">
-          <button type="button" class="portal-sub-btn" id="btn-portal-toc">
-            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            Tabla de Contenido
-          </button>
-
           <button type="button" class="portal-sub-btn quiet" id="btn-portal-schedule">
             <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             <span id="portal-schedule-label">Horario Oficial (7:15 AM – 4:00 PM)</span>
@@ -159,7 +182,7 @@
   </section>
 
   <!-- =========================================================================
-       INTERACTIVE APPLICATION SHELL (Persistent Top Bar + 3 Live Views)
+       INTERACTIVE APPLICATION SHELL (Persistent Top Bar + 5 Live Views)
        ========================================================================= -->
   <div class="app-shell is-hidden" id="app-shell">
     <header class="top-banner" id="top-banner">
@@ -173,11 +196,11 @@
           </div>
         </button>
         <div class="header-actions">
-          <button type="button" class="btn btn-outline-light btn-sm" id="btn-back-portal" title="Volver a los 4 Cuadrantes">
+          <button type="button" class="btn btn-outline-light btn-sm" id="btn-back-portal" title="Volver al Portal Principal (6 Cuadros)">
             <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
             Inicio
           </button>
-          <button type="button" class="btn btn-gold-outline btn-sm" id="btn-open-toc">
+          <button type="button" class="btn btn-gold-outline btn-sm" id="btn-open-toc" title="Abrir vista interactiva Tabla de Contenido y Glosario">
             <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             Tabla de Contenido
           </button>
@@ -204,7 +227,9 @@
           <nav class="view-nav" aria-label="Secciones principales">
             <button type="button" class="view-nav-btn active" data-switch-view="torneo">Torneo E.L.I.T.E.</button>
             <button type="button" class="view-nav-btn" data-switch-view="equipos">Equipos</button>
+            <button type="button" class="view-nav-btn" data-switch-view="mi-equipo">¿Cómo va tu equipo?</button>
             <button type="button" class="view-nav-btn" data-switch-view="puntos">Tabla de puntos</button>
+            <button type="button" class="view-nav-btn" data-switch-view="contenido">Tabla de contenido</button>
             <a class="view-nav-btn" href="https://docs.google.com/document/d/1fU8sIvWNkP8Z0FLhj7HWyj6v-m9Re0YvCRW1PBRQCqY/edit" target="_blank" rel="noopener">Libro de reglas ↗</a>
           </nav>
 
@@ -539,6 +564,221 @@
           </div>
         </section>
       </div>
+
+      <!-- =====================================================================
+           VIEW 4: ¿CÓMO VA TU EQUIPO? (Centro Interactivo de Seguimiento de Equipo)
+           Solo puntajes oficiales de equipo y delegaciones — Cero puntajes personales
+           ===================================================================== -->
+      <div class="view-panel" id="view-mi-equipo" data-view="mi-equipo">
+        <section class="view-section" aria-labelledby="mi-equipo-heading">
+          <div class="chapter-header">
+            <div class="chapter-kicker">
+              <span class="chapter-roman">I</span>
+              <span class="chapter-rule"></span>
+              <span class="chapter-label">Seguimiento Oficial de Equipo en Vivo · 16 Equipos · 8 Colegios</span>
+            </div>
+            <div class="chapter-title-row">
+              <h2 id="mi-equipo-heading">¿Cómo va tu equipo?</h2>
+              <p class="chapter-lead">Elige y fija tu equipo para explorar en vivo sus puntos de equipo, victorias, racha, jurado, Coliseos recorridos y comparador cara a cara</p>
+            </div>
+          </div>
+
+          <div class="section-card" style="margin-top:0.85rem;">
+            <!-- Active Team Command Bar -->
+            <div class="mt-command-bar" id="mt-command-bar">
+              <div class="mt-command-left" id="mt-command-left">
+                <span style="font-size:0.8rem; color:var(--ink-on-navy-soft);">Selecciona cualquiera de los 16 equipos abajo para abrir su tablero interactivo en vivo.</span>
+              </div>
+              <div class="mt-command-right">
+                <button type="button" class="mt-pin-btn" id="btn-mt-pin" style="display:none;">
+                  <span id="mt-pin-label">★ Fijar como Mi Equipo</span>
+                </button>
+                <button type="button" class="btn btn-outline-light btn-sm" id="btn-mt-toggle-selector">
+                  Cambiar equipo (16)
+                </button>
+                <button type="button" class="btn btn-gold-outline btn-sm" id="btn-mt-open-dossier" style="display:none;">
+                  Expediente Completo →
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive 8-School x 2-Team Selector Grid -->
+            <div class="mt-selector-wrap" id="mt-selector-wrap">
+              <div class="mt-selector-head">
+                <div>
+                  <strong style="color:var(--bg-navy); font-size:0.88rem;">Elige tu equipo (8 Colegios · 16 Equipos)</strong>
+                  <div style="font-size:0.74rem; color:var(--ink-secondary);">Toca cualquier equipo para ver todos sus datos en vivo. Puedes fijar el tuyo para abrirlo directo cada vez que entres.</div>
+                </div>
+                <input type="search" id="mt-team-search" class="equipos-search-input" style="max-width:300px;" placeholder="Filtrar colegio o código (ej. CA-A, American)…" aria-label="Filtrar equipo" />
+              </div>
+              <div class="mt-selector-schools" id="mt-selector-schools"></div>
+            </div>
+
+            <!-- Live Team Dashboard Body (Populated Dynamically) -->
+            <div class="mt-dashboard-body" id="mt-dashboard-body"></div>
+
+            <div class="table-footnote">
+              <strong>Transparencia y privacidad oficial:</strong> esta vista muestra exclusivamente <strong>puntajes oficiales de equipo y delegaciones</strong> (puntos, victorias, jurado neutral y Coliseos recorridos). Los puntajes individuales por estudiante son privados de la Dirección del Torneo.
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- =====================================================================
+           VIEW 5: TABLA DE CONTENIDO (Guía Interactiva, Glosario y Formato Oficial)
+           ===================================================================== -->
+      <div class="view-panel" id="view-contenido" data-view="contenido">
+        <!-- I. Accesos Directos a las Secciones del Sitio -->
+        <section class="view-section" aria-labelledby="tocv-heading">
+          <div class="chapter-header">
+            <div class="chapter-kicker">
+              <span class="chapter-roman">I</span>
+              <span class="chapter-rule"></span>
+              <span class="chapter-label">Guía Interactiva Oficial · E.L.I.T.E. First Edition 2026</span>
+            </div>
+            <div class="chapter-title-row">
+              <h2 id="tocv-heading">Tabla de Contenido — Mapa Completo del Sitio</h2>
+              <p class="chapter-lead">Explora cada sección del portal oficial, busca siglas en el glosario interactivo o salta directamente a cualquier Coliseo</p>
+            </div>
+          </div>
+
+          <div class="section-card" style="margin-top:0.85rem;">
+            <div class="tocv-nav-grid" id="tocv-nav-grid">
+              <button type="button" class="tocv-jump-card glint-card" data-toc-jump="torneo">
+                <span class="tocv-jump-num">01 · ARENAS</span>
+                <span class="tocv-jump-title">Torneo E.L.I.T.E.</span>
+                <span class="tocv-jump-desc">Los 8 Coliseos históricos en vivo, Gran Auditorio Imperial, mociones reveladas y Cuadro de Honor.</span>
+              </button>
+              <button type="button" class="tocv-jump-card glint-card" data-toc-jump="equipos">
+                <span class="tocv-jump-num">02 · DELEGACIONES</span>
+                <span class="tocv-jump-title">Equipos</span>
+                <span class="tocv-jump-desc">Directorio de 8 colegios, 16 equipos, expedientes académicos y ubicación de 16 jueces neutrales y 24 staff.</span>
+              </button>
+              <button type="button" class="tocv-jump-card glint-card" data-toc-jump="mi-equipo">
+                <span class="tocv-jump-num">03 · TU EQUIPO</span>
+                <span class="tocv-jump-title">¿Cómo va tu equipo?</span>
+                <span class="tocv-jump-desc">Tablero interactivo de tu equipo: puntos, victorias, jurado asignado, Coliseos recorridos y comparador.</span>
+              </button>
+              <button type="button" class="tocv-jump-card glint-card" data-toc-jump="puntos">
+                <span class="tocv-jump-num">04 · RANKING</span>
+                <span class="tocv-jump-title">Tabla de puntos</span>
+                <span class="tocv-jump-desc">Mejores 8 clasificados, tabla de Liga (R1–R3), Top 16 con premios y suma consolidada por colegio.</span>
+              </button>
+              <a class="tocv-jump-card glint-card" href="https://docs.google.com/document/d/1fU8sIvWNkP8Z0FLhj7HWyj6v-m9Re0YvCRW1PBRQCqY/edit" target="_blank" rel="noopener">
+                <span class="tocv-jump-num">05 · REGLAMENTO</span>
+                <span class="tocv-jump-title">Libro de reglas ↗</span>
+                <span class="tocv-jump-desc">Abre directamente el documento oficial E.L.I.T.E. First Edition Handbook con las reglas completas.</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- II. Glosario Interactivo Buscable de Siglas Oficiales -->
+        <section class="view-section" aria-labelledby="tocv-gloss-heading">
+          <div class="chapter-header">
+            <div class="chapter-kicker">
+              <span class="chapter-roman">II</span>
+              <span class="chapter-rule"></span>
+              <span class="chapter-label">Diccionario de Tablas · Toca cualquier sigla para ver un ejemplo real</span>
+            </div>
+            <div class="chapter-title-row">
+              <h2 id="tocv-gloss-heading">Glosario Interactivo de Siglas (DD, DG, DP, Pts, Dif)</h2>
+              <p class="chapter-lead">Filtra al instante o haz clic sobre cualquier tarjeta para desplegar cómo se calcula y cómo define desempates</p>
+            </div>
+          </div>
+
+          <div class="section-card" style="margin-top:0.85rem;">
+            <div class="equipos-search-bar">
+              <input type="search" id="tocv-gloss-search" class="equipos-search-input" placeholder="Buscar sigla o concepto (ej. DD, Dif, desempate, Defensor)…" aria-label="Buscar en glosario" />
+              <span style="font-size:0.75rem; color:var(--ink-secondary); font-weight:600;" id="tocv-gloss-count">10 siglas oficiales · Toca para ver ejemplo</span>
+            </div>
+            <div class="tocv-glossary-grid" id="tocv-glossary-grid"></div>
+          </div>
+        </section>
+
+        <!-- III. Formato Oficial (31 Debates), Coliseos Históricos, Colores y Premios -->
+        <section class="view-section" aria-labelledby="tocv-format-heading">
+          <div class="chapter-header">
+            <div class="chapter-kicker">
+              <span class="chapter-roman">III</span>
+              <span class="chapter-rule"></span>
+              <span class="chapter-label">Reglamento Estructural · 31 Debates Oficiales · 9 Escenarios</span>
+            </div>
+            <div class="chapter-title-row">
+              <h2 id="tocv-format-heading">Formato del Torneo, Código de Colores y los 9 Coliseos</h2>
+              <p class="chapter-lead">Continuidad oficial desde Fase de Grupos hasta el Gran Auditorio Imperial y criterios exactos de premiación</p>
+            </div>
+          </div>
+
+          <div class="section-card" style="margin-top:0.85rem;">
+            <div style="padding:1.35rem;">
+              <div class="toc-section-title" style="margin-top:0;">Estructura de los 31 Debates Oficiales</div>
+              <table class="toc-table">
+                <thead>
+                  <tr>
+                    <th>Fase del Torneo</th>
+                    <th>Debates y Regla de Avance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Fase de Grupos (R1 · R2 · R3)</td>
+                    <td><strong>24 debates oficiales</strong> (8 debates simultáneos por ronda). Cada uno de los 16 equipos disputa 3 debates garantizados sin enfrentar a su propio colegio. Clasifican los <strong>Mejores 8</strong> por <code>DG → Pts → Dif</code>.</td>
+                  </tr>
+                  <tr>
+                    <td>Cuartos de Final (Top 8)</td>
+                    <td><strong>4 debates eliminatorios</strong> (cruces <code>1° vs 8°</code>, <code>4° vs 5°</code>, <code>2° vs 7°</code>, <code>3° vs 6°</code>) con 4 jueces neutrales por Coliseo.</td>
+                  </tr>
+                  <tr>
+                    <td>Semifinales (Top 4)</td>
+                    <td><strong>2 debates eliminatorios</strong> con panel ampliado de <strong>6 jueces neutrales</strong> por Coliseo. Los 2 semifinalistas que no avanzan a la Final ocupan el <strong>3° y 4° puesto</strong> según sus puntos acumulados (sin partido por 3° puesto).</td>
+                  </tr>
+                  <tr>
+                    <td>Gran Final E.L.I.T.E.</td>
+                    <td><strong>1 debate definitivo</strong> en el <strong>IX · Gran Auditorio Imperial</strong> con <strong>12 jueces neutrales votantes</strong> en estrado, 4 jueces de colegios finalistas en reserva de honor y toda la delegación en platea.</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="toc-section-title">Código de Colores e Integridad del Jurado</div>
+              <table class="toc-table">
+                <tbody>
+                  <tr>
+                    <td>Círculo de color vivo (Ej. <code>LC-A</code>)</td>
+                    <td>Debatientes oficiales del equipo (3 delegados por equipo). Cada colegio tiene un color único en todo el sitio.</td>
+                  </tr>
+                  <tr>
+                    <td>Círculo oscuro con aro dorado 24k</td>
+                    <td><strong>Juez Neutral</strong> del colegio (16 jueces en total). El sistema garantiza matemáticamente <strong>0 conflictos</strong>: ningún juez evalúa jamás a un equipo de su propio colegio.</td>
+                  </tr>
+                  <tr>
+                    <td>Insignia negra con borde dorado (<code>S1–S24</code>)</td>
+                    <td><strong>Staff Oficial</strong> encargado de cronómetro, logística y protocolo en cada Coliseo (3 por sala en Grupos, redistribuidos en Eliminatorias y Gran Final).</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="toc-section-title">Jerarquía Oficial de Premios (Top 16)</div>
+              <div class="awards-summary-strip" style="border:1px solid var(--border-hairline); border-radius:9px;">
+                <span class="award-pill elite">1° · Premio E.L.I.T.E. (Campeón)</span>
+                <span class="award-pill finalist">2° · Finalista</span>
+                <span class="award-pill semifinalist">3° y 4° · Semifinalistas (por Pts Acum.)</span>
+                <span class="award-pill quarterfinalist">5° al 8° · Cuartofinalistas (por Pts Acum.)</span>
+                <span class="award-pill group">9° al 16° · Fase de Grupos (por Pts Acum.)</span>
+              </div>
+
+              <div class="toc-section-title">Los 8 Coliseos Históricos + IX Gran Auditorio Imperial</div>
+            </div>
+
+            <div class="tocv-coliseums-grid" id="tocv-coliseums-grid" style="padding-top:0;"></div>
+
+            <div class="table-footnote" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+              <span><strong>Privacidad oficial:</strong> el sitio público muestra únicamente resultados de equipos y colegios. ¿Buscas el reglamento completo?</span>
+              <a href="https://docs.google.com/document/d/1fU8sIvWNkP8Z0FLhj7HWyj6v-m9Re0YvCRW1PBRQCqY/edit" target="_blank" rel="noopener" class="btn btn-gold btn-sm">Abrir E.L.I.T.E. Handbook Oficial ↗</a>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
 
     <!-- Official E.L.I.T.E. Institutional Acronym Footer -->
@@ -802,13 +1042,33 @@
     const ICON_GLOBE = '<svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>';
     const ICON_PIN   = '<svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>';
 
+    const PINNED_TEAM_KEY = 'elite2026_pinned_team_v1';
     let state = null;
     let viewingRoundCode = null;
     let selectedFilter = null;
-    let activeView = 'portal'; // 'portal' | 'torneo' | 'equipos' | 'puntos'
+    let activeView = 'portal'; // 'portal' | 'torneo' | 'equipos' | 'mi-equipo' | 'puntos' | 'contenido'
     let expandedSchoolId = null;
     let equiposQuery = '';
     let hasInitialRendered = false;
+
+    // Interactive State for View 4 (¿Cómo va tu equipo?) & View 5 (Tabla de contenido)
+    let pinnedTeamId = (() => { try { return localStorage.getItem(PINNED_TEAM_KEY) || ''; } catch (_) { return ''; } })();
+    let selectedMyTeamId = pinnedTeamId || '';
+    let mtSelectorExpanded = !pinnedTeamId;
+    let mtSearchQuery = '';
+    let mtActiveSubtab = 'ruta'; // 'ruta' | 'jurado' | 'estadisticas' | 'comparar'
+    let mtJudgeRoundFilter = 'ALL';
+    let mtCompareTeamId = '';
+    let tocvGlossQuery = '';
+    let tocvExpandedCode = 'DD';
+
+    function savePinnedTeam(teamId) {
+      pinnedTeamId = teamId || '';
+      try {
+        if (pinnedTeamId) localStorage.setItem(PINNED_TEAM_KEY, pinnedTeamId);
+        else localStorage.removeItem(PINNED_TEAM_KEY);
+      } catch (_) {}
+    }
 
     // =========================================================================
     // PORTAL <-> VIEW NAVIGATION (Smooth GPU Choreography)
@@ -816,11 +1076,24 @@
     const portalEl = document.getElementById('portal-screen');
     const shellEl = document.getElementById('app-shell');
 
-    function enterView(viewName) {
-      if (!['torneo', 'equipos', 'puntos'].includes(viewName)) return;
+    function enterView(viewName, opts = {}) {
+      if (!['torneo', 'equipos', 'mi-equipo', 'puntos', 'contenido'].includes(viewName)) return;
       hideColPopover();
       const wasPortal = activeView === 'portal';
       activeView = viewName;
+
+      if (viewName === 'mi-equipo') {
+        if (opts.teamId) {
+          selectedMyTeamId = opts.teamId;
+          mtSelectorExpanded = false;
+        } else if (pinnedTeamId && !selectedMyTeamId) {
+          selectedMyTeamId = pinnedTeamId;
+          mtSelectorExpanded = false;
+        } else if (!selectedMyTeamId) {
+          mtSelectorExpanded = true;
+        }
+        if (opts.subtab) mtActiveSubtab = opts.subtab;
+      }
 
       document.querySelectorAll('.view-panel').forEach(p => {
         p.classList.toggle('active-view', p.dataset.view === viewName);
@@ -828,6 +1101,9 @@
       document.querySelectorAll('.view-nav-btn[data-switch-view]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.switchView === viewName);
       });
+
+      if (viewName === 'mi-equipo' && state) rerenderMyTeamOnly();
+      if (viewName === 'contenido') renderContenidoView(state);
 
       if (wasPortal) {
         portalEl.classList.add('is-leaving');
@@ -846,6 +1122,14 @@
         refreshScrollMetrics();
         updateScrollChrome();
       }
+    }
+
+    function jumpToTorneoRoom(roundCode, schoolId) {
+      if (!state) return;
+      if (roundCode && state.rounds[roundCode]) viewingRoundCode = roundCode;
+      selectedFilter = (schoolId !== undefined && schoolId !== null && schoolId !== '') ? Number(schoolId) : null;
+      enterView('torneo');
+      render({ roundSwitch: true });
     }
 
     function returnToPortal() {
@@ -1496,6 +1780,17 @@
       document.getElementById('portal-live-summary').textContent = `EN VIVO · ${phaseName} · ${totalCompleted}/31 debates`;
       document.getElementById('tile-meta-torneo').textContent = isFinished ? 'Gran Final Completada →' : `${ROUND_LABELS[st.currentRoundCode]} (${activeDone}/${activeTotal}) →`;
       document.getElementById('tile-meta-puntos').textContent = lead ? `${champion ? 'Campeón' : 'Líder'}: Eq. ${lead.teamCode} →` : 'Top 8 · Equipos · Colegios →';
+      const mtMeta = document.getElementById('tile-meta-mi-equipo');
+      if (mtMeta) {
+        const pinnedObj = pinnedTeamId ? top16.find(x => x.teamId === pinnedTeamId) : null;
+        if (pinnedObj) {
+          mtMeta.textContent = `★ Eq. ${pinnedObj.teamCode} · #${pinnedObj.finalRank} Top 16 →`;
+          mtMeta.classList.add('pinned');
+        } else {
+          mtMeta.textContent = '16 Equipos · Ver tu estado →';
+          mtMeta.classList.remove('pinned');
+        }
+      }
     }
 
     // VIEW 2: RENDER EQUIPOS HUB (8 Schools · 16 Teams · 16 Judges · 24 Staff)
@@ -1749,6 +2044,867 @@
       });
 
       bindGlintCards(document.getElementById('view-puntos'));
+    }
+
+    // =========================================================================
+    // VIEW 4: ¿CÓMO VA TU EQUIPO? (Interactive Team Command Center — Team Data Only)
+    // =========================================================================
+    function collectTeamJourney(st, teamId, sMap, tMap, jMap) {
+      const debates = [];
+      const visitedColiseumNums = new Set();
+      const uniqueJudgeIds = new Set();
+      const uniqueStaffIds = new Set();
+      let currentLiveDebate = null;
+
+      for (const rc of ROUND_ORDER) {
+        const rd = st.rounds[rc];
+        if (!rd) continue;
+        for (const rm of rd.rooms) {
+          if (!rm.active) continue;
+          if (rm.defendingTeamId !== teamId && rm.attackingTeamId !== teamId) continue;
+          const isDef = rm.defendingTeamId === teamId;
+          const rivalId = isDef ? rm.attackingTeamId : rm.defendingTeamId;
+          const rivalTeam = tMap[rivalId];
+          const rivalSchool = rivalTeam ? sMap[rivalTeam.schoolId] : null;
+          const rivalCode = getTeamCode(rivalId, tMap, sMap);
+          const colNum = rc === 'GF' ? 9 : Number(rm.roomNumber);
+          const col = colNum === 9 ? GRAND_FINAL_ARENA : getColiseum(colNum);
+          visitedColiseumNums.add(colNum);
+
+          const done = Boolean(rm.result?.completed);
+          const myScore = done ? (Number(isDef ? rm.result.defendingScore : rm.result.attackingScore) || 0) : null;
+          const oppScore = done ? (Number(isDef ? rm.result.attackingScore : rm.result.defendingScore) || 0) : null;
+          const won = done && rm.result.winnerTeamId === teamId;
+          const judges = (rm.judgeIds || []).map(jid => {
+            uniqueJudgeIds.add(jid);
+            const jObj = jMap[jid];
+            const jSc = jObj ? sMap[jObj.schoolId] : null;
+            return {
+              id: jid,
+              label: getJudgeLabel(jid, jMap, sMap),
+              code: getSchoolCode(jSc),
+              index: jObj ? jObj.index : '',
+              schoolName: jSc ? jSc.name : '',
+              judgeColor: jSc ? jSc.judgeColor : '#1C355C'
+            };
+          });
+          const staffIds = [...(rm.staffAllocation?.allStaffIds || [])];
+          staffIds.forEach(sid => uniqueStaffIds.add(sid));
+
+          const item = {
+            rc,
+            roundLabel: ROUND_LABELS[rc] || rc,
+            roundFull: ROUND_FULL_NAMES[rc] || rc,
+            colNum,
+            col,
+            lang: rm.language || 'Español',
+            isDef,
+            roleLabel: isDef ? 'Defensor' : 'Atacante',
+            rivalId,
+            rivalCode,
+            rivalSchoolName: rivalSchool ? rivalSchool.name : '',
+            rivalColor: rivalSchool ? rivalSchool.teamColor : '#1C355C',
+            rivalTextColor: rivalSchool ? getContrastText(rivalSchool.teamColor, rivalSchool.textOnTeam) : '#FFFFFF',
+            rivalSchoolCode: getSchoolCode(rivalSchool),
+            rivalSuffix: rivalTeam ? rivalTeam.suffix : '',
+            done,
+            myScore,
+            oppScore,
+            margin: done ? Math.round((myScore - oppScore) * 100) / 100 : 0,
+            won,
+            judges,
+            staffIds,
+            motion: getPublishedMotion(st, rc, rm.roomNumber),
+            isCurrentRound: rc === st.currentRoundCode
+          };
+          debates.push(item);
+          if (item.isCurrentRound) currentLiveDebate = item;
+        }
+      }
+
+      // Compute win/loss streak
+      let streakType = null, streakCount = 0;
+      for (let i = debates.length - 1; i >= 0; i--) {
+        if (!debates[i].done) continue;
+        const t = debates[i].won ? 'W' : 'L';
+        if (streakType === null) { streakType = t; streakCount = 1; }
+        else if (streakType === t) streakCount++;
+        else break;
+      }
+
+      return { debates, visitedColiseumNums, uniqueJudgeIds, uniqueStaffIds, currentLiveDebate, streakType, streakCount };
+    }
+
+    function collectSchoolJudgesActivity(st, schoolId, sMap, tMap) {
+      const myJudges = (st.judges || []).filter(j => j.schoolId === schoolId);
+      return myJudges.map(j => {
+        const sc = sMap[j.schoolId];
+        const jCode = getSchoolCode(sc);
+        const history = [];
+        let currentVenue = 'En espera';
+        for (const rc of ROUND_ORDER) {
+          const rd = st.rounds[rc];
+          if (!rd) continue;
+          let found = false;
+          for (const rm of rd.rooms) {
+            if (!rm.active) continue;
+            if ((rm.judgeIds || []).includes(j.id)) {
+              const col = rc === 'GF' ? GRAND_FINAL_ARENA : getColiseum(rm.roomNumber);
+              const dCode = getTeamCode(rm.defendingTeamId, tMap, sMap);
+              const aCode = getTeamCode(rm.attackingTeamId, tMap, sMap);
+              const desc = `${col.roman} · ${col.name} (${dCode} vs ${aCode})`;
+              history.push({ rc, label: ROUND_LABELS[rc] || rc, desc, status: 'Juzgando' });
+              if (rc === st.currentRoundCode) currentVenue = desc;
+              found = true;
+              break;
+            }
+          }
+          if (!found && (rd.neutralReserveJudgeIds || []).includes(j.id)) {
+            const desc = rc === 'GF' ? 'Primera Fila de Honor (Reserva por Objetividad)' : 'Zona de Reserva Neutral (0 conflictos)';
+            history.push({ rc, label: ROUND_LABELS[rc] || rc, desc, status: 'Reserva' });
+            if (rc === st.currentRoundCode) currentVenue = desc;
+          }
+        }
+        return {
+          id: j.id,
+          index: j.index,
+          code: jCode,
+          schoolName: sc ? sc.name : '',
+          judgeColor: sc ? sc.judgeColor : '#1C355C',
+          currentVenue,
+          history
+        };
+      });
+    }
+
+    function buildTeamPointsSvgChart(debates, teamCode) {
+      const doneDebates = debates.filter(d => d.done);
+      if (!doneDebates.length) {
+        return `<div style="padding:1.4rem; text-align:center; color:var(--ink-muted); font-size:0.8rem;">Aún no hay puntajes cerrados para graficar. En cuanto se cierre el primer debate aparecerá la gráfica comparativa por ronda.</div>`;
+      }
+      const maxVal = Math.max(10, ...doneDebates.flatMap(d => [d.myScore || 0, d.oppScore || 0]));
+      const niceMax = Math.ceil(maxVal / 20) * 20;
+      const W = 560, H = 228, padL = 42, padR = 16, padT = 20, padB = 40;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const stepX = plotW / doneDebates.length;
+      const barW = Math.min(28, Math.max(14, stepX * 0.28));
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map(f => {
+        const y = padT + plotH * (1 - f);
+        const lbl = Math.round(niceMax * f);
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#E8DFC8" stroke-width="1" stroke-dasharray="${f === 0 ? 'none' : '3 3'}"/>
+          <text x="${padL - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" font-family="JetBrains Mono, monospace" fill="#64748B">${lbl}</text>`;
+      }).join('');
+
+      const bars = doneDebates.map((d, i) => {
+        const cx = padL + stepX * i + stepX / 2;
+        const myH = Math.max(2, (d.myScore / niceMax) * plotH);
+        const oppH = Math.max(2, (d.oppScore / niceMax) * plotH);
+        const myX = cx - barW - 2;
+        const oppX = cx + 2;
+        const myY = padT + plotH - myH;
+        const oppY = padT + plotH - oppH;
+        return `
+          <g class="mt-chart-bar-group" data-chart-idx="${i}" style="cursor:pointer;">
+            <rect x="${(cx - stepX * 0.44).toFixed(1)}" y="${padT}" width="${(stepX * 0.88).toFixed(1)}" height="${plotH}" rx="6" fill="rgba(232,197,91,0.06)"/>
+            <rect x="${myX.toFixed(1)}" y="${myY.toFixed(1)}" width="${barW.toFixed(1)}" height="${myH.toFixed(1)}" rx="4" fill="url(#mt-gold-bar)" stroke="#A67C1E" stroke-width="0.9"/>
+            <text x="${(myX + barW / 2).toFixed(1)}" y="${(myY - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#8C6214">${d.myScore}</text>
+            <rect x="${oppX.toFixed(1)}" y="${oppY.toFixed(1)}" width="${barW.toFixed(1)}" height="${oppH.toFixed(1)}" rx="4" fill="#18345E"/>
+            <text x="${(oppX + barW / 2).toFixed(1)}" y="${(oppY - 4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace" fill="#475569">${d.oppScore}</text>
+            <text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="10.5" font-weight="700" font-family="JetBrains Mono, monospace" fill="#0C1F3E">${escHtml(d.rc)}</text>
+            <text x="${cx.toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="8.6" font-weight="600" fill="${d.won ? '#0F6E4B' : '#9E2424'}">${d.won ? 'G' : 'P'} vs ${escHtml(d.rivalCode)}</text>
+          </g>`;
+      }).join('');
+
+      return `
+        <svg class="mt-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica de puntos por ronda de Equipo ${escHtml(teamCode)}">
+          <defs>
+            <linearGradient id="mt-gold-bar" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FAE28E"/>
+              <stop offset="55%" stop-color="#D4A634"/>
+              <stop offset="100%" stop-color="#9E7316"/>
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${bars}
+        </svg>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; margin-top:0.55rem; font-size:0.72rem; color:var(--ink-secondary);">
+          <span style="display:inline-flex; align-items:center; gap:0.7rem;">
+            <span style="display:inline-flex; align-items:center; gap:0.32rem;"><span style="width:10px; height:10px; border-radius:2px; background:#D4A634; display:inline-block;"></span> <strong>Eq. ${escHtml(teamCode)}</strong></span>
+            <span style="display:inline-flex; align-items:center; gap:0.32rem;"><span style="width:10px; height:10px; border-radius:2px; background:#18345E; display:inline-block;"></span> Rival</span>
+          </span>
+          <span id="mt-chart-readout" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--navy-accent);">Toca cualquier barra para ver detalle</span>
+        </div>`;
+    }
+
+    function renderMyTeamView(st, stList, top16, schoolList, sMap, tMap, jMap) {
+      if (!st) return;
+      const lgMap = Object.fromEntries(stList.map(x => [x.teamId, x]));
+      const genMap = Object.fromEntries(top16.map(x => [x.teamId, x]));
+      const schMap = Object.fromEntries(schoolList.map(x => [x.schoolId, x]));
+
+      // Validate pinned/selected IDs against live teams
+      if (pinnedTeamId && !tMap[pinnedTeamId]) savePinnedTeam('');
+      if (selectedMyTeamId && !tMap[selectedMyTeamId]) selectedMyTeamId = '';
+
+      // 1. Render 8-School x 2-Team Visual Selector Grid
+      const selWrap = document.getElementById('mt-selector-wrap');
+      selWrap.classList.toggle('is-collapsed', !mtSelectorExpanded && Boolean(selectedMyTeamId));
+      const q = mtSearchQuery.trim().toLowerCase();
+      const filteredSchools = schoolList.filter(sc => {
+        if (!q) return true;
+        if (sc.schoolName.toLowerCase().includes(q) || sc.schoolCode.toLowerCase().includes(q)) return true;
+        return sc.teams.some(t => t.teamCode.toLowerCase().includes(q));
+      });
+
+      document.getElementById('mt-selector-schools').innerHTML = filteredSchools.map(sc => `
+        <div class="mt-school-pick-box">
+          <div class="mt-school-pick-head">
+            <span style="display:inline-flex; align-items:center; gap:0.38rem; min-width:0;">
+              <span class="circle-dot" style="background:${sc.teamColor};"></span>
+              <span class="mt-school-pick-name" title="${escHtml(sc.schoolName)}">${escHtml(sc.schoolName)}</span>
+            </span>
+            <span style="font-family:var(--font-mono); font-size:0.65rem; color:var(--gold-deep);">#${sc.rank}</span>
+          </div>
+          <div class="mt-school-pick-btns">
+            ${sc.teams.map(tm => {
+              const isSel = tm.teamId === selectedMyTeamId;
+              const isPin = tm.teamId === pinnedTeamId;
+              return `
+                <button type="button" class="mt-team-pick-card glint-card${isSel ? ' active' : ''}" data-mt-select="${escHtml(tm.teamId)}">
+                  ${isPin ? '<span class="mt-pin-star-tag" title="Tu Equipo Fijado">★</span>' : ''}
+                  ${teamBadgeHtml(tm.schoolCode, tm.suffix, tm.teamColor, tm.textOnTeam)}
+                  <span class="mt-team-pick-code">Eq. ${escHtml(tm.teamCode)}</span>
+                  <span class="mt-team-pick-meta">${tm.wins}G–${tm.losses}P · ${tm.pf} Pts</span>
+                </button>`;
+            }).join('')}
+          </div>
+        </div>`).join('') || '<p style="padding:1rem; color:var(--ink-muted); grid-column:1/-1;">No se encontraron equipos con ese filtro.</p>';
+
+      const cmdLeft = document.getElementById('mt-command-left');
+      const pinBtn = document.getElementById('btn-mt-pin');
+      const pinLbl = document.getElementById('mt-pin-label');
+      const dosBtn = document.getElementById('btn-mt-open-dossier');
+      const toggleBtn = document.getElementById('btn-mt-toggle-selector');
+      const dashBody = document.getElementById('mt-dashboard-body');
+
+      // If no team chosen yet, show inviting prompt
+      if (!selectedMyTeamId) {
+        cmdLeft.innerHTML = `<span style="font-size:0.82rem; color:#FFF4C6; font-weight:600;">Elige tu equipo en la galería de los 8 colegios para abrir tu tablero interactivo en vivo.</span>`;
+        pinBtn.style.display = 'none';
+        dosBtn.style.display = 'none';
+        toggleBtn.textContent = 'Ocultar galería';
+        dashBody.innerHTML = `
+          <div style="padding:1.8rem 1.2rem; text-align:center; background:var(--bg-surface-warm); border:1.5px dashed #D8C289; border-radius:11px;">
+            <div style="font-family:var(--font-serif); font-size:1.35rem; font-weight:700; color:var(--bg-navy);">Selecciona un equipo arriba para comenzar</div>
+            <p style="margin:0.45rem auto 0; max-width:56ch; font-size:0.82rem; color:var(--ink-secondary);">
+              Al tocar tu equipo verás en tiempo real sus <strong>puntos oficiales de equipo</strong>, racha de victorias, diferencia neta, <strong>los jueces neutrales asignados</strong>, <strong>cuántos y cuáles Coliseos ha recorrido</strong>, gráfica por ronda y comparador cara a cara contra los otros 15 equipos.
+            </p>
+          </div>`;
+        bindGlintCards(document.getElementById('view-mi-equipo'));
+        return;
+      }
+
+      const team = tMap[selectedMyTeamId];
+      const sc = sMap[team.schoolId];
+      const sCode = getSchoolCode(sc);
+      const tCode = `${sCode}-${team.suffix}`;
+      const fg = getContrastText(sc.teamColor, sc.textOnTeam);
+      const lg = lgMap[selectedMyTeamId];
+      const gen = genMap[selectedMyTeamId];
+      const schRow = schMap[team.schoolId];
+      const sisterTeam = (schRow?.teams || []).find(t => t.teamId !== selectedMyTeamId) || null;
+      const isPinned = pinnedTeamId === selectedMyTeamId;
+
+      // Update Command Bar
+      cmdLeft.innerHTML = `
+        ${teamBadgeHtml(sCode, team.suffix, sc.teamColor, fg)}
+        <div>
+          <div style="font-family:var(--font-serif); font-size:1.05rem; font-weight:700; color:#FFF8DE; line-height:1.15;">
+            Equipo ${escHtml(tCode)} ${isPinned ? '<span style="font-family:var(--font-mono); font-size:0.65rem; padding:0.1rem 0.44rem; border-radius:999px; background:rgba(232,197,91,0.28); border:1px solid #FCE89F; color:#FFF8DE; margin-left:0.35rem;">★ MI EQUIPO</span>' : ''}
+          </div>
+          <div style="font-size:0.72rem; color:var(--ink-on-navy-soft);">${escHtml(sc.name)} · Pos. #${gen.finalRank} Top 16 · ${gen.pf} Pts de Equipo</div>
+        </div>`;
+      pinBtn.style.display = 'inline-flex';
+      pinBtn.classList.toggle('is-pinned', isPinned);
+      pinLbl.textContent = isPinned ? '★ Equipo Fijado (Quitar)' : '★ Fijar como Mi Equipo';
+      dosBtn.style.display = 'inline-flex';
+      dosBtn.dataset.openDossier = selectedMyTeamId;
+      toggleBtn.textContent = mtSelectorExpanded ? 'Ocultar lista (16)' : 'Cambiar equipo (16)';
+
+      // Compute full live journey, judges, stats & comparator
+      const journey = collectTeamJourney(st, selectedMyTeamId, sMap, tMap, jMap);
+      const schoolJudges = collectSchoolJudgesActivity(st, team.schoolId, sMap, tMap);
+      const winRate = gen.played > 0 ? Math.round((gen.wins / gen.played) * 100) : 0;
+      const leaderPts = top16[0]?.pf || 0;
+      const avgPts = top16.length ? Math.round((top16.reduce((a, b) => a + b.pf, 0) / top16.length) * 10) / 10 : 0;
+      const eighthPts = stList[7]?.pf || 0;
+      const schoolSharePct = schRow && schRow.pf > 0 ? Math.round((gen.pf / schRow.pf) * 100) : 50;
+      const coliseumCount = journey.visitedColiseumNums.size;
+
+      // Live Status Beacon text
+      let liveStatusHtml = '';
+      let liveJumpRound = st.currentRoundCode;
+      if (gen.tier === 6) {
+        liveStatusHtml = `${ICON_MEDAL} <span><strong>¡Campeón Oficial E.L.I.T.E. 2026!</strong> Coronado en el IX · Gran Auditorio Imperial.</span>`;
+        liveJumpRound = 'GF';
+      } else if (journey.currentLiveDebate) {
+        const cd = journey.currentLiveDebate;
+        liveJumpRound = cd.rc;
+        liveStatusHtml = cd.done
+          ? `${ICON_CHECK} <span><strong>${escHtml(cd.roundFull)}:</strong> ${cd.won ? 'Victoria' : 'Derrota'} (${cd.myScore} – ${cd.oppScore}) vs Eq. ${escHtml(cd.rivalCode)} en ${escHtml(cd.col.roman + ' · ' + cd.col.name)}.</span>`
+          : `<span class="live-dot" style="flex-shrink:0;"></span> <span><strong>EN CURSO (${escHtml(cd.roundLabel)}):</strong> ${escHtml(cd.roleLabel)} vs Eq. ${escHtml(cd.rivalCode)} en <strong>${escHtml(cd.col.roman + ' · ' + cd.col.name)}</strong> (${escHtml(cd.lang)}).</span>`;
+      } else if (st.currentRoundCode === 'GF') {
+        liveStatusHtml = `<span>Delegación observadora en Platea del <strong>IX · Gran Auditorio Imperial</strong> · Clasificación final: #${gen.finalRank} Top 16.</span>`;
+        liveJumpRound = 'GF';
+      } else {
+        liveStatusHtml = `<span>Fase actual: <strong>${escHtml(ROUND_FULL_NAMES[st.currentRoundCode] || st.currentRoundCode)}</strong> · Clasificación actual: #${gen.finalRank} Top 16.</span>`;
+      }
+
+      // Split Stats (Defensor vs Atacante, Español vs Inglés, Grupos vs Eliminatoria, Best Debate)
+      const calcSplit = arr => {
+        const done = arr.filter(x => x.done);
+        const w = done.filter(x => x.won).length;
+        const l = done.length - w;
+        const pts = Math.round(done.reduce((a, b) => a + (b.myScore || 0), 0) * 100) / 100;
+        const avg = done.length ? Math.round((pts / done.length) * 10) / 10 : 0;
+        return { n: done.length, w, l, pts, avg };
+      };
+      const defSplit = calcSplit(journey.debates.filter(d => d.isDef));
+      const atkSplit = calcSplit(journey.debates.filter(d => !d.isDef));
+      const esSplit  = calcSplit(journey.debates.filter(d => String(d.lang).toLowerCase().includes('espa')));
+      const enSplit  = calcSplit(journey.debates.filter(d => !String(d.lang).toLowerCase().includes('espa')));
+      const bestDebate = journey.debates.filter(d => d.done).sort((a, b) => (b.myScore - a.myScore) || (b.margin - a.margin))[0] || null;
+
+      // Default Compare Rival (pick #1 leader or #2 if we are #1)
+      if (!mtCompareTeamId || mtCompareTeamId === selectedMyTeamId || !tMap[mtCompareTeamId]) {
+        const alt = top16.find(x => x.teamId !== selectedMyTeamId);
+        mtCompareTeamId = alt ? alt.teamId : '';
+      }
+
+      // --- SUB-PANEL 1: RUTA DE COLISEOS Y DEBATES ---
+      const all9Coliseums = [...COLISEUMS, GRAND_FINAL_ARENA];
+      const passportHtml = all9Coliseums.map(col => {
+        const matchesHere = journey.debates.filter(d => d.colNum === col.num);
+        const visited = matchesHere.length > 0;
+        const lastHere = matchesHere[matchesHere.length - 1];
+        const statusTag = !visited
+          ? '<span style="font-family:var(--font-mono); font-size:0.62rem; color:var(--ink-muted);">Por visitar</span>'
+          : lastHere.done
+            ? `<span class="r-chip ${lastHere.won ? 'win' : 'loss'}" style="margin:0; font-size:0.64rem;">${lastHere.rc} · ${lastHere.won ? 'W' : 'L'}</span>`
+            : `<span class="ledger-meta-tag" style="font-size:0.62rem;">${lastHere.rc} · EN VIVO</span>`;
+        return `
+          <button type="button" class="mt-coliseum-stamp${visited ? ' visited glint-card' : ''}" ${visited ? `data-mt-focus-debate="${escHtml(lastHere.rc)}"` : 'disabled'}>
+            <div class="mt-coliseum-top">
+              <span class="mt-coliseum-num">${col.roman} ${col.num === 9 ? '· FINAL' : ''}</span>
+              ${statusTag}
+            </div>
+            <div class="mt-coliseum-name">${escHtml(col.name)}</div>
+            <div class="mt-coliseum-sub">${visited ? `${matchesHere.map(m => `${m.rc} vs ${m.rivalCode}`).join(' · ')}` : escHtml(col.sub)}</div>
+          </button>`;
+      }).join('');
+
+      const debatesListHtml = journey.debates.length ? journey.debates.map(d => {
+        const totalScore = d.done ? Math.max(1, d.myScore + d.oppScore) : 2;
+        const myPct = d.done ? Math.round((d.myScore / totalScore) * 100) : 50;
+        const oppPct = 100 - myPct;
+        const badgeHtml = d.done
+          ? (d.won ? `<span class="winner-pill">${ICON_CHECK} Victoria (+${d.margin})</span>` : `<span class="r-chip loss" style="padding:0.18rem 0.62rem; height:auto;">Derrota (${d.margin})</span>`)
+          : `<span class="ledger-meta-tag" style="background:rgba(20,45,87,0.12); color:var(--navy-accent); border-color:#B6C8E4;">En curso / Pendiente</span>`;
+        return `
+          <article class="mt-debate-card${d.done ? (d.won ? ' win' : ' loss') : ''}" id="mt-debate-${escHtml(d.rc)}">
+            <div class="mt-debate-head">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+                <span class="dossier-phase-tag">${escHtml(d.roundLabel)}</span>
+                <span class="coliseum-badge" style="font-size:0.71rem; padding:0.16rem 0.54rem;">${d.col.roman} · ${escHtml(d.col.name)}</span>
+                <span class="lang-tag">${escHtml(d.lang)}</span>
+                <span style="font-size:0.74rem; font-weight:700; color:var(--gold-deep);">${escHtml(d.roleLabel)}</span>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
+                ${badgeHtml}
+                <button type="button" class="dossier-btn" data-mt-jump-room="${escHtml(d.rc)}" data-mt-jump-school="${team.schoolId}">Ver sala en Torneo →</button>
+              </div>
+            </div>
+
+            <div class="mt-debate-scorebar-wrap">
+              <div style="display:inline-flex; align-items:center; gap:0.45rem;">
+                ${teamBadgeHtml(sCode, team.suffix, sc.teamColor, fg)}
+                <div>
+                  <div style="font-size:0.76rem; font-weight:700; color:var(--bg-navy);">Eq. ${escHtml(tCode)}</div>
+                  <div style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; color:var(--gold-deep);">${d.done ? d.myScore + ' pts' : '—'}</div>
+                </div>
+              </div>
+              <div>
+                <div class="mt-scorebar-track">
+                  <div class="mt-scorebar-mine" style="width:${myPct}%;"></div>
+                  <div class="mt-scorebar-opp" style="width:${oppPct}%;"></div>
+                </div>
+                <div style="text-align:center; font-size:0.67rem; color:var(--ink-muted); margin-top:0.2rem;">
+                  ${d.done ? `Puntaje oficial de equipo: ${d.myScore} vs ${d.oppScore}` : 'Esperando cierre oficial del debate'}
+                </div>
+              </div>
+              <button type="button" data-mt-select="${escHtml(d.rivalId)}" title="Explorar tablero de Eq. ${escHtml(d.rivalCode)}" style="display:inline-flex; align-items:center; gap:0.45rem; background:none; border:none; padding:0; cursor:pointer; text-align:right;">
+                <div>
+                  <div style="font-size:0.76rem; font-weight:700; color:var(--navy-accent); text-decoration:underline dotted #C4962C;">Eq. ${escHtml(d.rivalCode)}</div>
+                  <div style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; color:var(--ink-secondary);">${d.done ? d.oppScore + ' pts' : '—'}</div>
+                </div>
+                ${teamBadgeHtml(d.rivalSchoolCode, d.rivalSuffix, d.rivalColor, d.rivalTextColor)}
+              </button>
+            </div>
+
+            ${d.motion && d.motion.text ? `<div class="dossier-motion-note">Moción oficial: “${escHtml(d.motion.text)}”</div>` : ''}
+
+            <div class="mt-debate-crew-row">
+              <strong style="color:var(--bg-navy);">Jurado Neutral (${d.judges.length}):</strong>
+              ${d.judges.map(j => `
+                <span class="judge-live-item" style="padding:0.2rem 0.48rem; gap:0.32rem;" title="${escHtml(j.label)} · ${escHtml(j.schoolName)} · 0 conflictos">
+                  <span class="judge-circle-badge" style="width:20px; height:20px; background:${j.judgeColor}; border-width:1.5px;">
+                    <span class="jc-top" style="font-size:0.46rem;">${escHtml(j.code)}</span>
+                  </span>
+                  <span style="font-size:0.69rem; font-weight:700; color:var(--bg-navy);">${escHtml(j.code)}-${j.index}</span>
+                </span>`).join('')}
+              <span style="color:var(--ink-muted); margin-left:0.35rem;"><strong>Staff (${d.staffIds.length}):</strong> ${escHtml(d.staffIds.join(', '))}</span>
+            </div>
+          </article>`;
+      }).join('') : '<p style="color:var(--ink-muted);">Este equipo aún no registra debates en la fase actual.</p>';
+
+      // --- SUB-PANEL 2: JURADO Y STAFF ---
+      const availableRoundCodes = journey.debates.map(d => d.rc);
+      if (mtJudgeRoundFilter !== 'ALL' && !availableRoundCodes.includes(mtJudgeRoundFilter)) mtJudgeRoundFilter = 'ALL';
+      const filteredJudgeDebates = mtJudgeRoundFilter === 'ALL' ? journey.debates : journey.debates.filter(d => d.rc === mtJudgeRoundFilter);
+
+      const judgesAssignedHtml = filteredJudgeDebates.map(d => `
+        <div style="padding:0.78rem 0.88rem; border-radius:9px; background:var(--bg-surface-warm); border:1px solid #E5D7B7; margin-bottom:0.7rem;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.55rem;">
+            <span style="font-size:0.78rem; font-weight:700; color:var(--bg-navy);">
+              <span class="dossier-phase-tag" style="margin-right:0.35rem;">${escHtml(d.roundLabel)}</span>
+              ${d.col.roman} · ${escHtml(d.col.name)} · vs Eq. ${escHtml(d.rivalCode)}
+            </span>
+            <span class="audit-pill ok" style="font-size:0.65rem;">${ICON_CHECK} ${d.judges.length} Jueces Neutrales</span>
+          </div>
+          <div class="judges-chip-grid" style="padding:0; gap:0.48rem;">
+            ${d.judges.map(j => `
+              <div class="judge-live-item" style="background:#FFFFFF;">
+                <span class="judge-circle-badge" style="background:${j.judgeColor};">
+                  <span class="jc-top">${escHtml(j.code)}</span>
+                  <span class="jc-sub">J</span>
+                </span>
+                <div style="min-width:0;">
+                  <div style="font-size:0.76rem; font-weight:700; color:var(--bg-navy);">${escHtml(j.label)}</div>
+                  <div style="font-size:0.67rem; color:var(--ink-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escHtml(j.schoolName)}</div>
+                </div>
+              </div>`).join('')}
+          </div>
+          <div style="margin-top:0.55rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem;">
+            <span style="font-size:0.7rem; font-weight:700; color:var(--ink-secondary);">Staff en sala:</span>
+            ${d.staffIds.map(sid => `<span class="staff-live-badge" style="padding:0.16rem 0.46rem; font-size:0.65rem;">${escHtml(sid)}</span>`).join('')}
+          </div>
+        </div>`).join('') || '<p style="color:var(--ink-muted); font-size:0.8rem;">Sin asignaciones de jurado registradas todavía.</p>';
+
+      const ownSchoolJudgesHtml = schoolJudges.map(j => `
+        <div style="padding:0.85rem 0.92rem; border-radius:9px; background:#FAF8F2; border:1px solid #DFCFA9; margin-bottom:0.75rem;">
+          <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.5rem;">
+            <span class="judge-circle-badge" style="width:34px; height:34px; background:${j.judgeColor};">
+              <span class="jc-top" style="font-size:0.64rem;">${escHtml(j.code)}</span>
+              <span class="jc-sub">J${j.index}</span>
+            </span>
+            <div style="min-width:0;">
+              <div style="font-size:0.86rem; font-weight:700; color:var(--bg-navy);">Juez Neutral ${escHtml(j.code)}-${j.index}</div>
+              <div style="font-size:0.72rem; color:var(--gold-deep); font-weight:600;">Ahora: ${escHtml(j.currentVenue)}</div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:0.32rem;">
+            ${j.history.map(h => `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem; font-size:0.72rem; padding:0.28rem 0.48rem; border-radius:6px; background:#FFFFFF; border:1px solid #EAE0C8;">
+                <span><strong style="font-family:var(--font-mono); color:var(--navy-accent);">${escHtml(h.rc)}</strong> · ${escHtml(h.desc)}</span>
+                <span style="font-size:0.64rem; font-weight:700; color:${h.status === 'Juzgando' ? 'var(--status-ok)' : 'var(--ink-muted)'};">${escHtml(h.status)}</span>
+              </div>`).join('')}
+          </div>
+        </div>`).join('');
+
+      // --- SUB-PANEL 4: COMPARAR EQUIPOS (CARA A CARA) ---
+      const cmpTeam = mtCompareTeamId ? tMap[mtCompareTeamId] : null;
+      const cmpGen = mtCompareTeamId ? genMap[mtCompareTeamId] : null;
+      const cmpLg = mtCompareTeamId ? lgMap[mtCompareTeamId] : null;
+      const cmpSch = cmpTeam ? schMap[cmpTeam.schoolId] : null;
+      const cmpJourney = mtCompareTeamId ? collectTeamJourney(st, mtCompareTeamId, sMap, tMap, jMap) : null;
+      const directMatch = journey.debates.find(d => d.rivalId === mtCompareTeamId) || null;
+
+      const makeCmpRow = (label, myVal, oppVal, fmtFn, higherBetter = true) => {
+        const maxRef = Math.max(1, Math.abs(myVal), Math.abs(oppVal));
+        const myW = Math.max(8, Math.round((Math.max(0, myVal) / maxRef) * 100));
+        const oppW = Math.max(8, Math.round((Math.max(0, oppVal) / maxRef) * 100));
+        const myLead = higherBetter ? myVal > oppVal : myVal < oppVal;
+        const oppLead = higherBetter ? oppVal > myVal : oppVal < myVal;
+        return `
+          <div class="mt-cmp-row">
+            <div class="mt-cmp-side left">
+              <div class="mt-cmp-bar-bg"><div class="mt-cmp-bar-fill mine" style="width:${myW}%;"></div></div>
+              <span class="mt-cmp-val${myLead ? ' lead' : ''}">${fmtFn(myVal)}</span>
+            </div>
+            <div class="mt-cmp-label">${escHtml(label)}</div>
+            <div class="mt-cmp-side right">
+              <span class="mt-cmp-val${oppLead ? ' lead' : ''}">${fmtFn(oppVal)}</span>
+              <div class="mt-cmp-bar-bg"><div class="mt-cmp-bar-fill rival" style="width:${oppW}%;"></div></div>
+            </div>
+          </div>`;
+      };
+
+      const cmpWinRate = cmpGen && cmpGen.played > 0 ? Math.round((cmpGen.wins / cmpGen.played) * 100) : 0;
+      const compareBodyHtml = cmpGen ? `
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem; padding:0.9rem 1.05rem; border-radius:10px; background:linear-gradient(155deg, #132C55 0%, #071429 100%); border:1.5px solid #E2BD52; color:#FFF9E4; margin-top:0.9rem;">
+          <div style="display:inline-flex; align-items:center; gap:0.6rem;">
+            ${teamBadgeHtml(sCode, team.suffix, sc.teamColor, fg)}
+            <div>
+              <div style="font-family:var(--font-serif); font-size:1.15rem; font-weight:700;">Eq. ${escHtml(tCode)}</div>
+              <div style="font-size:0.71rem; color:var(--ink-on-navy-soft);">#${gen.finalRank} Top 16 · ${escHtml(sc.name)}</div>
+            </div>
+          </div>
+          <span style="font-family:var(--font-display); font-size:0.82rem; font-weight:700; color:#F5DA7F; letter-spacing:0.14em;">VS</span>
+          <div style="display:inline-flex; align-items:center; gap:0.6rem; text-align:right;">
+            <div>
+              <div style="font-family:var(--font-serif); font-size:1.15rem; font-weight:700;">Eq. ${escHtml(cmpGen.teamCode)}</div>
+              <div style="font-size:0.71rem; color:var(--ink-on-navy-soft);">#${cmpGen.finalRank} Top 16 · ${escHtml(cmpGen.schoolName)}</div>
+            </div>
+            ${teamBadgeHtml(cmpGen.schoolCode, cmpGen.suffix, cmpGen.teamColor, cmpGen.textOnTeam)}
+          </div>
+        </div>
+        <div class="mt-compare-table">
+          ${makeCmpRow('Puntos Totales', gen.pf, cmpGen.pf, v => v + ' pts')}
+          ${makeCmpRow('Puntos Grupos', lg.pf, cmpLg.pf, v => v + ' pts')}
+          ${makeCmpRow('Victorias (DG)', gen.wins, cmpGen.wins, v => v + ' G')}
+          ${makeCmpRow('Efectividad', winRate, cmpWinRate, v => v + '%')}
+          ${makeCmpRow('Diferencia (Dif)', gen.diff, cmpGen.diff, v => (v > 0 ? '+' : '') + v)}
+          ${makeCmpRow('Coliseos Recorridos', coliseumCount, cmpJourney.visitedColiseumNums.size, v => v + '/9')}
+          ${makeCmpRow('Puntos del Colegio', schRow.pf, cmpSch.pf, v => v + ' pts')}
+        </div>
+        <div style="margin-top:0.9rem; padding:0.78rem 1rem; border-radius:9px; background:${directMatch ? '#FFFDF5' : 'var(--bg-surface-warm)'}; border:1px solid ${directMatch ? '#D4A634' : '#DFCFA9'}; font-size:0.79rem;">
+          ${directMatch
+            ? `<strong>Historial Cara a Cara:</strong> Se enfrentaron en <strong>${escHtml(directMatch.roundFull)}</strong> (${directMatch.col.roman} · ${escHtml(directMatch.col.name)}): ${directMatch.done ? `<strong>Eq. ${escHtml(tCode)} ${directMatch.myScore} — ${directMatch.oppScore} Eq. ${escHtml(cmpGen.teamCode)}</strong> (${directMatch.won ? 'Victoria de tu equipo' : 'Victoria de ' + escHtml(cmpGen.teamCode)}).` : 'Debate programado / en curso.'}`
+            : `<strong>Historial Cara a Cara:</strong> Eq. ${escHtml(tCode)} y Eq. ${escHtml(cmpGen.teamCode)} aún no se han enfrentado directamente en este torneo.`}
+        </div>` : '';
+
+      // Assemble Full Dashboard
+      dashBody.innerHTML = `
+        <!-- Hero Command Card -->
+        <div class="mt-hero-card">
+          <div class="mt-hero-accent" style="background:${sc.teamColor};"></div>
+          <div class="mt-hero-top">
+            <div class="mt-hero-identity">
+              ${teamBadgeHtml(sCode, team.suffix, sc.teamColor, fg, 'lg')}
+              <div>
+                <h3 class="mt-hero-title">Equipo ${escHtml(tCode)}</h3>
+                <div class="mt-hero-sub">${escHtml(sc.name)} · Delegación Oficial E.L.I.T.E. 2026</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+              <span class="award-pill ${gen.awardClass}">${gen.awardHtml}</span>
+              ${sisterTeam ? `<button type="button" class="btn btn-outline-light btn-sm" data-mt-select="${escHtml(sisterTeam.teamId)}">Ver Equipo Hermano (${escHtml(sisterTeam.teamCode)}) →</button>` : ''}
+            </div>
+          </div>
+          <div class="mt-hero-live-strip">
+            <span class="mt-live-status-text">${liveStatusHtml}</span>
+            <button type="button" class="btn btn-gold btn-sm" data-mt-jump-room="${escHtml(liveJumpRound)}" data-mt-jump-school="${team.schoolId}">Ver Sala en Torneo →</button>
+          </div>
+        </div>
+
+        <!-- 6 Interactive Team KPI Cards -->
+        <div class="mt-kpi-grid">
+          <button type="button" class="mt-kpi-card highlight-navy glint-card" data-mt-tab="estadisticas">
+            <div class="mt-kpi-top">
+              <span class="mt-kpi-eyebrow">Puntos del Equipo</span>
+              <span class="mt-kpi-pill">Prom. torneo: ${avgPts}</span>
+            </div>
+            <div class="mt-kpi-val mono">${gen.pf} <span style="font-size:0.9rem; font-weight:500;">Pts</span></div>
+            <div class="mt-kpi-sub">Grupos (R1–R3): <strong>${lg.pf} pts</strong> · Líder actual: ${leaderPts} pts</div>
+            <div class="mt-mini-bar-track"><div class="mt-mini-bar-fill" style="width:${leaderPts > 0 ? Math.min(100, Math.round((gen.pf / leaderPts) * 100)) : 0}%;"></div></div>
+          </button>
+
+          <button type="button" class="mt-kpi-card glint-card" data-mt-tab="ruta">
+            <div class="mt-kpi-top">
+              <span class="mt-kpi-eyebrow">Victorias y Efectividad</span>
+              <span class="mt-kpi-pill">${winRate}%</span>
+            </div>
+            <div class="mt-kpi-val mono">${gen.wins}G – ${gen.losses}P</div>
+            <div class="mt-kpi-sub">${gen.played} Debates Disputados · ${journey.streakCount ? `Racha actual: <strong>${journey.streakCount} ${journey.streakType === 'W' ? (journey.streakCount === 1 ? 'Victoria' : 'Victorias') : (journey.streakCount === 1 ? 'Derrota' : 'Derrotas')}</strong>` : 'Sin racha aún'}</div>
+            <div class="mt-mini-bar-track"><div class="mt-mini-bar-fill" style="width:${winRate}%;"></div></div>
+          </button>
+
+          <button type="button" class="mt-kpi-card glint-card" data-toc-jump="puntos">
+            <div class="mt-kpi-top">
+              <span class="mt-kpi-eyebrow">Posición Oficial</span>
+              <span class="mt-kpi-pill">${lg.rank <= 8 ? 'ZONA TOP 8' : 'LIGA #' + lg.rank}</span>
+            </div>
+            <div class="mt-kpi-val">#${gen.finalRank} <span style="font-size:0.92rem; color:var(--ink-secondary); font-weight:600;">Top 16</span></div>
+            <div class="mt-kpi-sub">Fase de Grupos: <strong>#${lg.rank} de 16</strong> · ${lg.rank <= 8 ? 'Dentro de los Mejores 8 clasificados' : `A ${Math.max(0, Math.round((eighthPts - lg.pf) * 10) / 10)} pts del corte Top 8`}</div>
+          </button>
+
+          <button type="button" class="mt-kpi-card glint-card" data-mt-tab="estadisticas">
+            <div class="mt-kpi-top">
+              <span class="mt-kpi-eyebrow">Diferencia Neta (Dif)</span>
+              <span class="mt-kpi-pill">2° Desempate</span>
+            </div>
+            <div class="mt-kpi-val mono" style="color:${gen.diff >= 0 ? 'var(--status-ok)' : 'var(--status-loss)'};">${gen.diff > 0 ? '+' + gen.diff : gen.diff}</div>
+            <div class="mt-kpi-sub">A favor: <strong>${gen.pf}</strong> · En contra: <strong>${Math.round((gen.pf - gen.diff) * 100) / 100}</strong></div>
+          </button>
+
+          <button type="button" class="mt-kpi-card glint-card" data-mt-tab="ruta">
+            <div class="mt-kpi-top">
+              <span class="mt-kpi-eyebrow">Coliseos Recorridos</span>
+              <span class="mt-kpi-pill">${Math.round((coliseumCount / 9) * 100)}%</span>
+            </div>
+            <div class="mt-kpi-val mono">${coliseumCount} / 9</div>
+            <div class="mt-kpi-sub">${coliseumCount > 0 ? [...journey.visitedColiseumNums].map(n => (n === 9 ? 'Gran Auditorio' : getColiseum(n).name)).slice(0, 3).join(', ') + (coliseumCount > 3 ? '…' : '') : 'Aún por debutar en Coliseo'}</div>
+            <div class="mt-mini-bar-track"><div class="mt-mini-bar-fill" style="width:${Math.round((coliseumCount / 9) * 100)}%;"></div></div>
+          </button>
+
+          <button type="button" class="mt-kpi-card glint-card" data-mt-tab="jurado">
+            <div class="mt-kpi-top">
+              <span class="mt-kpi-eyebrow">Jurado y Aporte Colegio</span>
+              <span class="mt-kpi-pill">Colegio #${schRow.rank}</span>
+            </div>
+            <div class="mt-kpi-val mono">${journey.uniqueJudgeIds.size} <span style="font-size:0.88rem; color:var(--ink-secondary); font-weight:600;">Jueces</span></div>
+            <div class="mt-kpi-sub">Evaluaron tus debates (0 conflictos) · Aportas <strong>${schoolSharePct}%</strong> de los ${schRow.pf} pts de ${escHtml(sc.code)}</div>
+          </button>
+        </div>
+
+        <!-- 4 Interactive Sub-Tabs -->
+        <div class="mt-subtabs" role="tablist" aria-label="Paneles interactivos de tu equipo">
+          <button type="button" class="mt-subtab-btn${mtActiveSubtab === 'ruta' ? ' active' : ''}" data-mt-tab="ruta">Ruta de Coliseos y Debates (${journey.debates.length})</button>
+          <button type="button" class="mt-subtab-btn${mtActiveSubtab === 'jurado' ? ' active' : ''}" data-mt-tab="jurado">Jurado y Staff (${journey.uniqueJudgeIds.size} Jueces)</button>
+          <button type="button" class="mt-subtab-btn${mtActiveSubtab === 'estadisticas' ? ' active' : ''}" data-mt-tab="estadisticas">Gráfica y Rendimiento</button>
+          <button type="button" class="mt-subtab-btn${mtActiveSubtab === 'comparar' ? ' active' : ''}" data-mt-tab="comparar">Comparar Cara a Cara</button>
+        </div>
+
+        <!-- SUB-PANEL 1: RUTA DE COLISEOS Y DEBATES -->
+        <div class="mt-subpanel${mtActiveSubtab === 'ruta' ? ' active' : ''}" data-mt-panel="ruta">
+          <div class="mt-panel-box">
+            <div class="mt-panel-head">
+              <h4>Pasaporte de Coliseos Recorridos (${coliseumCount} de 9 Escenarios)</h4>
+              <span style="font-size:0.73rem; color:var(--ink-secondary);">Toca cualquier Coliseo iluminado en oro para saltar directo a ese debate</span>
+            </div>
+            <div class="mt-panel-body">
+              <div class="mt-coliseum-grid">${passportHtml}</div>
+            </div>
+          </div>
+
+          <div class="mt-panel-box">
+            <div class="mt-panel-head">
+              <h4>Historial Debate por Debate (${journey.debates.length})</h4>
+              <span style="font-size:0.73rem; color:var(--ink-secondary);">Haz clic en cualquier rival para explorar su tablero o en “Ver sala” para ver el mapa del Coliseo</span>
+            </div>
+            <div class="mt-panel-body">
+              <div class="mt-debates-list">${debatesListHtml}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 2: JURADO Y STAFF -->
+        <div class="mt-subpanel${mtActiveSubtab === 'jurado' ? ' active' : ''}" data-mt-panel="jurado">
+          <div class="mt-judges-section-grid">
+            <div class="mt-panel-box">
+              <div class="mt-panel-head">
+                <h4>¿Quién ha juzgado a Eq. ${escHtml(tCode)}?</h4>
+                <div class="mt-round-pills">
+                  <button type="button" class="mt-filter-pill${mtJudgeRoundFilter === 'ALL' ? ' active' : ''}" data-mt-jfilter="ALL">Todas</button>
+                  ${availableRoundCodes.map(rc => `<button type="button" class="mt-filter-pill${mtJudgeRoundFilter === rc ? ' active' : ''}" data-mt-jfilter="${escHtml(rc)}">${escHtml(rc)}</button>`).join('')}
+                </div>
+              </div>
+              <div class="mt-panel-body">${judgesAssignedHtml}</div>
+            </div>
+
+            <div class="mt-panel-box">
+              <div class="mt-panel-head">
+                <h4>Jueces Neutrales de ${escHtml(sc.name)}</h4>
+                <span class="audit-pill ok" style="font-size:0.65rem;">${ICON_CHECK} 0 Conflictos</span>
+              </div>
+              <div class="mt-panel-body">
+                <p style="margin:0 0 0.75rem; font-size:0.75rem; color:var(--ink-secondary);">
+                  Ubicación en vivo e historial de los 2 jueces neutrales de tu propio colegio (nunca evalúan a ${escHtml(sCode)}-A ni ${escHtml(sCode)}-B):
+                </p>
+                ${ownSchoolJudgesHtml}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 3: GRÁFICA Y RENDIMIENTO -->
+        <div class="mt-subpanel${mtActiveSubtab === 'estadisticas' ? ' active' : ''}" data-mt-panel="estadisticas">
+          <div class="mt-stats-grid">
+            <div class="mt-panel-box">
+              <div class="mt-panel-head">
+                <h4>Evolución de Puntos de Equipo por Ronda</h4>
+                <span style="font-family:var(--font-mono); font-size:0.72rem; font-weight:700; color:var(--gold-deep);">Total: ${gen.pf} Pts</span>
+              </div>
+              <div class="mt-panel-body" id="mt-chart-container">${buildTeamPointsSvgChart(journey.debates, tCode)}</div>
+            </div>
+
+            <div class="mt-panel-box">
+              <div class="mt-panel-head">
+                <h4>Desglose Táctico y Pulso del Colegio</h4>
+                <span style="font-size:0.72rem; color:var(--ink-secondary);">Solo métricas de equipo</span>
+              </div>
+              <div class="mt-panel-body">
+                <div class="mt-split-grid">
+                  <div class="mt-split-card">
+                    <div class="mt-split-lbl">Como Defensor</div>
+                    <div class="mt-split-val">${defSplit.w}G – ${defSplit.l}P</div>
+                    <div class="mt-split-sub">${defSplit.n ? `Prom: ${defSplit.avg} pts (${defSplit.pts} total)` : 'Sin debates aún'}</div>
+                  </div>
+                  <div class="mt-split-card">
+                    <div class="mt-split-lbl">Como Atacante</div>
+                    <div class="mt-split-val">${atkSplit.w}G – ${atkSplit.l}P</div>
+                    <div class="mt-split-sub">${atkSplit.n ? `Prom: ${atkSplit.avg} pts (${atkSplit.pts} total)` : 'Sin debates aún'}</div>
+                  </div>
+                  <div class="mt-split-card">
+                    <div class="mt-split-lbl">En Español / Inglés</div>
+                    <div class="mt-split-val">${esSplit.w}G–${esSplit.l}P / ${enSplit.w}G–${enSplit.l}P</div>
+                    <div class="mt-split-sub">ES: ${esSplit.pts} pts · EN: ${enSplit.pts} pts</div>
+                  </div>
+                  <div class="mt-split-card">
+                    <div class="mt-split-lbl">Mejor Puntaje</div>
+                    <div class="mt-split-val">${bestDebate ? bestDebate.myScore + ' pts' : '—'}</div>
+                    <div class="mt-split-sub">${bestDebate ? `${bestDebate.rc} vs Eq. ${escHtml(bestDebate.rivalCode)} (${escHtml(bestDebate.col.name)})` : 'Sin debates cerrados'}</div>
+                  </div>
+                </div>
+
+                <div style="margin-top:0.85rem; padding:0.82rem 0.92rem; border-radius:9px; background:linear-gradient(155deg, #132C55 0%, #071429 100%); border:1px solid #E2BD52; color:#FFF8E6;">
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+                    <span style="font-family:var(--font-display); font-size:0.66rem; letter-spacing:0.12em; color:#F5DA7F;">COLEGIO #${schRow.rank} · ${escHtml(sc.name).toUpperCase()}</span>
+                    <span style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700;">${schRow.pf} Pts</span>
+                  </div>
+                  <div class="mt-mini-bar-track" style="margin:0.45rem 0; background:rgba(255,255,255,0.16);">
+                    <div class="mt-mini-bar-fill" style="width:${schoolSharePct}%;"></div>
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem; font-size:0.73rem; color:var(--ink-on-navy-soft);">
+                    <span>Eq. ${escHtml(tCode)}: <strong style="color:#FFF8DE;">${gen.pf} pts (${schoolSharePct}%)</strong>${sisterTeam ? ` · Eq. ${escHtml(sisterTeam.teamCode)}: ${sisterTeam.pf} pts (${100 - schoolSharePct}%)` : ''}</span>
+                    ${sisterTeam ? `<button type="button" class="btn btn-gold-outline btn-sm" style="padding:0.2rem 0.56rem; font-size:0.68rem;" data-mt-select="${escHtml(sisterTeam.teamId)}">Ir a Eq. ${escHtml(sisterTeam.teamCode)} →</button>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-PANEL 4: COMPARAR CARA A CARA -->
+        <div class="mt-subpanel${mtActiveSubtab === 'comparar' ? ' active' : ''}" data-mt-panel="comparar">
+          <div class="mt-panel-box">
+            <div class="mt-panel-head">
+              <h4>Comparador Cara a Cara · Eq. ${escHtml(tCode)} vs Cualquier Equipo</h4>
+              <span style="font-size:0.73rem; color:var(--ink-secondary);">Toca cualquier equipo rival para comparar métricas al instante</span>
+            </div>
+            <div class="mt-panel-body">
+              <div class="mt-compare-pills">
+                ${top16.filter(x => x.teamId !== selectedMyTeamId).map(x => `
+                  <button type="button" class="mt-compare-pill${x.teamId === mtCompareTeamId ? ' active' : ''}" data-mt-compare="${escHtml(x.teamId)}">
+                    <span class="circle-dot" style="background:${x.teamColor}; width:7px; height:7px;"></span>
+                    #${x.finalRank} ${escHtml(x.teamCode)}
+                  </button>`).join('')}
+              </div>
+              ${compareBodyHtml}
+            </div>
+          </div>
+        </div>`;
+
+      // Bind interactive click readout on SVG bars
+      const doneDebates = journey.debates.filter(d => d.done);
+      dashBody.querySelectorAll('.mt-chart-bar-group').forEach(g => {
+        const idx = Number(g.dataset.chartIdx);
+        const d = doneDebates[idx];
+        if (!d) return;
+        const showReadout = () => {
+          const ro = document.getElementById('mt-chart-readout');
+          if (ro) ro.textContent = `${d.rc} (${d.col.name}): Eq. ${tCode} ${d.myScore} vs ${d.oppScore} Eq. ${d.rivalCode} (${d.won ? 'Victoria' : 'Derrota'})`;
+        };
+        g.addEventListener('pointerenter', showReadout, { passive: true });
+        g.addEventListener('click', showReadout);
+      });
+
+      bindGlintCards(document.getElementById('view-mi-equipo'));
+    }
+
+    function rerenderMyTeamOnly() {
+      if (!state) return;
+      const sMap = Object.fromEntries(state.schools.map(s => [s.id, s]));
+      const tMap = Object.fromEntries(state.teams.map(t => [t.id, t]));
+      const jMap = Object.fromEntries(state.judges.map(j => [j.id, j]));
+      const stList = computeLeagueStandings(state);
+      const top16 = computeTop16Awards(state);
+      const schoolList = computeSchoolStandings(state, top16);
+      renderTelemetryAndPortal(state, stList, top16, sMap);
+      renderMyTeamView(state, stList, top16, schoolList, sMap, tMap, jMap);
+      window.requestAnimationFrame(refreshScrollMetrics);
+    }
+
+    // =========================================================================
+    // VIEW 5: TABLA DE CONTENIDO (Interactive Glossary & 9-Coliseum Showcase)
+    // =========================================================================
+    const GLOSSARY_TERMS = [
+      { code: 'DD', full: 'Debates Disputados', desc: 'Número total de debates oficiales que ha jugado un equipo o colegio hasta el momento.', example: 'En Fase de Grupos todos los equipos completan exactamente 3 DD (R1, R2 y R3). Si un equipo llega hasta la Gran Final acumula 6 DD en total.' },
+      { code: 'DG', full: 'Debates Ganados', desc: 'Cantidad total de victorias obtenidas por el equipo. Es el criterio #1 para clasificar al Top 8.', example: 'Un equipo con 3 DG en Fase de Grupos clasifica de forma directa a Cuartos de Final por encima de cualquier equipo con 2 DG.' },
+      { code: 'DP', full: 'Debates Perdidos', desc: 'Cantidad total de debates perdidos por el equipo en la fase consultada o en todo el torneo.', example: 'Si un equipo tiene 3 DD y 2 DG, su registro oficial es 2G–1P (1 DP).' },
+      { code: 'Pts', full: 'Puntos a Favor (Fase de Grupos)', desc: 'Suma total de puntos de equipo otorgados por los jueces neutrales durante R1, R2 y R3. Es el 1° criterio de desempate en la Liga.', example: 'Si dos equipos terminan con 2 DG en Grupos (245 Pts vs 231 Pts), clasifica más arriba el de 245 Pts.' },
+      { code: 'Pts Acum.', full: 'Puntos Totales Acumulados', desc: 'Suma global de puntos de equipo sumando Fase de Grupos + Fase Eliminatoria. Define puestos 3°–4°, 5°–8° y 9°–16°.', example: 'Entre los dos semifinalistas que no llegan a la Gran Final, el que tenga mayor Pts Acum. obtiene el 3° puesto oficial (sin partido de 3° lugar).' },
+      { code: 'Pts Colegio', full: 'Puntos Combinados del Colegio', desc: 'Suma oficial de los puntos totales logrados por el Equipo A y el Equipo B de cada colegio.', example: 'Si Equipo A logra 320 Pts y Equipo B logra 285 Pts, su colegio suma 605 Pts Colegio en la clasificación institucional.' },
+      { code: 'Dif', full: 'Diferencia Neta de Puntos', desc: 'Margen neto: Puntos a favor menos puntos recibidos en contra. Es el 2° criterio oficial de desempate.', example: 'Si tu equipo anotó 260 Pts y recibió 218 Pts en contra, su Diferencia es +42.' },
+      { code: 'Pos', full: 'Posición Oficial', desc: 'Ubicación del equipo (1° al 16°) o del colegio (1° al 8°) en el ranking correspondiente.', example: 'En la Tabla de Liga, la línea dorada separa del 1° al 8° (clasificados a Cuartos) del 9° al 16°.' },
+      { code: 'W / L / ·', full: 'Historial Ronda por Ronda', desc: 'Indicadores visuales rápidos en R1, R2 y R3: W = Victoria (Win), L = Derrota (Loss), · = Debate pendiente.', example: 'Un historial W · W · L muestra victorias en Ronda 1 y Ronda 2 y derrota en Ronda 3.' },
+      { code: 'Def / Atk', full: 'Postura Defensor vs Atacante', desc: 'En cada debate un equipo defiende la moción (Defensor) y el rival la refuta (Atacante), alternando posturas a lo largo del torneo.', example: 'En el plano del Coliseo, el estrado izquierdo corresponde a Defensor (DEF) y el derecho a Atacante (ATK).' }
+    ];
+
+    function renderContenidoView(st) {
+      const q = tocvGlossQuery.trim().toLowerCase();
+      const filtered = GLOSSARY_TERMS.filter(g => !q || g.code.toLowerCase().includes(q) || g.full.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q) || g.example.toLowerCase().includes(q));
+      const countEl = document.getElementById('tocv-gloss-count');
+      if (countEl) countEl.textContent = `${filtered.length} de ${GLOSSARY_TERMS.length} siglas oficiales · Toca para ver ejemplo`;
+
+      const glossGrid = document.getElementById('tocv-glossary-grid');
+      if (glossGrid) {
+        glossGrid.innerHTML = filtered.map(g => {
+          const isExp = tocvExpandedCode === g.code;
+          return `
+            <button type="button" class="tocv-gloss-card${isExp ? ' is-expanded' : ''}" data-tocv-gloss="${escHtml(g.code)}">
+              <div class="tocv-gloss-top">
+                <div class="tocv-gloss-head">
+                  <span class="glossary-code">${escHtml(g.code)}</span>
+                  <strong style="font-size:0.86rem; color:var(--bg-navy);">${escHtml(g.full)}</strong>
+                </div>
+                <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--gold-deep); font-weight:700;">${isExp ? 'Ocultar ▲' : 'Ejemplo ▼'}</span>
+              </div>
+              <div style="font-size:0.76rem; color:var(--ink-secondary); line-height:1.45;">${escHtml(g.desc)}</div>
+              <div class="tocv-gloss-example"><strong>Ejemplo en el torneo:</strong> ${escHtml(g.example)}</div>
+            </button>`;
+        }).join('') || '<p style="padding:1rem; color:var(--ink-muted); grid-column:1/-1;">No se encontraron siglas con esa búsqueda.</p>';
+      }
+
+      const colGrid = document.getElementById('tocv-coliseums-grid');
+      if (colGrid) {
+        const activeRd = st ? st.rounds[st.currentRoundCode] : null;
+        const allCols = [...COLISEUMS, GRAND_FINAL_ARENA];
+        colGrid.innerHTML = allCols.map(c => {
+          const isGF = c.num === 9;
+          let statusTxt = isGF ? 'Sede oficial de la Gran Final (12 jueces votantes)' : 'Sala oficial de Fase de Grupos y Eliminatorias';
+          if (activeRd) {
+            if (isGF && st.currentRoundCode === 'GF') statusTxt = 'ACTIVO AHORA · Gran Final E.L.I.T.E.';
+            else if (!isGF && st.currentRoundCode !== 'GF') {
+              const rm = activeRd.rooms.find(r => Number(r.roomNumber) === c.num);
+              if (rm?.active) statusTxt = `Activo en ${ROUND_LABELS[st.currentRoundCode]} · ${rm.language}`;
+              else statusTxt = `En reposo durante ${ROUND_LABELS[st.currentRoundCode]}`;
+            }
+          }
+          return `
+            <button type="button" class="tocv-coliseum-card${isGF ? ' imperial' : ''} glint-card" data-tocv-coliseum="${isGF ? 'GF' : ''}">
+              <span style="font-family:var(--font-display); font-size:0.68rem; font-weight:700; letter-spacing:0.12em; color:${isGF ? '#F5DA7F' : 'var(--gold-deep)'};">${c.roman} · ${isGF ? 'AUDITORIO FINAL' : 'COLISEO ' + c.num}</span>
+              <strong style="font-family:var(--font-serif); font-size:1.15rem; color:${isGF ? '#FFF9E4' : 'var(--bg-navy)'};">${escHtml(c.name)}</strong>
+              <span style="font-size:0.72rem; color:${isGF ? 'var(--ink-on-navy-soft)' : 'var(--ink-secondary)'};">${escHtml(c.sub)}</span>
+              <span style="margin-top:0.25rem; font-family:var(--font-mono); font-size:0.66rem; color:${isGF ? '#FCE89F' : 'var(--navy-accent)'}; font-weight:700;">${escHtml(statusTxt)} →</span>
+            </button>`;
+        }).join('');
+      }
+
+      bindGlintCards(document.getElementById('view-contenido'));
     }
 
     // CUADRO DE HONOR (BRACKET)
@@ -2226,6 +3382,8 @@
       renderBracket(state, stList, top16, sMap, tMap);
       renderEquiposView(state, stList, top16, schoolList, sMap, tMap, jMap);
       renderPointsView(state, stList, top16, schoolList);
+      renderMyTeamView(state, stList, top16, schoolList, sMap, tMap, jMap);
+      renderContenidoView(state);
 
       tip.classList.remove('visible');
       document.querySelectorAll('.person-node').forEach(el => {
@@ -2680,12 +3838,112 @@
       }
     });
 
-    // Global delegation for Team Dossier
+    // Interactive Controls for View 4 (¿Cómo va tu equipo?) & View 5 (Tabla de contenido)
+    document.getElementById('mt-team-search').addEventListener('input', e => {
+      mtSearchQuery = e.target.value || '';
+      rerenderMyTeamOnly();
+    });
+    document.getElementById('btn-mt-toggle-selector').addEventListener('click', () => {
+      mtSelectorExpanded = !mtSelectorExpanded;
+      rerenderMyTeamOnly();
+    });
+    document.getElementById('btn-mt-pin').addEventListener('click', () => {
+      if (!selectedMyTeamId) return;
+      savePinnedTeam(pinnedTeamId === selectedMyTeamId ? '' : selectedMyTeamId);
+      rerenderMyTeamOnly();
+    });
+    document.getElementById('tocv-gloss-search').addEventListener('input', e => {
+      tocvGlossQuery = e.target.value || '';
+      renderContenidoView(state);
+    });
+
+    // Global delegation for Team Dossier, View 4 Team Tracker & View 5 Table of Contents
     document.addEventListener('click', e => {
-      const btn = e.target.closest('[data-open-dossier]');
-      if (!btn) return;
-      e.stopPropagation();
-      openTeamDossier(btn.dataset.openDossier);
+      const dosBtn = e.target.closest('[data-open-dossier]');
+      if (dosBtn) {
+        e.stopPropagation();
+        openTeamDossier(dosBtn.dataset.openDossier);
+        return;
+      }
+
+      const mtSel = e.target.closest('[data-mt-select]');
+      if (mtSel) {
+        e.stopPropagation();
+        selectedMyTeamId = mtSel.dataset.mtSelect;
+        mtSelectorExpanded = false;
+        mtJudgeRoundFilter = 'ALL';
+        rerenderMyTeamOnly();
+        const dashEl = document.getElementById('mt-command-bar');
+        if (dashEl) dashEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+
+      const mtTab = e.target.closest('[data-mt-tab]');
+      if (mtTab) {
+        e.stopPropagation();
+        mtActiveSubtab = mtTab.dataset.mtTab;
+        rerenderMyTeamOnly();
+        return;
+      }
+
+      const mtJFilter = e.target.closest('[data-mt-jfilter]');
+      if (mtJFilter) {
+        e.stopPropagation();
+        mtJudgeRoundFilter = mtJFilter.dataset.mtJfilter;
+        rerenderMyTeamOnly();
+        return;
+      }
+
+      const mtCmp = e.target.closest('[data-mt-compare]');
+      if (mtCmp) {
+        e.stopPropagation();
+        mtCompareTeamId = mtCmp.dataset.mtCompare;
+        rerenderMyTeamOnly();
+        return;
+      }
+
+      const mtFocus = e.target.closest('[data-mt-focus-debate]');
+      if (mtFocus) {
+        e.stopPropagation();
+        const targetCard = document.getElementById('mt-debate-' + mtFocus.dataset.mtFocusDebate);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          targetCard.classList.add('flash-focus');
+          setTimeout(() => targetCard.classList.remove('flash-focus'), 1500);
+        }
+        return;
+      }
+
+      const mtJump = e.target.closest('[data-mt-jump-room]');
+      if (mtJump) {
+        e.stopPropagation();
+        jumpToTorneoRoom(mtJump.dataset.mtJumpRoom, mtJump.dataset.mtJumpSchool);
+        return;
+      }
+
+      const tocJump = e.target.closest('[data-toc-jump]');
+      if (tocJump) {
+        e.stopPropagation();
+        enterView(tocJump.dataset.tocJump);
+        return;
+      }
+
+      const glossBtn = e.target.closest('[data-tocv-gloss]');
+      if (glossBtn) {
+        e.stopPropagation();
+        const code = glossBtn.dataset.tocvGloss;
+        tocvExpandedCode = tocvExpandedCode === code ? '' : code;
+        renderContenidoView(state);
+        return;
+      }
+
+      const colJump = e.target.closest('[data-tocv-coliseum]');
+      if (colJump) {
+        e.stopPropagation();
+        const rc = colJump.dataset.tocvColiseum;
+        if (rc && state?.rounds?.[rc]) jumpToTorneoRoom(rc, null);
+        else enterView('torneo');
+      }
     });
     document.getElementById('kpi-leader-card').onclick = function () {
       if (this.dataset.teamId) openTeamDossier(this.dataset.teamId);
@@ -2713,10 +3971,8 @@
     const tocModal = document.getElementById('toc-modal');
     const schModal = document.getElementById('schedule-modal');
     const dosModal = document.getElementById('dossier-modal');
-    const openToc = () => tocModal.classList.add('open');
     const openSch = () => { renderSchedule(); schModal.classList.add('open'); };
-    document.getElementById('btn-open-toc').onclick = openToc;
-    document.getElementById('btn-portal-toc').onclick = openToc;
+    document.getElementById('btn-open-toc').onclick = () => enterView('contenido');
     document.getElementById('btn-close-toc').onclick = document.getElementById('btn-ok-toc').onclick = () => tocModal.classList.remove('open');
     document.getElementById('btn-close-dossier').onclick = document.getElementById('btn-ok-dossier').onclick = () => dosModal.classList.remove('open');
     document.getElementById('btn-open-schedule').onclick = openSch;
