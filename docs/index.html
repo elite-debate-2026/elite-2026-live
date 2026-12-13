@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202608" />
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202609" />
 </head>
 <body>
   <button type="button" class="exit-projector-pill" id="btn-exit-projector" title="Salir de Modo Auditorio (Esc)">
@@ -168,7 +168,7 @@
 
         <!-- Centered Live Schedule Bar Beneath the 6-Square Frame -->
         <div class="portal-outer-bar">
-          <button type="button" class="portal-sub-btn quiet" id="btn-portal-schedule">
+          <button type="button" class="portal-sub-btn quiet glint-card" id="btn-portal-schedule">
             <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
             <span id="portal-schedule-label">Horario Oficial (7:15 AM – 4:00 PM)</span>
           </button>
@@ -1150,62 +1150,80 @@
     document.getElementById('btn-back-portal').onclick = returnToPortal;
     document.getElementById('btn-brand-home').onclick = returnToPortal;
 
-    // 120Hz Zero-Reflow Pure-GPU Golden Mouse Glint Engine ("El Brillito")
-    // Caches bounding rect on pointerenter; zero getBoundingClientRect() calls during pointermove!
+    // 120Hz Zero-Reflow Pure-GPU Delegated Living Gold Engine ("El Brillito")
+    // Automatically tracks ANY .glint-card anywhere in the DOM (portal, 5 views, modals, dynamic cards)
+    // on pure cursor glide without clicking — zero getBoundingClientRect() calls during 120Hz pointermove!
     let glintRectEpoch = 0;
     function invalidateGlintRects() { glintRectEpoch++; }
 
-    function bindGlintCards(root = document) {
-      root.querySelectorAll('.glint-card').forEach(card => {
-        if (card.dataset.glintBound) return;
-        card.dataset.glintBound = '1';
-        let rect = null;
-        let rectEpoch = -1;
-        let rafId = 0;
-        let lastX = 0;
-        let lastY = 0;
+    let activeGlintCard = null;
+    let activeGlintRect = null;
+    let activeGlintEpoch = -1;
+    let glintRafId = 0;
+    let glintLastX = 0;
+    let glintLastY = 0;
 
-        const applyPos = () => {
-          rafId = 0;
-          if (!rect || rectEpoch !== glintRectEpoch) {
-            rect = card.getBoundingClientRect();
-            rectEpoch = glintRectEpoch;
-          }
-          card.style.setProperty('--gx', `${Math.round(lastX - rect.left)}px`);
-          card.style.setProperty('--gy', `${Math.round(lastY - rect.top)}px`);
-        };
-
-        card.addEventListener('pointerenter', e => {
-          rect = card.getBoundingClientRect();
-          rectEpoch = glintRectEpoch;
-          lastX = e.clientX;
-          lastY = e.clientY;
-          card.classList.add('is-glint');
-          applyPos();
-        }, { passive: true });
-
-        card.addEventListener('pointermove', e => {
-          lastX = e.clientX;
-          lastY = e.clientY;
-          if (!rafId) rafId = window.requestAnimationFrame(applyPos);
-        }, { passive: true });
-
-        const clearGlint = () => {
-          if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
-          card.classList.remove('is-glint');
-          rect = null;
-        };
-        card.addEventListener('pointerleave', clearGlint, { passive: true });
-        card.addEventListener('pointercancel', clearGlint, { passive: true });
-        card.addEventListener('transitionend', e => {
-          if (e.target === card && e.propertyName === 'transform' && card.classList.contains('is-glint')) {
-            rect = card.getBoundingClientRect();
-            rectEpoch = glintRectEpoch;
-          }
-        }, { passive: true });
-      });
+    function applyActiveGlintPos() {
+      glintRafId = 0;
+      if (!activeGlintCard) return;
+      if (!activeGlintRect || activeGlintEpoch !== glintRectEpoch) {
+        activeGlintRect = activeGlintCard.getBoundingClientRect();
+        activeGlintEpoch = glintRectEpoch;
+      }
+      activeGlintCard.style.setProperty('--gx', `${Math.round(glintLastX - activeGlintRect.left)}px`);
+      activeGlintCard.style.setProperty('--gy', `${Math.round(glintLastY - activeGlintRect.top)}px`);
     }
-    bindGlintCards(document);
+
+    function activateGlintCard(card, clientX, clientY) {
+      if (activeGlintCard && activeGlintCard !== card) {
+        activeGlintCard.classList.remove('is-glint');
+      }
+      activeGlintCard = card;
+      if (!card) {
+        activeGlintRect = null;
+        if (glintRafId) { window.cancelAnimationFrame(glintRafId); glintRafId = 0; }
+        return;
+      }
+      activeGlintRect = card.getBoundingClientRect();
+      activeGlintEpoch = glintRectEpoch;
+      glintLastX = clientX;
+      glintLastY = clientY;
+      card.classList.add('is-glint');
+      applyActiveGlintPos();
+    }
+
+    document.addEventListener('pointerover', e => {
+      const card = e.target?.closest?.('.glint-card') || null;
+      if (card !== activeGlintCard) activateGlintCard(card, e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener('pointermove', e => {
+      if (!activeGlintCard) {
+        const card = e.target?.closest?.('.glint-card') || null;
+        if (card) activateGlintCard(card, e.clientX, e.clientY);
+        return;
+      }
+      glintLastX = e.clientX;
+      glintLastY = e.clientY;
+      if (!glintRafId) glintRafId = window.requestAnimationFrame(applyActiveGlintPos);
+    }, { passive: true });
+
+    document.addEventListener('pointerout', e => {
+      if (!activeGlintCard) return;
+      const nextCard = e.relatedTarget?.closest?.('.glint-card') || null;
+      if (!nextCard) activateGlintCard(null, 0, 0);
+    }, { passive: true });
+
+    document.addEventListener('pointercancel', () => activateGlintCard(null, 0, 0), { passive: true });
+
+    document.addEventListener('transitionend', e => {
+      if (activeGlintCard && e.target === activeGlintCard && e.propertyName === 'transform') {
+        activeGlintRect = activeGlintCard.getBoundingClientRect();
+        activeGlintEpoch = glintRectEpoch;
+      }
+    }, { passive: true });
+
+    function bindGlintCards() { /* Handled automatically by delegated 120Hz GPU tracker */ }
     const portalSquareWrap = document.querySelector('.portal-square-wrap');
     if (portalSquareWrap) portalSquareWrap.addEventListener('animationend', invalidateGlintRects, { passive: true });
 
@@ -1294,7 +1312,7 @@
           badgeHtml = '<span class="timeline-badge now">EN CURSO</span>';
         }
         return `
-          <div class="timeline-item ${cls}">
+          <div class="timeline-item glint-card glint-light ${cls}">
             <div class="timeline-time">${b.range}</div>
             <div>
               <div class="timeline-title">${b.title}</div>
@@ -1844,7 +1862,7 @@
               const isTop8 = lg.rank <= 8;
               const venue = teamVenue[tm.teamId] || (st.currentRoundCode === 'GF' ? 'Platea Gran Auditorio' : 'Fase completada');
               return `
-                <button type="button" class="team-mini-card glint-card" data-open-dossier="${escHtml(tm.teamId)}" title="Abrir Expediente Académico de Equipo ${escHtml(tm.teamCode)}">
+                <button type="button" class="team-mini-card glint-card glint-light" data-open-dossier="${escHtml(tm.teamId)}" title="Abrir Expediente Académico de Equipo ${escHtml(tm.teamCode)}">
                   <div class="team-mini-top">
                     <span class="team-mini-id">${teamBadgeHtml(tm.schoolCode, tm.suffix, tm.teamColor, tm.textOnTeam)}Eq. ${escHtml(tm.teamCode)}</span>
                     <span class="team-mini-rank${isTop8 ? ' top8' : ''}">#${gen.finalRank} Top 16</span>
@@ -1887,7 +1905,7 @@
         const jCode = getSchoolCode(sc);
         const loc = judgeLoc[j.id] || 'Asignado';
         return `
-          <div class="judge-live-item" title="Juez Neutral ${escHtml(jCode)}-${j.index} · ${escHtml(sc.name)} · Nunca juzga a su propio colegio">
+          <div class="judge-live-item glint-card glint-light" title="Juez Neutral ${escHtml(jCode)}-${j.index} · ${escHtml(sc.name)} · Nunca juzga a su propio colegio">
             <span class="judge-circle-badge" style="background:${sc.judgeColor};">
               <span class="jc-top">${escHtml(jCode)}</span>
               <span class="jc-sub">J</span>
@@ -1901,7 +1919,7 @@
 
       const staffSorted = [...(st.staff || [])].sort((a, b) => (parseInt(String(a.id).replace(/\D/g, ''), 10) || 0) - (parseInt(String(b.id).replace(/\D/g, ''), 10) || 0));
       const staffHtml = staffSorted.map(s => `
-        <span class="staff-live-badge" title="${escHtml(s.id)} · Staff Oficial · ${escHtml(staffLoc[s.id] || 'Logística')}">
+        <span class="staff-live-badge glint-card" title="${escHtml(s.id)} · Staff Oficial · ${escHtml(staffLoc[s.id] || 'Logística')}">
           ${escHtml(s.id)} <span>${escHtml((staffLoc[s.id] || 'Activo').replace(/^.*·\s*/, ''))}</span>
         </span>`).join('');
 
@@ -1931,7 +1949,7 @@
       document.getElementById('top8-showcase-grid').innerHTML = top8.map((x, idx) => {
         const rankCls = idx === 0 ? ' rank-1' : idx === 1 ? ' rank-2' : idx === 2 ? ' rank-3' : '';
         return `
-          <button type="button" class="top8-card glint-card${rankCls}" data-open-dossier="${escHtml(x.teamId)}" title="Abrir Expediente Académico de Eq. ${escHtml(x.teamCode)}">
+          <button type="button" class="top8-card glint-card${idx === 0 ? '' : ' glint-light'}${rankCls}" data-open-dossier="${escHtml(x.teamId)}" title="Abrir Expediente Académico de Eq. ${escHtml(x.teamCode)}">
             <div class="top8-head">
               <span class="top8-rank-badge">${idx === 0 ? ICON_MEDAL + ' ' : ''}#${x.rank} Clasificado</span>
               <span class="top8-pts-pill">${x.pf} Pts</span>
@@ -2016,7 +2034,7 @@
             <td colspan="9">
               <div class="school-breakdown-flex">
                 ${s.teams.map(tm => `
-                  <div class="school-breakdown-chip" data-open-dossier="${escHtml(tm.teamId)}">
+                  <div class="school-breakdown-chip glint-card glint-light" data-open-dossier="${escHtml(tm.teamId)}">
                     <span class="team-cell-flex">
                       ${teamBadgeHtml(tm.schoolCode, tm.suffix, tm.teamColor, tm.textOnTeam)}
                       <span>
@@ -2273,7 +2291,7 @@
               const isSel = tm.teamId === selectedMyTeamId;
               const isPin = tm.teamId === pinnedTeamId;
               return `
-                <button type="button" class="mt-team-pick-card glint-card${isSel ? ' active' : ''}" data-mt-select="${escHtml(tm.teamId)}">
+                <button type="button" class="mt-team-pick-card glint-card${isSel ? ' active' : ' glint-light'}" data-mt-select="${escHtml(tm.teamId)}">
                   ${isPin ? '<span class="mt-pin-star-tag" title="Tu Equipo Fijado">★</span>' : ''}
                   ${teamBadgeHtml(tm.schoolCode, tm.suffix, tm.teamColor, tm.textOnTeam)}
                   <span class="mt-team-pick-code">Eq. ${escHtml(tm.teamCode)}</span>
@@ -2396,7 +2414,7 @@
             ? `<span class="r-chip ${lastHere.won ? 'win' : 'loss'}" style="margin:0; font-size:0.64rem;">${lastHere.rc} · ${lastHere.won ? 'W' : 'L'}</span>`
             : `<span class="ledger-meta-tag" style="font-size:0.62rem;">${lastHere.rc} · EN VIVO</span>`;
         return `
-          <button type="button" class="mt-coliseum-stamp${visited ? ' visited glint-card' : ''}" ${visited ? `data-mt-focus-debate="${escHtml(lastHere.rc)}"` : 'disabled'}>
+          <button type="button" class="mt-coliseum-stamp glint-card${visited ? ' visited' : ' glint-light'}" ${visited ? `data-mt-focus-debate="${escHtml(lastHere.rc)}"` : 'aria-disabled="true"'}>
             <div class="mt-coliseum-top">
               <span class="mt-coliseum-num">${col.roman} ${col.num === 9 ? '· FINAL' : ''}</span>
               ${statusTag}
@@ -2414,7 +2432,7 @@
           ? (d.won ? `<span class="winner-pill">${ICON_CHECK} Victoria (+${d.margin})</span>` : `<span class="r-chip loss" style="padding:0.18rem 0.62rem; height:auto;">Derrota (${d.margin})</span>`)
           : `<span class="ledger-meta-tag" style="background:rgba(20,45,87,0.12); color:var(--navy-accent); border-color:#B6C8E4;">En curso / Pendiente</span>`;
         return `
-          <article class="mt-debate-card${d.done ? (d.won ? ' win' : ' loss') : ''}" id="mt-debate-${escHtml(d.rc)}">
+          <article class="mt-debate-card glint-card glint-light${d.done ? (d.won ? ' win' : ' loss') : ''}" id="mt-debate-${escHtml(d.rc)}">
             <div class="mt-debate-head">
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem;">
                 <span class="dossier-phase-tag">${escHtml(d.roundLabel)}</span>
@@ -2459,7 +2477,7 @@
             <div class="mt-debate-crew-row">
               <strong style="color:var(--bg-navy);">Jurado Neutral (${d.judges.length}):</strong>
               ${d.judges.map(j => `
-                <span class="judge-live-item" style="padding:0.2rem 0.48rem; gap:0.32rem;" title="${escHtml(j.label)} · ${escHtml(j.schoolName)} · 0 conflictos">
+                <span class="judge-live-item glint-card glint-light" style="padding:0.2rem 0.48rem; gap:0.32rem;" title="${escHtml(j.label)} · ${escHtml(j.schoolName)} · 0 conflictos">
                   <span class="judge-circle-badge" style="width:20px; height:20px; background:${j.judgeColor}; border-width:1.5px;">
                     <span class="jc-top" style="font-size:0.46rem;">${escHtml(j.code)}</span>
                   </span>
@@ -2486,7 +2504,7 @@
           </div>
           <div class="judges-chip-grid" style="padding:0; gap:0.48rem;">
             ${d.judges.map(j => `
-              <div class="judge-live-item" style="background:#FFFFFF;">
+              <div class="judge-live-item glint-card glint-light" style="background:#FFFFFF;">
                 <span class="judge-circle-badge" style="background:${j.judgeColor};">
                   <span class="jc-top">${escHtml(j.code)}</span>
                   <span class="jc-sub">J</span>
@@ -2499,7 +2517,7 @@
           </div>
           <div style="margin-top:0.55rem; display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem;">
             <span style="font-size:0.7rem; font-weight:700; color:var(--ink-secondary);">Staff en sala:</span>
-            ${d.staffIds.map(sid => `<span class="staff-live-badge" style="padding:0.16rem 0.46rem; font-size:0.65rem;">${escHtml(sid)}</span>`).join('')}
+            ${d.staffIds.map(sid => `<span class="staff-live-badge glint-card" style="padding:0.16rem 0.46rem; font-size:0.65rem;">${escHtml(sid)}</span>`).join('')}
           </div>
         </div>`).join('') || '<p style="color:var(--ink-muted); font-size:0.8rem;">Sin asignaciones de jurado registradas todavía.</p>';
 
@@ -2539,7 +2557,7 @@
         const myLead = higherBetter ? myVal > oppVal : myVal < oppVal;
         const oppLead = higherBetter ? oppVal > myVal : oppVal < myVal;
         return `
-          <div class="mt-cmp-row">
+          <div class="mt-cmp-row glint-card glint-light">
             <div class="mt-cmp-side left">
               <div class="mt-cmp-bar-bg"><div class="mt-cmp-bar-fill mine" style="width:${myW}%;"></div></div>
               <span class="mt-cmp-val${myLead ? ' lead' : ''}">${fmtFn(myVal)}</span>
@@ -2622,7 +2640,7 @@
             <div class="mt-mini-bar-track"><div class="mt-mini-bar-fill" style="width:${leaderPts > 0 ? Math.min(100, Math.round((gen.pf / leaderPts) * 100)) : 0}%;"></div></div>
           </button>
 
-          <button type="button" class="mt-kpi-card glint-card" data-mt-tab="ruta">
+          <button type="button" class="mt-kpi-card glint-card glint-light" data-mt-tab="ruta">
             <div class="mt-kpi-top">
               <span class="mt-kpi-eyebrow">Victorias y Efectividad</span>
               <span class="mt-kpi-pill">${winRate}%</span>
@@ -2632,7 +2650,7 @@
             <div class="mt-mini-bar-track"><div class="mt-mini-bar-fill" style="width:${winRate}%;"></div></div>
           </button>
 
-          <button type="button" class="mt-kpi-card glint-card" data-toc-jump="puntos">
+          <button type="button" class="mt-kpi-card glint-card glint-light" data-toc-jump="puntos">
             <div class="mt-kpi-top">
               <span class="mt-kpi-eyebrow">Posición Oficial</span>
               <span class="mt-kpi-pill">${lg.rank <= 8 ? 'ZONA TOP 8' : 'LIGA #' + lg.rank}</span>
@@ -2641,7 +2659,7 @@
             <div class="mt-kpi-sub">Fase de Grupos: <strong>#${lg.rank} de 16</strong> · ${lg.rank <= 8 ? 'Dentro de los Mejores 8 clasificados' : `A ${Math.max(0, Math.round((eighthPts - lg.pf) * 10) / 10)} pts del corte Top 8`}</div>
           </button>
 
-          <button type="button" class="mt-kpi-card glint-card" data-mt-tab="estadisticas">
+          <button type="button" class="mt-kpi-card glint-card glint-light" data-mt-tab="estadisticas">
             <div class="mt-kpi-top">
               <span class="mt-kpi-eyebrow">Diferencia Neta (Dif)</span>
               <span class="mt-kpi-pill">2° Desempate</span>
@@ -2650,7 +2668,7 @@
             <div class="mt-kpi-sub">A favor: <strong>${gen.pf}</strong> · En contra: <strong>${Math.round((gen.pf - gen.diff) * 100) / 100}</strong></div>
           </button>
 
-          <button type="button" class="mt-kpi-card glint-card" data-mt-tab="ruta">
+          <button type="button" class="mt-kpi-card glint-card glint-light" data-mt-tab="ruta">
             <div class="mt-kpi-top">
               <span class="mt-kpi-eyebrow">Coliseos Recorridos</span>
               <span class="mt-kpi-pill">${Math.round((coliseumCount / 9) * 100)}%</span>
@@ -2660,7 +2678,7 @@
             <div class="mt-mini-bar-track"><div class="mt-mini-bar-fill" style="width:${Math.round((coliseumCount / 9) * 100)}%;"></div></div>
           </button>
 
-          <button type="button" class="mt-kpi-card glint-card" data-mt-tab="jurado">
+          <button type="button" class="mt-kpi-card glint-card glint-light" data-mt-tab="jurado">
             <div class="mt-kpi-top">
               <span class="mt-kpi-eyebrow">Jurado y Aporte Colegio</span>
               <span class="mt-kpi-pill">Colegio #${schRow.rank}</span>
@@ -2748,22 +2766,22 @@
               </div>
               <div class="mt-panel-body">
                 <div class="mt-split-grid">
-                  <div class="mt-split-card">
+                  <div class="mt-split-card glint-card glint-light">
                     <div class="mt-split-lbl">Como Defensor</div>
                     <div class="mt-split-val">${defSplit.w}G – ${defSplit.l}P</div>
                     <div class="mt-split-sub">${defSplit.n ? `Prom: ${defSplit.avg} pts (${defSplit.pts} total)` : 'Sin debates aún'}</div>
                   </div>
-                  <div class="mt-split-card">
+                  <div class="mt-split-card glint-card glint-light">
                     <div class="mt-split-lbl">Como Atacante</div>
                     <div class="mt-split-val">${atkSplit.w}G – ${atkSplit.l}P</div>
                     <div class="mt-split-sub">${atkSplit.n ? `Prom: ${atkSplit.avg} pts (${atkSplit.pts} total)` : 'Sin debates aún'}</div>
                   </div>
-                  <div class="mt-split-card">
+                  <div class="mt-split-card glint-card glint-light">
                     <div class="mt-split-lbl">En Español / Inglés</div>
                     <div class="mt-split-val">${esSplit.w}G–${esSplit.l}P / ${enSplit.w}G–${enSplit.l}P</div>
                     <div class="mt-split-sub">ES: ${esSplit.pts} pts · EN: ${enSplit.pts} pts</div>
                   </div>
-                  <div class="mt-split-card">
+                  <div class="mt-split-card glint-card glint-light">
                     <div class="mt-split-lbl">Mejor Puntaje</div>
                     <div class="mt-split-val">${bestDebate ? bestDebate.myScore + ' pts' : '—'}</div>
                     <div class="mt-split-sub">${bestDebate ? `${bestDebate.rc} vs Eq. ${escHtml(bestDebate.rivalCode)} (${escHtml(bestDebate.col.name)})` : 'Sin debates cerrados'}</div>
@@ -2865,7 +2883,7 @@
         glossGrid.innerHTML = filtered.map(g => {
           const isExp = tocvExpandedCode === g.code;
           return `
-            <button type="button" class="tocv-gloss-card${isExp ? ' is-expanded' : ''}" data-tocv-gloss="${escHtml(g.code)}">
+            <button type="button" class="tocv-gloss-card glint-card glint-light${isExp ? ' is-expanded' : ''}" data-tocv-gloss="${escHtml(g.code)}">
               <div class="tocv-gloss-top">
                 <div class="tocv-gloss-head">
                   <span class="glossary-code">${escHtml(g.code)}</span>
@@ -2895,7 +2913,7 @@
             }
           }
           return `
-            <button type="button" class="tocv-coliseum-card${isGF ? ' imperial' : ''} glint-card" data-tocv-coliseum="${isGF ? 'GF' : ''}">
+            <button type="button" class="tocv-coliseum-card${isGF ? ' imperial' : ' glint-light'} glint-card" data-tocv-coliseum="${isGF ? 'GF' : ''}">
               <span style="font-family:var(--font-display); font-size:0.68rem; font-weight:700; letter-spacing:0.12em; color:${isGF ? '#F5DA7F' : 'var(--gold-deep)'};">${c.roman} · ${isGF ? 'AUDITORIO FINAL' : 'COLISEO ' + c.num}</span>
               <strong style="font-family:var(--font-serif); font-size:1.15rem; color:${isGF ? '#FFF9E4' : 'var(--bg-navy)'};">${escHtml(c.name)}</strong>
               <span style="font-size:0.72rem; color:${isGF ? 'var(--ink-on-navy-soft)' : 'var(--ink-secondary)'};">${escHtml(c.sub)}</span>
@@ -3004,7 +3022,7 @@
         const dWin = slot.completed && slot.winnerId === slot.defId;
         const aWin = slot.completed && slot.winnerId === slot.atkId;
         return `
-          <div class="bracket-match${isFinal ? ' gf-match' : ''}">
+          <div class="bracket-match glint-card glint-light${isFinal ? ' gf-match' : ''}">
             <div class="bracket-match-head">
               <span>${escHtml(slot.title)}</span>
               <span class="bracket-proj-tag">${escHtml(slot.isProjection && isProjection ? 'Proyección · ' + slot.tag : slot.tag)}</span>
@@ -3016,7 +3034,7 @@
 
       const champId = gfSlot.completed ? gfSlot.winnerId : null;
       let champHtml = `
-        <div class="bracket-champion-card">
+        <div class="bracket-champion-card glint-card">
           ${laurelSvg(false)}
           <div class="bracket-champion-eyebrow">Premio E.L.I.T.E. 2026</div>
           <div class="bracket-champion-title">Por Definirse</div>
@@ -3026,7 +3044,7 @@
         const ct = tMap[champId], cs = sMap[ct.schoolId], cCode = getSchoolCode(cs), cFg = getContrastText(cs.teamColor, cs.textOnTeam);
         const cStats = top16.find(x => x.teamId === champId);
         champHtml = `
-          <div class="bracket-champion-card">
+          <div class="bracket-champion-card glint-card">
             <div class="gf-laurel-wrap">
               ${laurelSvg(false)}
               ${teamBadgeHtml(cCode, ct.suffix, cs.teamColor, cFg, 'lg')}
@@ -3125,17 +3143,17 @@
         </div>
 
         <div class="dossier-kpi-grid">
-          <div class="dossier-kpi"><div class="dossier-kpi-lbl">Pos. Liga</div><div class="dossier-kpi-val">${lg.rank ? lg.rank + '°' : '—'}</div></div>
-          <div class="dossier-kpi"><div class="dossier-kpi-lbl">Pos. Top 16</div><div class="dossier-kpi-val">${gen.finalRank ? gen.finalRank + '°' : '—'}</div></div>
-          <div class="dossier-kpi"><div class="dossier-kpi-lbl">DD (Disputados)</div><div class="dossier-kpi-val">${gen.played ?? 0}</div></div>
-          <div class="dossier-kpi"><div class="dossier-kpi-lbl">DG – DP</div><div class="dossier-kpi-val">${gen.wins ?? 0}G – ${gen.losses ?? 0}P</div></div>
-          <div class="dossier-kpi"><div class="dossier-kpi-lbl">Pts Acum. / Dif</div><div class="dossier-kpi-val">${gen.pf ?? 0} (${(gen.diff ?? 0) > 0 ? '+' + gen.diff : (gen.diff ?? 0)})</div></div>
+          <div class="dossier-kpi glint-card glint-light"><div class="dossier-kpi-lbl">Pos. Liga</div><div class="dossier-kpi-val">${lg.rank ? lg.rank + '°' : '—'}</div></div>
+          <div class="dossier-kpi glint-card glint-light"><div class="dossier-kpi-lbl">Pos. Top 16</div><div class="dossier-kpi-val">${gen.finalRank ? gen.finalRank + '°' : '—'}</div></div>
+          <div class="dossier-kpi glint-card glint-light"><div class="dossier-kpi-lbl">DD (Disputados)</div><div class="dossier-kpi-val">${gen.played ?? 0}</div></div>
+          <div class="dossier-kpi glint-card glint-light"><div class="dossier-kpi-lbl">DG – DP</div><div class="dossier-kpi-val">${gen.wins ?? 0}G – ${gen.losses ?? 0}P</div></div>
+          <div class="dossier-kpi glint-card glint-light"><div class="dossier-kpi-lbl">Pts Acum. / Dif</div><div class="dossier-kpi-val">${gen.pf ?? 0} (${(gen.diff ?? 0) > 0 ? '+' + gen.diff : (gen.diff ?? 0)})</div></div>
         </div>
 
         <div class="toc-section-title" style="margin-top:0.2rem;">Historial Cronológico de Debates (${history.length})</div>
         <div class="dossier-history-list">
           ${history.length === 0 ? '<p style="font-size:0.8rem; color:var(--ink-muted);">Aún no registra debates asignados.</p>' : history.map(h => `
-            <div class="dossier-match-card ${h.done ? (h.won ? 'win' : 'loss') : ''}">
+            <div class="dossier-match-card glint-card glint-light ${h.done ? (h.won ? 'win' : 'loss') : ''}">
               <div class="dossier-match-top">
                 <div class="dossier-match-meta">
                   <span class="dossier-phase-tag">${escHtml(h.rc)}</span>
@@ -3181,6 +3199,7 @@
           || (v === 'STAFF' && selectedFilter === 'STAFF')
           || (typeof selectedFilter === 'number' && Number(v) === selectedFilter);
         b.classList.toggle('selected', isSelected);
+        b.classList.toggle('glint-light', !isSelected);
       });
 
       const badge = document.getElementById('filter-active-badge');
@@ -3287,12 +3306,12 @@
       `;
 
       const legEl = document.getElementById('school-legend');
-      legEl.innerHTML = `<button class="legend-chip ${selectedFilter === null ? 'selected' : ''}" data-f="ALL">Todos (88 personas)</button>` +
+      legEl.innerHTML = `<button class="legend-chip glint-card ${selectedFilter === null ? 'selected' : 'glint-light'}" data-f="ALL">Todos (88 personas)</button>` +
         state.schools.map(s => {
           const c = getSchoolCode(s);
-          return `<button class="legend-chip ${selectedFilter === s.id ? 'selected' : ''}" data-f="${s.id}"><span class="circle-dot" style="background:${s.teamColor}"></span><span class="circle-dot" style="background:${s.judgeColor}"></span>${escHtml(s.name)} (${escHtml(c)}-A/${escHtml(c)}-B)</button>`;
+          return `<button class="legend-chip glint-card ${selectedFilter === s.id ? 'selected' : 'glint-light'}" data-f="${s.id}"><span class="circle-dot" style="background:${s.teamColor}"></span><span class="circle-dot" style="background:${s.judgeColor}"></span>${escHtml(s.name)} (${escHtml(c)}-A/${escHtml(c)}-B)</button>`;
         }).join('') +
-        `<button class="legend-chip ${selectedFilter === 'STAFF' ? 'selected' : ''}" data-f="STAFF"><span class="circle-dot" style="background:#09090B"></span>Staff (24)</button>`;
+        `<button class="legend-chip glint-card ${selectedFilter === 'STAFF' ? 'selected' : 'glint-light'}" data-f="STAFF"><span class="circle-dot" style="background:#09090B"></span>Staff (24)</button>`;
       legEl.querySelectorAll('button').forEach(b => b.onclick = () => {
         const v = b.dataset.f;
         selectedFilter = v === 'ALL' ? null : v === 'STAFF' ? (selectedFilter === 'STAFF' ? null : 'STAFF') : (selectedFilter === Number(v) ? null : Number(v));
@@ -3323,7 +3342,7 @@
         const aCode = getTeamCode(gfRoom.attackingTeamId, tMap, sMap);
         const wCode = done ? getTeamCode(gfRoom.result.winnerTeamId, tMap, sMap) : '';
         gridEl.innerHTML = `
-          <article class="room-card grand-final-card${done ? ' completed-room' : ''}">
+          <article class="room-card glint-card glint-light grand-final-card${done ? ' completed-room' : ''}">
             <div class="room-card-top">
               <div class="room-title-wrap">
                 <span class="coliseum-badge">${GRAND_FINAL_ARENA.roman} · ${GRAND_FINAL_ARENA.name}</span>
@@ -3349,7 +3368,7 @@
           const aCode = rm.active ? getTeamCode(rm.attackingTeamId, tMap, sMap) : '';
           const wCode = done ? getTeamCode(rm.result.winnerTeamId, tMap, sMap) : '';
           return `
-            <article class="room-card${rm.active ? '' : ' inactive-room'}${done ? ' completed-room' : ''}">
+            <article class="room-card glint-card glint-light${rm.active ? '' : ' inactive-room'}${done ? ' completed-room' : ''}">
               <div class="room-card-top">
                 <div class="room-title-wrap">
                   <span class="coliseum-badge">${col.roman} · ${col.name}</span>
