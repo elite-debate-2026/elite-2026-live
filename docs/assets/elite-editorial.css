@@ -1911,6 +1911,62 @@ body::before {
   color: var(--ink-primary);
 }
 
+.motion-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: #EFE7D4;
+  color: var(--navy-accent);
+  border: 1px solid #D8B454;
+}
+
+.motion-lang-pill.is-en {
+  background: linear-gradient(160deg, #163360 0%, #071429 100%);
+  color: #FFF4C6;
+  border-color: #E8C55B;
+}
+
+.motion-translation-line {
+  margin: 0.48rem 0 0;
+  padding-top: 0.44rem;
+  border-top: 1px dashed rgba(199, 150, 40, 0.42);
+  display: flex;
+  align-items: baseline;
+  gap: 0.48rem;
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.motion-trans-tag {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  background: rgba(24, 52, 94, 0.09);
+  color: var(--navy-accent);
+  border: 1px solid rgba(199, 150, 40, 0.45);
+}
+
+.dossier-motion-trans {
+  margin-top: 0.26rem;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
 .room-svg-wrapper {
   padding: 0.95rem 1.1rem;
   display: flex;

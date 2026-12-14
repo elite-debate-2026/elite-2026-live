@@ -9,7 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202610" />
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202611" />
+  <script src="./assets/motions-db.js?v=202611"></script>
   <style>
     /* Admin-Exclusive Controls, Smart Point Entry, Private 48 Table & Motions Manager */
     .top-banner-main {
@@ -738,10 +739,456 @@
       border-color: #FFF4C6;
       box-shadow: 0 6px 18px rgba(14, 39, 78, 0.34);
     }
+    /* Per-Coliseum Golden Gear Button (Admin Only — Change Topic / Language / Destination) */
+    .room-card-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+    .room-gear-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 31px;
+      height: 31px;
+      padding: 0;
+      border-radius: 8px;
+      border: 1.5px solid #D4A634;
+      background: linear-gradient(160deg, #163360 0%, #071429 100%);
+      color: #FFF4C6;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(7, 20, 41, 0.24), inset 0 1px 0 rgba(255, 248, 214, 0.32);
+      transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+      will-change: transform;
+    }
+    .room-gear-btn svg {
+      transition: transform 0.36s var(--ease-spring);
+    }
+    .room-gear-btn:hover,
+    .room-gear-btn:focus-visible {
+      outline: none;
+      transform: translate3d(0, -2px, 0) scale3d(1.1, 1.1, 1);
+      border-color: #FFF7D6;
+      box-shadow: 0 8px 18px rgba(7, 20, 41, 0.36), 0 0 16px rgba(232, 197, 91, 0.48);
+    }
+    .room-gear-btn:hover svg,
+    .room-gear-btn:focus-visible svg {
+      transform: rotate(75deg);
+    }
+
+    /* 200-Topic Editable Debate Motions Database Modal (Admin Only) */
+    .tdb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.7rem;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.9rem;
+      border-radius: 10px;
+      background: var(--bg-surface-warm);
+      border: 1.5px solid #DFC47B;
+    }
+    .tdb-search {
+      flex: 1 1 250px;
+      padding: 0.48rem 0.78rem;
+      border-radius: 7px;
+      border: 1.5px solid #D4BC82;
+      background: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      color: var(--ink-primary);
+    }
+    .tdb-search:focus { outline: none; border-color: #C79628; box-shadow: 0 0 0 3px rgba(212, 166, 52, 0.18); }
+    .tdb-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tdb-pill {
+      padding: 0.3rem 0.66rem;
+      border-radius: 999px;
+      border: 1px solid #D4BC82;
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .tdb-pill:hover { border-color: #C79628; color: var(--bg-navy); transform: translateY(-1px); }
+    .tdb-pill.active {
+      background: linear-gradient(160deg, #163360 0%, #071429 100%);
+      color: #FFF4C6;
+      border-color: #E8C55B;
+    }
+    .tdb-new-drawer {
+      display: none;
+      margin-bottom: 0.95rem;
+      padding: 0.95rem 1.05rem;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #FFFDF6 0%, #FBF2DA 100%);
+      border: 1.5px solid #D4A634;
+    }
+    .tdb-new-drawer.open { display: block; }
+    .tdb-table-wrap {
+      border: 1.5px solid #DFC47B;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .tdb-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    .tdb-table thead th {
+      text-align: left;
+      padding: 0.62rem 0.78rem;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #FFF4C6;
+      background: linear-gradient(160deg, #132C55 0%, #071429 100%);
+      border-bottom: 2px solid #D4A634;
+      position: sticky;
+      top: 0;
+      z-index: 4;
+    }
+    .tdb-table tbody td {
+      padding: 0.72rem 0.78rem;
+      border-bottom: 1px solid #EDE3C9;
+      vertical-align: top;
+    }
+    .tdb-table tbody tr:hover {
+      background: rgba(232, 197, 91, 0.1);
+    }
+    .tdb-num-col {
+      width: 122px;
+      white-space: nowrap;
+    }
+    .tdb-id-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--bg-navy);
+      display: inline-block;
+      margin-bottom: 0.25rem;
+    }
+    .tdb-cat-tag {
+      display: block;
+      margin-top: 0.26rem;
+      font-size: 0.66rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: normal;
+      line-height: 1.25;
+    }
+    .tdb-lang-line {
+      display: flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      line-height: 1.42;
+    }
+    .tdb-lang-line + .tdb-lang-line {
+      margin-top: 0.36rem;
+      padding-top: 0.34rem;
+      border-top: 1px dashed #E7D9B4;
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+    }
+    .tdb-assigned-list {
+      margin-top: 0.42rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .tdb-assigned-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.26rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 700;
+      background: var(--status-ok-bg);
+      color: var(--status-ok);
+      border: 1px solid var(--status-ok-border);
+    }
+    .tdb-actions-col {
+      width: 146px;
+      text-align: right;
+    }
+    .tdb-actions-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.36rem;
+    }
+    .tdb-edit-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+      padding: 0.55rem;
+      border-radius: 8px;
+      background: #FFFDF6;
+      border: 1px solid #D4A634;
+    }
+    .tdb-edit-form textarea {
+      width: 100%;
+      min-height: 54px;
+      padding: 0.42rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid #D4BC82;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      resize: vertical;
+    }
+    .tdb-edit-row-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Floating Mini-Window: "Asignar a…" & Per-Coliseum Quick Config (Admin Only) */
+    .assign-float-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 98;
+      background: rgba(3, 9, 22, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+    .assign-float-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .assign-float-card {
+      width: 100%;
+      max-width: 610px;
+      max-height: min(90vh, 780px);
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      background: #FCFBF8;
+      border: 2px solid #E8C55B;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 248, 214, 0.46),
+        0 0 0 1px rgba(248, 224, 138, 0.34),
+        0 28px 72px rgba(2, 6, 16, 0.8),
+        0 0 38px rgba(232, 197, 91, 0.28);
+      overflow: hidden;
+      transform: translate3d(0, 14px, 0) scale3d(0.96, 0.96, 1);
+      transition: transform 0.26s var(--ease-spring);
+      will-change: transform;
+    }
+    .assign-float-backdrop.open .assign-float-card {
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+    .af-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1.15rem;
+      background: linear-gradient(160deg, #163360 0%, #071429 100%);
+      border-bottom: 2px solid #D4A634;
+      color: #FFF4C6;
+    }
+    .af-header h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: #FFF6D6;
+    }
+    .af-body {
+      padding: 1rem 1.15rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .af-section-lbl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-deep);
+      margin-bottom: 0.38rem;
+    }
+    .af-lang-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .af-lang-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.58rem 0.75rem;
+      border-radius: 9px;
+      border: 1.5px solid #D4BC82;
+      background: #FFFFFF;
+      color: var(--bg-navy);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .af-lang-btn:hover { border-color: #C79628; transform: translateY(-2px); }
+    .af-lang-btn.active {
+      background: linear-gradient(160deg, #163360 0%, #071429 100%);
+      color: #FFF4C6;
+      border-color: #E8C55B;
+      box-shadow: 0 6px 18px rgba(7, 20, 41, 0.28), 0 0 14px rgba(232, 197, 91, 0.28);
+    }
+    .af-round-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.36rem;
+      margin-bottom: 0.52rem;
+    }
+    .af-round-btn {
+      padding: 0.3rem 0.68rem;
+      border-radius: 7px;
+      border: 1px solid #D4BC82;
+      background: #FFFFFF;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .af-round-btn.active {
+      background: #0C1F3E;
+      color: #FFF4C6;
+      border-color: #E8C55B;
+    }
+    .af-coliseum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      max-height: 180px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .af-col-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.16rem;
+      padding: 0.52rem 0.68rem;
+      border-radius: 8px;
+      border: 1.5px solid #DFCFA9;
+      background: #FFFFFF;
+      color: var(--bg-navy);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: transform 0.2s var(--ease-spring), border-color 0.16s ease, background-color 0.16s ease;
+    }
+    .af-col-btn:hover { border-color: #C79628; background: #FFFDF6; transform: translateY(-1px); }
+    .af-col-btn.active {
+      background: linear-gradient(160deg, #163360 0%, #071429 100%);
+      color: #FFF9E4;
+      border-color: #E8C55B;
+      box-shadow: 0 6px 16px rgba(7, 20, 41, 0.26);
+    }
+    .af-col-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .af-col-sub {
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+    }
+    .af-col-btn.active .af-col-sub { color: #CBD6E7; }
+    .af-topic-picker-list {
+      max-height: 158px;
+      overflow-y: auto;
+      border: 1px solid #DFC47B;
+      border-radius: 8px;
+      background: #FFFFFF;
+      margin-top: 0.42rem;
+    }
+    .af-topic-opt {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14rem;
+      padding: 0.5rem 0.68rem;
+      border: none;
+      border-bottom: 1px solid #EFE5CC;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+    .af-topic-opt:last-child { border-bottom: none; }
+    .af-topic-opt:hover { background: #FFF9E8; }
+    .af-topic-opt.active { background: #FBF0CE; border-left: 3px solid #C79628; }
+    .af-preview-card {
+      padding: 0.78rem 0.92rem;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #FFFDF7 0%, #F7F0DC 100%);
+      border: 1.5px solid #D8B24C;
+      border-left: 4px solid #C79628;
+    }
+    .af-preview-primary {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.36;
+      margin: 0.25rem 0 0;
+    }
+    .af-preview-trans {
+      margin-top: 0.38rem;
+      padding-top: 0.34rem;
+      border-top: 1px dashed rgba(199, 150, 40, 0.42);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      line-height: 1.36;
+    }
+    .af-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.8rem 1.15rem;
+      background: var(--bg-surface-warm);
+      border-top: 1px solid #DFCFA9;
+    }
+
     @media (max-width: 640px) {
       .chapter-section { scroll-margin-top: 16px; }
       .private-controls-bar { padding: 0.85rem 0.95rem; }
       .private-search { min-width: 0; width: 100%; }
+      .af-coliseum-grid { grid-template-columns: 1fr; }
+      .tdb-num-col, .tdb-actions-col { width: auto; }
     }
   </style>
 </head>
@@ -761,11 +1208,15 @@
           <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           Tabla de Contenido
         </button>
+        <button type="button" class="btn btn-gold-outline btn-sm" id="btn-topics-db-modal" title="Abrir Base de Datos editable de los 200 temas de debate bilingües y asignar a Coliseos">
+          <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          BD de Temas (200)
+        </button>
         <button type="button" class="btn btn-outline-light btn-sm" id="btn-motions-modal">
           <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           Mociones (31)
         </button>
-        <a href="./index.html" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">
+        <a href="./index.html?v=202611" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">
           Sitio Público
           <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
@@ -1349,13 +1800,130 @@
     <div class="modal-dialog" style="max-width:880px;" role="dialog" aria-modal="true" aria-labelledby="motions-title">
       <div class="modal-header">
         <h3 id="motions-title">Banco Oficial de 31 Mociones — Control Anti-Spoiler</h3>
-        <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-motions">Cerrar</button>
+        <div style="display:flex; align-items:center; gap:0.45rem;">
+          <button type="button" class="btn btn-gold-outline btn-sm" id="btn-motions-to-db">Abrir BD 200 Temas →</button>
+          <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-motions">Cerrar</button>
+        </div>
       </div>
       <div class="modal-body" id="motions-modal-body"></div>
       <div class="modal-footer">
         <span style="margin-right:auto; font-size:0.73rem; color:var(--ink-muted);">Las rondas ocultas nunca se escriben en <code>state.json</code>. Tus ediciones personalizadas se guardan cifradas en <code>admin_private.json</code>.</span>
         <button type="button" class="btn btn-secondary" id="btn-cancel-motions">Cancelar</button>
         <button type="button" class="btn btn-gold" id="btn-save-motions">Guardar y Sincronizar Mociones</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Base de Datos Editable de los 200 Temas de Debate (SOLO ADMIN) -->
+  <div class="modal-backdrop" id="topics-db-modal">
+    <div class="modal-dialog" style="max-width:1120px;" role="dialog" aria-modal="true" aria-labelledby="topics-db-title">
+      <div class="modal-header">
+        <div>
+          <h3 id="topics-db-title">Base de Datos de los Temas de Debate</h3>
+          <div id="topics-db-sub" style="font-size:0.74rem; color:var(--ink-on-navy-soft); margin-top:0.12rem;">200 temas bilingües (Español + Inglés) · 70% Mundial · 30% Colombia · Editables y asignables a cualquier Coliseo</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold btn-sm" id="btn-tdb-toggle-new">+ Nuevo Tema</button>
+          <button type="button" class="btn btn-outline-light btn-sm" id="btn-close-topics-db">Cerrar</button>
+        </div>
+      </div>
+      <div class="modal-body" id="topics-db-body">
+        <div class="tdb-new-drawer" id="tdb-new-drawer">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.55rem;">
+            <strong style="font-family:var(--font-serif); font-size:1.08rem; color:var(--bg-navy);">Añadir Nuevo Tema Bilingüe a la Base de Datos</strong>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-tdb-cancel-new">Cancelar</button>
+          </div>
+          <div class="tdb-edit-form" style="border:none; padding:0; background:transparent;">
+            <div class="tdb-edit-row-meta">
+              <select class="private-select" id="tdb-new-scope" aria-label="Ámbito del nuevo tema">
+                <option value="Mundial">Mundial</option>
+                <option value="Colombia">Colombia</option>
+              </select>
+              <select class="private-select" id="tdb-new-cat" aria-label="Categoría del nuevo tema">
+                <option value="Tecnología e IA">Tecnología e IA</option>
+                <option value="Política y Democracia">Política y Democracia</option>
+                <option value="Economía y Trabajo">Economía y Trabajo</option>
+                <option value="Educación y Juventud">Educación y Juventud</option>
+                <option value="Ambiente y Energía">Ambiente y Energía</option>
+                <option value="Ciencia y Bioética">Ciencia y Bioética</option>
+                <option value="Geopolítica y Derechos">Geopolítica y Derechos</option>
+                <option value="Cultura y Deporte">Cultura y Deporte</option>
+                <option value="Colombia Nacional">Colombia Nacional</option>
+              </select>
+            </div>
+            <textarea id="tdb-new-es" placeholder="Escribe la moción en Español (ej. ¿Debería… o…?)"></textarea>
+            <textarea id="tdb-new-en" placeholder="Write the official English translation (e.g. Should… or…?)"></textarea>
+            <div style="display:flex; justify-content:flex-end; gap:0.45rem;">
+              <button type="button" class="btn btn-gold btn-sm" id="btn-tdb-create-save">Guardar Nuevo Tema</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tdb-toolbar">
+          <input type="search" class="tdb-search" id="tdb-search-input" placeholder="Buscar entre los 200 temas por #, palabra clave en español o inglés…" aria-label="Buscar temas de debate" />
+          <div class="tdb-pills" id="tdb-scope-pills">
+            <button type="button" class="tdb-pill active" data-tdb-filter="ALL">Todos</button>
+            <button type="button" class="tdb-pill" data-tdb-filter="Mundial">Mundial</button>
+            <button type="button" class="tdb-pill" data-tdb-filter="Colombia">Colombia</button>
+            <button type="button" class="tdb-pill" data-tdb-filter="ASSIGNED">Asignados</button>
+            <button type="button" class="tdb-pill" data-tdb-filter="UNUSED">Sin usar</button>
+          </div>
+          <select class="private-select" id="tdb-cat-select" aria-label="Filtrar por categoría">
+            <option value="ALL">Todas las categorías</option>
+            <option value="Tecnología e IA">Tecnología e IA</option>
+            <option value="Política y Democracia">Política y Democracia</option>
+            <option value="Economía y Trabajo">Economía y Trabajo</option>
+            <option value="Educación y Juventud">Educación y Juventud</option>
+            <option value="Ambiente y Energía">Ambiente y Energía</option>
+            <option value="Ciencia y Bioética">Ciencia y Bioética</option>
+            <option value="Geopolítica y Derechos">Geopolítica y Derechos</option>
+            <option value="Cultura y Deporte">Cultura y Deporte</option>
+            <option value="Colombia Nacional">Colombia Nacional</option>
+          </select>
+        </div>
+
+        <div id="tdb-count-line" style="font-size:0.74rem; color:var(--ink-secondary); margin-bottom:0.55rem; font-weight:600;"></div>
+
+        <div class="tdb-table-wrap">
+          <table class="tdb-table">
+            <thead>
+              <tr>
+                <th class="tdb-num-col"># / Ámbito</th>
+                <th>Tema de Debate (Español + Traducción en Inglés)</th>
+                <th class="tdb-actions-col">Asignar / Editar</th>
+              </tr>
+            </thead>
+            <tbody id="tdb-table-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <span style="margin-right:auto; font-size:0.73rem; color:var(--ink-muted);">Solo visible en el Panel Admin. Al asignar y enviar a un Coliseo, el sitio público muestra el tema en el idioma elegido junto con su traducción.</span>
+        <button type="button" class="btn btn-secondary" id="btn-close-topics-db-foot">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini Pestaña Flotante: "Asignar a…" / Ruedita de Coliseo (SOLO ADMIN) -->
+  <div class="assign-float-backdrop" id="assign-float-backdrop" aria-hidden="true">
+    <div class="assign-float-card" role="dialog" aria-modal="true" aria-labelledby="af-title">
+      <div class="af-header">
+        <div>
+          <h4 id="af-title">Asignar a…</h4>
+          <div id="af-subtitle" style="font-size:0.72rem; color:var(--ink-on-navy-soft); margin-top:0.08rem;">Elige el idioma, el Coliseo y pulsa Enviar para actualizar en vivo</div>
+        </div>
+        <button type="button" class="btn btn-outline-light btn-sm" id="btn-af-close">Cerrar</button>
+      </div>
+      <div class="af-body" id="af-body"></div>
+      <div class="af-footer">
+        <label style="display:inline-flex; align-items:center; gap:0.45rem; font-size:0.75rem; font-weight:600; color:var(--bg-navy); cursor:pointer;">
+          <input type="checkbox" id="af-reveal-public" checked />
+          <span>Publicar tema en el sitio público al enviar</span>
+        </label>
+        <div style="display:flex; align-items:center; gap:0.45rem;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-af-cancel">Cancelar</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btn-af-send">Enviar y Aplicar</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1636,7 +2204,67 @@
     }
 
     function createEmptyPrivateStore() {
-      return { version: 1, updatedAt: null, memberNames: {}, roomMemberScores: {}, customMotions: {} };
+      return {
+        version: 1,
+        updatedAt: null,
+        memberNames: {},
+        roomMemberScores: {},
+        customMotions: {},
+        motionsDbEdits: {},
+        motionsDbCustom: []
+      };
+    }
+
+    function getAllTopicsDb() {
+      const base = Array.isArray(window.ELITE_MOTIONS_DB) ? window.ELITE_MOTIONS_DB : [];
+      const edits = (privateStore && privateStore.motionsDbEdits && typeof privateStore.motionsDbEdits === 'object') ? privateStore.motionsDbEdits : {};
+      const customList = Array.isArray(privateStore?.motionsDbCustom) ? privateStore.motionsDbCustom : [];
+      const merged = base.map(t => {
+        const ov = edits[t.id];
+        if (!ov) return { ...t, isEdited: false, isCustom: false };
+        return {
+          ...t,
+          scope: ov.scope === 'Colombia' ? 'Colombia' : 'Mundial',
+          category: ov.category || t.category,
+          es: (ov.es || t.es).trim(),
+          en: (ov.en || t.en).trim(),
+          isEdited: true,
+          isCustom: false
+        };
+      });
+      customList.forEach((ct, idx) => {
+        if (!ct || !ct.id) return;
+        const ov = edits[ct.id];
+        const src = ov ? { ...ct, ...ov } : ct;
+        merged.push({
+          id: String(ct.id),
+          num: base.length + idx + 1,
+          scope: src.scope === 'Colombia' ? 'Colombia' : 'Mundial',
+          category: src.category || 'Personalizado',
+          es: String(src.es || '').trim(),
+          en: String(src.en || '').trim(),
+          isEdited: Boolean(ov),
+          isCustom: true
+        });
+      });
+      return merged;
+    }
+
+    function getTopicsLookup() {
+      return window.ELITE_MOTIONS_HELPER
+        ? window.ELITE_MOTIONS_HELPER.buildTopicLookup(getAllTopicsDb())
+        : null;
+    }
+
+    function getRoomLanguage(rc, roomNum) {
+      const rooms = state?.rounds?.[rc]?.rooms;
+      if (Array.isArray(rooms)) {
+        const rm = rooms.find(r => Number(r.roomNumber) === Number(roomNum)) || (rc === 'GF' ? rooms.find(r => r.active) : null);
+        if (rm?.language) return rm.language;
+      }
+      const pre = privateStore?.customMotions?.[`${rc}:${roomNum}`]?.language;
+      if (pre === 'EN' || pre === 'ES') return pre;
+      return Number(roomNum) % 2 === 1 ? 'EN' : 'ES';
     }
 
     function escHtml(v) {
@@ -1687,24 +2315,56 @@
       return COLISEUMS[Number(num) - 1] || { num, roman: String(num), name: 'Sala ' + num, sub: '' };
     }
 
-    function getEffectiveMotion(rc, roomNum) {
+    function getEffectiveMotion(rc, roomNum, roomLang) {
       const key = `${rc}:${roomNum}`;
       const custom = privateStore?.customMotions?.[key];
       const base = OFFICIAL_MOTIONS_CATALOG[rc]?.[roomNum] || OFFICIAL_MOTIONS_CATALOG[rc]?.[String(roomNum)] || null;
       const pub = state?.publishedMotions?.[rc]?.[roomNum] || state?.publishedMotions?.[rc]?.[String(roomNum)] || null;
-      if (custom && typeof custom.text === 'string' && custom.text.trim()) {
-        return { scope: custom.scope || base?.scope || 'Mundial', text: custom.text.trim() };
+      let raw = null;
+      if (custom && (typeof custom.text === 'string' && custom.text.trim() || custom.textEs || custom.textEn)) {
+        raw = {
+          scope: custom.scope || base?.scope || 'Mundial',
+          text: (custom.text || custom.textEs || custom.textEn || '').trim(),
+          textEs: (custom.textEs || '').trim(),
+          textEn: (custom.textEn || '').trim(),
+          topicId: custom.topicId || null
+        };
+      } else if (pub && (typeof pub.text === 'string' && pub.text.trim() || pub.textEs || pub.textEn)) {
+        raw = {
+          scope: pub.scope || base?.scope || 'Mundial',
+          text: (pub.text || pub.textEs || pub.textEn || '').trim(),
+          textEs: (pub.textEs || '').trim(),
+          textEn: (pub.textEn || '').trim(),
+          topicId: pub.topicId || null
+        };
+      } else if (base) {
+        raw = { scope: base.scope, text: base.text };
       }
-      if (pub && typeof pub.text === 'string' && pub.text.trim()) {
-        return { scope: pub.scope || base?.scope || 'Mundial', text: pub.text.trim() };
+      if (!raw) return null;
+      const lang = roomLang || getRoomLanguage(rc, roomNum);
+      if (window.ELITE_MOTIONS_HELPER) {
+        const res = window.ELITE_MOTIONS_HELPER.resolveBilingualMotion(raw, lang, getTopicsLookup());
+        if (res) {
+          return {
+            ...raw,
+            ...res,
+            text: res.primaryText
+          };
+        }
       }
-      if (base) return { scope: base.scope, text: base.text };
-      return null;
+      return raw;
     }
 
     function isRoundMotionPublic(rc) {
       const grp = state?.publishedMotions?.[rc];
       return Boolean(grp && typeof grp === 'object' && Object.keys(grp).length > 0);
+    }
+
+    function isRoomMotionPublic(rc, roomNum) {
+      const grp = state?.publishedMotions?.[rc];
+      if (!grp || typeof grp !== 'object') return false;
+      const entry = grp[roomNum] || grp[String(roomNum)];
+      return Boolean(entry && (entry.text || entry.textEs || entry.textEn));
     }
 
     function getToken() { return localStorage.getItem(TOKEN_KEY) || ''; }
@@ -1750,6 +2410,8 @@
       delete clean.memberNames;
       delete clean.roomMemberScores;
       delete clean.customMotions;
+      delete clean.motionsDbEdits;
+      delete clean.motionsDbCustom;
       if (clean.publishedMotions && typeof clean.publishedMotions === 'object') {
         const safePub = {};
         for (const rc of ROUND_ORDER) {
@@ -1757,11 +2419,20 @@
           if (!grp || typeof grp !== 'object') continue;
           const cleanGrp = {};
           for (const [k, v] of Object.entries(grp)) {
-            if (v && typeof v.text === 'string' && v.text.trim()) {
-              cleanGrp[String(k)] = {
-                text: v.text.trim(),
+            if (!v || typeof v !== 'object') continue;
+            const tMain = typeof v.text === 'string' ? v.text.trim() : '';
+            const tEs = typeof v.textEs === 'string' ? v.textEs.trim() : '';
+            const tEn = typeof v.textEn === 'string' ? v.textEn.trim() : '';
+            const primary = tMain || tEs || tEn;
+            if (primary) {
+              const entry = {
+                text: primary,
                 scope: String(v.scope || 'Mundial') === 'Colombia' ? 'Colombia' : 'Mundial'
               };
+              if (tEs) entry.textEs = tEs;
+              if (tEn) entry.textEn = tEn;
+              if (typeof v.topicId === 'string' && v.topicId.trim()) entry.topicId = v.topicId.trim();
+              cleanGrp[String(k)] = entry;
             }
           }
           if (Object.keys(cleanGrp).length > 0) safePub[rc] = cleanGrp;
@@ -1877,7 +2548,9 @@
             updatedAt: parsed.updatedAt || envelope.updatedAt || null,
             memberNames: parsed.memberNames && typeof parsed.memberNames === 'object' ? parsed.memberNames : {},
             roomMemberScores: parsed.roomMemberScores && typeof parsed.roomMemberScores === 'object' ? parsed.roomMemberScores : {},
-            customMotions: parsed.customMotions && typeof parsed.customMotions === 'object' ? parsed.customMotions : {}
+            customMotions: parsed.customMotions && typeof parsed.customMotions === 'object' ? parsed.customMotions : {},
+            motionsDbEdits: parsed.motionsDbEdits && typeof parsed.motionsDbEdits === 'object' ? parsed.motionsDbEdits : {},
+            motionsDbCustom: Array.isArray(parsed.motionsDbCustom) ? parsed.motionsDbCustom : []
           };
         }
         return null;
@@ -1903,7 +2576,9 @@
             updatedAt: parsed.updatedAt || null,
             memberNames: parsed.memberNames && typeof parsed.memberNames === 'object' ? parsed.memberNames : {},
             roomMemberScores: parsed.roomMemberScores && typeof parsed.roomMemberScores === 'object' ? parsed.roomMemberScores : {},
-            customMotions: parsed.customMotions && typeof parsed.customMotions === 'object' ? parsed.customMotions : {}
+            customMotions: parsed.customMotions && typeof parsed.customMotions === 'object' ? parsed.customMotions : {},
+            motionsDbEdits: parsed.motionsDbEdits && typeof parsed.motionsDbEdits === 'object' ? parsed.motionsDbEdits : {},
+            motionsDbCustom: Array.isArray(parsed.motionsDbCustom) ? parsed.motionsDbCustom : []
           };
         }
       } catch (_) {}
@@ -2766,7 +3441,7 @@
           const mc = t + (rem > 0 ? 1 : 0), dc = t + (rem > 1 ? 1 : 0);
           rooms.push({
             roomNumber: i + 1, roman: col.roman, roomId: `SALA-${i+1}`, name: col.name, active: true,
-            matchLabel: matches[i].label, matchType: matches[i].type, language: i % 2 === 0 ? 'EN' : 'ES',
+            matchLabel: matches[i].label, matchType: matches[i].type, language: privateStore?.customMotions?.[`${rc}:${i+1}`]?.language || (i % 2 === 0 ? 'EN' : 'ES'),
             defendingTeamId: matches[i].def, attackingTeamId: matches[i].atk, judgeIds: rJudges[i],
             staffAllocation: { moderatorStaffIds: ids.slice(0, mc), defendingStaffIds: ids.slice(mc, mc + dc), attackingStaffIds: ids.slice(mc + dc), allStaffIds: ids },
             result: { completed: false, defendingScore: null, attackingScore: null, winnerTeamId: null }
@@ -2908,23 +3583,32 @@
       }
     }
 
-    function renderMotionPlaqueHtml(rc, roomNum) {
-      const m = getEffectiveMotion(rc, roomNum);
+    function renderMotionPlaqueHtml(rc, roomNum, roomLang) {
+      const lang = roomLang || getRoomLanguage(rc, roomNum);
+      const m = getEffectiveMotion(rc, roomNum, lang);
       if (!m || !m.text) return '';
-      const isPub = isRoundMotionPublic(rc);
+      const isPub = isRoomMotionPublic(rc, roomNum);
       const isCol = String(m.scope || '').toLowerCase().includes('colombia');
       const scopeLabel = isCol ? `${ICON_PIN} Colombia` : `${ICON_GLOBE} Mundial`;
       const visLabel = isPub ? `${ICON_GLOBE} Visible al público` : `${ICON_LOCK} Oculta al público`;
+      const isEn = m.primaryLang === 'EN';
+      const eyebrowTxt = isEn ? `Official Motion · EN · ${rc}` : `Moción Oficial · ES · ${rc}`;
+      const langBadge = isEn ? 'EN · English' : 'ES · Español';
+      const transHtml = m.secondaryText
+        ? `<div class="motion-translation-line"><span class="motion-trans-tag">${isEn ? 'Traducción ES' : 'Translation EN'}</span><span>“${escHtml(m.secondaryText)}”</span></div>`
+        : '';
       return `
         <div class="motion-plaque${isPub ? '' : ' is-hidden-pub'}">
           <div class="motion-plaque-meta">
-            <span class="motion-eyebrow">Moción Oficial · ${escHtml(rc)}</span>
+            <span class="motion-eyebrow">${escHtml(eyebrowTxt)}</span>
             <span class="motion-pills-right">
+              <span class="motion-lang-pill${isEn ? ' is-en' : ''}">${langBadge}</span>
               <span class="motion-scope-pill${isCol ? ' colombia' : ''}">${scopeLabel}</span>
               <span class="motion-vis-pill${isPub ? ' public' : ''}">${visLabel}</span>
             </span>
           </div>
           <p class="motion-text">“${escHtml(m.text)}”</p>
+          ${transHtml}
         </div>`;
     }
 
@@ -3352,7 +4036,7 @@
               <div class="dossier-match-body">
                 <span>Rival: <button type="button" class="dossier-rival-link" data-open-dossier="${escHtml(h.rivalId)}">Equipo ${escHtml(h.rivalCode)}</button> <span style="color:var(--ink-muted); font-size:0.74rem;">(${escHtml(h.rivalSchool)})</span></span>
               </div>
-              ${h.motion?.text ? `<div class="dossier-motion-note">Moción: “${escHtml(h.motion.text)}”</div>` : ''}
+              ${h.motion?.text ? `<div class="dossier-motion-note"><strong>${h.motion.primaryLang === 'EN' ? 'Official Motion (EN)' : 'Moción (ES)'}:</strong> “${escHtml(h.motion.text)}”${h.motion.secondaryText ? `<div class="dossier-motion-trans"><span class="motion-trans-tag">${h.motion.primaryLang === 'EN' ? 'Traducción ES' : 'Translation EN'}</span> “${escHtml(h.motion.secondaryText)}”</div>` : ''}</div>` : ''}
             </div>`).join('')}
         </div>`;
 
@@ -3528,10 +4212,10 @@
                 ${rm.active && rm.language ? `<span class="lang-tag">${rm.language}</span>` : ''}
                 ${isGF ? '<span class="gf-crown-pill">Gran Final E.L.I.T.E.</span>' : ''}
               </div>
-              ${rm.active ? `<button class="btn ${isGF ? 'btn-gold' : 'btn-secondary'} btn-sm" data-eval="${rm.roomNumber}">${isGF ? (done ? 'Editar Gran Final' : 'Calificar Gran Final') : (done ? 'Editar' : 'Calificar')}</button>` : '<span style="font-size:0.71rem; color:var(--ink-muted); font-weight:600;">En reposo</span>'}
+              ${rm.active ? `<div class="room-card-actions"><button type="button" class="room-gear-btn" data-room-gear="${rm.roomNumber}" title="Cambiar tema, idioma o Coliseo de este debate" aria-label="Configurar tema e idioma de ${escHtml(col.name)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><button class="btn ${isGF ? 'btn-gold' : 'btn-secondary'} btn-sm" data-eval="${rm.roomNumber}">${isGF ? (done ? 'Editar Gran Final' : 'Calificar Gran Final') : (done ? 'Editar' : 'Calificar')}</button></div>` : '<span style="font-size:0.71rem; color:var(--ink-muted); font-weight:600;">En reposo</span>'}
             </div>
             ${isGF ? renderChampionBannerHtml(rm, tMap, sMap) : ''}
-            ${rm.active ? renderMotionPlaqueHtml(rd.code, rm.roomNumber) : ''}
+            ${rm.active ? renderMotionPlaqueHtml(rd.code, rm.roomNumber, rm.language) : ''}
             <div class="room-svg-wrapper" data-eval="${rm.roomNumber}">${isGF ? buildGrandFinalSVG(rm, rd, sMap, tMap, jMap) : buildSVG(rm, col, sMap, tMap, jMap, rd.code)}</div>
             <div class="room-card-footer">
               ${!rm.active ? '<span style="color:var(--ink-muted);">Jueces y Staff redistribuidos en coliseos activos</span>'
@@ -3543,6 +4227,11 @@
       grid.querySelectorAll('[data-eval]').forEach(el => el.onclick = () => {
         const n = Number(el.dataset.eval), rm = rd.rooms.find(x => x.roomNumber === n);
         if (rm && rm.active) openModal(rm);
+      });
+      grid.querySelectorAll('[data-room-gear]').forEach(btn => btn.onclick = e => {
+        e.stopPropagation();
+        const n = Number(btn.dataset.roomGear);
+        openAssignFloat({ mode: 'gear', rc: rd.code, roomNumber: n });
       });
 
       if (opts.roundSwitch) triggerRoundTransition();
@@ -5023,13 +5712,23 @@
         motionsPubDraft[rc] = isRoundMotionPublic(rc);
         for (let r = 1; r <= roundCounts[rc]; r++) {
           const eff = getEffectiveMotion(rc, r) || { scope: 'Mundial', text: '' };
-          motionsDraft[`${rc}:${r}`] = { scope: eff.scope, text: eff.text };
+          motionsDraft[`${rc}:${r}`] = {
+            scope: eff.scope,
+            text: eff.textEs || eff.text || '',
+            textEs: eff.textEs || eff.text || '',
+            textEn: eff.textEn || '',
+            topicId: eff.topicId || null
+          };
         }
       }
       renderMotionsModalBody();
       motionsModal.classList.add('open');
     }
     document.getElementById('btn-motions-modal').onclick = openMotionsModal;
+    document.getElementById('btn-motions-to-db').onclick = () => {
+      motionsModal.classList.remove('open');
+      openTopicsDbModal();
+    };
     document.getElementById('btn-close-motions').onclick = document.getElementById('btn-cancel-motions').onclick = () => motionsModal.classList.remove('open');
     document.getElementById('btn-save-motions').onclick = async () => {
       if (!state) return;
@@ -5038,6 +5737,7 @@
       const customOverrides = {};
       const nextPublished = {};
       const revealedRounds = [];
+      const lk = getTopicsLookup();
       for (const rc of ROUND_ORDER) {
         const isPub = Boolean(motionsPubDraft[rc]);
         if (isPub) {
@@ -5048,13 +5748,34 @@
           const key = `${rc}:${r}`;
           const base = OFFICIAL_MOTIONS_CATALOG[rc]?.[r] || { scope: 'Mundial', text: '' };
           const cur = motionsDraft[key] || base;
-          const finalText = (cur.text || '').trim() || base.text;
+          const finalEs = (cur.text || '').trim() || base.text;
           const finalScope = cur.scope === 'Colombia' ? 'Colombia' : 'Mundial';
-          if (finalText !== base.text || finalScope !== base.scope) {
-            customOverrides[key] = { scope: finalScope, text: finalText };
+          const rmLang = getRoomLanguage(rc, r);
+          const resolved = window.ELITE_MOTIONS_HELPER
+            ? window.ELITE_MOTIONS_HELPER.resolveBilingualMotion({
+                scope: finalScope,
+                textEs: finalEs,
+                textEn: cur.textEn || '',
+                topicId: cur.topicId || null
+              }, rmLang, lk)
+            : null;
+          const finalText = resolved?.primaryText || finalEs;
+          const finalEn = resolved?.textEn || cur.textEn || '';
+          const finalTopicId = resolved?.topicId || cur.topicId || null;
+          if (finalEs !== base.text || finalScope !== base.scope || finalTopicId || finalEn) {
+            customOverrides[key] = {
+              scope: finalScope,
+              text: finalText,
+              textEs: finalEs,
+              textEn: finalEn,
+              topicId: finalTopicId
+            };
           }
           if (isPub) {
-            nextPublished[rc][String(r)] = { scope: finalScope, text: finalText };
+            const pubEntry = { scope: finalScope, text: finalText, textEs: finalEs };
+            if (finalEn) pubEntry.textEn = finalEn;
+            if (finalTopicId) pubEntry.topicId = finalTopicId;
+            nextPublished[rc][String(r)] = pubEntry;
           }
         }
       }
@@ -5065,13 +5786,738 @@
       else delete state.publishedMotions;
       state.updatedAt = privateStore.updatedAt;
       state.lastActionSummary = revealedRounds.length > 0
-        ? `Mociones oficiales reveladas al público: ${revealedRounds.join(', ')}.`
+        ? `Mociones oficiales bilingües reveladas al público: ${revealedRounds.join(', ')}.`
         : 'Todas las mociones oficiales configuradas en modo privado (anti-spoiler).';
       motionsModal.classList.remove('open');
       render();
       showToast(revealedRounds.length > 0 ? `Mociones reveladas en vivo: ${revealedRounds.join(', ')}` : 'Mociones guardadas en modo privado anti-spoiler');
       await publishToGitHub(state.lastActionSummary);
     };
+
+    // =========================================================================
+    // MODULE E: BASE DE DATOS EDITABLE DE LOS 200 TEMAS DE DEBATE (SOLO ADMIN)
+    // =========================================================================
+    const topicsDbModal = document.getElementById('topics-db-modal');
+    const tdbNewDrawer = document.getElementById('tdb-new-drawer');
+    const TDB_ROUND_COUNTS = { R1: 8, R2: 8, R3: 8, QF: 4, SF: 2, GF: 1 };
+    const TDB_CATEGORIES = [
+      'Tecnología e IA', 'Política y Democracia', 'Economía y Trabajo',
+      'Educación y Juventud', 'Ambiente y Energía', 'Ciencia y Bioética',
+      'Geopolítica y Derechos', 'Cultura y Deporte', 'Colombia Nacional'
+    ];
+    let tdbState = { filter: 'ALL', category: 'ALL', query: '', editingId: null };
+
+    function getTopicUsageMap() {
+      const map = new Map();
+      if (!state) return map;
+      for (const rc of ROUND_ORDER) {
+        const count = TDB_ROUND_COUNTS[rc] || 0;
+        for (let r = 1; r <= count; r++) {
+          const lang = getRoomLanguage(rc, r);
+          const eff = getEffectiveMotion(rc, r, lang);
+          if (!eff || !eff.topicId) continue;
+          const col = rc === 'GF' ? GRAND_FINAL_ARENA : getColiseum(r);
+          const tag = `${rc} · ${col.roman} (${lang})`;
+          if (!map.has(eff.topicId)) map.set(eff.topicId, []);
+          map.get(eff.topicId).push({ rc, roomNumber: r, lang, label: tag });
+        }
+      }
+      return map;
+    }
+
+    function renderTopicsDbModal() {
+      const all = getAllTopicsDb();
+      const usageMap = getTopicUsageMap();
+      const norm = window.ELITE_MOTIONS_HELPER ? window.ELITE_MOTIONS_HELPER.normalizeText : (s => String(s || '').toLowerCase());
+      const q = norm(tdbState.query);
+
+      const totalMundial = all.filter(t => t.scope !== 'Colombia').length;
+      const totalCol = all.length - totalMundial;
+      const totalAssigned = all.filter(t => usageMap.has(t.id)).length;
+      const subEl = document.getElementById('topics-db-sub');
+      if (subEl) {
+        const pctM = all.length ? Math.round((totalMundial / all.length) * 100) : 0;
+        const pctC = all.length ? 100 - pctM : 0;
+        subEl.textContent = `${all.length} temas bilingües (ES + EN) · ${totalMundial} Mundial (${pctM}%) · ${totalCol} Colombia (${pctC}%) · ${totalAssigned} asignados actualmente`;
+      }
+
+      document.querySelectorAll('#tdb-scope-pills [data-tdb-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tdbFilter === tdbState.filter);
+      });
+
+      const filtered = all.filter(t => {
+        if (tdbState.filter === 'Mundial' && t.scope !== 'Mundial') return false;
+        if (tdbState.filter === 'Colombia' && t.scope !== 'Colombia') return false;
+        if (tdbState.filter === 'ASSIGNED' && !usageMap.has(t.id)) return false;
+        if (tdbState.filter === 'UNUSED' && usageMap.has(t.id)) return false;
+        if (tdbState.category !== 'ALL' && t.category !== tdbState.category) return false;
+        if (q) {
+          const hay = norm(`#${t.num} ${t.id} ${t.scope} ${t.category} ${t.es} ${t.en}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const countLine = document.getElementById('tdb-count-line');
+      if (countLine) {
+        countLine.textContent = `Mostrando ${filtered.length} de ${all.length} temas · Pulsa “Asignar” en cualquier tema para abrir la mini pestaña flotante “Asignar a…”`;
+      }
+
+      const tbody = document.getElementById('tdb-table-tbody');
+      if (!tbody) return;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:1.6rem; color:var(--ink-muted);">No se encontraron temas con ese filtro. Prueba otra palabra clave o crea un tema nuevo arriba.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(t => {
+        const isCol = t.scope === 'Colombia';
+        const uses = usageMap.get(t.id) || [];
+        const isEditing = tdbState.editingId === t.id;
+        const assignedHtml = uses.length
+          ? `<div class="tdb-assigned-list">${uses.map(u => `<span class="tdb-assigned-chip">${ICON_CHECK} ${escHtml(u.label)}</span>`).join('')}</div>`
+          : '';
+        const numLabel = `#${String(t.num).padStart(3, '0')}`;
+
+        const contentCell = isEditing ? `
+          <div class="tdb-edit-form" data-tdb-edit-box="${escHtml(t.id)}">
+            <div class="tdb-edit-row-meta">
+              <select class="private-select" id="tdb-edit-scope-${escHtml(t.id)}">
+                <option value="Mundial"${!isCol ? ' selected' : ''}>Mundial</option>
+                <option value="Colombia"${isCol ? ' selected' : ''}>Colombia</option>
+              </select>
+              <select class="private-select" id="tdb-edit-cat-${escHtml(t.id)}">
+                ${TDB_CATEGORIES.map(c => `<option value="${escHtml(c)}"${t.category === c ? ' selected' : ''}>${escHtml(c)}</option>`).join('')}
+              </select>
+              ${t.isEdited && !t.isCustom ? `<button type="button" class="btn btn-secondary btn-sm" data-tdb-restore="${escHtml(t.id)}">Restaurar original</button>` : ''}
+              ${t.isCustom ? `<button type="button" class="btn btn-secondary btn-sm" style="color:#9E2424; border-color:#E5A5A5;" data-tdb-delete="${escHtml(t.id)}">Eliminar</button>` : ''}
+            </div>
+            <label style="font-size:0.68rem; font-weight:700; color:var(--navy-accent);">Español (ES)</label>
+            <textarea id="tdb-edit-es-${escHtml(t.id)}">${escHtml(t.es)}</textarea>
+            <label style="font-size:0.68rem; font-weight:700; color:var(--navy-accent);">English (EN)</label>
+            <textarea id="tdb-edit-en-${escHtml(t.id)}">${escHtml(t.en)}</textarea>
+            <div style="display:flex; justify-content:flex-end; gap:0.4rem;">
+              <button type="button" class="btn btn-secondary btn-sm" data-tdb-cancel-edit="${escHtml(t.id)}">Cancelar</button>
+              <button type="button" class="btn btn-gold btn-sm" data-tdb-save-edit="${escHtml(t.id)}">Guardar Tema</button>
+            </div>
+          </div>` : `
+          <div class="tdb-lang-line">
+            <span class="motion-trans-tag">ES</span>
+            <span>${escHtml(t.es)}</span>
+          </div>
+          <div class="tdb-lang-line">
+            <span class="motion-trans-tag" style="background:#0C1F3E; color:#FFF4C6; border-color:#E8C55B;">EN</span>
+            <span>${escHtml(t.en)}</span>
+          </div>
+          ${assignedHtml}`;
+
+        return `
+          <tr>
+            <td class="tdb-num-col">
+              <span class="tdb-id-tag">${numLabel}</span>${t.isEdited ? ' <span style="font-size:0.62rem; color:var(--gold-deep); font-weight:700;">(editado)</span>' : ''}${t.isCustom ? ' <span style="font-size:0.62rem; color:var(--status-ok); font-weight:700;">(nuevo)</span>' : ''}
+              <div><span class="motion-scope-pill${isCol ? ' colombia' : ''}" style="font-size:0.63rem; padding:0.12rem 0.46rem;">${isCol ? ICON_PIN + ' Colombia' : ICON_GLOBE + ' Mundial'}</span></div>
+              <span class="tdb-cat-tag">${escHtml(t.category || '')}</span>
+            </td>
+            <td>${contentCell}</td>
+            <td class="tdb-actions-col">
+              <div class="tdb-actions-stack">
+                <button type="button" class="btn btn-gold btn-sm" data-tdb-assign="${escHtml(t.id)}">Asignar →</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-tdb-edit="${escHtml(t.id)}">${isEditing ? 'Editando…' : 'Editar'}</button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+
+      tbody.querySelectorAll('[data-tdb-assign]').forEach(btn => {
+        btn.onclick = () => {
+          const tid = btn.dataset.tdbAssign;
+          const topic = getAllTopicsDb().find(x => x.id === tid);
+          if (topic) openAssignFloat({ mode: 'assign', topic });
+        };
+      });
+      tbody.querySelectorAll('[data-tdb-edit]').forEach(btn => {
+        btn.onclick = () => {
+          const tid = btn.dataset.tdbEdit;
+          tdbState.editingId = tdbState.editingId === tid ? null : tid;
+          renderTopicsDbModal();
+        };
+      });
+      tbody.querySelectorAll('[data-tdb-cancel-edit]').forEach(btn => {
+        btn.onclick = () => { tdbState.editingId = null; renderTopicsDbModal(); };
+      });
+      tbody.querySelectorAll('[data-tdb-save-edit]').forEach(btn => {
+        btn.onclick = async () => {
+          const tid = btn.dataset.tdbSaveEdit;
+          const esVal = (document.getElementById(`tdb-edit-es-${tid}`)?.value || '').trim();
+          const enVal = (document.getElementById(`tdb-edit-en-${tid}`)?.value || '').trim();
+          const scopeVal = document.getElementById(`tdb-edit-scope-${tid}`)?.value === 'Colombia' ? 'Colombia' : 'Mundial';
+          const catVal = document.getElementById(`tdb-edit-cat-${tid}`)?.value || 'Tecnología e IA';
+          if (!esVal || !enVal) {
+            showToast('Completa tanto el texto en Español como su traducción en Inglés', 'warn');
+            return;
+          }
+          if (!privateStore.motionsDbEdits) privateStore.motionsDbEdits = {};
+          privateStore.motionsDbEdits[tid] = { scope: scopeVal, category: catVal, es: esVal, en: enVal };
+          privateStore.updatedAt = new Date().toISOString();
+
+          // Also refresh any room already assigned to this topicId!
+          let touchedPublic = false;
+          for (const [mKey, cm] of Object.entries(privateStore.customMotions || {})) {
+            if (cm && cm.topicId === tid) {
+              const [rc, rStr] = mKey.split(':');
+              const rmLang = getRoomLanguage(rc, Number(rStr));
+              const isEn = window.ELITE_MOTIONS_HELPER ? window.ELITE_MOTIONS_HELPER.isEnglishLang(rmLang) : rmLang === 'EN';
+              const prim = isEn ? enVal : esVal;
+              privateStore.customMotions[mKey] = { scope: scopeVal, text: prim, textEs: esVal, textEn: enVal, topicId: tid };
+              if (state?.publishedMotions?.[rc]?.[rStr]) {
+                state.publishedMotions[rc][rStr] = { scope: scopeVal, text: prim, textEs: esVal, textEn: enVal, topicId: tid };
+                touchedPublic = true;
+              }
+            }
+          }
+          savePrivateLocal();
+          tdbState.editingId = null;
+          renderTopicsDbModal();
+          render();
+          showToast(`Tema ${tid} actualizado en Español e Inglés`);
+          if (touchedPublic) {
+            state.updatedAt = privateStore.updatedAt;
+            state.lastActionSummary = `Tema bilingüe ${tid} actualizado en la base de datos y en los Coliseos asignados.`;
+            await publishToGitHub(state.lastActionSummary);
+          } else {
+            await publishToGitHub(`Tema ${tid} editado en base de datos privada`, { privateOnly: true });
+          }
+        };
+      });
+      tbody.querySelectorAll('[data-tdb-restore]').forEach(btn => {
+        btn.onclick = async () => {
+          const tid = btn.dataset.tdbRestore;
+          if (privateStore.motionsDbEdits) delete privateStore.motionsDbEdits[tid];
+          privateStore.updatedAt = new Date().toISOString();
+          savePrivateLocal();
+          tdbState.editingId = null;
+          renderTopicsDbModal();
+          showToast(`Tema ${tid} restaurado al original`);
+          await publishToGitHub(`Tema ${tid} restaurado`, { privateOnly: true });
+        };
+      });
+      tbody.querySelectorAll('[data-tdb-delete]').forEach(btn => {
+        btn.onclick = async () => {
+          const tid = btn.dataset.tdbDelete;
+          privateStore.motionsDbCustom = (privateStore.motionsDbCustom || []).filter(x => x.id !== tid);
+          if (privateStore.motionsDbEdits) delete privateStore.motionsDbEdits[tid];
+          privateStore.updatedAt = new Date().toISOString();
+          savePrivateLocal();
+          tdbState.editingId = null;
+          renderTopicsDbModal();
+          showToast(`Tema personalizado ${tid} eliminado`);
+          await publishToGitHub(`Tema personalizado ${tid} eliminado`, { privateOnly: true });
+        };
+      });
+    }
+
+    function openTopicsDbModal() {
+      if (!state) return;
+      tdbState.editingId = null;
+      if (tdbNewDrawer) tdbNewDrawer.classList.remove('open');
+      renderTopicsDbModal();
+      topicsDbModal.classList.add('open');
+    }
+
+    document.getElementById('btn-topics-db-modal').onclick = openTopicsDbModal;
+    document.getElementById('btn-close-topics-db').onclick = document.getElementById('btn-close-topics-db-foot').onclick = () => {
+      topicsDbModal.classList.remove('open');
+    };
+    document.getElementById('tdb-search-input').oninput = e => {
+      tdbState.query = e.target.value || '';
+      renderTopicsDbModal();
+    };
+    document.querySelectorAll('#tdb-scope-pills [data-tdb-filter]').forEach(btn => {
+      btn.onclick = () => {
+        tdbState.filter = btn.dataset.tdbFilter;
+        renderTopicsDbModal();
+      };
+    });
+    document.getElementById('tdb-cat-select').onchange = e => {
+      tdbState.category = e.target.value || 'ALL';
+      renderTopicsDbModal();
+    };
+    document.getElementById('btn-tdb-toggle-new').onclick = () => {
+      tdbNewDrawer.classList.toggle('open');
+      if (tdbNewDrawer.classList.contains('open')) document.getElementById('tdb-new-es')?.focus();
+    };
+    document.getElementById('btn-tdb-cancel-new').onclick = () => {
+      tdbNewDrawer.classList.remove('open');
+    };
+    document.getElementById('btn-tdb-create-save').onclick = async () => {
+      const esVal = (document.getElementById('tdb-new-es')?.value || '').trim();
+      const enVal = (document.getElementById('tdb-new-en')?.value || '').trim();
+      const scopeVal = document.getElementById('tdb-new-scope')?.value === 'Colombia' ? 'Colombia' : 'Mundial';
+      const catVal = document.getElementById('tdb-new-cat')?.value || 'Tecnología e IA';
+      if (!esVal || !enVal) {
+        showToast('Escribe el nuevo tema en Español y también su traducción en Inglés', 'warn');
+        return;
+      }
+      if (!Array.isArray(privateStore.motionsDbCustom)) privateStore.motionsDbCustom = [];
+      const nextNum = (window.ELITE_MOTIONS_DB?.length || 200) + privateStore.motionsDbCustom.length + 1;
+      const newId = 'C' + String(nextNum).padStart(3, '0');
+      privateStore.motionsDbCustom.push({ id: newId, scope: scopeVal, category: catVal, es: esVal, en: enVal });
+      privateStore.updatedAt = new Date().toISOString();
+      savePrivateLocal();
+      document.getElementById('tdb-new-es').value = '';
+      document.getElementById('tdb-new-en').value = '';
+      tdbNewDrawer.classList.remove('open');
+      tdbState.filter = 'ALL';
+      tdbState.category = 'ALL';
+      tdbState.query = '';
+      document.getElementById('tdb-search-input').value = '';
+      document.getElementById('tdb-cat-select').value = 'ALL';
+      renderTopicsDbModal();
+      showToast(`Nuevo tema #${nextNum} (${newId}) añadido a la base de datos`);
+      await publishToGitHub(`Nuevo tema ${newId} añadido a base de datos privada`, { privateOnly: true });
+    };
+
+    // =========================================================================
+    // MODULE F: MINI PESTAÑA FLOTANTE "ASIGNAR A…" Y RUEDITA (⚙) DE COLISEO
+    // =========================================================================
+    const assignFloatBackdrop = document.getElementById('assign-float-backdrop');
+    let afState = {
+      mode: 'assign', // 'assign' | 'gear'
+      rc: 'R1',
+      roomNumber: 1,
+      language: 'EN',
+      topicId: null,
+      scope: 'Mundial',
+      textEs: '',
+      textEn: '',
+      colQuery: '',
+      topicQuery: '',
+      showTopicPicker: false,
+      showInlineEdit: false
+    };
+
+    function getRoundColiseumSlots(rc) {
+      const count = TDB_ROUND_COUNTS[rc] || 1;
+      const rd = state?.rounds?.[rc] || null;
+      const sMap = state ? Object.fromEntries((state.schools || []).map(s => [s.id, s])) : {};
+      const tMap = state ? Object.fromEntries((state.teams || []).map(t => [t.id, t])) : {};
+      const slots = [];
+      if (rc === 'GF') {
+        const rm = rd?.rooms?.find(x => x.active) || rd?.rooms?.[0] || null;
+        const rNum = rm ? rm.roomNumber : 1;
+        const dCode = rm?.defendingTeamId ? getTeamCode(rm.defendingTeamId, tMap, sMap) : '';
+        const aCode = rm?.attackingTeamId ? getTeamCode(rm.attackingTeamId, tMap, sMap) : '';
+        slots.push({
+          roomNumber: rNum,
+          roman: GRAND_FINAL_ARENA.roman,
+          name: GRAND_FINAL_ARENA.name,
+          language: rm?.language || 'EN',
+          teamsLabel: dCode && aCode ? `${dCode} vs ${aCode}` : 'Gran Final E.L.I.T.E.',
+          active: Boolean(rm?.active)
+        });
+        return slots;
+      }
+      for (let i = 1; i <= count; i++) {
+        const rm = rd?.rooms?.find(x => Number(x.roomNumber) === i) || null;
+        const col = getColiseum(i);
+        const dCode = rm?.active && rm.defendingTeamId ? getTeamCode(rm.defendingTeamId, tMap, sMap) : '';
+        const aCode = rm?.active && rm.attackingTeamId ? getTeamCode(rm.attackingTeamId, tMap, sMap) : '';
+        slots.push({
+          roomNumber: i,
+          roman: col.roman,
+          name: col.name,
+          language: rm?.language || (i % 2 === 1 ? 'EN' : 'ES'),
+          teamsLabel: dCode && aCode ? `Def ${dCode} vs Atk ${aCode}` : (rd ? 'Sala programada' : 'Ronda futura'),
+          active: Boolean(rm?.active)
+        });
+      }
+      return slots;
+    }
+
+    function openAssignFloat(opts = {}) {
+      if (!state) return;
+      const mode = opts.mode === 'gear' ? 'gear' : 'assign';
+      const defaultRc = opts.rc || state.currentRoundCode || 'R1';
+      const slots = getRoundColiseumSlots(defaultRc);
+      const chosenRoomNum = Number(opts.roomNumber || slots[0]?.roomNumber || 1);
+      const chosenSlot = slots.find(s => s.roomNumber === chosenRoomNum) || slots[0];
+
+      if (mode === 'assign' && opts.topic) {
+        afState = {
+          mode: 'assign',
+          rc: defaultRc,
+          roomNumber: chosenSlot ? chosenSlot.roomNumber : 1,
+          language: chosenSlot ? chosenSlot.language : 'EN',
+          topicId: opts.topic.id || null,
+          scope: opts.topic.scope === 'Colombia' ? 'Colombia' : 'Mundial',
+          textEs: (opts.topic.es || '').trim(),
+          textEn: (opts.topic.en || '').trim(),
+          colQuery: '',
+          topicQuery: '',
+          showTopicPicker: false,
+          showInlineEdit: false
+        };
+      } else {
+        const currentLang = chosenSlot ? chosenSlot.language : getRoomLanguage(defaultRc, chosenRoomNum);
+        const eff = getEffectiveMotion(defaultRc, chosenRoomNum, currentLang) || { scope: 'Mundial', textEs: '', textEn: '', text: '' };
+        afState = {
+          mode: 'gear',
+          rc: defaultRc,
+          roomNumber: chosenSlot ? chosenSlot.roomNumber : 1,
+          language: (window.ELITE_MOTIONS_HELPER && window.ELITE_MOTIONS_HELPER.isEnglishLang(currentLang)) ? 'EN' : 'ES',
+          topicId: eff.topicId || null,
+          scope: eff.scope === 'Colombia' ? 'Colombia' : 'Mundial',
+          textEs: (eff.textEs || eff.text || '').trim(),
+          textEn: (eff.textEn || '').trim(),
+          colQuery: '',
+          topicQuery: '',
+          showTopicPicker: true,
+          showInlineEdit: false
+        };
+      }
+
+      const revChk = document.getElementById('af-reveal-public');
+      if (revChk) {
+        revChk.checked = isRoomMotionPublic(afState.rc, afState.roomNumber) || isRoundMotionPublic(afState.rc) || afState.rc === state.currentRoundCode;
+      }
+
+      renderAssignFloat();
+      assignFloatBackdrop.classList.add('open');
+      assignFloatBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeAssignFloat() {
+      assignFloatBackdrop.classList.remove('open');
+      assignFloatBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    function renderAssignFloat() {
+      const titleEl = document.getElementById('af-title');
+      const subEl = document.getElementById('af-subtitle');
+      const bodyEl = document.getElementById('af-body');
+      const slots = getRoundColiseumSlots(afState.rc);
+      if (!slots.some(s => s.roomNumber === afState.roomNumber) && slots[0]) {
+        afState.roomNumber = slots[0].roomNumber;
+      }
+      const activeSlot = slots.find(s => s.roomNumber === afState.roomNumber) || slots[0];
+      const norm = window.ELITE_MOTIONS_HELPER ? window.ELITE_MOTIONS_HELPER.normalizeText : (s => String(s || '').toLowerCase());
+
+      if (titleEl) {
+        titleEl.textContent = afState.mode === 'gear'
+          ? `Configurar ${activeSlot ? activeSlot.roman + ' · ' + activeSlot.name : 'Coliseo'} (${afState.rc})`
+          : 'Asignar a…';
+      }
+      if (subEl) {
+        subEl.textContent = afState.mode === 'gear'
+          ? 'Cambia el idioma (EN / ES), elige otro tema de los 200 o reasigna el Coliseo y pulsa Enviar'
+          : 'Busca el Coliseo destino, elige el idioma (EN / ES) y pulsa Enviar para publicar';
+      }
+
+      const isEn = afState.language === 'EN';
+      const primaryPreview = isEn ? (afState.textEn || afState.textEs) : (afState.textEs || afState.textEn);
+      const transPreview = isEn ? afState.textEs : afState.textEn;
+
+      const cq = norm(afState.colQuery);
+      const filteredSlots = slots.filter(s => {
+        if (!cq) return true;
+        return norm(`${s.roman} ${s.name} ${s.roomNumber} ${s.teamsLabel} ${s.language}`).includes(cq);
+      });
+
+      const allTopics = getAllTopicsDb();
+      const usageMap = getTopicUsageMap();
+      const tq = norm(afState.topicQuery);
+      const filteredTopics = afState.showTopicPicker
+        ? allTopics.filter(t => !tq || norm(`#${t.num} ${t.id} ${t.scope} ${t.category} ${t.es} ${t.en}`).includes(tq)).slice(0, 60)
+        : [];
+
+      bodyEl.innerHTML = `
+        <!-- 1. SELECTOR DE IDIOMA (CAMBIO AUTOMÁTICO EN / ES) -->
+        <div>
+          <div class="af-section-lbl">
+            <span>1. Idioma del Debate en el Coliseo</span>
+            <span style="font-family:var(--font-mono); color:var(--navy-accent);">Actual: ${escHtml(afState.language)}</span>
+          </div>
+          <div class="af-lang-toggle">
+            <button type="button" class="af-lang-btn${afState.language === 'EN' ? ' active' : ''}" data-af-lang="EN">
+              <span class="motion-lang-pill is-en">EN</span> Inglés (English)
+            </button>
+            <button type="button" class="af-lang-btn${afState.language === 'ES' ? ' active' : ''}" data-af-lang="ES">
+              <span class="motion-lang-pill">ES</span> Español
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. ASIGNAR A: BUSCADOR Y SELECTOR DE COLISEO -->
+        <div>
+          <div class="af-section-lbl">
+            <span>2. Asignar a (Ronda y Coliseo)</span>
+            <span style="font-family:var(--font-mono); color:var(--navy-accent);">${escHtml(afState.rc)} · ${activeSlot ? escHtml(activeSlot.roman + ' ' + activeSlot.name) : ''}</span>
+          </div>
+          <div class="af-round-pills">
+            ${ROUND_ORDER.map(rCode => `<button type="button" class="af-round-btn${afState.rc === rCode ? ' active' : ''}" data-af-round="${escHtml(rCode)}">${escHtml(rCode)}</button>`).join('')}
+          </div>
+          <input type="search" class="tdb-search" id="af-col-search" value="${escHtml(afState.colQuery)}" placeholder="Buscar Coliseo o equipo (ej. Roma, Verona, Gran Auditorio, AS-A)…" style="width:100%; margin-bottom:0.48rem;" />
+          <div class="af-coliseum-grid">
+            ${filteredSlots.length ? filteredSlots.map(s => `
+              <button type="button" class="af-col-btn${s.roomNumber === afState.roomNumber ? ' active' : ''}" data-af-room="${s.roomNumber}">
+                <span class="af-col-top">
+                  <span>${escHtml(s.roman)} · ${escHtml(s.name)}</span>
+                  <span class="motion-lang-pill${s.language === 'EN' ? ' is-en' : ''}" style="font-size:0.58rem; padding:0.08rem 0.36rem;">${escHtml(s.language)}</span>
+                </span>
+                <span class="af-col-sub">${escHtml(s.teamsLabel)}</span>
+              </button>`).join('') : '<div style="grid-column:1/-1; font-size:0.74rem; color:var(--ink-muted); padding:0.5rem;">No hay Coliseos que coincidan con tu búsqueda en esta ronda.</div>'}
+          </div>
+        </div>
+
+        <!-- 3. SELECTOR RÁPIDO DE LOS 200 TEMAS (RUEDITA O CAMBIO RÁPIDO) -->
+        <div>
+          <div class="af-section-lbl">
+            <span>3. Tema de Debate ${afState.topicId ? '(' + escHtml(afState.topicId) + ')' : '(Personalizado)'}</span>
+            <div style="display:inline-flex; gap:0.35rem; align-items:center;">
+              <button type="button" class="tdb-pill" id="btn-af-random" title="Elegir un tema aleatorio sin usar de la base de 200">Aleatorio</button>
+              <button type="button" class="tdb-pill${afState.showTopicPicker ? ' active' : ''}" id="btn-af-toggle-picker">${afState.showTopicPicker ? 'Ocultar lista' : 'Cambiar tema (200)'}</button>
+              <button type="button" class="tdb-pill" id="btn-af-open-full-db">Ver tabla 200 ↗</button>
+            </div>
+          </div>
+
+          ${afState.showTopicPicker ? `
+            <input type="search" class="tdb-search" id="af-topic-search" value="${escHtml(afState.topicQuery)}" placeholder="Buscar entre los 200 temas (español, inglés, #, Colombia, IA…)…" style="width:100%;" />
+            <div class="af-topic-picker-list">
+              ${filteredTopics.length ? filteredTopics.map(t => {
+                const used = usageMap.has(t.id);
+                const labelTxt = isEn ? t.en : t.es;
+                return `
+                  <button type="button" class="af-topic-opt${afState.topicId === t.id ? ' active' : ''}" data-af-pick-topic="${escHtml(t.id)}">
+                    <span style="display:flex; align-items:center; justify-content:space-between; gap:0.4rem; font-size:0.66rem; font-weight:700; color:var(--gold-deep);">
+                      <span>#${String(t.num).padStart(3, '0')} · ${escHtml(t.scope)} · ${escHtml(t.category)}</span>
+                      ${used ? '<span style="color:var(--status-ok);">En uso</span>' : ''}
+                    </span>
+                    <span style="font-size:0.75rem; color:var(--ink-primary); line-height:1.34;">${escHtml(labelTxt)}</span>
+                  </button>`;
+              }).join('') : '<div style="padding:0.65rem; font-size:0.74rem; color:var(--ink-muted);">Sin coincidencias en los 200 temas.</div>'}
+            </div>` : ''}
+
+          <!-- Vista previa en vivo del tema con traducción -->
+          <div class="af-preview-card" style="margin-top:0.55rem;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.45rem; flex-wrap:wrap;">
+              <span style="font-family:var(--font-display); font-size:0.62rem; font-weight:700; letter-spacing:0.12em; color:var(--gold-deep);">
+                VISTA PREVIA · ${isEn ? 'OFFICIAL MOTION (EN)' : 'MOCIÓN OFICIAL (ES)'}
+              </span>
+              <div style="display:inline-flex; align-items:center; gap:0.35rem;">
+                <span class="motion-scope-pill${afState.scope === 'Colombia' ? ' colombia' : ''}" style="font-size:0.62rem; padding:0.1rem 0.44rem;">${escHtml(afState.scope)}</span>
+                <button type="button" class="tdb-pill" id="btn-af-toggle-inline" style="padding:0.14rem 0.5rem; font-size:0.65rem;">${afState.showInlineEdit ? 'Cerrar edición' : 'Editar texto'}</button>
+              </div>
+            </div>
+            <p class="af-preview-primary">“${escHtml(primaryPreview || 'Selecciona o escribe un tema…')}”</p>
+            ${transPreview ? `<div class="af-preview-trans"><span class="motion-trans-tag">${isEn ? 'Traducción ES' : 'Translation EN'}</span> “${escHtml(transPreview)}”</div>` : ''}
+
+            ${afState.showInlineEdit ? `
+              <div class="tdb-edit-form" style="margin-top:0.6rem;">
+                <div class="tdb-edit-row-meta">
+                  <select class="private-select" id="af-inline-scope">
+                    <option value="Mundial"${afState.scope !== 'Colombia' ? ' selected' : ''}>Mundial</option>
+                    <option value="Colombia"${afState.scope === 'Colombia' ? ' selected' : ''}>Colombia</option>
+                  </select>
+                </div>
+                <label style="font-size:0.67rem; font-weight:700; color:var(--navy-accent);">Español (ES)</label>
+                <textarea id="af-inline-es">${escHtml(afState.textEs)}</textarea>
+                <label style="font-size:0.67rem; font-weight:700; color:var(--navy-accent);">English (EN)</label>
+                <textarea id="af-inline-en">${escHtml(afState.textEn)}</textarea>
+              </div>` : ''}
+          </div>
+        </div>`;
+
+      // Bind interactive controls inside floating mini-window
+      bodyEl.querySelectorAll('[data-af-lang]').forEach(btn => {
+        btn.onclick = () => {
+          syncAfInlineFields();
+          afState.language = btn.dataset.afLang === 'EN' ? 'EN' : 'ES';
+          renderAssignFloat();
+        };
+      });
+      bodyEl.querySelectorAll('[data-af-round]').forEach(btn => {
+        btn.onclick = () => {
+          syncAfInlineFields();
+          afState.rc = btn.dataset.afRound;
+          const nextSlots = getRoundColiseumSlots(afState.rc);
+          afState.roomNumber = nextSlots[0]?.roomNumber || 1;
+          if (afState.mode === 'assign' && nextSlots[0]) {
+            afState.language = nextSlots[0].language;
+          }
+          renderAssignFloat();
+        };
+      });
+      bodyEl.querySelectorAll('[data-af-room]').forEach(btn => {
+        btn.onclick = () => {
+          syncAfInlineFields();
+          afState.roomNumber = Number(btn.dataset.afRoom);
+          if (afState.mode === 'assign') {
+            const sl = slots.find(x => x.roomNumber === afState.roomNumber);
+            if (sl) afState.language = sl.language;
+          }
+          renderAssignFloat();
+        };
+      });
+      const colSearchInp = document.getElementById('af-col-search');
+      if (colSearchInp) {
+        colSearchInp.oninput = e => {
+          afState.colQuery = e.target.value || '';
+          const caret = e.target.selectionStart;
+          renderAssignFloat();
+          const refreshed = document.getElementById('af-col-search');
+          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(caret, caret); }
+        };
+      }
+      const topicSearchInp = document.getElementById('af-topic-search');
+      if (topicSearchInp) {
+        topicSearchInp.oninput = e => {
+          afState.topicQuery = e.target.value || '';
+          const caret = e.target.selectionStart;
+          renderAssignFloat();
+          const refreshed = document.getElementById('af-topic-search');
+          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(caret, caret); }
+        };
+      }
+      bodyEl.querySelectorAll('[data-af-pick-topic]').forEach(btn => {
+        btn.onclick = () => {
+          const picked = allTopics.find(x => x.id === btn.dataset.afPickTopic);
+          if (!picked) return;
+          afState.topicId = picked.id;
+          afState.scope = picked.scope === 'Colombia' ? 'Colombia' : 'Mundial';
+          afState.textEs = picked.es;
+          afState.textEn = picked.en;
+          renderAssignFloat();
+        };
+      });
+      const btnRand = document.getElementById('btn-af-random');
+      if (btnRand) {
+        btnRand.onclick = () => {
+          const unused = allTopics.filter(t => !usageMap.has(t.id) && t.id !== afState.topicId);
+          const pool = unused.length ? unused : allTopics;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          if (!pick) return;
+          afState.topicId = pick.id;
+          afState.scope = pick.scope === 'Colombia' ? 'Colombia' : 'Mundial';
+          afState.textEs = pick.es;
+          afState.textEn = pick.en;
+          renderAssignFloat();
+        };
+      }
+      const btnTogglePicker = document.getElementById('btn-af-toggle-picker');
+      if (btnTogglePicker) {
+        btnTogglePicker.onclick = () => {
+          syncAfInlineFields();
+          afState.showTopicPicker = !afState.showTopicPicker;
+          renderAssignFloat();
+        };
+      }
+      const btnOpenFullDb = document.getElementById('btn-af-open-full-db');
+      if (btnOpenFullDb) {
+        btnOpenFullDb.onclick = () => {
+          closeAssignFloat();
+          openTopicsDbModal();
+        };
+      }
+      const btnToggleInline = document.getElementById('btn-af-toggle-inline');
+      if (btnToggleInline) {
+        btnToggleInline.onclick = () => {
+          syncAfInlineFields();
+          afState.showInlineEdit = !afState.showInlineEdit;
+          renderAssignFloat();
+        };
+      }
+    }
+
+    function syncAfInlineFields() {
+      const esInp = document.getElementById('af-inline-es');
+      const enInp = document.getElementById('af-inline-en');
+      const scInp = document.getElementById('af-inline-scope');
+      if (esInp) afState.textEs = esInp.value.trim();
+      if (enInp) afState.textEn = enInp.value.trim();
+      if (scInp) afState.scope = scInp.value === 'Colombia' ? 'Colombia' : 'Mundial';
+    }
+
+    document.getElementById('btn-af-close').onclick = closeAssignFloat;
+    document.getElementById('btn-af-cancel').onclick = closeAssignFloat;
+    assignFloatBackdrop.addEventListener('click', e => {
+      if (e.target === assignFloatBackdrop) closeAssignFloat();
+    });
+
+    document.getElementById('btn-af-send').onclick = async () => {
+      if (!state) return;
+      syncAfInlineFields();
+      const textEs = (afState.textEs || '').trim();
+      const textEn = (afState.textEn || '').trim();
+      if (!textEs && !textEn) {
+        showToast('Selecciona o escribe un tema antes de enviar', 'warn');
+        return;
+      }
+      const rc = afState.rc;
+      const roomNum = Number(afState.roomNumber);
+      const lang = afState.language === 'EN' ? 'EN' : 'ES';
+      const scope = afState.scope === 'Colombia' ? 'Colombia' : 'Mundial';
+      const primaryText = lang === 'EN' ? (textEn || textEs) : (textEs || textEn);
+      const revealPublic = Boolean(document.getElementById('af-reveal-public')?.checked);
+
+      // 1. Update Coliseum language in state.rounds[rc]
+      const rd = state.rounds?.[rc];
+      if (rd && Array.isArray(rd.rooms)) {
+        const rm = rc === 'GF'
+          ? (rd.rooms.find(r => r.active) || rd.rooms[0])
+          : rd.rooms.find(r => Number(r.roomNumber) === roomNum);
+        if (rm) rm.language = lang;
+      }
+
+      // 2. Save bilingual assignment in privateStore.customMotions
+      if (!privateStore.customMotions) privateStore.customMotions = {};
+      const mKey = `${rc}:${roomNum}`;
+      const motionPayload = {
+        scope,
+        language: lang,
+        text: primaryText,
+        textEs: textEs || primaryText,
+        textEn: textEn || '',
+        topicId: afState.topicId || null
+      };
+      privateStore.customMotions[mKey] = motionPayload;
+      privateStore.updatedAt = new Date().toISOString();
+      savePrivateLocal();
+
+      // 3. Publish or hide for public site
+      if (revealPublic) {
+        if (!state.publishedMotions || typeof state.publishedMotions !== 'object') state.publishedMotions = {};
+        if (!state.publishedMotions[rc] || typeof state.publishedMotions[rc] !== 'object') state.publishedMotions[rc] = {};
+        const pubEntry = { scope, text: primaryText, textEs: motionPayload.textEs };
+        if (motionPayload.textEn) pubEntry.textEn = motionPayload.textEn;
+        if (motionPayload.topicId) pubEntry.topicId = motionPayload.topicId;
+        state.publishedMotions[rc][String(roomNum)] = pubEntry;
+      } else if (state.publishedMotions?.[rc]) {
+        delete state.publishedMotions[rc][String(roomNum)];
+        if (Object.keys(state.publishedMotions[rc]).length === 0) delete state.publishedMotions[rc];
+        if (Object.keys(state.publishedMotions).length === 0) delete state.publishedMotions;
+      }
+
+      const col = rc === 'GF' ? GRAND_FINAL_ARENA : getColiseum(roomNum);
+      state.updatedAt = privateStore.updatedAt;
+      state.lastActionSummary = `Tema (${lang}) asignado a ${rc} · ${col.roman} ${col.name}${revealPublic ? ' y publicado en vivo' : ' (privado)'}.`;
+
+      closeAssignFloat();
+      render();
+      if (topicsDbModal.classList.contains('open')) renderTopicsDbModal();
+      showToast(`Enviado a ${rc} · ${col.roman} ${col.name} (${lang})`);
+      await publishToGitHub(state.lastActionSummary);
+    };
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (assignFloatBackdrop.classList.contains('open')) {
+          closeAssignFloat();
+        } else if (topicsDbModal.classList.contains('open')) {
+          topicsDbModal.classList.remove('open');
+        }
+      }
+    });
 
     // Rename, Sigla & Recolor Schools Modal
     const schNamesModal = document.getElementById('schools-modal');
