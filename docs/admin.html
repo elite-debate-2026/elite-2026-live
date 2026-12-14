@@ -11,8 +11,8 @@
   <link rel="preload" as="image" href="./assets/elite-crest.webp" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202613" />
-  <script src="./assets/motions-db.js?v=202613"></script>
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202614" />
+  <script src="./assets/motions-db.js?v=202614"></script>
   <style>
     /* Admin-Exclusive Controls, Smart Point Entry, Private 48 Table & Motions Manager */
     .top-banner-main {
@@ -863,8 +863,7 @@
       vertical-align: top;
     }
     .tdb-table tbody tr {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 92px;
+      contain: layout style;
     }
     .tdb-table tbody tr:hover {
       background: rgba(232, 197, 91, 0.1);
@@ -1199,10 +1198,37 @@
   </style>
 </head>
 <body>
+  <!-- Shared Always-Resident GPU SVG Definitions (1 shared walnut pattern + gold bevel gradients across all 8 Coliseums & Gran Auditorio — ZERO texture eviction on fast scroll!) -->
+  <svg id="elite-shared-svg-defs" aria-hidden="true" width="2" height="2" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.001;pointer-events:none;overflow:hidden;">
+    <defs>
+      <pattern id="elite-walnut-0" patternUnits="userSpaceOnUse" width="144" height="144">
+        <image class="elite-walnut-img" href="./assets/tex-walnut-luxury.webp" width="144" height="144"/>
+      </pattern>
+      <pattern id="elite-walnut-1" patternUnits="userSpaceOnUse" width="144" height="144" patternTransform="rotate(180)">
+        <image class="elite-walnut-img" href="./assets/tex-walnut-luxury.webp" width="144" height="144"/>
+      </pattern>
+      <pattern id="elite-walnut-idle" patternUnits="userSpaceOnUse" width="136" height="136">
+        <image class="elite-walnut-img" href="./assets/tex-walnut-luxury.webp" width="136" height="136"/>
+      </pattern>
+      <pattern id="elite-walnut-gf" patternUnits="userSpaceOnUse" width="210" height="210">
+        <image class="elite-walnut-img" href="./assets/tex-walnut-luxury.webp" width="210" height="210"/>
+      </pattern>
+      <linearGradient id="elite-gold-24k" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#7B550D"/><stop offset="18%" stop-color="#D7A938"/><stop offset="35%" stop-color="#FFF7D0"/><stop offset="52%" stop-color="#B6861E"/><stop offset="70%" stop-color="#FAE28E"/><stop offset="88%" stop-color="#CC9B2D"/><stop offset="100%" stop-color="#734F0B"/>
+      </linearGradient>
+      <linearGradient id="elite-gold-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF9D8"/><stop offset="40%" stop-color="#ECC85C"/><stop offset="74%" stop-color="#A87A18"/><stop offset="100%" stop-color="#F7DB7F"/>
+      </linearGradient>
+      <linearGradient id="elite-wood-gloss" x1="0%" y1="0%" x2="82%" y2="100%">
+        <stop offset="0%" stop-color="#FFF7DF" stop-opacity="0.24"/><stop offset="40%" stop-color="#FFF7DF" stop-opacity="0.04"/><stop offset="100%" stop-color="#140902" stop-opacity="0.20"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
   <header class="top-banner" id="top-banner">
     <div class="top-banner-main">
       <div class="brand-block">
-        <img src="./assets/elite-crest.webp" decoding="async" alt="Escudo E.L.I.T.E. 2026" class="brand-crest" />
+        <img src="./assets/elite-crest.webp" decoding="sync" fetchpriority="high" alt="Escudo E.L.I.T.E. 2026" class="brand-crest" />
         <div class="brand-titles">
           <h1 aria-label="E.L.I.T.E. 2026 · PANEL ADMIN"><span class="brand-letter">E.</span><span class="brand-letter">L.</span><span class="brand-letter">I.</span><span class="brand-letter">T.</span><span class="brand-letter">E.</span><span class="brand-title-rest">&nbsp;2026 · PANEL ADMIN</span></h1>
           <p class="brand-acronym">Excellence League for Intelligence, Thought, and Expression</p>
@@ -1222,7 +1248,7 @@
           <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           Mociones (31)
         </button>
-        <a href="./index.html?v=202613" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">
+        <a href="./index.html?v=202614" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">
           Sitio Público
           <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
@@ -2078,6 +2104,7 @@
     const PRIVATE_CACHE_KEY = 'elite_2026_admin_private_cache';
     const LIVE_CHANNEL_NAME = 'elite_2026_live_sync';
     const LIVE_MIRROR_KEY = 'elite_2026_live_public_mirror';
+    const UNSYNCED_BACKUP_KEY = 'elite_2026_admin_unsynced_backup';
     let cachedHeadSha = null;
     let cachedTreeSha = null;
     let cachedCryptoKey = null;
@@ -2085,6 +2112,10 @@
     let lastPublishedPrivateAt = null;
     let prewarmPromise = null;
     let pendingPublish = null;
+    let hasUnsyncedChanges = false;
+    let publishRetryAttempt = 0;
+    let publishRetryTimer = null;
+    let lastRetryMeta = null;
     let liveBroadcastChannel = null;
     try { if ('BroadcastChannel' in window) liveBroadcastChannel = new BroadcastChannel(LIVE_CHANNEL_NAME); } catch (_) {}
 
@@ -2862,7 +2893,7 @@
       }
       const newCommitData = await newCommitRes.json();
 
-      // 4. Fast-forward refs/heads/main atomically
+      // 4. Fast-forward refs/heads/main atomically & verify confirmed commit SHA integrity!
       const patchRes = await fetch(`${base}/refs/heads/main`, {
         method: 'PATCH',
         headers,
@@ -2877,21 +2908,82 @@
         const eObj = await patchRes.json().catch(() => ({}));
         throw new Error(eObj.message || ('Error actualizando main (HTTP ' + patchRes.status + ')'));
       }
+      const patchData = await patchRes.json().catch(() => null);
+      const confirmedSha = patchData?.object?.sha || newCommitData.sha;
+      if (!/^[0-9a-f]{40}$/i.test(confirmedSha) || confirmedSha !== newCommitData.sha) {
+        cachedHeadSha = null;
+        cachedTreeSha = null;
+        throw new Error('Verificación de integridad SHA inconsistente — reintentando envío');
+      }
 
-      cachedHeadSha = newCommitData.sha;
+      cachedHeadSha = confirmedSha;
       cachedTreeSha = treeData.sha;
-      return newCommitData.sha;
+      return confirmedSha;
+    }
+
+    function saveUnsyncedBackup(commitMsg, opts) {
+      try {
+        localStorage.setItem(UNSYNCED_BACKUP_KEY, JSON.stringify({
+          commitMsg: commitMsg || 'Actualización pendiente',
+          opts: opts || {},
+          updatedAt: state?.updatedAt || new Date().toISOString(),
+          savedAt: Date.now()
+        }));
+      } catch (_) {}
+    }
+
+    function clearUnsyncedBackup() {
+      hasUnsyncedChanges = false;
+      publishRetryAttempt = 0;
+      lastRetryMeta = null;
+      if (publishRetryTimer) { clearTimeout(publishRetryTimer); publishRetryTimer = null; }
+      try { localStorage.removeItem(UNSYNCED_BACKUP_KEY); } catch (_) {}
+    }
+
+    function scheduleAutoRetry(commitMsg, opts, errMsg) {
+      hasUnsyncedChanges = true;
+      lastRetryMeta = { commitMsg, opts: { privateOnly: Boolean(opts.privateOnly), includePrivate: opts.includePrivate !== false } };
+      saveUnsyncedBackup(commitMsg, lastRetryMeta.opts);
+      if (publishRetryTimer) { clearTimeout(publishRetryTimer); publishRetryTimer = null; }
+
+      if (navigator.onLine === false) {
+        setStatus('Sin conexión Wi-Fi — Tus cambios están guardados localmente y se publicarán automáticamente al reconectar.', true);
+        return;
+      }
+
+      const delaysMs = [2500, 5000, 10000, 18000, 30000, 45000];
+      if (publishRetryAttempt >= delaysMs.length) {
+        setStatus(`Cambios pendientes sin subir (${errMsg}). Revisa tu conexión o Llave Admin y pulsa "Publicar Ahora".`, true);
+        return;
+      }
+      const delay = delaysMs[publishRetryAttempt++];
+      const sec = Math.round(delay / 1000);
+      setStatus(`Error de red (${errMsg}) — Reintentando envío automático en ${sec} s (intento ${publishRetryAttempt}/${delaysMs.length}) · Cambios a salvo.`, true);
+      publishRetryTimer = setTimeout(() => {
+        publishRetryTimer = null;
+        if (!isPublishing && hasUnsyncedChanges && lastRetryMeta) {
+          publishToGitHub(lastRetryMeta.commitMsg, { ...lastRetryMeta.opts, isRetry: true });
+        }
+      }, delay);
     }
 
     async function publishToGitHub(commitMsg, opts = {}) {
       savePrivateLocal();
       const privateOnly = Boolean(opts.privateOnly);
       const includePrivate = opts.includePrivate !== false;
+      const isRetry = Boolean(opts.isRetry);
+      if (publishRetryTimer) { clearTimeout(publishRetryTimer); publishRetryTimer = null; }
 
-      // Layer 0: Instant same-browser / auditorium projector mirror (< 10 ms, BEFORE GitHub network roundtrip!)
+      // Stamp monotonic syncRev on every fresh public edit so Public ALWAYS orders revisions strictly (even with skewed clocks!)
       let publicPayload = null;
       if (!privateOnly) {
+        if (!isRetry) {
+          state.syncRev = (Number(state.syncRev) || 0) + 1;
+        } else if (!state.syncRev) {
+          state.syncRev = 1;
+        }
         publicPayload = sanitizePublicState(state);
+        // Layer 0: Instant same-browser / auditorium projector mirror (< 10 ms, BEFORE GitHub network roundtrip!)
         broadcastPublicMirror(publicPayload, null);
       }
 
@@ -2912,9 +3004,15 @@
         return true;
       }
 
+      if (navigator.onLine === false) {
+        scheduleAutoRetry(commitMsg, { privateOnly, includePrivate }, 'Sin conexión');
+        return false;
+      }
+
       isPublishing = true;
+      hasUnsyncedChanges = true;
       const t0 = performance.now();
-      setStatus(privateOnly ? 'Guardando respaldo privado cifrado…' : 'Publicando commit atómico ultra-rápido…');
+      setStatus(privateOnly ? 'Guardando respaldo privado cifrado…' : (isRetry ? 'Reintentando publicación atómica en vivo…' : 'Publicando commit atómico verificado…'));
       try {
         const filesMap = {};
         if (!privateOnly) {
@@ -2940,7 +3038,8 @@
         try {
           commitSha = await createAtomicGitHubCommit(filesMap, finalMsg, token);
         } catch (atomicErr) {
-          // Graceful fallback to Contents API if Git Data API encounters any token-scope restriction
+          // Only fall back to Contents API when online & error isn't a pure offline disconnect
+          if (navigator.onLine === false) throw atomicErr;
           cachedHeadSha = null;
           cachedTreeSha = null;
           for (const [fPath, fBody] of Object.entries(filesMap)) {
@@ -2951,6 +3050,7 @@
         if (privateDirty && privateStore.updatedAt) {
           lastPublishedPrivateAt = privateStore.updatedAt;
         }
+        clearUnsyncedBackup();
 
         if (!privateOnly && commitSha) {
           broadcastPublicMirror(publicPayload, commitSha);
@@ -2967,16 +3067,26 @@
 
         const elapsedSec = ((performance.now() - t0) / 1000).toFixed(2);
         const shortSha = commitSha ? ` · #${commitSha.slice(0, 7)}` : '';
+        const revTag = !privateOnly && publicPayload?.syncRev ? ` · Rev ${publicPayload.syncRev}` : '';
         const t = new Date().toLocaleTimeString('es-CO');
         if (privateOnly) {
-          setStatus(`Respaldo privado cifrado guardado en ${elapsedSec} s${shortSha} (${t}) — Sin cambios públicos.`);
+          setStatus(`Respaldo privado cifrado verificado en ${elapsedSec} s${shortSha} (${t}) — Sin cambios públicos.`);
         } else {
-          setStatus(`Publicado EN VIVO en ${elapsedSec} s${shortSha} (${t}) — Sincronización ultra-rápida activa para público y auditorio.`);
+          setStatus(`Publicado y verificado EN VIVO en ${elapsedSec} s${shortSha}${revTag} (${t}) — Público y auditorio sincronizados.`);
         }
         return true;
       } catch (err) {
-        setStatus('Error al publicar: ' + err.message, true);
-        showToast('Error al publicar: ' + err.message, 'err');
+        const msg = err?.message || 'Error de conexión';
+        // Never auto-retry invalid credentials (401/403); auto-retry all transient network / 5xx / SHA conflicts!
+        const isAuthError = /401|Bad credentials|Token inválido|sin permiso/i.test(msg);
+        if (isAuthError) {
+          hasUnsyncedChanges = true;
+          setStatus('Error de autenticación: ' + msg + ' — Revisa tu Llave Admin.', true);
+          showToast('Revisa tu Llave Admin: ' + msg, 'err');
+        } else {
+          scheduleAutoRetry(commitMsg, { privateOnly, includePrivate }, msg);
+          if (!isRetry) showToast('Conexión inestable — reintentando envío automáticamente…', 'warn');
+        }
         return false;
       } finally {
         isPublishing = false;
@@ -2985,6 +3095,75 @@
           pendingPublish = null;
           setTimeout(() => publishToGitHub(next.commitMsg, { privateOnly: next.privateOnly, includePrivate: next.includePrivate }), 15);
         }
+      }
+    }
+
+    // Network resilience & accidental tab-close protection while live edits are in flight
+    window.addEventListener('online', () => {
+      if (hasUnsyncedChanges && lastRetryMeta && !isPublishing) {
+        publishRetryAttempt = 0;
+        setStatus('Conexión Wi-Fi restaurada — Subiendo cambios pendientes al sitio público…');
+        publishToGitHub(lastRetryMeta.commitMsg, { ...lastRetryMeta.opts, isRetry: true });
+      }
+    });
+    window.addEventListener('offline', () => {
+      setStatus('Sin conexión Wi-Fi — Tus cambios se guardarán localmente y se publicarán solos al volver la red.', true);
+    });
+    window.addEventListener('beforeunload', e => {
+      if (isPublishing || pendingPublish || hasUnsyncedChanges) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    // Silent GPU Texture Pre-Decoder & Shared SVG Wood Pattern Hydration (Zero scroll flicker!)
+    function preloadAllAdminTextures() {
+      const pinned = [];
+      window.__ELITE_DECODED_TEXTURES__ = pinned;
+      const decodeUrl = url => {
+        if (!url) return;
+        const img = new Image();
+        img.decoding = 'sync';
+        img.src = url;
+        pinned.push(img);
+        if (typeof img.decode === 'function') img.decode().catch(() => {});
+      };
+      ['./assets/elite-crest.webp', './assets/tex-walnut-luxury.webp', './assets/tex-gold-luxury.webp'].forEach(decodeUrl);
+      try {
+        const cs = getComputedStyle(document.documentElement);
+        const seen = new Set();
+        [
+          '--crest-plaque-tl', '--crest-plaque-tr', '--crest-plaque-bl', '--crest-plaque-br',
+          '--crest-folio-tl', '--crest-folio-tr', '--crest-folio-bl', '--crest-folio-br',
+          '--crest-mini-tl', '--crest-mini-tr', '--crest-mini-bl', '--crest-mini-br',
+          '--crest-spear-rule', '--crest-spear-ivory'
+        ].forEach(prop => {
+          const val = cs.getPropertyValue(prop);
+          const m = val && val.match(/url\(["']?(data:image\/[^"')]+)["']?\)/);
+          if (m && m[1] && !seen.has(m[1])) {
+            seen.add(m[1]);
+            decodeUrl(m[1]);
+          }
+        });
+      } catch (_) {}
+      if (location.protocol !== 'file:') {
+        fetch('./assets/tex-walnut-luxury.webp', { cache: 'force-cache' })
+          .then(res => res.ok ? res.blob() : null)
+          .then(blob => {
+            if (!blob) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              const dataUri = typeof reader.result === 'string' ? reader.result : '';
+              if (!dataUri) return;
+              decodeUrl(dataUri);
+              document.querySelectorAll('#elite-shared-svg-defs .elite-walnut-img').forEach(el => {
+                el.setAttribute('href', dataUri);
+                try { el.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', dataUri); } catch (_) {}
+              });
+            };
+            reader.readAsDataURL(blob);
+          })
+          .catch(() => {});
       }
     }
 
@@ -4427,7 +4606,7 @@
         const j = jMap[jid], sc = sMap[j.schoolId];
         const jCode = getSchoolCode(sc);
         return renderPersonCircleNode(x, y, jR, sc.judgeColor, jCode, 'J', 'judge', j.schoolId, `Juez ${jCode}-${j.index} (${sc.name} · Jurado Neutral Gran Final · ${GRAND_FINAL_ARENA.name})`, {
-          stroke: 'url(#gf-gold-rim)', strokeWidth: 2.1, textFill: '#FFFFFF', subFill: '#FFF4C4'
+          stroke: 'url(#elite-gold-rim)', strokeWidth: 2.1, textFill: '#FFFFFF', subFill: '#FFF4C4'
         });
       }).join('');
 
@@ -4549,12 +4728,12 @@
           <rect x="-72" y="-18" width="144" height="36" rx="5.2" fill="rgba(16,10,4,0.22)"/>
         </g>
         <g transform="translate(${cx},${cy}) rotate(${ang})">
-          <rect x="-72" y="-18" width="144" height="36" rx="5.2" fill="#2A1608" stroke="#1A0C04" stroke-width="1.6"/>
-          <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="3.8" fill="url(#gf-walnut-lux)"/>
-          <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="3.8" fill="url(#gf-wood-gloss)"/>
+          <rect x="-72" y="-18" width="144" height="36" rx="5.2" fill="#3B2311" stroke="#1A0C04" stroke-width="1.6"/>
+          <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="3.8" fill="url(#elite-walnut-gf)"/>
+          <rect x="-69.6" y="-15.6" width="139.2" height="31.2" rx="3.8" fill="url(#elite-wood-gloss)"/>
           <rect x="-70" y="-17.3" width="140" height="4.2" rx="1.7" fill="${accentColor}"/>
-          <line x1="-69.2" y1="-12.9" x2="69.2" y2="-12.9" stroke="url(#gf-gold-24k)" stroke-width="1.1"/>
-          <rect x="-66.2" y="-11.8" width="132.4" height="24.6" rx="2.6" fill="none" stroke="url(#gf-gold-24k)" stroke-width="1.25"/>
+          <line x1="-69.2" y1="-12.9" x2="69.2" y2="-12.9" stroke="url(#elite-gold-24k)" stroke-width="1.1"/>
+          <rect x="-66.2" y="-11.8" width="132.4" height="24.6" rx="2.6" fill="none" stroke="url(#elite-gold-24k)" stroke-width="1.25"/>
           <circle cx="-62.8" cy="-8.6" r="1.35" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
           <circle cx="62.8" cy="-8.6" r="1.35" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
           <circle cx="-62.8" cy="9.6" r="1.35" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
@@ -4562,49 +4741,34 @@
           <rect x="-51" y="7.6" width="16" height="4.8" rx="1" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.55" opacity="0.95"/>
           <rect x="-8" y="7.6" width="16" height="4.8" rx="1" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.55" opacity="0.95"/>
           <rect x="35" y="7.6" width="16" height="4.8" rx="1" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.55" opacity="0.95"/>
-          <polygon points="0,-24.6 -6.0,-17.5 6.0,-17.5" fill="url(#gf-gold-24k)" stroke="#75500D" stroke-width="0.6"/>
-          <rect x="-41" y="-6.8" width="82" height="13.2" rx="2.2" fill="rgba(18,10,4,0.8)" stroke="url(#gf-gold-24k)" stroke-width="0.8"/>
+          <polygon points="0,-24.6 -6.0,-17.5 6.0,-17.5" fill="url(#elite-gold-24k)" stroke="#75500D" stroke-width="0.6"/>
+          <rect x="-41" y="-6.8" width="82" height="13.2" rx="2.2" fill="rgba(18,10,4,0.8)" stroke="url(#elite-gold-24k)" stroke-width="0.8"/>
           <text x="0" y="2.2" text-anchor="middle" font-size="10.2" font-weight="700" fill="#FFF6D6" letter-spacing="0.55">${labelText}</text>
         </g>`;
 
       return `
         <svg class="room-svg" viewBox="0 0 760 692" role="img" aria-label="Plano oficial del IX · Gran Auditorio Imperial — Gran Final E.L.I.T.E.">
-          <defs>
-            <pattern id="gf-walnut-lux" patternUnits="userSpaceOnUse" width="210" height="210">
-              <image href="./assets/tex-walnut-luxury.webp" width="210" height="210"/>
-            </pattern>
-            <linearGradient id="gf-gold-24k" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#7B550D"/><stop offset="18%" stop-color="#D7A938"/><stop offset="35%" stop-color="#FFF7D0"/><stop offset="52%" stop-color="#B6861E"/><stop offset="70%" stop-color="#FAE28E"/><stop offset="88%" stop-color="#CC9B2D"/><stop offset="100%" stop-color="#734F0B"/>
-            </linearGradient>
-            <linearGradient id="gf-gold-rim" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFF9D8"/><stop offset="40%" stop-color="#ECC85C"/><stop offset="75%" stop-color="#A87A18"/><stop offset="100%" stop-color="#F7DB7F"/>
-            </linearGradient>
-            <linearGradient id="gf-wood-gloss" x1="0%" y1="0%" x2="80%" y2="100%">
-              <stop offset="0%" stop-color="#FFF7DF" stop-opacity="0.24"/><stop offset="42%" stop-color="#FFF7DF" stop-opacity="0.03"/><stop offset="100%" stop-color="#140902" stop-opacity="0.20"/>
-            </linearGradient>
-          </defs>
-
-          <rect x="6" y="6" width="748" height="680" rx="10" fill="#FFFFFF" stroke="url(#gf-gold-24k)" stroke-width="2.2"/>
-          <rect x="13" y="13" width="734" height="666" rx="7" fill="none" stroke="url(#gf-gold-24k)" stroke-width="1.2" opacity="0.88"/>
-          <polygon points="18,14.5 21.8,18.3 18,22.1 14.2,18.3" fill="url(#gf-gold-24k)"/>
-          <polygon points="742,14.5 745.8,18.3 742,22.1 738.2,18.3" fill="url(#gf-gold-24k)"/>
-          <polygon points="18,669.9 21.8,673.7 18,677.5 14.2,673.7" fill="url(#gf-gold-24k)"/>
-          <polygon points="742,669.9 745.8,673.7 742,677.5 738.2,673.7" fill="url(#gf-gold-24k)"/>
+          <rect x="6" y="6" width="748" height="680" rx="10" fill="#FFFFFF" stroke="url(#elite-gold-24k)" stroke-width="2.2"/>
+          <rect x="13" y="13" width="734" height="666" rx="7" fill="none" stroke="url(#elite-gold-24k)" stroke-width="1.2" opacity="0.88"/>
+          <polygon points="18,14.5 21.8,18.3 18,22.1 14.2,18.3" fill="url(#elite-gold-24k)"/>
+          <polygon points="742,14.5 745.8,18.3 742,22.1 738.2,18.3" fill="url(#elite-gold-24k)"/>
+          <polygon points="18,669.9 21.8,673.7 18,677.5 14.2,673.7" fill="url(#elite-gold-24k)"/>
+          <polygon points="742,669.9 745.8,673.7 742,677.5 738.2,673.7" fill="url(#elite-gold-24k)"/>
 
           <path d="M122 29 L642 29 L700 185 Q380 202 64 185 Z" fill="rgba(16,10,4,0.1)"/>
-          <path d="M120 24 L640 24 L696 177 Q380 193 64 177 Z" fill="#FDFCF9" stroke="url(#gf-gold-24k)" stroke-width="2.0"/>
+          <path d="M120 24 L640 24 L696 177 Q380 193 64 177 Z" fill="#FDFCF9" stroke="url(#elite-gold-24k)" stroke-width="2.0"/>
           <path d="M125 29 L635 29 L688 172 Q380 187 72 172 Z" fill="none" stroke="#E8D296" stroke-width="1.0" opacity="0.85"/>
 
           <path d="M167 112.5 Q380 84.5 597 112.5 L589 154.5 Q380 128.5 175 154.5 Z" fill="rgba(16,10,4,0.22)"/>
-          <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-walnut-lux)" stroke="#1A0C04" stroke-width="2.0"/>
-          <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#gf-wood-gloss)"/>
-          <path d="M170.5 113 Q380 86.5 589.5 113 L583 144.8 Q380 119.5 177 144.8 Z" fill="none" stroke="url(#gf-gold-24k)" stroke-width="1.35"/>
+          <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#elite-walnut-gf)" stroke="#1A0C04" stroke-width="2.0"/>
+          <path d="M164 108 Q380 80 596 108 L588 150 Q380 124 172 150 Z" fill="url(#elite-wood-gloss)"/>
+          <path d="M170.5 113 Q380 86.5 589.5 113 L583 144.8 Q380 119.5 177 144.8 Z" fill="none" stroke="url(#elite-gold-24k)" stroke-width="1.35"/>
           ${judgeBlottersSvg}
           <circle cx="176" cy="116" r="1.7" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.45"/>
           <circle cx="584" cy="116" r="1.7" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.45"/>
           <circle cx="181" cy="141" r="1.7" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.45"/>
           <circle cx="579" cy="141" r="1.7" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.45"/>
-          <path d="M298 113.5 Q380 107.5 462 113.5 L460 131.5 Q380 125.5 300 131.5 Z" fill="rgba(18,10,4,0.8)" stroke="url(#gf-gold-24k)" stroke-width="0.85"/>
+          <path d="M298 113.5 Q380 107.5 462 113.5 L460 131.5 Q380 125.5 300 131.5 Z" fill="rgba(18,10,4,0.8)" stroke="url(#elite-gold-24k)" stroke-width="0.85"/>
           <text x="380" y="124.2" text-anchor="middle" font-size="11.2" font-weight="700" fill="#FFF5CA" letter-spacing="1.45">MESA DEL JURADO</text>
           <text x="380" y="171.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="#78540E" letter-spacing="1.25">ESTRADO DEL JURADO Y SECRETARIADO</text>
 
@@ -4624,21 +4788,21 @@
 
           <g transform="translate(380,308)">
             <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="rgba(16,10,4,0.22)" transform="translate(2,2.8)"/>
-            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-walnut-lux)" stroke="#1A0C04" stroke-width="1.6"/>
-            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#gf-wood-gloss)"/>
-            <path d="M-20.2 -11.5 L20.2 -11.5 L24.2 8.6 L-24.2 8.6 Z" fill="none" stroke="url(#gf-gold-24k)" stroke-width="1.2"/>
-            <rect x="-16" y="12" width="32" height="7.2" rx="2.5" fill="#2A1608" stroke="url(#gf-gold-24k)" stroke-width="1.1"/>
-            <circle cx="0" cy="-1.4" r="6.2" fill="rgba(18,10,4,0.74)" stroke="url(#gf-gold-24k)" stroke-width="0.8"/>
-            <polygon points="0,-5.4 4.0,-1.4 0,2.6 -4.0,-1.4" fill="url(#gf-gold-24k)"/>
+            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#elite-walnut-gf)" stroke="#1A0C04" stroke-width="1.6"/>
+            <path d="M-24 -15 L24 -15 L29 12 L-29 12 Z" fill="url(#elite-wood-gloss)"/>
+            <path d="M-20.2 -11.5 L20.2 -11.5 L24.2 8.6 L-24.2 8.6 Z" fill="none" stroke="url(#elite-gold-24k)" stroke-width="1.2"/>
+            <rect x="-16" y="12" width="32" height="7.2" rx="2.5" fill="#2A1608" stroke="url(#elite-gold-24k)" stroke-width="1.1"/>
+            <circle cx="0" cy="-1.4" r="6.2" fill="rgba(18,10,4,0.74)" stroke="url(#elite-gold-24k)" stroke-width="0.8"/>
+            <polygon points="0,-5.4 4.0,-1.4 0,2.6 -4.0,-1.4" fill="url(#elite-gold-24k)"/>
           </g>
 
-          <rect x="42" y="353.5" width="676" height="6.8" rx="3.4" fill="url(#gf-walnut-lux)" stroke="#241206" stroke-width="0.9"/>
-          <line x1="44" y1="353.5" x2="716" y2="353.5" stroke="url(#gf-gold-24k)" stroke-width="1.8"/>
-          <line x1="44" y1="360.5" x2="716" y2="360.5" stroke="url(#gf-gold-24k)" stroke-width="1.3"/>
+          <rect x="42" y="353.5" width="676" height="6.8" rx="3.4" fill="url(#elite-walnut-gf)" stroke="#241206" stroke-width="0.9"/>
+          <line x1="44" y1="353.5" x2="716" y2="353.5" stroke="url(#elite-gold-24k)" stroke-width="1.8"/>
+          <line x1="44" y1="360.5" x2="716" y2="360.5" stroke="url(#elite-gold-24k)" stroke-width="1.3"/>
           <g>
-            <rect x="350" y="352.5" width="60" height="4.2" rx="1.2" fill="#FAF6EA" stroke="url(#gf-gold-24k)" stroke-width="0.85"/>
-            <rect x="354" y="356.7" width="52" height="4.0" rx="1.1" fill="#F2EAD4" stroke="url(#gf-gold-24k)" stroke-width="0.8"/>
-            <rect x="358" y="360.7" width="44" height="3.8" rx="1.0" fill="#E8DAB8" stroke="url(#gf-gold-24k)" stroke-width="0.75"/>
+            <rect x="350" y="352.5" width="60" height="4.2" rx="1.2" fill="#FAF6EA" stroke="url(#elite-gold-24k)" stroke-width="0.85"/>
+            <rect x="354" y="356.7" width="52" height="4.0" rx="1.1" fill="#F2EAD4" stroke="url(#elite-gold-24k)" stroke-width="0.8"/>
+            <rect x="358" y="360.7" width="44" height="3.8" rx="1.0" fill="#E8DAB8" stroke="url(#elite-gold-24k)" stroke-width="0.75"/>
           </g>
 
           <rect x="104" y="374" width="242" height="162" rx="7" fill="#FDFCF9" stroke="#D4B56A" stroke-width="1.25"/>
@@ -4655,9 +4819,10 @@
         </svg>`;
     }
 
-    // COLISEUM SVG: PURE CLEAN WHITE FLOOR + LUXURY HAND-RUBBED WALNUT WOOD + REALISTIC 24K GOLD TRIM (ADMIN PRIVATE TOOLTIPS)
+    // COLISEUM SVG: PURE CLEAN WHITE FLOOR + SHARED GPU-LOCKED WALNUT WOOD + REALISTIC 24K GOLD TRIM (ADMIN PRIVATE TOOLTIPS)
     function buildSVG(rm, col, sMap, tMap, jMap, roundCode) {
       const uid = rm.roomNumber;
+      const walnutPat = (uid % 2) ? 'url(#elite-walnut-1)' : 'url(#elite-walnut-0)';
       if (!rm.active) {
         const idleTeamTable = (cx, cy, ang) => `
           <g transform="translate(${(cx + 1.5).toFixed(1)},${(cy + 2).toFixed(1)}) rotate(${ang})">
@@ -4665,17 +4830,12 @@
           </g>
           <g transform="translate(${cx},${cy}) rotate(${ang})">
             <rect x="-46" y="-12" width="92" height="24" rx="3.8" fill="#4B311B" stroke="#362212" stroke-width="1.15"/>
-            <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.6" fill="url(#idle-walnut-${uid})" opacity="0.72"/>
+            <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.6" fill="url(#elite-walnut-idle)" opacity="0.72"/>
             <rect x="-41.6" y="-7.6" width="83.2" height="15.2" rx="1.8" fill="none" stroke="#CFA544" stroke-width="0.85" opacity="0.78"/>
           </g>`;
         const idleChair = (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.8" fill="#F2F2F2" stroke="#C5B594" stroke-width="1"/>`;
         return `
           <svg class="room-svg" viewBox="0 0 400 248">
-            <defs>
-              <pattern id="idle-walnut-${uid}" patternUnits="userSpaceOnUse" width="136" height="136">
-                <image href="./assets/tex-walnut-luxury.webp" width="136" height="136"/>
-              </pattern>
-            </defs>
             <rect x="6" y="6" width="388" height="236" rx="8" fill="#FFFFFF" stroke="#D2B670" stroke-width="1.35" stroke-dasharray="5 3.5"/>
             <rect x="12" y="12" width="376" height="224" rx="5" fill="none" stroke="#E0C887" stroke-width="0.85" opacity="0.68"/>
             <line x1="122" y1="151" x2="175" y2="100" stroke="#D8C9A6" stroke-width="0.95" stroke-dasharray="3 3.5"/>
@@ -4685,7 +4845,7 @@
             ${[24, 0, -24].map(t => idleChair(311 + t * 0.682, 178 - t * 0.731)).join('')}
             <rect x="176.5" y="50" width="50" height="50" rx="4.5" fill="rgba(22,14,6,0.12)"/>
             <rect x="175" y="48" width="50" height="50" rx="4.5" fill="#4B311B" stroke="#362212" stroke-width="1.2"/>
-            <rect x="176.6" y="49.6" width="46.8" height="46.8" rx="3.2" fill="url(#idle-walnut-${uid})" opacity="0.72"/>
+            <rect x="176.6" y="49.6" width="46.8" height="46.8" rx="3.2" fill="url(#elite-walnut-idle)" opacity="0.72"/>
             <rect x="180" y="53" width="40" height="40" rx="2.2" fill="none" stroke="#CFA544" stroke-width="0.9" opacity="0.82"/>
             <text x="200" y="71" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFF4D0" letter-spacing="0.45">MESA</text>
             <text x="200" y="80.5" text-anchor="middle" font-size="7.2" font-weight="700" fill="#FFF4D0" letter-spacing="0.45">JUECES</text>
@@ -4706,7 +4866,7 @@
         const j = jMap[rm.judgeIds[i]], sc = sMap[j.schoolId];
         const jCode = getSchoolCode(sc);
         return renderPersonCircleNode(p.x, p.y, p.r, sc.judgeColor, jCode, 'J', 'judge', j.schoolId, `Juez ${jCode}-${j.index} (${sc.name} · Juez Neutral · ${col.name})`, {
-          stroke: `url(#gold-rim-${uid})`, strokeWidth: 2.0, textFill: '#FFFFFF', subFill: '#FFF4C4'
+          stroke: 'url(#elite-gold-rim)', strokeWidth: 2.0, textFill: '#FFFFFF', subFill: '#FFF4C4'
         });
       }).join('');
       const dSvg = [-28, 0, 28].map((t, i) => {
@@ -4733,12 +4893,12 @@
           <rect x="-46" y="-12" width="92" height="24" rx="4" fill="rgba(16,10,4,0.22)"/>
         </g>
         <g transform="translate(${cx},${cy}) rotate(${ang})">
-          <rect x="-46" y="-12" width="92" height="24" rx="4" fill="#2A1608" stroke="#1A0C04" stroke-width="1.35"/>
-          <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.9" fill="url(#walnut-lux-${uid})"/>
-          <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.9" fill="url(#wood-gloss-${uid})"/>
+          <rect x="-46" y="-12" width="92" height="24" rx="4" fill="#3B2311" stroke="#1A0C04" stroke-width="1.35"/>
+          <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.9" fill="${walnutPat}"/>
+          <rect x="-44.2" y="-10.2" width="88.4" height="20.4" rx="2.9" fill="url(#elite-wood-gloss)"/>
           <rect x="-44.2" y="-11.4" width="88.4" height="3.0" rx="1.2" fill="${accentColor}"/>
-          <line x1="-44" y1="-8.2" x2="44" y2="-8.2" stroke="url(#gold-24k-${uid})" stroke-width="1.05"/>
-          <rect x="-41.6" y="-7.4" width="83.2" height="15.8" rx="1.9" fill="none" stroke="url(#gold-24k-${uid})" stroke-width="1.05"/>
+          <line x1="-44" y1="-8.2" x2="44" y2="-8.2" stroke="url(#elite-gold-24k)" stroke-width="1.05"/>
+          <rect x="-41.6" y="-7.4" width="83.2" height="15.8" rx="1.9" fill="none" stroke="url(#elite-gold-24k)" stroke-width="1.05"/>
           <circle cx="-39.2" cy="-5.1" r="1.05" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.35"/>
           <circle cx="39.2" cy="-5.1" r="1.05" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.35"/>
           <circle cx="-39.2" cy="6.1" r="1.05" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.35"/>
@@ -4746,34 +4906,19 @@
           <rect x="-33" y="5.0" width="10" height="3.2" rx="0.7" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.48" opacity="0.94"/>
           <rect x="-5" y="5.0" width="10" height="3.2" rx="0.7" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.48" opacity="0.94"/>
           <rect x="23" y="5.0" width="10" height="3.2" rx="0.7" fill="#FFFFFF" stroke="#D2A334" stroke-width="0.48" opacity="0.94"/>
-          <polygon points="0,-16.8 -4.2,-11.7 4.2,-11.7" fill="url(#gold-24k-${uid})" stroke="#75500D" stroke-width="0.5"/>
-          <rect x="-27.5" y="-5.2" width="55" height="9.2" rx="1.8" fill="rgba(18,10,4,0.78)" stroke="url(#gold-24k-${uid})" stroke-width="0.7"/>
+          <polygon points="0,-16.8 -4.2,-11.7 4.2,-11.7" fill="url(#elite-gold-24k)" stroke="#75500D" stroke-width="0.5"/>
+          <rect x="-27.5" y="-5.2" width="55" height="9.2" rx="1.8" fill="rgba(18,10,4,0.78)" stroke="url(#elite-gold-24k)" stroke-width="0.7"/>
           <text x="0" y="1.6" text-anchor="middle" font-size="7.3" font-weight="700" fill="#FFF6D6" letter-spacing="0.35">${labelText}</text>
         </g>`;
 
       return `
         <svg class="room-svg" viewBox="0 0 400 264">
-          <defs>
-            <pattern id="walnut-lux-${uid}" patternUnits="userSpaceOnUse" width="144" height="144" patternTransform="rotate(${(uid % 2) * 180})">
-              <image href="./assets/tex-walnut-luxury.webp" width="144" height="144"/>
-            </pattern>
-            <linearGradient id="gold-24k-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#7B550D"/><stop offset="18%" stop-color="#D7A938"/><stop offset="35%" stop-color="#FFF7D0"/><stop offset="52%" stop-color="#B6861E"/><stop offset="70%" stop-color="#FAE28E"/><stop offset="88%" stop-color="#CC9B2D"/><stop offset="100%" stop-color="#734F0B"/>
-            </linearGradient>
-            <linearGradient id="gold-rim-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFF9D8"/><stop offset="40%" stop-color="#ECC85C"/><stop offset="74%" stop-color="#A87A18"/><stop offset="100%" stop-color="#F7DB7F"/>
-            </linearGradient>
-            <linearGradient id="wood-gloss-${uid}" x1="0%" y1="0%" x2="82%" y2="100%">
-              <stop offset="0%" stop-color="#FFF7DF" stop-opacity="0.24"/><stop offset="40%" stop-color="#FFF7DF" stop-opacity="0.04"/><stop offset="100%" stop-color="#140902" stop-opacity="0.20"/>
-            </linearGradient>
-          </defs>
-
-          <rect x="4" y="4" width="392" height="256" rx="8" fill="#FFFFFF" stroke="url(#gold-24k-${uid})" stroke-width="2.0"/>
-          <rect x="9.5" y="9.5" width="381" height="245" rx="5.2" fill="none" stroke="url(#gold-24k-${uid})" stroke-width="1.05" opacity="0.88"/>
-          <polygon points="13,10.8 15.4,13.2 13,15.6 10.6,13.2" fill="url(#gold-24k-${uid})"/>
-          <polygon points="387,10.8 389.4,13.2 387,15.6 384.6,13.2" fill="url(#gold-24k-${uid})"/>
-          <polygon points="13,248.4 15.4,250.8 13,253.2 10.6,250.8" fill="url(#gold-24k-${uid})"/>
-          <polygon points="387,248.4 389.4,250.8 387,253.2 384.6,250.8" fill="url(#gold-24k-${uid})"/>
+          <rect x="4" y="4" width="392" height="256" rx="8" fill="#FFFFFF" stroke="url(#elite-gold-24k)" stroke-width="2.0"/>
+          <rect x="9.5" y="9.5" width="381" height="245" rx="5.2" fill="none" stroke="url(#elite-gold-24k)" stroke-width="1.05" opacity="0.88"/>
+          <polygon points="13,10.8 15.4,13.2 13,15.6 10.6,13.2" fill="url(#elite-gold-24k)"/>
+          <polygon points="387,10.8 389.4,13.2 387,15.6 384.6,13.2" fill="url(#elite-gold-24k)"/>
+          <polygon points="13,248.4 15.4,250.8 13,253.2 10.6,250.8" fill="url(#elite-gold-24k)"/>
+          <polygon points="387,248.4 389.4,250.8 387,253.2 384.6,250.8" fill="url(#elite-gold-24k)"/>
 
           <circle cx="200" cy="146" r="34" fill="none" stroke="#DFC785" stroke-width="0.85" opacity="0.62"/>
           <circle cx="200" cy="146" r="23" fill="none" stroke="#DFC785" stroke-width="0.65" stroke-dasharray="2 3" opacity="0.62"/>
@@ -4785,15 +4930,15 @@
 
           <rect x="176.4" y="54.6" width="52" height="52" rx="5" fill="rgba(16,10,4,0.22)"/>
           <g>
-            <rect x="174" y="51" width="52" height="52" rx="5" fill="#2A1608" stroke="#1A0C04" stroke-width="1.4"/>
-            <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3.5" fill="url(#walnut-lux-${uid})"/>
-            <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3.5" fill="url(#wood-gloss-${uid})"/>
-            <rect x="179.8" y="56.8" width="40.4" height="40.4" rx="2.4" fill="none" stroke="url(#gold-24k-${uid})" stroke-width="1.2"/>
+            <rect x="174" y="51" width="52" height="52" rx="5" fill="#3B2311" stroke="#1A0C04" stroke-width="1.4"/>
+            <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3.5" fill="${walnutPat}"/>
+            <rect x="176.2" y="53.2" width="47.6" height="47.6" rx="3.5" fill="url(#elite-wood-gloss)"/>
+            <rect x="179.8" y="56.8" width="40.4" height="40.4" rx="2.4" fill="none" stroke="url(#elite-gold-24k)" stroke-width="1.2"/>
             <circle cx="182.5" cy="59.5" r="1.25" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
             <circle cx="217.5" cy="59.5" r="1.25" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
             <circle cx="182.5" cy="94.5" r="1.25" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
             <circle cx="217.5" cy="94.5" r="1.25" fill="#FFF7D0" stroke="#7A540E" stroke-width="0.4"/>
-            <rect x="182.6" y="66.6" width="34.8" height="20.8" rx="2.2" fill="rgba(18,10,4,0.8)" stroke="url(#gold-24k-${uid})" stroke-width="0.72"/>
+            <rect x="182.6" y="66.6" width="34.8" height="20.8" rx="2.2" fill="rgba(18,10,4,0.8)" stroke="url(#elite-gold-24k)" stroke-width="0.72"/>
             <text x="200" y="75.2" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF5CA" letter-spacing="0.55">MESA</text>
             <text x="200" y="84.8" text-anchor="middle" font-size="7.8" font-weight="700" fill="#FFF5CA" letter-spacing="0.55">JUECES</text>
           </g>
@@ -6831,7 +6976,7 @@
     // Zero per-card listener overhead · O(1) same-target fast path · Zero hover
     // churn during 120Hz scroll · Native compositor scroll-timeline progress bar
     // =========================================================================
-    window.__ELITE_UI_VERSION__ = '202613';
+    window.__ELITE_UI_VERSION__ = '202614';
     const workspaceEl = document.querySelector('.workspace');
     const ADMIN_HOVER_SELECTOR = [
       '.brand-letter', '.view-nav-btn', '.btn', '.schedule-mini-chip',
@@ -7047,6 +7192,7 @@
     refreshScrollMetrics();
     updateScrollChrome();
 
+    preloadAllAdminTextures();
     loadInitialState();
     setInterval(renderSchedule, 20000);
   })();
