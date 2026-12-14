@@ -140,27 +140,29 @@ body::before {
   isolation: isolate;
 }
 
-/* Universal 24k metallic diagonal light flash across the card on pure hover */
+/* Universal 24k metallic diagonal light flash — zero resting GPU layer; promotes ONLY active hovered card */
 .glint-card::before {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(115deg, transparent 18%, rgba(255, 248, 210, 0.38) 50%, transparent 82%);
   transform: translate3d(-135%, 0, 0);
-  transition: transform 0.56s var(--ease-expo);
+  opacity: 0;
+  transition: transform 0.56s var(--ease-expo), opacity 0.12s ease;
   pointer-events: none;
   z-index: 6;
-  will-change: transform;
 }
 
 .glint-card:hover::before,
 .glint-card:focus-visible::before,
 .glint-card.is-hovered::before,
 .glint-card.is-glint::before {
+  opacity: 1;
   transform: translate3d(135%, 0, 0);
+  will-change: transform;
 }
 
-/* Universal 120Hz pure-GPU pre-rasterized golden cursor-tracking spotlight orb ("el brillito") */
+/* Universal 120Hz golden cursor-tracking spotlight orb — visibility:hidden at rest (ZERO resting VRAM tiles!) */
 .glint-card::after {
   content: '';
   position: absolute;
@@ -173,15 +175,17 @@ body::before {
   pointer-events: none;
   z-index: 2;
   opacity: 0;
+  visibility: hidden;
   transform: translate3d(calc(var(--gx, 130px) - 130px), calc(var(--gy, 130px) - 130px), 0);
-  transition: opacity 0.18s ease;
-  will-change: transform, opacity;
+  transition: opacity 0.16s ease;
 }
 
 .glint-card:hover::after,
 .glint-card.is-glint::after,
 .glint-card.is-hovered::after {
+  visibility: visible;
   opacity: 1;
+  will-change: transform, opacity;
 }
 
 /* Keep card typography & team badges razor-sharp above the cursor spotlight (z-index: 2) */
@@ -330,7 +334,6 @@ body::before {
   height: clamp(64px, 8.8vw, 80px);
   object-fit: contain;
   transition: transform 0.34s var(--ease-spring);
-  will-change: transform;
 }
 
 .portal-crest-wrap:hover .portal-crest {
@@ -363,8 +366,7 @@ body::before {
     0 6px 16px rgba(2, 7, 18, 0.38);
   cursor: pointer;
   user-select: none;
-  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.24s ease;
-  will-change: transform;
+  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
   contain: layout style;
 }
 
@@ -388,7 +390,6 @@ body::before {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   transition: transform 0.28s var(--ease-spring);
-  will-change: transform;
 }
 
 .portal-letter:hover,
@@ -547,8 +548,7 @@ body::before {
     inset 0 1px 0 rgba(255, 248, 214, 0.34),
     inset 0 0 0 1px rgba(232, 197, 91, 0.18),
     0 8px 20px rgba(2, 7, 18, 0.38);
-  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.24s ease;
-  will-change: transform;
+  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
   contain: layout style;
 }
 
@@ -598,7 +598,6 @@ body::before {
     0 6px 18px rgba(2, 7, 18, 0.42),
     0 0 14px rgba(232, 197, 91, 0.16);
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease;
-  will-change: transform;
 }
 
 .portal-tile:hover .portal-tile-icon,
@@ -618,7 +617,6 @@ body::before {
   color: #FCF0C4;
   line-height: 1.2;
   transition: color 0.18s ease, transform 0.28s var(--ease-spring);
-  will-change: transform;
 }
 
 .portal-tile:hover .portal-tile-title,
@@ -692,7 +690,6 @@ body::before {
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(2, 7, 18, 0.42);
   transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
-  will-change: transform;
 }
 
 .portal-sub-btn:hover,
@@ -804,7 +801,6 @@ body::before {
   object-fit: contain;
   flex-shrink: 0;
   transition: transform 0.3s var(--ease-spring);
-  will-change: transform;
 }
 
 .brand-block:hover .brand-crest {
@@ -841,7 +837,6 @@ body::before {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   transition: transform 0.24s var(--ease-spring);
-  will-change: transform;
 }
 
 .brand-letter:hover {
@@ -953,7 +948,6 @@ body::before {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  will-change: transform;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.24s var(--ease-spring);
   white-space: nowrap;
 }
@@ -1003,7 +997,6 @@ body::before {
   font-size: 0.71rem;
   font-weight: 700;
   cursor: pointer;
-  will-change: transform;
   transition: transform 0.24s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -1029,7 +1022,6 @@ body::before {
   font-size: 0.72rem;
   font-weight: 600;
   cursor: pointer;
-  will-change: transform;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.24s var(--ease-spring);
 }
 
@@ -1054,7 +1046,20 @@ body::before {
   transform: scaleX(0);
   pointer-events: none;
   z-index: 4;
-  box-shadow: 0 0 10px rgba(255, 244, 198, 0.7);
+  contain: strict;
+  will-change: transform;
+}
+
+@keyframes scrollProgressGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    animation: scrollProgressGrow linear both;
+    animation-timeline: scroll(root);
+  }
 }
 
 /* ============================================================================
@@ -1075,7 +1080,6 @@ body::before {
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  will-change: transform;
   transition: transform 0.24s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease;
   white-space: nowrap;
 }
@@ -1141,7 +1145,6 @@ body::before {
   transform: translate3d(-135%, 0, 0);
   transition: transform 0.52s var(--ease-expo);
   pointer-events: none;
-  will-change: transform;
 }
 
 .btn-gold:hover:not(:disabled)::after {
@@ -1197,7 +1200,6 @@ body::before {
   font-weight: 700;
   letter-spacing: 0.06em;
   cursor: pointer;
-  will-change: transform;
   transition: transform 0.24s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -1222,7 +1224,6 @@ body::before {
   height: 7px;
   border-radius: 50%;
   background: #34D399;
-  will-change: transform, opacity;
   animation: livePulse 2.2s ease-in-out infinite;
 }
 
@@ -1358,8 +1359,7 @@ body::before {
   border-radius: 0;
   background: transparent;
   contain: layout style;
-  will-change: transform;
-  transition: transform 0.28s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease, border-radius 0.2s ease;
+  transition: transform 0.28s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .ledger-cell:first-child { border-radius: calc(var(--radius-card) - 1.5px) 0 0 calc(var(--radius-card) - 1.5px); }
@@ -1444,7 +1444,6 @@ body::before {
   overflow: hidden;
   text-overflow: ellipsis;
   transition: transform 0.26s var(--ease-spring);
-  will-change: transform;
 }
 
 .ledger-cell:hover .ledger-value {
@@ -1561,7 +1560,6 @@ body::before {
   font-weight: 600;
   color: var(--ink-secondary);
   cursor: pointer;
-  will-change: transform;
   transition: color 0.2s ease, transform 0.24s var(--ease-spring), background-color 0.2s ease;
 }
 
@@ -1763,7 +1761,6 @@ body::before {
   box-shadow: 0 6px 22px rgba(14, 24, 42, 0.08);
   overflow: hidden;
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease;
 }
 
@@ -1814,7 +1811,6 @@ body::before {
   border: 1px solid rgba(232, 197, 91, 0.65);
   box-shadow: 0 2px 8px rgba(7, 20, 41, 0.24);
   transition: transform 0.26s var(--ease-spring), border-color 0.2s ease;
-  will-change: transform;
 }
 
 .room-card:hover .coliseum-badge {
@@ -2046,7 +2042,6 @@ body::before {
   background: linear-gradient(112deg, transparent 36%, rgba(255, 246, 206, 0.14) 50%, transparent 64%);
   transform: translate3d(-100%, 0, 0);
   animation: championGlint 6.5s ease-in-out infinite;
-  will-change: transform;
   pointer-events: none;
 }
 
@@ -2161,7 +2156,6 @@ body::before {
   box-shadow: 0 6px 20px rgba(12, 22, 40, 0.07);
   overflow: visible;
   contain: layout style;
-  will-change: transform;
   transition: transform 0.26s var(--ease-spring), border-color 0.2s ease;
 }
 
@@ -2247,7 +2241,6 @@ body::before {
   cursor: pointer;
   font-family: var(--font-sans);
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -2370,7 +2363,6 @@ body::before {
   background: #FAF8F2;
   border: 1px solid #E5DABF;
   cursor: default;
-  will-change: transform;
   transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -2397,7 +2389,6 @@ body::before {
   border: 2px solid #E8C55B;
   flex-shrink: 0;
   transition: transform 0.26s var(--ease-spring);
-  will-change: transform;
 }
 
 .judge-live-item:hover .judge-circle-badge {
@@ -2429,7 +2420,6 @@ body::before {
   font-size: 0.69rem;
   font-weight: 700;
   cursor: default;
-  will-change: transform;
   transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -2473,7 +2463,6 @@ body::before {
   font-family: var(--font-sans);
   box-shadow: 0 5px 18px rgba(12, 22, 40, 0.08);
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -2643,7 +2632,6 @@ body::before {
   background: #FFFFFF;
   border: 1.5px solid #DFCFA9;
   cursor: pointer;
-  will-change: transform;
   transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -2751,7 +2739,6 @@ body::before {
   text-decoration: underline dotted rgba(196, 150, 44, 0.78);
   text-underline-offset: 4px;
   transform-origin: center center;
-  will-change: transform;
   transition: transform 0.24s var(--ease-spring), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -2785,7 +2772,6 @@ body::before {
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.18s ease, visibility 0.18s ease;
-  will-change: transform, opacity;
 }
 
 .col-popover.visible { opacity: 1; visibility: visible; }
@@ -2820,7 +2806,6 @@ body::before {
   flex-shrink: 0;
   box-shadow: 0 0 0 1.8px #FFFFFF, 0 3px 8px rgba(8, 16, 30, 0.28);
   transition: transform 0.26s var(--ease-spring);
-  will-change: transform;
 }
 .team-badge-circle .tb-code { font-size: 0.62rem; }
 .team-badge-circle .tb-sub { font-size: 0.52rem; opacity: 0.92; margin-top: 1px; }
@@ -2841,7 +2826,6 @@ body::before {
   font-size: 0.69rem;
   font-weight: 700;
   cursor: pointer;
-  will-change: transform;
   transition: transform 0.24s var(--ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -2882,7 +2866,6 @@ body::before {
   font-weight: 700;
   white-space: nowrap;
   transition: transform 0.24s var(--ease-spring);
-  will-change: transform;
 }
 .award-pill.elite {
   background-image: url('./tex-gold-luxury.webp');
@@ -2933,7 +2916,6 @@ body::before {
   overflow: hidden;
   box-shadow: 0 4px 14px rgba(14, 24, 42, 0.07);
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease;
 }
 .bracket-match:hover {
@@ -2979,7 +2961,6 @@ body::before {
   background: radial-gradient(ellipse 90% 80% at 50% 0%, rgba(248, 224, 138, 0.24), transparent 70%), linear-gradient(160deg, #142E57 0%, #061226 100%);
   border: 2px solid #E8C55B; color: var(--ink-on-navy);
   box-shadow: 0 14px 34px rgba(4, 10, 22, 0.34), 0 0 24px rgba(232, 197, 91, 0.22);
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease;
 }
 .bracket-champion-card:hover {
@@ -3017,7 +2998,6 @@ body::before {
   gap: 0.2rem;
   cursor: pointer;
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 .elite-acronym-card::after {
@@ -3044,7 +3024,6 @@ body::before {
   background: linear-gradient(180deg, #FFF9DF 0%, #F2D376 54%, #C49428 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   transition: transform 0.28s var(--ease-spring);
-  will-change: transform;
 }
 .elite-acronym-card:hover .elite-letter,
 .elite-acronym-card:focus-visible .elite-letter {
@@ -3091,7 +3070,6 @@ body::before {
   border: 1.5px solid #E8C55B; color: #FFF9E6; font-size: 0.75rem; font-weight: 500;
   box-shadow: 0 12px 28px rgba(2, 7, 18, 0.56); pointer-events: none;
   opacity: 0; visibility: hidden; transition: opacity 0.14s ease, visibility 0.14s ease; max-width: 330px;
-  will-change: transform, opacity;
 }
 .person-tooltip.visible { opacity: 1; visibility: visible; }
 
@@ -3107,7 +3085,6 @@ body::before {
   display: flex; flex-direction: column; background: var(--bg-surface);
   border: 2px solid #E2BD52; border-radius: 13px; box-shadow: var(--shadow-modal); overflow: hidden;
   transform: translate3d(0, 14px, 0) scale3d(0.975, 0.975, 1); transition: transform 0.26s var(--ease-expo);
-  will-change: transform;
 }
 .modal-backdrop.open .modal-dialog { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); }
 .modal-header {
@@ -3150,7 +3127,7 @@ body::before {
 .dossier-kpi {
   position: relative; z-index: 2;
   padding: 0.68rem 0.65rem; text-align: center; background: var(--bg-surface-warm); border: 1px solid #DEC990; border-radius: 8px;
-  will-change: transform; transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 .dossier-kpi:hover {
   z-index: 8; transform: translate3d(0, -5px, 0) scale3d(1.06, 1.06, 1);
@@ -3162,7 +3139,7 @@ body::before {
 .dossier-match-card {
   position: relative; z-index: 2;
   padding: 0.82rem 0.98rem; background: #FFFFFF; border: 1px solid #DFCFA9; border-left: 3.5px solid #C4962C; border-radius: 8px;
-  will-change: transform; transition: transform 0.26s var(--ease-spring), border-color 0.2s ease;
+  transition: transform 0.26s var(--ease-spring), border-color 0.2s ease;
 }
 .dossier-match-card:hover {
   z-index: 8; transform: translate3d(0, -4px, 0) scale3d(1.022, 1.022, 1);
@@ -3189,7 +3166,7 @@ body::before {
 .timeline-item {
   position: relative; z-index: 2;
   display: grid; grid-template-columns: 118px 1fr auto; align-items: center; gap: 0.82rem; padding: 0.7rem 0.92rem; background: #FFFFFF; border: 1px solid var(--border-hairline); border-radius: 8px;
-  will-change: transform; transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, opacity 0.2s ease;
+  transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, opacity 0.2s ease;
 }
 .timeline-item:hover {
   z-index: 8; opacity: 1; transform: translate3d(0, -4px, 0) scale3d(1.022, 1.022, 1);
@@ -3274,7 +3251,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.24s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
-  will-change: transform;
 }
 
 .mt-pin-btn:hover,
@@ -3330,7 +3306,7 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   display: flex;
   flex-direction: column;
   contain: layout style;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease;
 }
 
 .mt-school-pick-box:hover {
@@ -3381,7 +3357,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   font-family: var(--font-sans);
   text-align: center;
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -3425,7 +3400,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   font-weight: 700;
   color: var(--bg-navy);
   transition: transform 0.26s var(--ease-spring);
-  will-change: transform;
 }
 
 .mt-team-pick-card.active .mt-team-pick-code { color: #FFF5CA; }
@@ -3550,7 +3524,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   font-family: var(--font-sans);
   box-shadow: 0 5px 16px rgba(12, 22, 40, 0.07);
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -3623,7 +3596,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   line-height: 1.1;
   color: var(--bg-navy);
   transition: transform 0.26s var(--ease-spring);
-  will-change: transform;
 }
 
 .mt-kpi-val.mono {
@@ -3686,7 +3658,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
-  will-change: transform;
   transition: transform 0.24s var(--ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -3737,7 +3708,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   text-align: left;
   font-family: var(--font-sans);
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -3795,7 +3765,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   font-weight: 700;
   color: var(--ink-secondary);
   transition: transform 0.26s var(--ease-spring);
-  will-change: transform;
 }
 
 .mt-coliseum-stamp.visited .mt-coliseum-name { color: #FFF9E4; }
@@ -3826,7 +3795,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   flex-direction: column;
   gap: 0.65rem;
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -3912,7 +3880,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   font-size: 0.7rem;
   font-weight: 700;
   cursor: pointer;
-  will-change: transform;
   transition: transform 0.24s var(--ease-spring), background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -3992,7 +3959,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   border-radius: 9px;
   background: var(--bg-surface-warm);
   border: 1px solid #DFCFA9;
-  will-change: transform;
   transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -4048,7 +4014,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   font-size: 0.7rem;
   font-weight: 700;
   cursor: pointer;
-  will-change: transform;
   transition: transform 0.24s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease;
 }
 
@@ -4085,7 +4050,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   border-radius: 9px;
   background: var(--bg-surface-warm);
   border: 1px solid #E5D7B7;
-  will-change: transform;
   transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -4167,7 +4131,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   cursor: pointer;
   font-family: var(--font-sans);
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -4201,7 +4164,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   color: #FFF9E4;
   line-height: 1.15;
   transition: transform 0.26s var(--ease-spring);
-  will-change: transform;
 }
 
 .tocv-jump-desc {
@@ -4231,7 +4193,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   cursor: pointer;
   font-family: var(--font-sans);
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -4299,7 +4260,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   cursor: pointer;
   font-family: var(--font-sans);
   contain: layout style;
-  will-change: transform;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -4570,8 +4530,7 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   border: 1.5px solid #DFC47B;
   margin-bottom: 0.72rem;
   box-shadow: inset 0 1px 0 rgba(255, 248, 214, 0.7), 0 4px 12px rgba(12, 22, 40, 0.06);
-  will-change: transform;
-  transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.22s ease;
+  transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .mt-school-judge-box { background: #FAF8F2; }
@@ -4589,8 +4548,7 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
     inset 0 1px 0 rgba(255, 248, 214, 0.36),
     inset 0 0 0 1px rgba(232, 197, 91, 0.22),
     0 10px 24px rgba(4, 10, 24, 0.3);
-  will-change: transform;
-  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, box-shadow 0.24s ease;
+  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease;
 }
 
 .mt-school-pulse-card { margin-top: 0.85rem; }
@@ -4613,7 +4571,6 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   padding: 0.2rem 0.42rem;
   cursor: pointer;
   text-align: right;
-  will-change: transform;
   transition: transform 0.24s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -5061,7 +5018,7 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
 /* Buttons, Tabs, Pills, Navigation, Chips, Table Rows & Modals (.is-hovered mirror) */
 .brand-letter.is-hovered {
   transform: translate3d(0, -4px, 0) scale3d(1.16, 1.16, 1);
-  filter: drop-shadow(0 4px 10px rgba(248, 224, 138, 0.65));
+  text-shadow: 0 3px 12px rgba(248, 224, 138, 0.72);
 }
 
 .view-nav-btn.is-hovered {
@@ -5233,7 +5190,7 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
 }
 
 .audit-pill {
-  transition: transform 0.24s var(--ease-spring), box-shadow 0.2s ease;
+  transition: transform 0.24s var(--ease-spring);
 }
 .audit-pill:hover,
 .audit-pill.is-hovered,
@@ -5272,6 +5229,51 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
 .schedule-fab.is-hovered span {
   max-width: 74px;
   opacity: 1;
+}
+
+/* ============================================================================
+   13B. 120Hz SCROLL-PRIORITY COMPOSITOR & ON-DEMAND GPU LAYER BUDGET
+   Keeps resting compositor layers minimal (~5 instead of 450+), eliminates
+   accidental mid-scroll :hover hit-testing, and skips off-screen footer paint.
+   ============================================================================ */
+html {
+  overscroll-behavior-y: contain;
+}
+
+.workspace.scroll-freeze-hover {
+  pointer-events: none;
+}
+
+.is-hovered {
+  will-change: transform;
+}
+
+.tab-glider {
+  will-change: transform;
+}
+
+.person-tooltip.visible {
+  will-change: transform, opacity;
+}
+
+.modal-backdrop.open .modal-dialog {
+  will-change: transform;
+}
+
+.elite-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 350px;
+}
+
+.standings-table tbody tr,
+.toc-table tbody tr {
+  contain: layout style;
+}
+
+.scroll-reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.22s ease;
 }
 
 /* ============================================================================

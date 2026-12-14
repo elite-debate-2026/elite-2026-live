@@ -7,10 +7,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="./assets/elite-crest.webp" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202611" />
-  <script src="./assets/motions-db.js?v=202611"></script>
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202612" />
+  <script src="./assets/motions-db.js?v=202612"></script>
   <style>
     /* Admin-Exclusive Controls, Smart Point Entry, Private 48 Table & Motions Manager */
     .top-banner-main {
@@ -100,7 +101,7 @@
       font-size: 0.73rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s var(--ease-spring);
+      transition: transform 0.2s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
     .dictation-mic-btn:hover {
       border-color: var(--gold-primary);
@@ -115,8 +116,8 @@
       animation: micPulse 1.2s ease-in-out infinite;
     }
     @keyframes micPulse {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22); }
-      50%      { box-shadow: 0 0 0 7px rgba(220, 38, 38, 0.08); }
+      0%, 100% { transform: scale3d(1, 1, 1); opacity: 1; }
+      50%      { transform: scale3d(1.04, 1.04, 1); opacity: 0.86; }
     }
     .dictation-preview {
       margin-top: 0.55rem;
@@ -185,7 +186,7 @@
       font-size: 0.67rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
     .dict-example-chip:hover {
       background: var(--gold-soft);
@@ -242,7 +243,7 @@
       font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s var(--ease-spring);
+      transition: transform 0.2s var(--ease-spring), border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
     .pending-room-chip:hover {
       background: linear-gradient(135deg, #FFF7D6 0%, #F4DA84 100%);
@@ -374,7 +375,7 @@
       border: 1px solid var(--border-strong);
       background: #FFFFFF;
       color: var(--ink-secondary);
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
     .motion-toggle-btn.is-public {
       background: var(--status-ok-bg);
@@ -512,7 +513,7 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: all 0.16s ease;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
     }
     .side-split-btn:hover { background: var(--gold-soft); border-color: var(--gold-primary); }
     .side-split-inline {
@@ -560,7 +561,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .nudge-btn:hover { background: var(--gold-soft); border-color: var(--gold-primary); color: var(--gold-deep); }
     .member-score-input {
@@ -673,7 +674,7 @@
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
     .sort-pill:hover:not(.active) { border-color: var(--gold-primary); color: var(--bg-navy); }
     .sort-pill.active {
@@ -758,8 +759,7 @@
       color: #FFF4C6;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(7, 20, 41, 0.24), inset 0 1px 0 rgba(255, 248, 214, 0.32);
-      transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
-      will-change: transform;
+      transition: transform 0.28s var(--ease-spring), border-color 0.2s ease;
     }
     .room-gear-btn svg {
       transition: transform 0.36s var(--ease-spring);
@@ -860,6 +860,10 @@
       padding: 0.72rem 0.78rem;
       border-bottom: 1px solid #EDE3C9;
       vertical-align: top;
+    }
+    .tdb-table tbody tr {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 92px;
     }
     .tdb-table tbody tr:hover {
       background: rgba(232, 197, 91, 0.1);
@@ -988,10 +992,10 @@
       overflow: hidden;
       transform: translate3d(0, 14px, 0) scale3d(0.96, 0.96, 1);
       transition: transform 0.26s var(--ease-spring);
-      will-change: transform;
     }
     .assign-float-backdrop.open .assign-float-card {
       transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+      will-change: transform;
     }
     .af-header {
       display: flex;
@@ -1196,7 +1200,7 @@
   <header class="top-banner" id="top-banner">
     <div class="top-banner-main">
       <div class="brand-block">
-        <img src="./elite-crest.png" alt="Escudo E.L.I.T.E. 2026" class="brand-crest" />
+        <img src="./assets/elite-crest.webp" decoding="async" alt="Escudo E.L.I.T.E. 2026" class="brand-crest" />
         <div class="brand-titles">
           <h1 aria-label="E.L.I.T.E. 2026 · PANEL ADMIN"><span class="brand-letter">E.</span><span class="brand-letter">L.</span><span class="brand-letter">I.</span><span class="brand-letter">T.</span><span class="brand-letter">E.</span><span class="brand-title-rest">&nbsp;2026 · PANEL ADMIN</span></h1>
           <p class="brand-acronym">Excellence League for Intelligence, Thought, and Expression</p>
@@ -1216,7 +1220,7 @@
           <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           Mociones (31)
         </button>
-        <a href="./index.html?v=202611" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">
+        <a href="./index.html?v=202612" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">
           Sitio Público
           <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
@@ -6029,9 +6033,15 @@
     document.getElementById('btn-close-topics-db').onclick = document.getElementById('btn-close-topics-db-foot').onclick = () => {
       topicsDbModal.classList.remove('open');
     };
+    let tdbSearchRaf = 0;
     document.getElementById('tdb-search-input').oninput = e => {
       tdbState.query = e.target.value || '';
-      renderTopicsDbModal();
+      if (!tdbSearchRaf) {
+        tdbSearchRaf = window.requestAnimationFrame(() => {
+          tdbSearchRaf = 0;
+          renderTopicsDbModal();
+        });
+      }
     };
     document.querySelectorAll('#tdb-scope-pills [data-tdb-filter]').forEach(btn => {
       btn.onclick = () => {
@@ -6761,94 +6771,177 @@
       }
     });
 
-    // 120Hz Zero-Reflow Pure-GPU Golden Mouse Glint Engine ("El Brillito")
+    // =========================================================================
+    // 120Hz DELEGATED DUAL-TRIGGER HOVER, GLINT & SCROLL-PRIORITY ENGINE
+    // Zero per-card listener overhead · O(1) same-target fast path · Zero hover
+    // churn during 120Hz scroll · Native compositor scroll-timeline progress bar
+    // =========================================================================
+    window.__ELITE_UI_VERSION__ = '202612';
+    const workspaceEl = document.querySelector('.workspace');
+    const ADMIN_HOVER_SELECTOR = [
+      '.brand-letter', '.view-nav-btn', '.btn', '.schedule-mini-chip',
+      '.ledger-cell', '.round-tab', '.legend-chip', '.room-card', '.room-gear-btn',
+      '.bracket-match', '.bracket-team-row', '.bracket-champion-card',
+      '.dossier-btn', '.standings-table tbody tr', '.audit-pill', '.award-pill',
+      '.elite-acronym-card', '.dossier-kpi', '.dossier-match-card', '.timeline-item',
+      '.schedule-fab'
+    ].join(',');
+
     let glintRectEpoch = 0;
     function invalidateGlintRects() { glintRectEpoch++; }
 
-    function bindGlintCards(root = document) {
-      root.querySelectorAll('.glint-card').forEach(card => {
-        if (card.dataset.glintBound) return;
-        card.dataset.glintBound = '1';
-        let rect = null;
-        let rectEpoch = -1;
-        let rafId = 0;
-        let lastX = 0;
-        let lastY = 0;
+    let activeHoverEls = new Set();
+    let lastHoverTarget = null;
+    let isActivelyScrolling = false;
+    let scrollFreezeTimer = 0;
+    let activeGlintCard = null;
+    let activeGlintRect = null;
+    let activeGlintEpoch = -1;
+    let glintRafId = 0;
+    let glintLastX = 0;
+    let glintLastY = 0;
 
-        const applyPos = () => {
-          rafId = 0;
-          if (!rect || rectEpoch !== glintRectEpoch) {
-            rect = card.getBoundingClientRect();
-            rectEpoch = glintRectEpoch;
-          }
-          card.style.setProperty('--gx', `${Math.round(lastX - rect.left)}px`);
-          card.style.setProperty('--gy', `${Math.round(lastY - rect.top)}px`);
-        };
-
-        card.addEventListener('pointerenter', e => {
-          rect = card.getBoundingClientRect();
-          rectEpoch = glintRectEpoch;
-          lastX = e.clientX;
-          lastY = e.clientY;
-          card.classList.add('is-glint');
-          applyPos();
-        }, { passive: true });
-
-        card.addEventListener('pointermove', e => {
-          lastX = e.clientX;
-          lastY = e.clientY;
-          if (!rafId) rafId = window.requestAnimationFrame(applyPos);
-        }, { passive: true });
-
-        const clearGlint = () => {
-          if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
-          card.classList.remove('is-glint');
-          rect = null;
-        };
-        card.addEventListener('pointerleave', clearGlint, { passive: true });
-        card.addEventListener('pointercancel', clearGlint, { passive: true });
-        card.addEventListener('transitionend', e => {
-          if (e.target === card && e.propertyName === 'transform' && card.classList.contains('is-glint')) {
-            rect = card.getBoundingClientRect();
-            rectEpoch = glintRectEpoch;
-          }
-        }, { passive: true });
-      });
+    function resolveAdminTarget(raw) {
+      if (!raw) return null;
+      return raw.nodeType === 1 ? raw : (raw.parentElement || null);
     }
-    bindGlintCards(document);
 
-    // Scroll-Triggered Section Reveal (IntersectionObserver with instant fallback)
-    const revealEls = document.querySelectorAll('.scroll-reveal');
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            obs.unobserve(entry.target);
-          }
+    function applyActiveGlintPos() {
+      glintRafId = 0;
+      if (!activeGlintCard || isActivelyScrolling) return;
+      if (!activeGlintRect || activeGlintEpoch !== glintRectEpoch) {
+        activeGlintRect = activeGlintCard.getBoundingClientRect();
+        activeGlintEpoch = glintRectEpoch;
+      }
+      activeGlintCard.style.setProperty('--gx', `${Math.round(glintLastX - activeGlintRect.left)}px`);
+      activeGlintCard.style.setProperty('--gy', `${Math.round(glintLastY - activeGlintRect.top)}px`);
+    }
+
+    function activateGlintCard(card, clientX, clientY) {
+      if (activeGlintCard && activeGlintCard !== card) {
+        activeGlintCard.classList.remove('is-glint');
+      }
+      activeGlintCard = card;
+      if (!card) {
+        activeGlintRect = null;
+        if (glintRafId) { window.cancelAnimationFrame(glintRafId); glintRafId = 0; }
+        return;
+      }
+      activeGlintRect = card.getBoundingClientRect();
+      activeGlintEpoch = glintRectEpoch;
+      glintLastX = clientX;
+      glintLastY = clientY;
+      card.classList.add('is-glint');
+      applyActiveGlintPos();
+    }
+
+    function clearAdminHover() {
+      lastHoverTarget = null;
+      for (const prev of activeHoverEls) prev.classList.remove('is-hovered');
+      activeHoverEls.clear();
+      activateGlintCard(null, 0, 0);
+    }
+
+    function unfreezeAdminScrollHover() {
+      if (scrollFreezeTimer) { clearTimeout(scrollFreezeTimer); scrollFreezeTimer = 0; }
+      if (!isActivelyScrolling) return;
+      isActivelyScrolling = false;
+      if (workspaceEl) workspaceEl.classList.remove('scroll-freeze-hover');
+    }
+
+    function markAdminActiveScroll() {
+      if (!isActivelyScrolling) {
+        isActivelyScrolling = true;
+        clearAdminHover();
+        if (workspaceEl) workspaceEl.classList.add('scroll-freeze-hover');
+      }
+      if (scrollFreezeTimer) clearTimeout(scrollFreezeTimer);
+      scrollFreezeTimer = setTimeout(unfreezeAdminScrollHover, 95);
+    }
+
+    function syncAdminHover(rawTarget, clientX, clientY) {
+      if (isActivelyScrolling) return;
+      const base = resolveAdminTarget(rawTarget);
+      if (base && base === lastHoverTarget) {
+        if (activeGlintCard) {
+          glintLastX = clientX;
+          glintLastY = clientY;
+          if (!glintRafId) glintRafId = window.requestAnimationFrame(applyActiveGlintPos);
         }
-      }, { rootMargin: '0px 0px 80px 0px', threshold: 0.01 });
-      revealEls.forEach(el => obs.observe(el));
-    } else {
-      revealEls.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      lastHoverTarget = base;
+
+      const nextSet = new Set();
+      let node = base ? base.closest(ADMIN_HOVER_SELECTOR) : null;
+      while (node) {
+        if (!node.disabled) nextSet.add(node);
+        node = node.parentElement ? node.parentElement.closest(ADMIN_HOVER_SELECTOR) : null;
+      }
+      for (const prev of activeHoverEls) {
+        if (!nextSet.has(prev)) prev.classList.remove('is-hovered');
+      }
+      for (const cur of nextSet) {
+        if (!activeHoverEls.has(cur)) cur.classList.add('is-hovered');
+      }
+      activeHoverEls = nextSet;
+
+      const card = base ? base.closest('.glint-card') : null;
+      if (card !== activeGlintCard) {
+        activateGlintCard(card, clientX, clientY);
+      } else if (card) {
+        glintLastX = clientX;
+        glintLastY = clientY;
+        if (!glintRafId) glintRafId = window.requestAnimationFrame(applyActiveGlintPos);
+      }
     }
 
-    // 120Hz Zero-Reflow GPU Scroll Progress Bar + Cached Chapter Offsets
+    function onAdminCursorHover(e) {
+      if (e.pointerType === 'touch' || isActivelyScrolling) return;
+      syncAdminHover(e.target, e.clientX, e.clientY);
+    }
+    function onAdminCursorLeave(e) {
+      if (e.pointerType === 'touch' || isActivelyScrolling) return;
+      if (!e.relatedTarget) { clearAdminHover(); return; }
+      syncAdminHover(e.relatedTarget, e.clientX, e.clientY);
+    }
+
+    document.addEventListener('pointerover', onAdminCursorHover, { passive: true });
+    document.addEventListener('pointermove', onAdminCursorHover, { passive: true });
+    document.addEventListener('mouseover', onAdminCursorHover, { passive: true });
+    document.addEventListener('mousemove', onAdminCursorHover, { passive: true });
+    document.addEventListener('pointerout', onAdminCursorLeave, { passive: true });
+    document.addEventListener('mouseout', onAdminCursorLeave, { passive: true });
+    document.addEventListener('pointerdown', unfreezeAdminScrollHover, { passive: true });
+    document.documentElement.addEventListener('mouseleave', clearAdminHover, { passive: true });
+    document.addEventListener('pointercancel', clearAdminHover, { passive: true });
+    window.addEventListener('blur', clearAdminHover, { passive: true });
+    document.addEventListener('transitionend', e => {
+      if (activeGlintCard && e.target === activeGlintCard && e.propertyName === 'transform') {
+        activeGlintRect = activeGlintCard.getBoundingClientRect();
+        activeGlintEpoch = glintRectEpoch;
+      }
+    }, { passive: true });
+
+    function bindGlintCards() { /* Handled automatically by delegated 120Hz engine */ }
+
+    // 120Hz Zero-Reflow Scroll Engine (Native GPU Compositor Scroll-Timeline + Cached Chapter Offsets)
     const topBanner = document.getElementById('top-banner');
     const scrollProgressBar = document.getElementById('scroll-progress-bar');
+    const hasNativeScrollTimeline = Boolean(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
     const chapterNavLinks = Array.from(document.querySelectorAll('.view-nav-btn[data-chapter]'));
     const chapterIds = chapterNavLinks.map(a => a.dataset.chapter);
     let scrollTicking = false;
     let cachedMaxScroll = 0;
+    let cachedBannerBottom = 120;
     let cachedPivotOffset = 168;
     let cachedChapterTops = [];
-    let lastScrolled = false;
     let lastActiveChapter = '';
 
     function refreshScrollMetrics() {
       cachedMaxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const bannerH = topBanner ? topBanner.offsetHeight : 120;
-      cachedPivotOffset = bannerH + 48;
+      cachedBannerBottom = topBanner ? (topBanner.offsetHeight || 120) : 120;
+      cachedPivotOffset = cachedBannerBottom + 48;
       const scrollY = window.scrollY || 0;
       cachedChapterTops = chapterIds.map(cid => {
         const el = document.getElementById(cid);
@@ -6860,12 +6953,12 @@
     function updateScrollChrome() {
       scrollTicking = false;
       const y = window.scrollY || 0;
-      const isScrolled = y > 10;
-      if (topBanner && isScrolled !== lastScrolled) {
-        lastScrolled = isScrolled;
-        topBanner.classList.toggle('scrolled', isScrolled);
+      if (activeAbbrBtn) {
+        const r = activeAbbrBtn.getBoundingClientRect();
+        if (r.top < cachedBannerBottom || r.bottom > window.innerHeight) hideColPopover();
+        else showColPopover(activeAbbrBtn);
       }
-      if (scrollProgressBar) {
+      if (!hasNativeScrollTimeline && scrollProgressBar) {
         const ratio = cachedMaxScroll > 0 ? Math.max(0, Math.min(1, y / cachedMaxScroll)) : 0;
         scrollProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }
@@ -6880,13 +6973,8 @@
       }
     }
     window.addEventListener('scroll', () => {
+      markAdminActiveScroll();
       invalidateGlintRects();
-      if (activeAbbrBtn) {
-        const r = activeAbbrBtn.getBoundingClientRect();
-        const topGuard = (topBanner?.getBoundingClientRect().bottom || 120);
-        if (r.top < topGuard || r.bottom > window.innerHeight) hideColPopover();
-        else showColPopover(activeAbbrBtn);
-      }
       if (!scrollTicking) {
         scrollTicking = true;
         window.requestAnimationFrame(updateScrollChrome);
