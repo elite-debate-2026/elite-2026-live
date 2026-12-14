@@ -1,0 +1,24 @@
+{
+  "name": "E.L.I.T.E. 2026 — Sitio Oficial en Vivo",
+  "short_name": "E.L.I.T.E. 2026",
+  "description": "Portal oficial en vivo de E.L.I.T.E. First Edition 2026: 8 Coliseos, Gran Auditorio, Equipos, Libro de reglas y Tabla de puntos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07183B",
+  "theme_color": "#07183B",
+  "icons": [
+    {
+      "src": "./assets/favicon-192x192.png?v=202615",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/favicon-512x512.png?v=202615",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
