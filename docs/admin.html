@@ -6,12 +6,13 @@
   <title>E.L.I.T.E. 2026 — Panel Admin Interactivo (En Vivo)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.github.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./assets/elite-crest.webp" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202612" />
-  <script src="./assets/motions-db.js?v=202612"></script>
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202613" />
+  <script src="./assets/motions-db.js?v=202613"></script>
   <style>
     /* Admin-Exclusive Controls, Smart Point Entry, Private 48 Table & Motions Manager */
     .top-banner-main {
@@ -985,7 +986,8 @@
       background: #FCFBF8;
       border: 2px solid #E8C55B;
       box-shadow:
-        inset 0 0 0 1px rgba(255, 248, 214, 0.46),
+        inset 0 0 0 2.5px #071429,
+        inset 0 0 0 3.5px rgba(248, 224, 138, 0.48),
         0 0 0 1px rgba(248, 224, 138, 0.34),
         0 28px 72px rgba(2, 6, 16, 0.8),
         0 0 38px rgba(232, 197, 91, 0.28);
@@ -1220,7 +1222,7 @@
           <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           Mociones (31)
         </button>
-        <a href="./index.html?v=202612" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">
+        <a href="./index.html?v=202613" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">
           Sitio Público
           <svg class="ui-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
         </a>
@@ -2078,6 +2080,10 @@
     const LIVE_MIRROR_KEY = 'elite_2026_live_public_mirror';
     let cachedHeadSha = null;
     let cachedTreeSha = null;
+    let cachedCryptoKey = null;
+    let cachedCryptoToken = null;
+    let lastPublishedPrivateAt = null;
+    let prewarmPromise = null;
     let pendingPublish = null;
     let liveBroadcastChannel = null;
     try { if ('BroadcastChannel' in window) liveBroadcastChannel = new BroadcastChannel(LIVE_CHANNEL_NAME); } catch (_) {}
@@ -2515,9 +2521,12 @@
     }
 
     async function deriveAdminKey(token) {
+      if (cachedCryptoKey && cachedCryptoToken === token) return cachedCryptoKey;
       const enc = new TextEncoder().encode(token + ':elite-2026-private-v1');
       const digest = await window.crypto.subtle.digest('SHA-256', enc);
-      return window.crypto.subtle.importKey('raw', digest, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+      cachedCryptoKey = await window.crypto.subtle.importKey('raw', digest, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+      cachedCryptoToken = token;
+      return cachedCryptoKey;
     }
 
     async function encryptPrivateStore(storeObj, token) {
@@ -2621,6 +2630,7 @@
       const cloudTs = decrypted.updatedAt ? Date.parse(decrypted.updatedAt) : 0;
       if (!localTs || cloudTs >= localTs) {
         privateStore = decrypted;
+        lastPublishedPrivateAt = privateStore.updatedAt || null;
         savePrivateLocal();
         return true;
       }
@@ -2671,10 +2681,46 @@
       } catch (_) {}
     }
 
+    // Background HEAD + Tree SHA pre-warmer: eliminates 2 full HTTPS roundtrips from the first live publish!
+    function prewarmGitHubHead(force = false) {
+      const token = getToken();
+      if (!token) return null;
+      if (!force && cachedHeadSha && cachedTreeSha) return Promise.resolve(true);
+      if (prewarmPromise && !force) return prewarmPromise;
+      const base = `https://api.github.com/repos/${OWNER}/${REPO}/git`;
+      const headers = { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' };
+      prewarmPromise = (async () => {
+        try {
+          const refRes = await fetch(`${base}/ref/heads/main`, { headers, cache: 'no-store' });
+          if (!refRes.ok) return false;
+          const refData = await refRes.json();
+          const headSha = refData?.object?.sha;
+          if (!headSha) return false;
+          const commitRes = await fetch(`${base}/commits/${headSha}`, { headers, cache: 'no-store' });
+          if (!commitRes.ok) return false;
+          const commitData = await commitRes.json();
+          if (commitData?.tree?.sha) {
+            cachedHeadSha = headSha;
+            cachedTreeSha = commitData.tree.sha;
+            return true;
+          }
+          return false;
+        } catch (_) {
+          return false;
+        } finally {
+          prewarmPromise = null;
+        }
+      })();
+      return prewarmPromise;
+    }
+
     async function loadInitialState() {
       try {
         let loaded = null;
         const token = getToken();
+        // Run public state fetch, encrypted private store fetch, AND Git HEAD pre-warm concurrently!
+        const privateTask = loadPrivateFromCloud().catch(() => false);
+        if (token) prewarmGitHubHead(false);
         // When authenticated, read directly from GitHub API first so reloading Admin seconds after publishing NEVER loads stale Pages CDN!
         if (token) {
           try {
@@ -2697,7 +2743,7 @@
         state = loaded;
         state.includeThirdPlace = false;
         if (!state.scheduleControl) state.scheduleControl = { mode: 'auto', offsetMinutes: 0, manualBlockId: null };
-        await loadPrivateFromCloud();
+        await privateTask;
         updateTokenBanner();
         render();
       } catch (e) {
@@ -2751,9 +2797,9 @@
       return out?.commit?.sha || null;
     }
 
-    // Single Atomic Multi-File Git Commit via GitHub Git Data API
-    // Commits BOTH docs/state.json AND docs/admin_private.json in 1 single commit (parallel blob uploads + SHA cache)
-    // Eliminates double GitHub Pages build cancellations & cuts write latency dramatically!
+    // Single Atomic Multi-File Git Commit via GitHub Git Data API (Zero-Blob-Roundtrip Fast Path)
+    // Embeds UTF-8 content inline in POST /git/trees + pre-warmed HEAD/Tree SHA cache:
+    // Cuts EVERY live publish to just 3 lightweight HTTPS calls (Tree -> Commit -> Ref)!
     async function createAtomicGitHubCommit(filesMap, commitMsg, token, attempt = 0) {
       const base = `https://api.github.com/repos/${OWNER}/${REPO}/git`;
       const headers = {
@@ -2762,7 +2808,10 @@
         'Content-Type': 'application/json'
       };
 
-      // 1. Ensure we have HEAD commit SHA + base tree SHA (cached across rapid consecutive saves!)
+      // 1. Reuse in-flight background pre-warm or fetch HEAD + base tree SHA on cold/retry path
+      if (prewarmPromise && attempt === 0) {
+        try { await prewarmPromise; } catch (_) {}
+      }
       if (!cachedHeadSha || !cachedTreeSha || attempt > 0) {
         const refRes = await fetch(`${base}/ref/heads/main`, { headers, cache: 'no-store' });
         if (!refRes.ok) throw new Error('No se pudo leer rama main (HTTP ' + refRes.status + ')');
@@ -2775,27 +2824,17 @@
         cachedTreeSha = commitData.tree.sha;
       }
 
-      // 2. Upload all changed blobs in parallel!
-      const entries = Object.entries(filesMap);
-      const blobResults = await Promise.all(entries.map(async ([path, contentStr]) => {
-        const bRes = await fetch(`${base}/blobs`, {
-          method: 'POST',
-          headers,
-          body: JSON.stringify({ content: utf8ToB64(contentStr), encoding: 'base64' })
-        });
-        if (!bRes.ok) {
-          const eObj = await bRes.json().catch(() => ({}));
-          throw new Error(eObj.message || ('Error blob ' + path));
-        }
-        const bData = await bRes.json();
-        return { path, mode: '100644', type: 'blob', sha: bData.sha };
+      // 2. Create 1 atomic tree with inline UTF-8 content (eliminates POST /git/blobs roundtrip!)
+      const treeEntries = Object.entries(filesMap).map(([path, contentStr]) => ({
+        path,
+        mode: '100644',
+        type: 'blob',
+        content: contentStr
       }));
-
-      // 3. Create 1 atomic tree referencing all updated files
       const treeRes = await fetch(`${base}/trees`, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ base_tree: cachedTreeSha, tree: blobResults })
+        body: JSON.stringify({ base_tree: cachedTreeSha, tree: treeEntries })
       });
       if (!treeRes.ok) {
         cachedHeadSha = null;
@@ -2805,7 +2844,7 @@
       }
       const treeData = await treeRes.json();
 
-      // 4. Create 1 atomic commit
+      // 3. Create 1 atomic commit
       const newCommitRes = await fetch(`${base}/commits`, {
         method: 'POST',
         headers,
@@ -2823,7 +2862,7 @@
       }
       const newCommitData = await newCommitRes.json();
 
-      // 5. Fast-forward refs/heads/main atomically
+      // 4. Fast-forward refs/heads/main atomically
       const patchRes = await fetch(`${base}/refs/heads/main`, {
         method: 'PATCH',
         headers,
@@ -2849,7 +2888,7 @@
       const privateOnly = Boolean(opts.privateOnly);
       const includePrivate = opts.includePrivate !== false;
 
-      // Layer 0: Instant same-browser / auditorium projector mirror (< 30 ms, BEFORE GitHub network roundtrip!)
+      // Layer 0: Instant same-browser / auditorium projector mirror (< 10 ms, BEFORE GitHub network roundtrip!)
       let publicPayload = null;
       if (!privateOnly) {
         publicPayload = sanitizePublicState(state);
@@ -2875,14 +2914,18 @@
 
       isPublishing = true;
       const t0 = performance.now();
-      setStatus(privateOnly ? 'Guardando respaldo privado cifrado…' : 'Publicando commit atómico en vivo…');
+      setStatus(privateOnly ? 'Guardando respaldo privado cifrado…' : 'Publicando commit atómico ultra-rápido…');
       try {
         const filesMap = {};
         if (!privateOnly) {
           // Compact JSON reduces state.json size ~48% for faster upload & instant mobile download!
           filesMap[FILE_PATH] = JSON.stringify(publicPayload) + '\n';
         }
-        if (includePrivate) {
+        const privateDirty = Boolean(
+          privateOnly ||
+          (includePrivate && (!lastPublishedPrivateAt || !privateStore.updatedAt || privateStore.updatedAt !== lastPublishedPrivateAt))
+        );
+        if (privateDirty) {
           if (!privateStore.updatedAt) privateStore.updatedAt = new Date().toISOString();
           savePrivateLocal();
           const encryptedEnvelope = await encryptPrivateStore(privateStore, token);
@@ -2905,6 +2948,10 @@
           }
         }
 
+        if (privateDirty && privateStore.updatedAt) {
+          lastPublishedPrivateAt = privateStore.updatedAt;
+        }
+
         if (!privateOnly && commitSha) {
           broadcastPublicMirror(publicPayload, commitSha);
           try {
@@ -2918,13 +2965,13 @@
           } catch (_) {}
         }
 
-        const elapsedSec = ((performance.now() - t0) / 1000).toFixed(1);
+        const elapsedSec = ((performance.now() - t0) / 1000).toFixed(2);
         const shortSha = commitSha ? ` · #${commitSha.slice(0, 7)}` : '';
         const t = new Date().toLocaleTimeString('es-CO');
         if (privateOnly) {
           setStatus(`Respaldo privado cifrado guardado en ${elapsedSec} s${shortSha} (${t}) — Sin cambios públicos.`);
         } else {
-          setStatus(`Publicado EN VIVO en ${elapsedSec} s${shortSha} (${t}) — Sincronización acelerada activa para público y auditorio.`);
+          setStatus(`Publicado EN VIVO en ${elapsedSec} s${shortSha} (${t}) — Sincronización ultra-rápida activa para público y auditorio.`);
         }
         return true;
       } catch (err) {
@@ -2936,7 +2983,7 @@
         if (pendingPublish) {
           const next = pendingPublish;
           pendingPublish = null;
-          setTimeout(() => publishToGitHub(next.commitMsg, { privateOnly: next.privateOnly, includePrivate: next.includePrivate }), 40);
+          setTimeout(() => publishToGitHub(next.commitMsg, { privateOnly: next.privateOnly, includePrivate: next.includePrivate }), 15);
         }
       }
     }
@@ -6724,11 +6771,19 @@
       document.getElementById('token-modal').classList.remove('open');
       cachedHeadSha = null;
       cachedTreeSha = null;
+      cachedCryptoKey = null;
+      cachedCryptoToken = null;
+      lastPublishedPrivateAt = null;
       await loadInitialState();
       showToast('Llave Admin guardada y sincronizada en vivo');
     };
     document.getElementById('btn-clear-token').onclick = () => {
       localStorage.removeItem(TOKEN_KEY);
+      cachedHeadSha = null;
+      cachedTreeSha = null;
+      cachedCryptoKey = null;
+      cachedCryptoToken = null;
+      lastPublishedPrivateAt = null;
       document.getElementById('token-input').value = '';
       updateTokenBanner();
       showToast('Llave Admin borrada de este navegador', 'warn');
@@ -6776,7 +6831,7 @@
     // Zero per-card listener overhead · O(1) same-target fast path · Zero hover
     // churn during 120Hz scroll · Native compositor scroll-timeline progress bar
     // =========================================================================
-    window.__ELITE_UI_VERSION__ = '202612';
+    window.__ELITE_UI_VERSION__ = '202613';
     const workspaceEl = document.querySelector('.workspace');
     const ADMIN_HOVER_SELECTOR = [
       '.brand-letter', '.view-nav-btn', '.btn', '.schedule-mini-chip',

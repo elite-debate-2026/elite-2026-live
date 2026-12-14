@@ -76,6 +76,24 @@
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* E.L.I.T.E. 2026 Official Crest Heraldic SVG Contours (100% static GPU-cached, zero DOM nodes) */
+  --crest-portal-corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFBE0'/%3E%3Cstop offset='32%25' stop-color='%23F4D36C'/%3E%3Cstop offset='68%25' stop-color='%23C89522'/%3E%3Cstop offset='100%25' stop-color='%238A5F0D'/%3E%3C/linearGradient%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFDF0'/%3E%3Cstop offset='55%25' stop-color='%23EBC454'/%3E%3Cstop offset='100%25' stop-color='%239A6C14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M2.5 2.5 C7.5 3 13 6 16.5 10.5 L10.5 16.5 C6 13 3 7.5 2.5 2.5 Z' fill='url(%23g)' stroke='%234C3105' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M4.5 4.5 L12.5 12.5' stroke='%23FFFCE4' stroke-width='0.9' stroke-linecap='round' opacity='0.85'/%3E%3Cpath d='M12 7.5 C16 2.5 23 2 28 5.2 C25 5.4 22.5 6.8 21 8.5 C26.5 6.2 33.5 6.2 39 9.2 C42.5 11 45.2 9.4 45.2 6.8 C45.2 4.6 43.2 3.8 41.6 4.8 C40.5 5.5 40.7 6.8 41.8 7.1 C39.5 7.9 35.5 5.2 29.8 4.4 C33 2.5 36.8 2.2 40 3.2 C34.5 0.5 26 0.8 19.5 4 C16.5 2.5 13 3.2 10.5 6.2 Z' fill='url(%23g)' stroke='%234C3105' stroke-width='0.95' stroke-linejoin='round'/%3E%3Cpath d='M7.5 12 C2.5 16 2 23 5.2 28 C5.4 25 6.8 22.5 8.5 21 C6.2 26.5 6.2 33.5 9.2 39 C11 42.5 9.4 45.2 6.8 45.2 C4.6 45.2 3.8 43.2 4.8 41.6 C5.5 40.5 6.8 40.7 7.1 41.8 C7.9 39.5 5.2 35.5 4.4 29.8 C2.5 33 2.2 36.8 3.2 40 C0.5 34.5 0.8 26 4 19.5 C2.5 16.5 3.2 13 6.2 10.5 Z' fill='url(%23g)' stroke='%234C3105' stroke-width='0.95' stroke-linejoin='round'/%3E%3Cpath d='M10.5 34 V12.5 Q10.5 10.5 12.5 10.5 H34' fill='none' stroke='%234C3105' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M10.5 34 V12.5 Q10.5 10.5 12.5 10.5 H34' fill='none' stroke='url(%23h)' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M14.5 24 C14.5 17.5 17.5 14.5 24 14.5 C20.5 16.5 16.5 20.5 14.5 24 Z' fill='url(%23h)' stroke='%234C3105' stroke-width='0.75'/%3E%3Ccircle cx='14.2' cy='14.2' r='2.1' fill='%23FFFBE0' stroke='%235A3B07' stroke-width='0.8'/%3E%3C/svg%3E");
+  --crest-portal-finial: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 34'%3E%3Cdefs%3E%3ClinearGradient id='fg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFFCE4'/%3E%3Cstop offset='38%25' stop-color='%23F4D36C'/%3E%3Cstop offset='76%25' stop-color='%23C69322'/%3E%3Cstop offset='100%25' stop-color='%237F560C'/%3E%3C/linearGradient%3E%3ClinearGradient id='rail' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23C69322' stop-opacity='0'/%3E%3Cstop offset='14%25' stop-color='%23D9AB3A'/%3E%3Cstop offset='50%25' stop-color='%23FFFBE0'/%3E%3Cstop offset='86%25' stop-color='%23D9AB3A'/%3E%3Cstop offset='100%25' stop-color='%23C69322' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 28.5 L42 26.5 H198 L234 28.5 L198 31 H42 Z' fill='url(%23rail)' stroke='%234E3306' stroke-width='0.75'/%3E%3Cpath d='M107 26.5 C98 21 90 12 81 10.5 C76 9.8 73.5 13 75.5 16 C77.2 18.4 80.8 18 81.2 15.6 C83.5 18 87.5 22 93 26.5 Z' fill='url(%23fg)' stroke='%234C3105' stroke-width='0.95' stroke-linejoin='round'/%3E%3Cpath d='M133 26.5 C142 21 150 12 159 10.5 C164 9.8 166.5 13 164.5 16 C162.8 18.4 159.2 18 158.8 15.6 C156.5 18 152.5 22 147 26.5 Z' fill='url(%23fg)' stroke='%234C3105' stroke-width='0.95' stroke-linejoin='round'/%3E%3Cpath d='M88 26.5 C77 20 64 15.5 52 18.5 C46 20 43.5 23.8 46.5 25.8 C49 27.4 52.5 25.6 52 23.2 C57 21.8 66 23 76 26.5 Z' fill='url(%23fg)' stroke='%234C3105' stroke-width='0.9' stroke-linejoin='round'/%3E%3Cpath d='M152 26.5 C163 20 176 15.5 188 18.5 C194 20 196.5 23.8 193.5 25.8 C191 27.4 187.5 25.6 188 23.2 C183 21.8 174 23 164 26.5 Z' fill='url(%23fg)' stroke='%234C3105' stroke-width='0.9' stroke-linejoin='round'/%3E%3Cpath d='M111 25 C106 16 101 9.5 96 6.5 C98 13 101 19 105 26 Z' fill='url(%23fg)' stroke='%234C3105' stroke-width='0.9' stroke-linejoin='round'/%3E%3Cpath d='M129 25 C134 16 139 9.5 144 6.5 C142 13 139 19 135 26 Z' fill='url(%23fg)' stroke='%234C3105' stroke-width='0.9' stroke-linejoin='round'/%3E%3Cpath d='M108.5 27 C109 18 113.5 9 120 2 C126.5 9 131 18 131.5 27 L120 31.5 Z' fill='url(%23fg)' stroke='%234C3105' stroke-width='1.05' stroke-linejoin='round'/%3E%3Cpath d='M120 5.5 L123.5 23.5 L120 28.5 L116.5 23.5 Z' fill='%23FFFCE4' opacity='0.72'/%3E%3Ccircle cx='62' cy='14.5' r='2.1' fill='%23FFF9D6' stroke='%235A3B07' stroke-width='0.75'/%3E%3Ccircle cx='178' cy='14.5' r='2.1' fill='%23FFF9D6' stroke='%235A3B07' stroke-width='0.75'/%3E%3Ccircle cx='34' cy='25.5' r='1.8' fill='%23F4D36C' stroke='%235A3B07' stroke-width='0.7'/%3E%3Ccircle cx='206' cy='25.5' r='1.8' fill='%23F4D36C' stroke='%235A3B07' stroke-width='0.7'/%3E%3C/svg%3E");
+  --crest-plaque-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg%3E%3Cpath d='M1 26 V2 Q1 1 2 1 H26' fill='none' stroke='%23FFF5C8' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M4.2 21 V5 Q4.2 4.2 5 4.2 H21' fill='none' stroke='%23E5BD4E' stroke-width='1' stroke-linecap='round' opacity='0.88'/%3E%3Cpath d='M4.5 14.5 C4.5 8.5 8.5 4.5 14.5 4.5 C12.5 7.5 11.2 8.8 10 10 C8.8 11.2 7.5 12.5 4.5 14.5 Z' fill='%23FFF5C8' stroke='%236B480A' stroke-width='0.55'/%3E%3Cpath d='M14.5 4.5 C17.5 4.5 19.2 6.2 18.2 7.8 C17.4 9 15.8 8.4 16 7.2' fill='none' stroke='%23FFF5C8' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M4.5 14.5 C4.5 17.5 6.2 19.2 7.8 18.2 C9 17.4 8.4 15.8 7.2 16' fill='none' stroke='%23FFF5C8' stroke-width='1.15' stroke-linecap='round'/%3E%3Ccircle cx='7.4' cy='7.4' r='1.55' fill='%23FFF5C8'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-plaque-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg transform='translate(28,0) scale(-1,1)'%3E%3Cpath d='M1 26 V2 Q1 1 2 1 H26' fill='none' stroke='%23FFF5C8' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M4.2 21 V5 Q4.2 4.2 5 4.2 H21' fill='none' stroke='%23E5BD4E' stroke-width='1' stroke-linecap='round' opacity='0.88'/%3E%3Cpath d='M4.5 14.5 C4.5 8.5 8.5 4.5 14.5 4.5 C12.5 7.5 11.2 8.8 10 10 C8.8 11.2 7.5 12.5 4.5 14.5 Z' fill='%23FFF5C8' stroke='%236B480A' stroke-width='0.55'/%3E%3Cpath d='M14.5 4.5 C17.5 4.5 19.2 6.2 18.2 7.8 C17.4 9 15.8 8.4 16 7.2' fill='none' stroke='%23FFF5C8' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M4.5 14.5 C4.5 17.5 6.2 19.2 7.8 18.2 C9 17.4 8.4 15.8 7.2 16' fill='none' stroke='%23FFF5C8' stroke-width='1.15' stroke-linecap='round'/%3E%3Ccircle cx='7.4' cy='7.4' r='1.55' fill='%23FFF5C8'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-plaque-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg transform='translate(0,28) scale(1,-1)'%3E%3Cpath d='M1 26 V2 Q1 1 2 1 H26' fill='none' stroke='%23FFF5C8' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M4.2 21 V5 Q4.2 4.2 5 4.2 H21' fill='none' stroke='%23E5BD4E' stroke-width='1' stroke-linecap='round' opacity='0.88'/%3E%3Cpath d='M4.5 14.5 C4.5 8.5 8.5 4.5 14.5 4.5 C12.5 7.5 11.2 8.8 10 10 C8.8 11.2 7.5 12.5 4.5 14.5 Z' fill='%23FFF5C8' stroke='%236B480A' stroke-width='0.55'/%3E%3Cpath d='M14.5 4.5 C17.5 4.5 19.2 6.2 18.2 7.8 C17.4 9 15.8 8.4 16 7.2' fill='none' stroke='%23FFF5C8' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M4.5 14.5 C4.5 17.5 6.2 19.2 7.8 18.2 C9 17.4 8.4 15.8 7.2 16' fill='none' stroke='%23FFF5C8' stroke-width='1.15' stroke-linecap='round'/%3E%3Ccircle cx='7.4' cy='7.4' r='1.55' fill='%23FFF5C8'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-plaque-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg transform='translate(28,28) scale(-1,-1)'%3E%3Cpath d='M1 26 V2 Q1 1 2 1 H26' fill='none' stroke='%23FFF5C8' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M4.2 21 V5 Q4.2 4.2 5 4.2 H21' fill='none' stroke='%23E5BD4E' stroke-width='1' stroke-linecap='round' opacity='0.88'/%3E%3Cpath d='M4.5 14.5 C4.5 8.5 8.5 4.5 14.5 4.5 C12.5 7.5 11.2 8.8 10 10 C8.8 11.2 7.5 12.5 4.5 14.5 Z' fill='%23FFF5C8' stroke='%236B480A' stroke-width='0.55'/%3E%3Cpath d='M14.5 4.5 C17.5 4.5 19.2 6.2 18.2 7.8 C17.4 9 15.8 8.4 16 7.2' fill='none' stroke='%23FFF5C8' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M4.5 14.5 C4.5 17.5 6.2 19.2 7.8 18.2 C9 17.4 8.4 15.8 7.2 16' fill='none' stroke='%23FFF5C8' stroke-width='1.15' stroke-linecap='round'/%3E%3Ccircle cx='7.4' cy='7.4' r='1.55' fill='%23FFF5C8'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-folio-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg%3E%3Cpath d='M1 26 V2 Q1 1 2 1 H26' fill='none' stroke='%23B8841B' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M4.2 21 V5 Q4.2 4.2 5 4.2 H21' fill='none' stroke='%23D9AE43' stroke-width='1' stroke-linecap='round' opacity='0.88'/%3E%3Cpath d='M4.5 14.5 C4.5 8.5 8.5 4.5 14.5 4.5 C12.5 7.5 11.2 8.8 10 10 C8.8 11.2 7.5 12.5 4.5 14.5 Z' fill='%23B8841B' stroke='%236E4A09' stroke-width='0.55'/%3E%3Cpath d='M14.5 4.5 C17.5 4.5 19.2 6.2 18.2 7.8 C17.4 9 15.8 8.4 16 7.2' fill='none' stroke='%23B8841B' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M4.5 14.5 C4.5 17.5 6.2 19.2 7.8 18.2 C9 17.4 8.4 15.8 7.2 16' fill='none' stroke='%23B8841B' stroke-width='1.15' stroke-linecap='round'/%3E%3Ccircle cx='7.4' cy='7.4' r='1.55' fill='%23B8841B'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-folio-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg transform='translate(28,0) scale(-1,1)'%3E%3Cpath d='M1 26 V2 Q1 1 2 1 H26' fill='none' stroke='%23B8841B' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M4.2 21 V5 Q4.2 4.2 5 4.2 H21' fill='none' stroke='%23D9AE43' stroke-width='1' stroke-linecap='round' opacity='0.88'/%3E%3Cpath d='M4.5 14.5 C4.5 8.5 8.5 4.5 14.5 4.5 C12.5 7.5 11.2 8.8 10 10 C8.8 11.2 7.5 12.5 4.5 14.5 Z' fill='%23B8841B' stroke='%236E4A09' stroke-width='0.55'/%3E%3Cpath d='M14.5 4.5 C17.5 4.5 19.2 6.2 18.2 7.8 C17.4 9 15.8 8.4 16 7.2' fill='none' stroke='%23B8841B' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M4.5 14.5 C4.5 17.5 6.2 19.2 7.8 18.2 C9 17.4 8.4 15.8 7.2 16' fill='none' stroke='%23B8841B' stroke-width='1.15' stroke-linecap='round'/%3E%3Ccircle cx='7.4' cy='7.4' r='1.55' fill='%23B8841B'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-folio-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg transform='translate(0,28) scale(1,-1)'%3E%3Cpath d='M1 26 V2 Q1 1 2 1 H26' fill='none' stroke='%23B8841B' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M4.2 21 V5 Q4.2 4.2 5 4.2 H21' fill='none' stroke='%23D9AE43' stroke-width='1' stroke-linecap='round' opacity='0.88'/%3E%3Cpath d='M4.5 14.5 C4.5 8.5 8.5 4.5 14.5 4.5 C12.5 7.5 11.2 8.8 10 10 C8.8 11.2 7.5 12.5 4.5 14.5 Z' fill='%23B8841B' stroke='%236E4A09' stroke-width='0.55'/%3E%3Cpath d='M14.5 4.5 C17.5 4.5 19.2 6.2 18.2 7.8 C17.4 9 15.8 8.4 16 7.2' fill='none' stroke='%23B8841B' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M4.5 14.5 C4.5 17.5 6.2 19.2 7.8 18.2 C9 17.4 8.4 15.8 7.2 16' fill='none' stroke='%23B8841B' stroke-width='1.15' stroke-linecap='round'/%3E%3Ccircle cx='7.4' cy='7.4' r='1.55' fill='%23B8841B'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-folio-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cg transform='translate(28,28) scale(-1,-1)'%3E%3Cpath d='M1 26 V2 Q1 1 2 1 H26' fill='none' stroke='%23B8841B' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M4.2 21 V5 Q4.2 4.2 5 4.2 H21' fill='none' stroke='%23D9AE43' stroke-width='1' stroke-linecap='round' opacity='0.88'/%3E%3Cpath d='M4.5 14.5 C4.5 8.5 8.5 4.5 14.5 4.5 C12.5 7.5 11.2 8.8 10 10 C8.8 11.2 7.5 12.5 4.5 14.5 Z' fill='%23B8841B' stroke='%236E4A09' stroke-width='0.55'/%3E%3Cpath d='M14.5 4.5 C17.5 4.5 19.2 6.2 18.2 7.8 C17.4 9 15.8 8.4 16 7.2' fill='none' stroke='%23B8841B' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M4.5 14.5 C4.5 17.5 6.2 19.2 7.8 18.2 C9 17.4 8.4 15.8 7.2 16' fill='none' stroke='%23B8841B' stroke-width='1.15' stroke-linecap='round'/%3E%3Ccircle cx='7.4' cy='7.4' r='1.55' fill='%23B8841B'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-mini-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cg%3E%3Cpath d='M1 16 V1.5 Q1 1 1.5 1 H16' fill='none' stroke='%23BE8B1E' stroke-width='1.65' stroke-linecap='round'/%3E%3Cpath d='M3.5 10.5 C3.5 6.2 6.2 3.5 10.5 3.5 C8.6 5.8 5.8 8.6 3.5 10.5 Z' fill='%23EACA64' stroke='%23BE8B1E' stroke-width='0.5'/%3E%3Ccircle cx='5.4' cy='5.4' r='1.1' fill='%23BE8B1E'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-mini-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cg transform='translate(18,0) scale(-1,1)'%3E%3Cpath d='M1 16 V1.5 Q1 1 1.5 1 H16' fill='none' stroke='%23BE8B1E' stroke-width='1.65' stroke-linecap='round'/%3E%3Cpath d='M3.5 10.5 C3.5 6.2 6.2 3.5 10.5 3.5 C8.6 5.8 5.8 8.6 3.5 10.5 Z' fill='%23EACA64' stroke='%23BE8B1E' stroke-width='0.5'/%3E%3Ccircle cx='5.4' cy='5.4' r='1.1' fill='%23BE8B1E'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-mini-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cg transform='translate(0,18) scale(1,-1)'%3E%3Cpath d='M1 16 V1.5 Q1 1 1.5 1 H16' fill='none' stroke='%23BE8B1E' stroke-width='1.65' stroke-linecap='round'/%3E%3Cpath d='M3.5 10.5 C3.5 6.2 6.2 3.5 10.5 3.5 C8.6 5.8 5.8 8.6 3.5 10.5 Z' fill='%23EACA64' stroke='%23BE8B1E' stroke-width='0.5'/%3E%3Ccircle cx='5.4' cy='5.4' r='1.1' fill='%23BE8B1E'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-mini-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cg transform='translate(18,18) scale(-1,-1)'%3E%3Cpath d='M1 16 V1.5 Q1 1 1.5 1 H16' fill='none' stroke='%23BE8B1E' stroke-width='1.65' stroke-linecap='round'/%3E%3Cpath d='M3.5 10.5 C3.5 6.2 6.2 3.5 10.5 3.5 C8.6 5.8 5.8 8.6 3.5 10.5 Z' fill='%23EACA64' stroke='%23BE8B1E' stroke-width='0.5'/%3E%3Ccircle cx='5.4' cy='5.4' r='1.1' fill='%23BE8B1E'/%3E%3C/g%3E%3C/svg%3E");
+  --crest-spear-rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 12'%3E%3Cdefs%3E%3ClinearGradient id='sg' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23D4A634' stop-opacity='0'/%3E%3Cstop offset='22%25' stop-color='%23E8C55B'/%3E%3Cstop offset='50%25' stop-color='%23FFFBE0'/%3E%3Cstop offset='78%25' stop-color='%23E8C55B'/%3E%3Cstop offset='100%25' stop-color='%23D4A634' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cline x1='1' y1='6' x2='23' y2='6' stroke='url(%23sg)' stroke-width='1.5'/%3E%3Cline x1='45' y1='6' x2='67' y2='6' stroke='url(%23sg)' stroke-width='1.5'/%3E%3Ccircle cx='21' cy='6' r='1.45' fill='%23F5DA7F'/%3E%3Ccircle cx='47' cy='6' r='1.45' fill='%23F5DA7F'/%3E%3Cpath d='M25 6 L34 1.2 L43 6 L34 10.8 Z' fill='%23F2CF66' stroke='%23704B09' stroke-width='0.8'/%3E%3Cpath d='M28.5 6 L34 3 L39.5 6 L34 9 Z' fill='%23FFFBE0' opacity='0.82'/%3E%3C/svg%3E");
+  --crest-spear-ivory: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M1 6 L9 1.2 L17 6 L9 10.8 Z' fill='%23D4A533' stroke='%237A530D' stroke-width='0.9'/%3E%3Cpath d='M4.5 6 L9 3.2 L13.5 6 L9 8.8 Z' fill='%23FFF5C8'/%3E%3C/svg%3E");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -301,7 +319,7 @@ body::before {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-bottom: clamp(1.1rem, 2.5vh, 1.7rem);
+  margin-bottom: clamp(1.55rem, 3.1vh, 2.15rem);
   animation: portalFadeUp 0.58s var(--ease-expo) backwards;
 }
 
@@ -340,7 +358,7 @@ body::before {
   transform: translate3d(0, -4px, 0) scale3d(1.12, 1.12, 1) rotate(-3deg);
 }
 
-/* Interactive Lifting + Gleaming E. L. I. T. E. Letters on Portal Hero */
+/* Interactive Lifting + Gleaming E. L. I. T. E. Letters on Portal Hero (Crest inner-shield triple-channel bevel) */
 .portal-title {
   margin: 0;
   display: inline-flex;
@@ -358,12 +376,12 @@ body::before {
   min-width: clamp(2.65rem, 6.2vw, 3.85rem);
   padding: 0.24rem 0.36rem 0.2rem;
   border-radius: 10px;
-  border: 1.5px solid rgba(232, 197, 91, 0.48);
-  background: rgba(12, 30, 60, 0.42);
+  border: 1.5px solid #E5BC4C;
+  background: linear-gradient(165deg, rgba(16, 39, 76, 0.72) 0%, rgba(7, 19, 41, 0.88) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 214, 0.34),
-    inset 0 0 0 1px rgba(232, 197, 91, 0.14),
-    0 6px 16px rgba(2, 7, 18, 0.38);
+    inset 0 0 0 2.5px #071429,
+    inset 0 0 0 3.5px rgba(242, 208, 107, 0.44),
+    0 6px 16px rgba(2, 7, 18, 0.44);
   cursor: pointer;
   user-select: none;
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
@@ -400,7 +418,8 @@ body::before {
   border-color: #FFF7D6;
   background: rgba(20, 46, 90, 0.94);
   box-shadow:
-    inset 0 0 0 1.5px rgba(255, 248, 214, 0.48),
+    inset 0 0 0 2.5px #091B38,
+    inset 0 0 0 3.5px rgba(255, 246, 196, 0.68),
     0 16px 32px rgba(2, 7, 18, 0.62),
     0 0 28px rgba(248, 224, 138, 0.48);
   z-index: 8;
@@ -422,25 +441,28 @@ body::before {
   letter-spacing: 0.02em;
 }
 
+/* Sculpted scroll-ribbon badge echoing the crest's "WHERE EXCELLENCE SPEAKS" banner */
 .portal-live-chip {
-  margin-top: 0.66rem;
+  margin-top: 0.68rem;
   display: inline-flex;
   align-items: center;
   gap: 0.52rem;
-  padding: 0.3rem 0.86rem;
+  padding: 0.34rem 1.04rem;
   border-radius: 999px;
-  background: rgba(8, 22, 46, 0.72);
-  border: 1.5px solid rgba(232, 197, 91, 0.58);
-  color: #F6E6B5;
+  background: linear-gradient(180deg, rgba(16, 38, 76, 0.9) 0%, rgba(7, 18, 39, 0.94) 100%);
+  border: 1.5px solid #E8C55B;
+  color: #FFF4C8;
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.025em;
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 214, 0.26),
-    0 4px 16px rgba(2, 7, 18, 0.42);
+    inset 0 0 0 2px #071429,
+    inset 0 0 0 3px rgba(242, 208, 107, 0.42),
+    0 6px 18px rgba(2, 7, 18, 0.48),
+    0 0 18px rgba(232, 197, 91, 0.16);
 }
 
-/* THE SIGNATURE 3x2 (DESKTOP) / 2x3 (MOBILE) GOLDEN FRAME WITH 6 TILES */
+/* THE SIGNATURE 3x2 (DESKTOP) / 2x3 (MOBILE) HERALDIC CREST GOLDEN FRAME WITH 6 TILES */
 .portal-square-wrap {
   width: min(840px, 94vw);
   animation: portalSquareRise 0.64s var(--ease-expo) 0.08s backwards;
@@ -458,75 +480,79 @@ body::before {
 
 .portal-square-frame {
   position: relative;
-  padding: 4.5px;
-  border-radius: 22px;
+  padding: 5.5px;
+  border-radius: 20px;
   background-image: url('./tex-gold-luxury.webp');
   background-size: 420px 210px;
-  outline: 1px solid rgba(255, 244, 198, 0.34);
+  outline: 1.5px solid rgba(242, 208, 107, 0.46);
   outline-offset: 4px;
   box-shadow:
-    0 26px 68px rgba(2, 7, 18, 0.76),
-    0 0 46px rgba(232, 197, 91, 0.3),
-    0 0 0 1px rgba(255, 250, 224, 0.62) inset,
-    0 0 0 3px rgba(124, 86, 12, 0.48) inset;
+    0 28px 72px rgba(2, 7, 18, 0.8),
+    0 0 52px rgba(232, 197, 91, 0.3),
+    0 0 0 1px rgba(255, 250, 224, 0.72) inset,
+    0 0 0 3.5px rgba(96, 65, 8, 0.62) inset;
 }
 
-/* Engraved top & bottom center 24k golden clasps along the main frame contour */
+/* Official E.L.I.T.E. Crest Pointed Acanthus Crown Summit (top) & Splayed Laurel/Acanthus Pendant (bottom) */
 .portal-square-frame::before,
 .portal-square-frame::after {
   content: '';
   position: absolute;
   left: 50%;
-  transform: translate3d(-50%, 0, 0);
-  width: min(168px, 34%);
-  height: 5px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent 0%, #C79628 16%, #FFF8D8 50%, #C79628 84%, transparent 100%);
-  box-shadow: 0 0 14px rgba(255, 244, 198, 0.72);
+  width: min(244px, 56%);
+  height: 34px;
+  background-image: var(--crest-portal-finial);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
   pointer-events: none;
-  z-index: 7;
+  z-index: 9;
 }
-.portal-square-frame::before { top: -2.5px; }
-.portal-square-frame::after { bottom: -2.5px; }
+.portal-square-frame::before {
+  top: -24px;
+  transform: translate3d(-50%, 0, 0);
+}
+.portal-square-frame::after {
+  bottom: -24px;
+  transform: translate3d(-50%, 0, 0) scaleY(-1);
+}
 
-/* Engraved double-bevel 24k gold corner diamond studs on the main frame */
+/* Official E.L.I.T.E. Crest Baroque Acanthus Corner Scroll Flourishes (mirrored mathematically across all 4 corners) */
 .portal-corner {
   position: absolute;
-  width: 13px;
-  height: 13px;
-  background: var(--gold-ingot);
-  border: 1.5px solid #6E4B0A;
-  transform: rotate(45deg);
-  z-index: 8;
-  box-shadow:
-    inset 0 0 0 1.5px #FFF9DC,
-    0 0 14px rgba(255, 244, 198, 0.8);
+  width: 44px;
+  height: 44px;
+  background-image: var(--crest-portal-corner);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  z-index: 10;
   pointer-events: none;
 }
-.portal-corner.tl { top: -6px; left: -6px; }
-.portal-corner.tr { top: -6px; right: -6px; }
-.portal-corner.bl { bottom: -6px; left: -6px; }
-.portal-corner.br { bottom: -6px; right: -6px; }
+.portal-corner.tl { top: -11px; left: -11px; transform: none; }
+.portal-corner.tr { top: -11px; right: -11px; transform: scaleX(-1); }
+.portal-corner.bl { bottom: -11px; left: -11px; transform: scaleY(-1); }
+.portal-corner.br { bottom: -11px; right: -11px; transform: scale(-1, -1); }
 
-/* Deep royal velvet tray inside the golden frame so all 6 tiles enlarge & lift freely without clipping! */
+/* Deep royal crest shield moat inside the golden frame (triple-channeled gold -> navy groove -> inner hairline) */
 .portal-grid {
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  padding: 15px;
+  padding: 17px;
   gap: 15px;
-  background: linear-gradient(160deg, #07162E 0%, #040D1E 100%);
-  border-radius: 18px;
+  background: linear-gradient(160deg, #081833 0%, #040D1E 100%);
+  border-radius: 15px;
   overflow: visible;
   box-shadow:
-    inset 0 0 0 1px rgba(232, 197, 91, 0.42),
-    inset 0 0 0 4px rgba(7, 20, 41, 0.88),
-    inset 0 0 0 5px rgba(232, 197, 91, 0.16),
-    inset 0 0 32px rgba(2, 7, 18, 0.76);
+    inset 0 0 0 1.5px rgba(242, 208, 107, 0.62),
+    inset 0 0 0 5px #061226,
+    inset 0 0 0 6px rgba(242, 208, 107, 0.34),
+    inset 0 0 36px rgba(2, 7, 18, 0.78);
 }
 
-/* Individual Entrance Square — EXACT same enlargement, spring lift, 24k diagonal flash & golden cursor orb as Admin E.L.I.T.E. cards! */
+/* Individual Entrance Square — Crest inner-shield triple-channel bevel + exact 120Hz spring pop & glint */
 .portal-tile {
   position: relative;
   z-index: 2;
@@ -539,15 +565,15 @@ body::before {
   padding: clamp(0.95rem, 2vw, 1.35rem) clamp(0.8rem, 1.6vw, 1.15rem);
   text-decoration: none;
   border-radius: 12px;
-  border: 1.5px solid rgba(232, 197, 91, 0.64);
+  border: 1.5px solid #E2B94A;
   cursor: pointer;
   color: var(--ink-on-navy);
   font-family: var(--font-sans);
-  background: linear-gradient(160deg, rgba(20, 44, 84, 0.68) 0%, rgba(8, 20, 42, 0.84) 100%);
+  background: linear-gradient(160deg, rgba(20, 44, 84, 0.74) 0%, rgba(8, 20, 42, 0.88) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 214, 0.34),
-    inset 0 0 0 1px rgba(232, 197, 91, 0.18),
-    0 8px 20px rgba(2, 7, 18, 0.38);
+    inset 0 0 0 2.5px #071429,
+    inset 0 0 0 3.5px rgba(242, 208, 107, 0.36),
+    0 8px 20px rgba(2, 7, 18, 0.42);
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
   contain: layout style;
 }
@@ -663,9 +689,9 @@ body::before {
   transform: translate3d(0, -1px, 0) scale3d(1.06, 1.06, 1);
 }
 
-/* Centered Schedule Bar Beneath the 6-Square Frame */
+/* Centered Schedule Bar Beneath the 6-Square Heraldic Crest Frame */
 .portal-outer-bar {
-  margin-top: 0.95rem;
+  margin-top: 1.5rem;
   width: 100%;
   display: flex;
   flex-wrap: wrap;
@@ -678,17 +704,20 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.46rem 0.92rem;
+  padding: 0.46rem 0.96rem;
   border-radius: 8px;
-  background: rgba(12, 30, 60, 0.74);
-  border: 1px solid rgba(232, 197, 91, 0.48);
+  background: linear-gradient(180deg, rgba(16, 38, 76, 0.86) 0%, rgba(8, 21, 45, 0.92) 100%);
+  border: 1.5px solid rgba(232, 197, 91, 0.62);
   color: #F8E8B4;
   font-family: var(--font-sans);
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(2, 7, 18, 0.42);
+  box-shadow:
+    inset 0 0 0 2px #071429,
+    inset 0 0 0 2.75px rgba(232, 197, 91, 0.28),
+    0 6px 18px rgba(2, 7, 18, 0.44);
   transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -1282,9 +1311,14 @@ body::before {
 }
 
 .chapter-rule {
-  width: 38px;
-  height: 1.5px;
-  background: var(--gold-rail);
+  display: inline-block;
+  width: 68px;
+  height: 12px;
+  flex-shrink: 0;
+  background-image: var(--crest-spear-rule);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
 }
 
 .chapter-label {
@@ -3097,11 +3131,22 @@ body::before {
 .modal-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.55rem; padding: 0.85rem 1.4rem; background: var(--bg-surface-warm); border-top: 1px solid var(--border-hairline); }
 
 .toc-section-title {
-  display: flex; align-items: center; gap: 0.65rem; margin: 1.35rem 0 0.65rem;
+  display: flex; align-items: center; gap: 0.58rem; margin: 1.35rem 0 0.65rem;
   font-family: var(--font-display); font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-deep);
 }
-.toc-section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, #D5B159, transparent); }
+.toc-section-title::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 11px;
+  flex-shrink: 0;
+  background-image: var(--crest-spear-ivory);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.toc-section-title::after { content: ''; flex: 1; height: 1.5px; background: linear-gradient(90deg, #C79628 0%, #E6C15A 36%, transparent 100%); }
 .toc-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; border: 1px solid var(--border-hairline); }
 .toc-table th { text-align: left; padding: 0.62rem 0.82rem; font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--navy-accent); background: var(--bg-surface-warm); border-bottom: 2px solid #D4AE49; }
 .toc-table td { padding: 0.68rem 0.82rem; border-bottom: 1px solid var(--border-hairline); vertical-align: top; }
@@ -4287,27 +4332,31 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
 }
 
 /* ============================================================================
-   11D. 24K GILDED FRAME CONTOURS — DOUBLE-BEVEL & ENGRAVED CORNER FILIGREE
-   Adds handcrafted metallic gold contour details to every major frame across
-   the entire public site (pure CSS, zero DOM bloat, locked 120Hz GPU speed).
+   11D. OFFICIAL E.L.I.T.E. CREST HERALDIC CONTOURS — TRIPLE-CHANNEL BEVELS &
+        "ONE WINNER" BAROQUE CORNER SCROLLWORK
+   Directly mirrors the triple-channeled gold-navy-gold rim & symmetrical inner
+   baroque scroll-spurs of docs/elite-crest.png (100% static SVG data-URIs,
+   zero DOM bloat, locked 120Hz GPU scroll performance).
    ============================================================================ */
 
-/* Top Banner double burnished-gold lower trim */
+/* Top Banner triple-channel burnished-gold scroll-ribbon lower hem */
 .top-banner {
-  border-bottom: 2px solid #D8AE3F;
+  border-bottom: 2px solid #E2B94A;
   box-shadow:
-    inset 0 -1px 0 rgba(255, 248, 214, 0.52),
-    0 12px 32px rgba(2, 7, 18, 0.55),
-    0 2px 18px rgba(216, 174, 63, 0.16);
+    inset 0 -3px 0 #071429,
+    inset 0 -4px 0 rgba(255, 248, 214, 0.48),
+    0 12px 32px rgba(2, 7, 18, 0.58),
+    0 2px 18px rgba(216, 174, 63, 0.18);
 }
 
-/* Editorial Ledger (4-cell telemetry bar) — double-bevel gold frame + 4 corner L-filigrees */
+/* Editorial Ledger (4-cell telemetry bar) — Crest "ONE WINNER" plaque triple bevel + 4 baroque corner scrolls */
 .editorial-ledger {
-  border: 1.5px solid rgba(232, 197, 91, 0.78);
+  border: 1.5px solid #E5BC4C;
   box-shadow:
     0 0 0 1px rgba(255, 246, 204, 0.24),
-    inset 0 0 0 1px rgba(255, 246, 204, 0.22),
-    0 18px 48px rgba(2, 7, 18, 0.62),
+    inset 0 0 0 3px #071429,
+    inset 0 0 0 4px rgba(242, 208, 107, 0.34),
+    0 18px 48px rgba(2, 7, 18, 0.64),
     0 0 38px rgba(212, 175, 55, 0.2);
 }
 
@@ -4315,91 +4364,92 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   content: '';
   position: absolute;
   inset: 4px;
-  border-radius: calc(var(--radius-card) - 3px);
-  background:
-    linear-gradient(90deg, #F5DA7F, #F5DA7F) left top / 16px 2px no-repeat,
-    linear-gradient(180deg, #F5DA7F, #F5DA7F) left top / 2px 16px no-repeat,
-    linear-gradient(270deg, #F5DA7F, #F5DA7F) right top / 16px 2px no-repeat,
-    linear-gradient(180deg, #F5DA7F, #F5DA7F) right top / 2px 16px no-repeat,
-    linear-gradient(90deg, #F5DA7F, #F5DA7F) left bottom / 16px 2px no-repeat,
-    linear-gradient(0deg, #F5DA7F, #F5DA7F) left bottom / 2px 16px no-repeat,
-    linear-gradient(270deg, #F5DA7F, #F5DA7F) right bottom / 16px 2px no-repeat,
-    linear-gradient(0deg, #F5DA7F, #F5DA7F) right bottom / 2px 16px no-repeat;
+  border-radius: calc(var(--radius-card) - 4px);
+  background-image:
+    var(--crest-plaque-tl),
+    var(--crest-plaque-tr),
+    var(--crest-plaque-bl),
+    var(--crest-plaque-br);
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: 24px 24px;
+  background-repeat: no-repeat;
   pointer-events: none;
   z-index: 3;
 }
 
-/* All Main Content Section Frames — double gold rim + engraved inner hairline + 4 corner L-filigrees */
+/* All Main Content Section Frames — Double-channeled antique gold rim + 4 "ONE WINNER" baroque scroll-spurs */
 .folio-card,
 .section-card {
-  border: 1.5px solid #D8B24C;
+  border: 1.5px solid #C89726;
   box-shadow:
-    0 0 0 1px rgba(248, 224, 138, 0.28),
-    inset 0 0 0 1px rgba(255, 246, 204, 0.72),
-    inset 0 -3px 0 rgba(212, 175, 55, 0.52),
-    0 16px 40px rgba(3, 9, 22, 0.42),
+    0 0 0 1px rgba(248, 224, 138, 0.32),
+    inset 0 0 0 2.5px #FCF9F0,
+    inset 0 0 0 3.5px rgba(200, 151, 38, 0.42),
+    inset 0 -3px 0 rgba(200, 151, 38, 0.55),
+    0 16px 40px rgba(3, 9, 22, 0.44),
     0 0 28px rgba(212, 175, 55, 0.14);
 }
 
 .folio-card::before,
 .section-card::before {
   height: 4px;
-  box-shadow: 0 1px 8px rgba(216, 174, 63, 0.42);
+  box-shadow: 0 1px 8px rgba(216, 174, 63, 0.44);
 }
 
 .folio-card::after,
 .section-card::after {
   content: '';
   position: absolute;
-  inset: 6px;
-  border-radius: calc(var(--radius-card) - 5px);
-  border: 1px solid rgba(212, 175, 55, 0.22);
-  background:
-    linear-gradient(90deg, #C79628, #F0CD68) left top / 18px 2px no-repeat,
-    linear-gradient(180deg, #C79628, #F0CD68) left top / 2px 18px no-repeat,
-    linear-gradient(270deg, #C79628, #F0CD68) right top / 18px 2px no-repeat,
-    linear-gradient(180deg, #C79628, #F0CD68) right top / 2px 18px no-repeat,
-    linear-gradient(90deg, #C79628, #F0CD68) left bottom / 18px 2px no-repeat,
-    linear-gradient(0deg, #C79628, #F0CD68) left bottom / 2px 18px no-repeat,
-    linear-gradient(270deg, #C79628, #F0CD68) right bottom / 18px 2px no-repeat,
-    linear-gradient(0deg, #C79628, #F0CD68) right bottom / 2px 18px no-repeat;
+  inset: 4px;
+  border-radius: calc(var(--radius-card) - 4px);
+  border: 1px solid rgba(196, 150, 44, 0.26);
+  background-image:
+    var(--crest-folio-tl),
+    var(--crest-folio-tr),
+    var(--crest-folio-bl),
+    var(--crest-folio-br);
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: 24px 24px;
+  background-repeat: no-repeat;
   pointer-events: none;
   z-index: 3;
 }
 
-/* Coliseum Arena Frames (preserve .glint-card ::before/::after — style with rich double-bevel contour!) */
+/* Coliseum Arena Frames — Crest triple-bevel gold contour (glint-safe, zero ::before/::after conflict!) */
 .room-card {
-  border: 1.5px solid #CFA237;
+  border: 1.5px solid #C89726;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 246, 204, 0.72),
-    inset 0 3px 0 rgba(216, 174, 63, 0.42),
-    0 8px 24px rgba(14, 24, 42, 0.1),
-    0 0 0 1px rgba(216, 178, 76, 0.16);
+    inset 0 0 0 2px #FCFBF7,
+    inset 0 0 0 3px rgba(212, 166, 52, 0.44),
+    inset 0 4px 0 rgba(216, 174, 63, 0.46),
+    0 8px 24px rgba(14, 24, 42, 0.11),
+    0 0 0 1px rgba(216, 178, 76, 0.2);
 }
 
 .room-card-top {
-  border-bottom: 1.5px solid #DEC278;
+  border-bottom: 1.5px solid #D9B762;
 }
 
 .room-card.grand-final-card {
   border: 2px solid #E5BC48;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 248, 214, 0.78),
-    inset 0 4px 0 #E5BC48,
-    0 0 0 3px rgba(232, 197, 91, 0.24),
-    0 18px 44px rgba(14, 24, 42, 0.2);
+    inset 0 0 0 2.5px #FCF7E8,
+    inset 0 0 0 4px rgba(216, 174, 63, 0.68),
+    inset 0 5px 0 #E5BC48,
+    0 0 0 3px rgba(232, 197, 91, 0.26),
+    0 18px 44px rgba(14, 24, 42, 0.22);
 }
 
-/* Outer Sub-Frames (School Showcase, 16-Team School Pickers, My Team Panels, Integrity Panels) */
+/* Outer Sub-Frames (School Showcase, 16-Team School Pickers, My Team Panels, Integrity Panels) — Mini heraldic corner trefoils */
 .school-showcase-card,
 .mt-school-pick-box,
 .mt-panel-box,
 .integrity-panel {
   position: relative;
-  border: 1.5px solid #D8B454;
+  border: 1.5px solid #CFA135;
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 214, 0.8),
-    inset 0 0 0 1px rgba(232, 197, 91, 0.2),
+    inset 0 0 0 2px #FCFBF7,
+    inset 0 0 0 3px rgba(212, 166, 52, 0.28),
     0 6px 18px rgba(12, 22, 40, 0.08);
 }
 
@@ -4411,15 +4461,14 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   position: absolute;
   inset: 3px;
   border-radius: 7px;
-  background:
-    linear-gradient(90deg, #D4A634, #D4A634) left top / 11px 1.5px no-repeat,
-    linear-gradient(180deg, #D4A634, #D4A634) left top / 1.5px 11px no-repeat,
-    linear-gradient(270deg, #D4A634, #D4A634) right top / 11px 1.5px no-repeat,
-    linear-gradient(180deg, #D4A634, #D4A634) right top / 1.5px 11px no-repeat,
-    linear-gradient(90deg, #D4A634, #D4A634) left bottom / 11px 1.5px no-repeat,
-    linear-gradient(0deg, #D4A634, #D4A634) left bottom / 1.5px 11px no-repeat,
-    linear-gradient(270deg, #D4A634, #D4A634) right bottom / 11px 1.5px no-repeat,
-    linear-gradient(0deg, #D4A634, #D4A634) right bottom / 1.5px 11px no-repeat;
+  background-image:
+    var(--crest-mini-tl),
+    var(--crest-mini-tr),
+    var(--crest-mini-bl),
+    var(--crest-mini-br);
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: 18px 18px;
+  background-repeat: no-repeat;
   pointer-events: none;
   z-index: 3;
 }
@@ -4431,14 +4480,15 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   border-bottom: 1.5px solid #DFC57F;
 }
 
-/* Active Team Command Hero & Modal Imperial Double-Gold Contours */
+/* Active Team Command Hero & Modal Imperial Crest Triple-Channel Gold Contours */
 .mt-hero-card {
   border: 2px solid #E8C55B;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 248, 214, 0.34),
+    inset 0 0 0 3px #071429,
+    inset 0 0 0 4px rgba(248, 224, 138, 0.42),
     0 0 0 1px rgba(248, 224, 138, 0.24),
-    0 16px 40px rgba(4, 10, 24, 0.36),
-    0 0 30px rgba(232, 197, 91, 0.2);
+    0 16px 40px rgba(4, 10, 24, 0.38),
+    0 0 32px rgba(232, 197, 91, 0.22);
 }
 
 .mt-hero-card::after {
@@ -4446,16 +4496,15 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   position: absolute;
   inset: 6px 6px 6px 11px;
   border-radius: 8px;
-  border: 1px solid rgba(245, 218, 127, 0.22);
-  background:
-    linear-gradient(90deg, #FFF4C6, #E8C55B) left top / 18px 2px no-repeat,
-    linear-gradient(180deg, #FFF4C6, #E8C55B) left top / 2px 18px no-repeat,
-    linear-gradient(270deg, #FFF4C6, #E8C55B) right top / 18px 2px no-repeat,
-    linear-gradient(180deg, #FFF4C6, #E8C55B) right top / 2px 18px no-repeat,
-    linear-gradient(90deg, #FFF4C6, #E8C55B) left bottom / 18px 2px no-repeat,
-    linear-gradient(0deg, #FFF4C6, #E8C55B) left bottom / 2px 18px no-repeat,
-    linear-gradient(270deg, #FFF4C6, #E8C55B) right bottom / 18px 2px no-repeat,
-    linear-gradient(0deg, #FFF4C6, #E8C55B) right bottom / 2px 18px no-repeat;
+  border: 1px solid rgba(245, 218, 127, 0.26);
+  background-image:
+    var(--crest-plaque-tl),
+    var(--crest-plaque-tr),
+    var(--crest-plaque-bl),
+    var(--crest-plaque-br);
+  background-position: left top, right top, left bottom, right bottom;
+  background-size: 26px 26px;
+  background-repeat: no-repeat;
   pointer-events: none;
   z-index: 3;
 }
@@ -4464,13 +4513,14 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   position: relative;
   border: 2px solid #E8C55B;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 248, 214, 0.42),
-    0 0 0 1px rgba(255, 244, 198, 0.3),
-    0 28px 72px rgba(2, 6, 16, 0.76),
-    0 0 34px rgba(232, 197, 91, 0.24);
+    inset 0 0 0 2.5px #071429,
+    inset 0 0 0 3.5px rgba(248, 224, 138, 0.44),
+    0 0 0 1px rgba(255, 244, 198, 0.32),
+    0 28px 72px rgba(2, 6, 16, 0.78),
+    0 0 36px rgba(232, 197, 91, 0.26);
 }
 
-/* Inner Interactive Cards — Burnished Gold Bevel Contours (glint-safe, zero ::before/::after conflict!) */
+/* Inner Interactive Cards — Burnished Gold Double-Bevel Contours (glint-safe, zero ::before/::after conflict!) */
 .top8-card,
 .team-mini-card,
 .mt-team-pick-card,
@@ -4483,10 +4533,10 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
 .bracket-match,
 .dossier-kpi,
 .dossier-match-card {
-  border-color: #D8B454;
+  border-color: #CFA135;
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 214, 0.76),
-    inset 0 0 0 1px rgba(232, 197, 91, 0.18),
+    inset 0 0 0 1.5px rgba(255, 250, 232, 0.88),
+    inset 0 0 0 2.5px rgba(212, 166, 52, 0.24),
     0 5px 16px rgba(12, 22, 40, 0.08);
 }
 
@@ -4498,25 +4548,28 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
 .tocv-coliseum-card.imperial,
 .bracket-champion-card,
 .elite-acronym-card {
-  border: 1.5px solid rgba(238, 204, 100, 0.74);
+  border: 1.5px solid #E5BC4C;
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 214, 0.36),
-    inset 0 0 0 1px rgba(232, 197, 91, 0.22),
-    0 10px 26px rgba(4, 10, 24, 0.34);
+    inset 0 0 0 2.5px #071429,
+    inset 0 0 0 3.5px rgba(242, 208, 107, 0.4),
+    0 10px 26px rgba(4, 10, 24, 0.36);
 }
 
 .bracket-champion-card,
 .top8-card.rank-1 {
   border: 2px solid #E8C55B;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 248, 214, 0.44),
-    0 14px 34px rgba(4, 10, 22, 0.38),
-    0 0 26px rgba(232, 197, 91, 0.26);
+    inset 0 0 0 3px #071429,
+    inset 0 0 0 4.2px rgba(255, 246, 198, 0.52),
+    0 14px 34px rgba(4, 10, 22, 0.4),
+    0 0 28px rgba(232, 197, 91, 0.28);
 }
 
 .elite-footer {
-  border-top: 3px solid #D8AE3F;
-  box-shadow: inset 0 1px 0 rgba(255, 248, 214, 0.55);
+  border-top: 3px solid #E2B94A;
+  box-shadow:
+    inset 0 3px 0 #071429,
+    inset 0 4.5px 0 rgba(255, 248, 214, 0.52);
 }
 
 /* Additional Interactive Cards Inside ¿Cómo va tu equipo? */
@@ -4527,9 +4580,12 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   padding: 0.82rem 0.92rem;
   border-radius: 9px;
   background: var(--bg-surface-warm);
-  border: 1.5px solid #DFC47B;
+  border: 1.5px solid #D9B75E;
   margin-bottom: 0.72rem;
-  box-shadow: inset 0 1px 0 rgba(255, 248, 214, 0.7), 0 4px 12px rgba(12, 22, 40, 0.06);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 250, 232, 0.82),
+    inset 0 0 0 2.5px rgba(212, 166, 52, 0.22),
+    0 4px 12px rgba(12, 22, 40, 0.06);
   transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
 }
 
@@ -4545,9 +4601,9 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   border: 1.5px solid #E8C55B;
   color: #FFF9E4;
   box-shadow:
-    inset 0 1px 0 rgba(255, 248, 214, 0.36),
-    inset 0 0 0 1px rgba(232, 197, 91, 0.22),
-    0 10px 24px rgba(4, 10, 24, 0.3);
+    inset 0 0 0 2.5px #071429,
+    inset 0 0 0 3.5px rgba(242, 208, 107, 0.4),
+    0 10px 24px rgba(4, 10, 24, 0.32);
   transition: transform 0.28s var(--ease-spring), border-color 0.2s ease;
 }
 
@@ -5308,15 +5364,29 @@ html {
   .section-card, .room-card, .view-section { scroll-margin-top: 16px; }
   .top-banner { position: static; }
   .workspace { gap: 1.7rem; padding: 1.25rem 0.85rem 4.6rem; }
+  .portal-hero { margin-bottom: 1.3rem; }
   .portal-title { gap: 0.24rem; }
   .portal-letter { min-width: 2.3rem; padding: 0.2rem 0.24rem 0.16rem; border-radius: 8px; }
-  .portal-square-frame { outline-offset: 2px; }
+  .portal-square-wrap { width: min(560px, calc(100vw - 26px)); }
+  .portal-square-frame { outline-offset: 2px; padding: 4.5px; }
+  .portal-square-frame::before,
+  .portal-square-frame::after { width: min(176px, 60%); height: 24px; }
+  .portal-square-frame::before { top: -17px; }
+  .portal-square-frame::after { bottom: -17px; }
+  .portal-corner { width: 30px; height: 30px; }
+  .portal-corner.tl { top: -7px; left: -7px; }
+  .portal-corner.tr { top: -7px; right: -7px; }
+  .portal-corner.bl { bottom: -7px; left: -7px; }
+  .portal-corner.br { bottom: -7px; right: -7px; }
   .portal-grid { padding: 10px; gap: 10px; }
   .portal-tile { min-height: 146px; padding: 0.88rem 0.5rem; }
   .portal-tile-icon { width: 40px; height: 40px; margin-bottom: 0.45rem; }
   .portal-tile-title { font-size: 0.82rem; }
   .portal-tile-desc { display: none; }
   .portal-tile-meta { font-size: 0.56rem; padding: 0.14rem 0.4rem; white-space: nowrap; }
+  .portal-outer-bar { margin-top: 1.25rem; }
+  .folio-card::after, .section-card::after { background-size: 22px 22px; }
+  .editorial-ledger::after, .mt-hero-card::after { background-size: 20px 20px; }
   .editorial-ledger { grid-template-columns: 1fr; }
   .ledger-cell { border-right: none; }
   .ledger-cell:not(:last-child) { border-bottom: 1px solid rgba(232, 197, 91, 0.22); }

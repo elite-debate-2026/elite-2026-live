@@ -7,12 +7,14 @@
   <meta name="description" content="Portal oficial en vivo de E.L.I.T.E. First Edition 2026: Torneo E.L.I.T.E. (8 Coliseos y Gran Auditorio), Equipos, Libro de reglas y Tabla de puntos (Mejores 8, Equipos y Colegios)." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.github.com" crossorigin />
+  <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./assets/elite-crest.webp" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202612" />
-  <script src="./assets/motions-db.js?v=202612"></script>
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202613" />
+  <script src="./assets/motions-db.js?v=202613"></script>
 </head>
 <body>
   <button type="button" class="exit-projector-pill" id="btn-exit-projector" title="Salir de Modo Auditorio (Esc)">
@@ -178,7 +180,7 @@
       </div>
 
       <div class="portal-motto-foot">
-        Corporación Educativa American School · <em>“Where excellence speaks”</em> · <span style="font-family:var(--font-mono); font-size:0.68rem; color:rgba(245,218,127,0.72);">v2026.12</span>
+        Corporación Educativa American School · <em>“Where excellence speaks”</em> · <span style="font-family:var(--font-mono); font-size:0.68rem; color:rgba(245,218,127,0.72);">v2026.13</span>
       </div>
     </div>
   </section>
@@ -816,7 +818,7 @@
         </div>
         <div class="elite-footer-meta">
           <strong>E.L.I.T.E.</strong> — <em>Excellence League for Intelligence, Thought, and Expression</em><br />
-          Corporación Educativa American School · <em>“Where excellence speaks”</em> · <span style="font-family:var(--font-mono); font-size:0.7rem; color:rgba(245,218,127,0.72);">v2026.12</span>
+          Corporación Educativa American School · <em>“Where excellence speaks”</em> · <span style="font-family:var(--font-mono); font-size:0.7rem; color:rgba(245,218,127,0.72);">v2026.13</span>
         </div>
       </div>
     </footer>
@@ -1160,7 +1162,7 @@
     // Same-target O(1) short-circuit + Scroll-priority hover freeze so scrolling
     // stays locked at 120Hz with ZERO hover recalculations or reflows mid-scroll!
     // =========================================================================
-    window.__ELITE_UI_VERSION__ = '202612';
+    window.__ELITE_UI_VERSION__ = '202613';
 
     const HOVER_SELECTOR = [
       '.portal-letter', '.portal-tile', '.portal-sub-btn', '.portal-crest-wrap',
@@ -1440,7 +1442,7 @@
     }
 
     // =========================================================================
-    // 5-LAYER ULTRA-FAST LIVE SYNC ENGINE (E.L.I.T.E. Instant Sync)
+    // 5-LAYER ULTRA-FAST LIVE SYNC ENGINE (E.L.I.T.E. Instant Sync v2)
     // =========================================================================
     let lastAppliedTs = 0;
     let lastAppliedFingerprint = '';
@@ -1448,21 +1450,33 @@
     let lastCommitSha = '';
     let lastCommitEtag = '';
     let apiCooldownUntil = 0;
-    let apiIntervalMs = 4500;
+    let apiIntervalMs = 2200;
+    let apiPollInFlight = false;
+    let lastFocusSyncAt = 0;
     let apiPollTimer = null;
     let pagesPollTimer = null;
     let syncFlashTimer = null;
+
+    function fastHashStr(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(36);
+    }
 
     function stateFingerprint(st) {
       if (!st || !st.rounds) return '';
       const rSummary = ROUND_ORDER.map(rc => {
         const rd = st.rounds[rc];
         if (!rd) return rc + ':0';
-        return rc + ':' + rd.rooms.map(r => `${r.active ? 1 : 0}${r.result?.completed ? r.result.defendingScore + '-' + r.result.attackingScore : ''}`).join(',');
+        return rc + ':' + rd.rooms.map(r => `${r.active ? 1 : 0}${r.language || ''}${r.defendingTeamId || ''}-${r.attackingTeamId || ''}${r.result?.completed ? r.result.defendingScore + '-' + r.result.attackingScore : ''}`).join(',');
       }).join('|');
-      const pmKey = st.publishedMotions ? JSON.stringify(st.publishedMotions).length : 0;
+      const pmKey = st.publishedMotions ? fastHashStr(JSON.stringify(st.publishedMotions)) : '0';
+      const schKey = Array.isArray(st.schools) ? fastHashStr(st.schools.map(s => `${s.id}:${s.code}:${s.name}:${s.color}`).join('|')) : '0';
       const scKey = st.scheduleControl ? `${st.scheduleControl.mode}:${st.scheduleControl.offsetMinutes}:${st.scheduleControl.manualBlockId || ''}` : '';
-      return `${st.updatedAt || ''}|${st.currentRoundCode || ''}|${rSummary}|${pmKey}|${scKey}|${st.lastActionSummary || ''}`;
+      return `${st.updatedAt || ''}|${st.currentRoundCode || ''}|${rSummary}|${pmKey}|${schKey}|${scKey}|${st.lastActionSummary || ''}`;
     }
 
     function flashLivePill(labelText) {
@@ -1505,6 +1519,7 @@
         const raw = localStorage.getItem(LIVE_MIRROR_KEY);
         if (!raw) return;
         const packet = JSON.parse(raw);
+        if (packet?.commitSha) lastCommitSha = packet.commitSha;
         if (packet?.state?.rounds) applyIncomingState(packet.state, 'instant');
       } catch (_) {}
     }
@@ -1515,8 +1530,12 @@
         bc.onmessage = ev => {
           const msg = ev.data;
           if (!msg) return;
-          if (msg.type === 'elite-state-update' && msg.state) applyIncomingState(msg.state, 'instant');
-          else if (msg.type === 'elite-state-committed' && msg.commitSha) fetchRawByCommitSha(msg.commitSha);
+          if (msg.type === 'elite-state-update' && msg.state) {
+            if (msg.commitSha) lastCommitSha = msg.commitSha;
+            applyIncomingState(msg.state, 'instant');
+          } else if (msg.type === 'elite-state-committed' && msg.commitSha) {
+            fetchRawByCommitSha(msg.commitSha);
+          }
         };
       }
     } catch (_) {}
@@ -1525,6 +1544,7 @@
       if (e.key === LIVE_MIRROR_KEY && e.newValue) {
         try {
           const packet = JSON.parse(e.newValue);
+          if (packet?.commitSha) lastCommitSha = packet.commitSha;
           if (packet?.state) applyIncomingState(packet.state, 'instant');
         } catch (_) {}
       }
@@ -1532,6 +1552,7 @@
 
     async function fetchRawByCommitSha(sha) {
       if (!sha || !/^[0-9a-f]{40}$/i.test(sha)) return false;
+      if (sha === lastCommitSha && state) return false;
       try {
         const res = await fetch(`https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${sha}/docs/state.json`, { cache: 'force-cache' });
         if (!res.ok) return false;
@@ -1546,6 +1567,7 @@
       if (location.protocol === 'file:') return;
       const isLocalHost = (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
       if (isLocalHost && !force) return;
+      if (apiPollInFlight && !force) return;
 
       const now = Date.now();
       if (!force && now < apiCooldownUntil) return;
@@ -1555,16 +1577,18 @@
       if (token) headers['Authorization'] = `Bearer ${token}`;
       if (lastCommitEtag && !force) headers['If-None-Match'] = lastCommitEtag;
 
+      apiPollInFlight = true;
       try {
         const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/commits/main`, { headers, cache: 'no-cache' });
         const rem = Number(res.headers.get('X-RateLimit-Remaining'));
         const resetSec = Number(res.headers.get('X-RateLimit-Reset'));
         if (Number.isFinite(rem)) {
-          if (token) apiIntervalMs = rem > 200 ? 2500 : 6000;
-          else if (rem <= 10) { apiCooldownUntil = resetSec > 0 ? (resetSec * 1000 + 2000) : (now + 300000); apiIntervalMs = 15000; }
-          else if (rem <= 24) apiIntervalMs = 11000;
-          else apiIntervalMs = 4500;
+          if (token) apiIntervalMs = rem > 200 ? 1400 : 4000;
+          else if (rem <= 10) { apiCooldownUntil = resetSec > 0 ? (resetSec * 1000 + 2000) : (now + 300000); apiIntervalMs = 12000; }
+          else if (rem <= 22) apiIntervalMs = 7000;
+          else apiIntervalMs = 2200;
         }
+        // Conditional 304 Not Modified consumes ZERO GitHub API rate-limit quota!
         if (res.status === 304) return;
         if (!res.ok) {
           if (res.status === 403 || res.status === 429) apiCooldownUntil = resetSec > 0 ? (resetSec * 1000 + 2000) : (now + 300000);
@@ -1574,7 +1598,10 @@
         if (etag) lastCommitEtag = etag;
         const sha = (await res.text()).trim();
         if (sha && sha !== lastCommitSha) await fetchRawByCommitSha(sha);
-      } catch (_) {}
+      } catch (_) {
+      } finally {
+        apiPollInFlight = false;
+      }
     }
 
     async function fetchPagesState(force = false) {
@@ -1603,14 +1630,14 @@
       clearTimeout(pagesPollTimer);
       const runApiLoop = async () => {
         await pollFastCommitSha(false);
-        apiPollTimer = setTimeout(runApiLoop, apiIntervalMs + Math.floor(Math.random() * 650));
+        apiPollTimer = setTimeout(runApiLoop, apiIntervalMs + Math.floor(Math.random() * 350));
       };
       const runPagesLoop = async () => {
         await fetchPagesState(false);
-        pagesPollTimer = setTimeout(runPagesLoop, 5500);
+        pagesPollTimer = setTimeout(runPagesLoop, 4000);
       };
-      apiPollTimer = setTimeout(runApiLoop, 1800);
-      pagesPollTimer = setTimeout(runPagesLoop, 5500);
+      apiPollTimer = setTimeout(runApiLoop, 1200);
+      pagesPollTimer = setTimeout(runPagesLoop, 4000);
     }
 
     async function forceSyncAll() {
@@ -1621,11 +1648,20 @@
       if (lbl) lbl.textContent = 'EN VIVO';
     }
 
+    function triggerReturnSync() {
+      const now = Date.now();
+      if (now - lastFocusSyncAt < 800) return;
+      lastFocusSyncAt = now;
+      hydrateFromLocalMirror();
+      fetchPagesState(false);
+      pollFastCommitSha(false);
+    }
+
     document.getElementById('btn-force-sync').onclick = forceSyncAll;
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) { hydrateFromLocalMirror(); fetchPagesState(false); pollFastCommitSha(false); }
+      if (!document.hidden) triggerReturnSync();
     });
-    window.addEventListener('focus', () => { hydrateFromLocalMirror(); pollFastCommitSha(false); });
+    window.addEventListener('focus', triggerReturnSync);
     window.addEventListener('online', () => forceSyncAll());
 
     // =========================================================================
