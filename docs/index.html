@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="./assets/tex-walnut-luxury.webp" />
   <link rel="preload" as="image" href="./assets/tex-gold-luxury.webp" />
-  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202609" />
+  <link rel="stylesheet" href="./assets/elite-editorial.css?v=202610" />
 </head>
 <body>
   <button type="button" class="exit-projector-pill" id="btn-exit-projector" title="Salir de Modo Auditorio (Esc)">
@@ -176,7 +176,7 @@
       </div>
 
       <div class="portal-motto-foot">
-        Corporación Educativa American School · <em>“Where excellence speaks”</em>
+        Corporación Educativa American School · <em>“Where excellence speaks”</em> · <span style="font-family:var(--font-mono); font-size:0.68rem; color:rgba(245,218,127,0.72);">v2026.10</span>
       </div>
     </div>
   </section>
@@ -814,7 +814,7 @@
         </div>
         <div class="elite-footer-meta">
           <strong>E.L.I.T.E.</strong> — <em>Excellence League for Intelligence, Thought, and Expression</em><br />
-          Corporación Educativa American School · <em>“Where excellence speaks”</em>
+          Corporación Educativa American School · <em>“Where excellence speaks”</em> · <span style="font-family:var(--font-mono); font-size:0.7rem; color:rgba(245,218,127,0.72);">v2026.10</span>
         </div>
       </div>
     </footer>
@@ -1095,6 +1095,8 @@
         if (opts.subtab) mtActiveSubtab = opts.subtab;
       }
 
+      clearAllInteractiveHover();
+
       document.querySelectorAll('.view-panel').forEach(p => {
         p.classList.toggle('active-view', p.dataset.view === viewName);
       });
@@ -1133,6 +1135,7 @@
     }
 
     function returnToPortal() {
+      clearAllInteractiveHover();
       hideColPopover();
       if (document.body.classList.contains('projector-mode')) setProjectorMode(false);
       activeView = 'portal';
@@ -1150,18 +1153,49 @@
     document.getElementById('btn-back-portal').onclick = returnToPortal;
     document.getElementById('btn-brand-home').onclick = returnToPortal;
 
-    // 120Hz Zero-Reflow Pure-GPU Delegated Living Gold Engine ("El Brillito")
-    // Automatically tracks ANY .glint-card anywhere in the DOM (portal, 5 views, modals, dynamic cards)
-    // on pure cursor glide without clicking — zero getBoundingClientRect() calls during 120Hz pointermove!
+    // =========================================================================
+    // 120Hz DUAL-TRIGGER ZERO-CLICK HOVER & LIVING GOLD ENGINE ("El Brillito")
+    // Guarantees instant enlargement, spring lift, 24k diagonal sweep & cursor
+    // orb on PURE CURSOR GLIDE (ZERO CLICK) across every interactive element —
+    // even if a touchscreen laptop / OS / browser suppresses native CSS :hover!
+    // Zero getBoundingClientRect() calls during 120Hz pointermove / mousemove!
+    // =========================================================================
+    window.__ELITE_UI_VERSION__ = '202610';
+
+    const HOVER_SELECTOR = [
+      '.portal-letter', '.portal-tile', '.portal-sub-btn', '.portal-crest-wrap',
+      '.brand-letter', '.view-nav-btn', '.btn', '.live-pill', '.schedule-mini-chip', '.history-back-btn',
+      '.ledger-cell', '.round-tab', '.legend-chip', '.room-card',
+      '.team-mini-card', '.top8-card',
+      '.bracket-match', '.bracket-team-row', '.bracket-champion-card',
+      '.judge-live-item', '.staff-live-badge', '.school-breakdown-chip', '.dossier-btn',
+      '.standings-table tbody tr', '.toc-table tbody tr', '.audit-pill', '.award-pill',
+      '.mt-pin-btn', '.mt-team-pick-card', '.mt-kpi-card', '.mt-subtab-btn',
+      '.mt-coliseum-stamp', '.mt-debate-card', '.mt-filter-pill', '.mt-split-card',
+      '.mt-compare-pill', '.mt-cmp-row', '.mt-judge-round-box', '.mt-school-judge-box',
+      '.mt-school-pulse-card', '.mt-compare-banner', '.mt-rival-jump-btn',
+      '.tocv-jump-card', '.tocv-gloss-card', '.tocv-coliseum-card',
+      '.elite-acronym-card', '.dossier-kpi', '.dossier-match-card', '.timeline-item',
+      '.schedule-fab'
+    ].join(',');
+    const HOVER_PARENT_SELECTOR = '.mt-school-pick-box, .school-showcase-card';
+
     let glintRectEpoch = 0;
     function invalidateGlintRects() { glintRectEpoch++; }
 
+    let activeHoverEls = new Set();
+    let activeHoverParent = null;
     let activeGlintCard = null;
     let activeGlintRect = null;
     let activeGlintEpoch = -1;
     let glintRafId = 0;
     let glintLastX = 0;
     let glintLastY = 0;
+
+    function resolveElementTarget(raw) {
+      if (!raw) return null;
+      return raw.nodeType === 1 ? raw : (raw.parentElement || null);
+    }
 
     function applyActiveGlintPos() {
       glintRafId = 0;
@@ -1192,29 +1226,76 @@
       applyActiveGlintPos();
     }
 
-    document.addEventListener('pointerover', e => {
-      const card = e.target?.closest?.('.glint-card') || null;
-      if (card !== activeGlintCard) activateGlintCard(card, e.clientX, e.clientY);
-    }, { passive: true });
+    function syncInteractiveHover(rawTarget, clientX, clientY) {
+      const base = resolveElementTarget(rawTarget);
+      const nextSet = new Set();
+      let node = base ? base.closest(HOVER_SELECTOR) : null;
+      while (node) {
+        if (!node.disabled) nextSet.add(node);
+        node = node.parentElement ? node.parentElement.closest(HOVER_SELECTOR) : null;
+      }
 
-    document.addEventListener('pointermove', e => {
-      if (!activeGlintCard) {
-        const card = e.target?.closest?.('.glint-card') || null;
-        if (card) activateGlintCard(card, e.clientX, e.clientY);
+      for (const prev of activeHoverEls) {
+        if (!nextSet.has(prev)) prev.classList.remove('is-hovered');
+      }
+      for (const cur of nextSet) {
+        if (!activeHoverEls.has(cur)) cur.classList.add('is-hovered');
+      }
+      activeHoverEls = nextSet;
+
+      const nextParent = base ? base.closest(HOVER_PARENT_SELECTOR) : null;
+      if (activeHoverParent && activeHoverParent !== nextParent) {
+        activeHoverParent.classList.remove('has-hovered-child');
+      }
+      if (nextParent && nextParent !== activeHoverParent) {
+        nextParent.classList.add('has-hovered-child');
+      }
+      activeHoverParent = nextParent;
+
+      const card = base ? base.closest('.glint-card') : null;
+      if (card !== activeGlintCard) {
+        activateGlintCard(card, clientX, clientY);
+      } else if (card) {
+        glintLastX = clientX;
+        glintLastY = clientY;
+        if (!glintRafId) glintRafId = window.requestAnimationFrame(applyActiveGlintPos);
+      }
+    }
+
+    function clearAllInteractiveHover() {
+      for (const prev of activeHoverEls) prev.classList.remove('is-hovered');
+      activeHoverEls.clear();
+      if (activeHoverParent) {
+        activeHoverParent.classList.remove('has-hovered-child');
+        activeHoverParent = null;
+      }
+      activateGlintCard(null, 0, 0);
+    }
+
+    function onCursorHoverEvent(e) {
+      if (e.pointerType === 'touch') return;
+      syncInteractiveHover(e.target, e.clientX, e.clientY);
+    }
+
+    function onCursorLeaveEvent(e) {
+      if (e.pointerType === 'touch') return;
+      if (!e.relatedTarget) {
+        clearAllInteractiveHover();
         return;
       }
-      glintLastX = e.clientX;
-      glintLastY = e.clientY;
-      if (!glintRafId) glintRafId = window.requestAnimationFrame(applyActiveGlintPos);
-    }, { passive: true });
+      syncInteractiveHover(e.relatedTarget, e.clientX, e.clientY);
+    }
 
-    document.addEventListener('pointerout', e => {
-      if (!activeGlintCard) return;
-      const nextCard = e.relatedTarget?.closest?.('.glint-card') || null;
-      if (!nextCard) activateGlintCard(null, 0, 0);
-    }, { passive: true });
-
-    document.addEventListener('pointercancel', () => activateGlintCard(null, 0, 0), { passive: true });
+    // Listen to BOTH Pointer Events AND Mouse Events so pure cursor glide ALWAYS triggers!
+    document.addEventListener('pointerover', onCursorHoverEvent, { passive: true });
+    document.addEventListener('pointermove', onCursorHoverEvent, { passive: true });
+    document.addEventListener('mouseover', onCursorHoverEvent, { passive: true });
+    document.addEventListener('mousemove', onCursorHoverEvent, { passive: true });
+    document.addEventListener('pointerout', onCursorLeaveEvent, { passive: true });
+    document.addEventListener('mouseout', onCursorLeaveEvent, { passive: true });
+    document.documentElement.addEventListener('mouseleave', clearAllInteractiveHover, { passive: true });
+    document.addEventListener('pointercancel', clearAllInteractiveHover, { passive: true });
+    window.addEventListener('blur', clearAllInteractiveHover, { passive: true });
 
     document.addEventListener('transitionend', e => {
       if (activeGlintCard && e.target === activeGlintCard && e.propertyName === 'transform') {
@@ -1223,7 +1304,7 @@
       }
     }, { passive: true });
 
-    function bindGlintCards() { /* Handled automatically by delegated 120Hz GPU tracker */ }
+    function bindGlintCards() { /* Handled automatically by delegated 120Hz dual-trigger engine */ }
     const portalSquareWrap = document.querySelector('.portal-square-wrap');
     if (portalSquareWrap) portalSquareWrap.addEventListener('animationend', invalidateGlintRects, { passive: true });
 
@@ -2463,7 +2544,7 @@
                   ${d.done ? `Puntaje oficial de equipo: ${d.myScore} vs ${d.oppScore}` : 'Esperando cierre oficial del debate'}
                 </div>
               </div>
-              <button type="button" data-mt-select="${escHtml(d.rivalId)}" title="Explorar tablero de Eq. ${escHtml(d.rivalCode)}" style="display:inline-flex; align-items:center; gap:0.45rem; background:none; border:none; padding:0; cursor:pointer; text-align:right;">
+              <button type="button" class="mt-rival-jump-btn" data-mt-select="${escHtml(d.rivalId)}" title="Explorar tablero de Eq. ${escHtml(d.rivalCode)}">
                 <div>
                   <div style="font-size:0.76rem; font-weight:700; color:var(--navy-accent); text-decoration:underline dotted #C4962C;">Eq. ${escHtml(d.rivalCode)}</div>
                   <div style="font-family:var(--font-mono); font-size:0.86rem; font-weight:700; color:var(--ink-secondary);">${d.done ? d.oppScore + ' pts' : '—'}</div>
@@ -2494,7 +2575,7 @@
       const filteredJudgeDebates = mtJudgeRoundFilter === 'ALL' ? journey.debates : journey.debates.filter(d => d.rc === mtJudgeRoundFilter);
 
       const judgesAssignedHtml = filteredJudgeDebates.map(d => `
-        <div style="padding:0.78rem 0.88rem; border-radius:9px; background:var(--bg-surface-warm); border:1px solid #E5D7B7; margin-bottom:0.7rem;">
+        <div class="mt-judge-round-box glint-card glint-light">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.55rem;">
             <span style="font-size:0.78rem; font-weight:700; color:var(--bg-navy);">
               <span class="dossier-phase-tag" style="margin-right:0.35rem;">${escHtml(d.roundLabel)}</span>
@@ -2522,7 +2603,7 @@
         </div>`).join('') || '<p style="color:var(--ink-muted); font-size:0.8rem;">Sin asignaciones de jurado registradas todavía.</p>';
 
       const ownSchoolJudgesHtml = schoolJudges.map(j => `
-        <div style="padding:0.85rem 0.92rem; border-radius:9px; background:#FAF8F2; border:1px solid #DFCFA9; margin-bottom:0.75rem;">
+        <div class="mt-school-judge-box glint-card glint-light">
           <div style="display:flex; align-items:center; gap:0.65rem; margin-bottom:0.5rem;">
             <span class="judge-circle-badge" style="width:34px; height:34px; background:${j.judgeColor};">
               <span class="jc-top" style="font-size:0.64rem;">${escHtml(j.code)}</span>
@@ -2572,7 +2653,7 @@
 
       const cmpWinRate = cmpGen && cmpGen.played > 0 ? Math.round((cmpGen.wins / cmpGen.played) * 100) : 0;
       const compareBodyHtml = cmpGen ? `
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.8rem; padding:0.9rem 1.05rem; border-radius:10px; background:linear-gradient(155deg, #132C55 0%, #071429 100%); border:1.5px solid #E2BD52; color:#FFF9E4; margin-top:0.9rem;">
+        <div class="mt-compare-banner glint-card">
           <div style="display:inline-flex; align-items:center; gap:0.6rem;">
             ${teamBadgeHtml(sCode, team.suffix, sc.teamColor, fg)}
             <div>
@@ -2788,7 +2869,7 @@
                   </div>
                 </div>
 
-                <div style="margin-top:0.85rem; padding:0.82rem 0.92rem; border-radius:9px; background:linear-gradient(155deg, #132C55 0%, #071429 100%); border:1px solid #E2BD52; color:#FFF8E6;">
+                <div class="mt-school-pulse-card glint-card">
                   <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
                     <span style="font-family:var(--font-display); font-size:0.66rem; letter-spacing:0.12em; color:#F5DA7F;">COLEGIO #${schRow.rank} · ${escHtml(sc.name).toUpperCase()}</span>
                     <span style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700;">${schRow.pf} Pts</span>

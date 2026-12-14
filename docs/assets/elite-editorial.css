@@ -154,7 +154,9 @@ body::before {
 }
 
 .glint-card:hover::before,
-.glint-card:focus-visible::before {
+.glint-card:focus-visible::before,
+.glint-card.is-hovered::before,
+.glint-card.is-glint::before {
   transform: translate3d(135%, 0, 0);
 }
 
@@ -177,7 +179,8 @@ body::before {
 }
 
 .glint-card:hover::after,
-.glint-card.is-glint::after {
+.glint-card.is-glint::after,
+.glint-card.is-hovered::after {
   opacity: 1;
 }
 
@@ -210,10 +213,10 @@ body::before {
   padding: clamp(1.6rem, 4vh, 2.8rem) clamp(1rem, 3vw, 2rem) 2.4rem;
   overflow: hidden;
   transition: opacity 0.36s var(--ease-expo), transform 0.36s var(--ease-expo);
-  will-change: opacity, transform;
 }
 
 .portal-screen.is-leaving {
+  will-change: opacity, transform;
   opacity: 0;
   transform: translate3d(0, -18px, 0) scale3d(0.98, 0.98, 1);
   pointer-events: none;
@@ -352,11 +355,15 @@ body::before {
   min-width: clamp(2.65rem, 6.2vw, 3.85rem);
   padding: 0.24rem 0.36rem 0.2rem;
   border-radius: 10px;
-  border: 1px solid rgba(232, 197, 91, 0.22);
-  background: rgba(12, 30, 60, 0.34);
+  border: 1.5px solid rgba(232, 197, 91, 0.48);
+  background: rgba(12, 30, 60, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 214, 0.34),
+    inset 0 0 0 1px rgba(232, 197, 91, 0.14),
+    0 6px 16px rgba(2, 7, 18, 0.38);
   cursor: pointer;
   user-select: none;
-  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.24s ease;
   will-change: transform;
   contain: layout style;
 }
@@ -385,18 +392,23 @@ body::before {
 }
 
 .portal-letter:hover,
-.portal-letter:focus-visible {
+.portal-letter:focus-visible,
+.portal-letter.is-hovered {
   outline: none;
-  transform: translate3d(0, -8px, 0) scale3d(1.11, 1.11, 1);
-  border-color: #FFF4C6;
-  background: rgba(20, 46, 90, 0.9);
-  box-shadow: 0 14px 28px rgba(2, 7, 18, 0.58), 0 0 24px rgba(248, 224, 138, 0.38);
+  transform: translate3d(0, -10px, 0) scale3d(1.15, 1.15, 1);
+  border-color: #FFF7D6;
+  background: rgba(20, 46, 90, 0.94);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.48),
+    0 16px 32px rgba(2, 7, 18, 0.62),
+    0 0 28px rgba(248, 224, 138, 0.48);
   z-index: 8;
 }
 
 .portal-letter:hover .portal-letter-glyph,
-.portal-letter:focus-visible .portal-letter-glyph {
-  transform: translate3d(0, -1px, 0) scale3d(1.06, 1.06, 1);
+.portal-letter:focus-visible .portal-letter-glyph,
+.portal-letter.is-hovered .portal-letter-glyph {
+  transform: translate3d(0, -1px, 0) scale3d(1.08, 1.08, 1);
 }
 
 .portal-acronym {
@@ -417,12 +429,14 @@ body::before {
   padding: 0.3rem 0.86rem;
   border-radius: 999px;
   background: rgba(8, 22, 46, 0.72);
-  border: 1px solid rgba(232, 197, 91, 0.42);
+  border: 1.5px solid rgba(232, 197, 91, 0.58);
   color: #F6E6B5;
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.025em;
-  box-shadow: 0 4px 16px rgba(2, 7, 18, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 214, 0.26),
+    0 4px 16px rgba(2, 7, 18, 0.42);
 }
 
 /* THE SIGNATURE 3x2 (DESKTOP) / 2x3 (MOBILE) GOLDEN FRAME WITH 6 TILES */
@@ -443,32 +457,55 @@ body::before {
 
 .portal-square-frame {
   position: relative;
-  padding: 3px;
-  border-radius: 21px;
+  padding: 4.5px;
+  border-radius: 22px;
   background-image: url('./tex-gold-luxury.webp');
   background-size: 420px 210px;
+  outline: 1px solid rgba(255, 244, 198, 0.34);
+  outline-offset: 4px;
   box-shadow:
-    0 24px 64px rgba(2, 7, 18, 0.72),
-    0 0 42px rgba(232, 197, 91, 0.22),
-    0 0 0 1px rgba(255, 248, 214, 0.42) inset;
+    0 26px 68px rgba(2, 7, 18, 0.76),
+    0 0 46px rgba(232, 197, 91, 0.3),
+    0 0 0 1px rgba(255, 250, 224, 0.62) inset,
+    0 0 0 3px rgba(124, 86, 12, 0.48) inset;
 }
 
-/* Engraved gold corner studs on the main frame */
+/* Engraved top & bottom center 24k golden clasps along the main frame contour */
+.portal-square-frame::before,
+.portal-square-frame::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: min(168px, 34%);
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #C79628 16%, #FFF8D8 50%, #C79628 84%, transparent 100%);
+  box-shadow: 0 0 14px rgba(255, 244, 198, 0.72);
+  pointer-events: none;
+  z-index: 7;
+}
+.portal-square-frame::before { top: -2.5px; }
+.portal-square-frame::after { bottom: -2.5px; }
+
+/* Engraved double-bevel 24k gold corner diamond studs on the main frame */
 .portal-corner {
   position: absolute;
-  width: 11px;
-  height: 11px;
+  width: 13px;
+  height: 13px;
   background: var(--gold-ingot);
-  border: 1px solid #6E4B0A;
+  border: 1.5px solid #6E4B0A;
   transform: rotate(45deg);
-  z-index: 6;
-  box-shadow: 0 0 10px rgba(255, 244, 198, 0.65);
+  z-index: 8;
+  box-shadow:
+    inset 0 0 0 1.5px #FFF9DC,
+    0 0 14px rgba(255, 244, 198, 0.8);
   pointer-events: none;
 }
-.portal-corner.tl { top: -5px; left: -5px; }
-.portal-corner.tr { top: -5px; right: -5px; }
-.portal-corner.bl { bottom: -5px; left: -5px; }
-.portal-corner.br { bottom: -5px; right: -5px; }
+.portal-corner.tl { top: -6px; left: -6px; }
+.portal-corner.tr { top: -6px; right: -6px; }
+.portal-corner.bl { bottom: -6px; left: -6px; }
+.portal-corner.br { bottom: -6px; right: -6px; }
 
 /* Deep royal velvet tray inside the golden frame so all 6 tiles enlarge & lift freely without clipping! */
 .portal-grid {
@@ -476,12 +513,16 @@ body::before {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(2, minmax(0, 1fr));
-  padding: 14px;
-  gap: 14px;
+  padding: 15px;
+  gap: 15px;
   background: linear-gradient(160deg, #07162E 0%, #040D1E 100%);
   border-radius: 18px;
   overflow: visible;
-  box-shadow: inset 0 0 28px rgba(2, 7, 18, 0.72);
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 197, 91, 0.42),
+    inset 0 0 0 4px rgba(7, 20, 41, 0.88),
+    inset 0 0 0 5px rgba(232, 197, 91, 0.16),
+    inset 0 0 32px rgba(2, 7, 18, 0.76);
 }
 
 /* Individual Entrance Square — EXACT same enlargement, spring lift, 24k diagonal flash & golden cursor orb as Admin E.L.I.T.E. cards! */
@@ -497,13 +538,16 @@ body::before {
   padding: clamp(0.95rem, 2vw, 1.35rem) clamp(0.8rem, 1.6vw, 1.15rem);
   text-decoration: none;
   border-radius: 12px;
-  border: 1.5px solid rgba(232, 197, 91, 0.46);
+  border: 1.5px solid rgba(232, 197, 91, 0.64);
   cursor: pointer;
   color: var(--ink-on-navy);
   font-family: var(--font-sans);
-  background: linear-gradient(160deg, rgba(20, 44, 84, 0.64) 0%, rgba(8, 20, 42, 0.8) 100%);
-  box-shadow: 0 6px 18px rgba(2, 7, 18, 0.34);
-  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+  background: linear-gradient(160deg, rgba(20, 44, 84, 0.68) 0%, rgba(8, 20, 42, 0.84) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 214, 0.34),
+    inset 0 0 0 1px rgba(232, 197, 91, 0.18),
+    0 8px 20px rgba(2, 7, 18, 0.38);
+  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.24s ease;
   will-change: transform;
   contain: layout style;
 }
@@ -513,19 +557,21 @@ body::before {
   width: 300px;
   height: 300px;
   transform: translate3d(calc(var(--gx, 150px) - 150px), calc(var(--gy, 150px) - 150px), 0);
-  background: radial-gradient(circle, rgba(255, 246, 196, 0.46) 0%, rgba(232, 197, 91, 0.19) 44%, transparent 74%);
+  background: radial-gradient(circle, rgba(255, 246, 196, 0.48) 0%, rgba(232, 197, 91, 0.2) 44%, transparent 74%);
 }
 
 .portal-tile:hover,
-.portal-tile:focus-visible {
+.portal-tile:focus-visible,
+.portal-tile.is-hovered {
   outline: none;
-  z-index: 12;
-  transform: translate3d(0, -9px, 0) scale3d(1.06, 1.06, 1);
-  border-color: #FFF4C6;
-  background: linear-gradient(160deg, rgba(28, 62, 114, 0.94) 0%, rgba(12, 31, 64, 0.98) 100%);
+  z-index: 16;
+  transform: translate3d(0, -11px, 0) scale3d(1.08, 1.08, 1);
+  border-color: #FFF7D6;
+  background: linear-gradient(160deg, rgba(30, 66, 122, 0.96) 0%, rgba(12, 31, 64, 0.99) 100%);
   box-shadow:
-    0 22px 46px rgba(2, 7, 18, 0.66),
-    0 0 32px rgba(248, 224, 138, 0.42);
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.52),
+    0 24px 48px rgba(2, 7, 18, 0.72),
+    0 0 38px rgba(248, 224, 138, 0.52);
 }
 
 .portal-tile:active {
@@ -3125,7 +3171,7 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
 .scroll-reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .portal-watermark, .portal-mote, .portal-crest-halo, .live-dot, .gf-champion-banner::after { animation: none !important; }
   .scroll-reveal { opacity: 1; transform: none; }
 }
 
@@ -4225,6 +4271,954 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
 }
 
 /* ============================================================================
+   11D. 24K GILDED FRAME CONTOURS — DOUBLE-BEVEL & ENGRAVED CORNER FILIGREE
+   Adds handcrafted metallic gold contour details to every major frame across
+   the entire public site (pure CSS, zero DOM bloat, locked 120Hz GPU speed).
+   ============================================================================ */
+
+/* Top Banner double burnished-gold lower trim */
+.top-banner {
+  border-bottom: 2px solid #D8AE3F;
+  box-shadow:
+    inset 0 -1px 0 rgba(255, 248, 214, 0.52),
+    0 12px 32px rgba(2, 7, 18, 0.55),
+    0 2px 18px rgba(216, 174, 63, 0.16);
+}
+
+/* Editorial Ledger (4-cell telemetry bar) — double-bevel gold frame + 4 corner L-filigrees */
+.editorial-ledger {
+  border: 1.5px solid rgba(232, 197, 91, 0.78);
+  box-shadow:
+    0 0 0 1px rgba(255, 246, 204, 0.24),
+    inset 0 0 0 1px rgba(255, 246, 204, 0.22),
+    0 18px 48px rgba(2, 7, 18, 0.62),
+    0 0 38px rgba(212, 175, 55, 0.2);
+}
+
+.editorial-ledger::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: calc(var(--radius-card) - 3px);
+  background:
+    linear-gradient(90deg, #F5DA7F, #F5DA7F) left top / 16px 2px no-repeat,
+    linear-gradient(180deg, #F5DA7F, #F5DA7F) left top / 2px 16px no-repeat,
+    linear-gradient(270deg, #F5DA7F, #F5DA7F) right top / 16px 2px no-repeat,
+    linear-gradient(180deg, #F5DA7F, #F5DA7F) right top / 2px 16px no-repeat,
+    linear-gradient(90deg, #F5DA7F, #F5DA7F) left bottom / 16px 2px no-repeat,
+    linear-gradient(0deg, #F5DA7F, #F5DA7F) left bottom / 2px 16px no-repeat,
+    linear-gradient(270deg, #F5DA7F, #F5DA7F) right bottom / 16px 2px no-repeat,
+    linear-gradient(0deg, #F5DA7F, #F5DA7F) right bottom / 2px 16px no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* All Main Content Section Frames — double gold rim + engraved inner hairline + 4 corner L-filigrees */
+.folio-card,
+.section-card {
+  border: 1.5px solid #D8B24C;
+  box-shadow:
+    0 0 0 1px rgba(248, 224, 138, 0.28),
+    inset 0 0 0 1px rgba(255, 246, 204, 0.72),
+    inset 0 -3px 0 rgba(212, 175, 55, 0.52),
+    0 16px 40px rgba(3, 9, 22, 0.42),
+    0 0 28px rgba(212, 175, 55, 0.14);
+}
+
+.folio-card::before,
+.section-card::before {
+  height: 4px;
+  box-shadow: 0 1px 8px rgba(216, 174, 63, 0.42);
+}
+
+.folio-card::after,
+.section-card::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: calc(var(--radius-card) - 5px);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  background:
+    linear-gradient(90deg, #C79628, #F0CD68) left top / 18px 2px no-repeat,
+    linear-gradient(180deg, #C79628, #F0CD68) left top / 2px 18px no-repeat,
+    linear-gradient(270deg, #C79628, #F0CD68) right top / 18px 2px no-repeat,
+    linear-gradient(180deg, #C79628, #F0CD68) right top / 2px 18px no-repeat,
+    linear-gradient(90deg, #C79628, #F0CD68) left bottom / 18px 2px no-repeat,
+    linear-gradient(0deg, #C79628, #F0CD68) left bottom / 2px 18px no-repeat,
+    linear-gradient(270deg, #C79628, #F0CD68) right bottom / 18px 2px no-repeat,
+    linear-gradient(0deg, #C79628, #F0CD68) right bottom / 2px 18px no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Coliseum Arena Frames (preserve .glint-card ::before/::after — style with rich double-bevel contour!) */
+.room-card {
+  border: 1.5px solid #CFA237;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 246, 204, 0.72),
+    inset 0 3px 0 rgba(216, 174, 63, 0.42),
+    0 8px 24px rgba(14, 24, 42, 0.1),
+    0 0 0 1px rgba(216, 178, 76, 0.16);
+}
+
+.room-card-top {
+  border-bottom: 1.5px solid #DEC278;
+}
+
+.room-card.grand-final-card {
+  border: 2px solid #E5BC48;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 214, 0.78),
+    inset 0 4px 0 #E5BC48,
+    0 0 0 3px rgba(232, 197, 91, 0.24),
+    0 18px 44px rgba(14, 24, 42, 0.2);
+}
+
+/* Outer Sub-Frames (School Showcase, 16-Team School Pickers, My Team Panels, Integrity Panels) */
+.school-showcase-card,
+.mt-school-pick-box,
+.mt-panel-box,
+.integrity-panel {
+  position: relative;
+  border: 1.5px solid #D8B454;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 214, 0.8),
+    inset 0 0 0 1px rgba(232, 197, 91, 0.2),
+    0 6px 18px rgba(12, 22, 40, 0.08);
+}
+
+.school-showcase-card::after,
+.mt-school-pick-box::after,
+.mt-panel-box::after,
+.integrity-panel::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 7px;
+  background:
+    linear-gradient(90deg, #D4A634, #D4A634) left top / 11px 1.5px no-repeat,
+    linear-gradient(180deg, #D4A634, #D4A634) left top / 1.5px 11px no-repeat,
+    linear-gradient(270deg, #D4A634, #D4A634) right top / 11px 1.5px no-repeat,
+    linear-gradient(180deg, #D4A634, #D4A634) right top / 1.5px 11px no-repeat,
+    linear-gradient(90deg, #D4A634, #D4A634) left bottom / 11px 1.5px no-repeat,
+    linear-gradient(0deg, #D4A634, #D4A634) left bottom / 1.5px 11px no-repeat,
+    linear-gradient(270deg, #D4A634, #D4A634) right bottom / 11px 1.5px no-repeat,
+    linear-gradient(0deg, #D4A634, #D4A634) right bottom / 1.5px 11px no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.school-showcase-head,
+.mt-school-pick-head,
+.mt-panel-head,
+.integrity-panel-head {
+  border-bottom: 1.5px solid #DFC57F;
+}
+
+/* Active Team Command Hero & Modal Imperial Double-Gold Contours */
+.mt-hero-card {
+  border: 2px solid #E8C55B;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 214, 0.34),
+    0 0 0 1px rgba(248, 224, 138, 0.24),
+    0 16px 40px rgba(4, 10, 24, 0.36),
+    0 0 30px rgba(232, 197, 91, 0.2);
+}
+
+.mt-hero-card::after {
+  content: '';
+  position: absolute;
+  inset: 6px 6px 6px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 218, 127, 0.22);
+  background:
+    linear-gradient(90deg, #FFF4C6, #E8C55B) left top / 18px 2px no-repeat,
+    linear-gradient(180deg, #FFF4C6, #E8C55B) left top / 2px 18px no-repeat,
+    linear-gradient(270deg, #FFF4C6, #E8C55B) right top / 18px 2px no-repeat,
+    linear-gradient(180deg, #FFF4C6, #E8C55B) right top / 2px 18px no-repeat,
+    linear-gradient(90deg, #FFF4C6, #E8C55B) left bottom / 18px 2px no-repeat,
+    linear-gradient(0deg, #FFF4C6, #E8C55B) left bottom / 2px 18px no-repeat,
+    linear-gradient(270deg, #FFF4C6, #E8C55B) right bottom / 18px 2px no-repeat,
+    linear-gradient(0deg, #FFF4C6, #E8C55B) right bottom / 2px 18px no-repeat;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.modal-dialog {
+  position: relative;
+  border: 2px solid #E8C55B;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 214, 0.42),
+    0 0 0 1px rgba(255, 244, 198, 0.3),
+    0 28px 72px rgba(2, 6, 16, 0.76),
+    0 0 34px rgba(232, 197, 91, 0.24);
+}
+
+/* Inner Interactive Cards — Burnished Gold Bevel Contours (glint-safe, zero ::before/::after conflict!) */
+.top8-card,
+.team-mini-card,
+.mt-team-pick-card,
+.mt-kpi-card,
+.mt-debate-card,
+.mt-split-card,
+.mt-cmp-row,
+.tocv-gloss-card,
+.tocv-coliseum-card,
+.bracket-match,
+.dossier-kpi,
+.dossier-match-card {
+  border-color: #D8B454;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 214, 0.76),
+    inset 0 0 0 1px rgba(232, 197, 91, 0.18),
+    0 5px 16px rgba(12, 22, 40, 0.08);
+}
+
+.top8-card.rank-1,
+.mt-team-pick-card.active,
+.mt-kpi-card.highlight-navy,
+.mt-coliseum-stamp.visited,
+.tocv-jump-card,
+.tocv-coliseum-card.imperial,
+.bracket-champion-card,
+.elite-acronym-card {
+  border: 1.5px solid rgba(238, 204, 100, 0.74);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 214, 0.36),
+    inset 0 0 0 1px rgba(232, 197, 91, 0.22),
+    0 10px 26px rgba(4, 10, 24, 0.34);
+}
+
+.bracket-champion-card,
+.top8-card.rank-1 {
+  border: 2px solid #E8C55B;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 214, 0.44),
+    0 14px 34px rgba(4, 10, 22, 0.38),
+    0 0 26px rgba(232, 197, 91, 0.26);
+}
+
+.elite-footer {
+  border-top: 3px solid #D8AE3F;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 214, 0.55);
+}
+
+/* Additional Interactive Cards Inside ¿Cómo va tu equipo? */
+.mt-judge-round-box,
+.mt-school-judge-box {
+  position: relative;
+  z-index: 2;
+  padding: 0.82rem 0.92rem;
+  border-radius: 9px;
+  background: var(--bg-surface-warm);
+  border: 1.5px solid #DFC47B;
+  margin-bottom: 0.72rem;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 214, 0.7), 0 4px 12px rgba(12, 22, 40, 0.06);
+  will-change: transform;
+  transition: transform 0.26s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+.mt-school-judge-box { background: #FAF8F2; }
+
+.mt-school-pulse-card,
+.mt-compare-banner {
+  position: relative;
+  z-index: 2;
+  padding: 0.88rem 1rem;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #132C55 0%, #071429 100%);
+  border: 1.5px solid #E8C55B;
+  color: #FFF9E4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 214, 0.36),
+    inset 0 0 0 1px rgba(232, 197, 91, 0.22),
+    0 10px 24px rgba(4, 10, 24, 0.3);
+  will-change: transform;
+  transition: transform 0.28s var(--ease-spring), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+.mt-school-pulse-card { margin-top: 0.85rem; }
+.mt-compare-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+
+.mt-rival-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.2rem 0.42rem;
+  cursor: pointer;
+  text-align: right;
+  will-change: transform;
+  transition: transform 0.24s var(--ease-spring), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ============================================================================
+   13. BULLETPROOF DUAL-TRIGGER ZERO-CLICK HOVER ENGINE (.is-hovered + :hover)
+   Guarantees instant enlargement, spring lift, 24k gold rim & cursor glint on
+   PURE CURSOR GLIDE (ZERO CLICK) across Windows, Mac, touchscreen laptops,
+   and every browser — even if OS or browser suppresses native CSS :hover!
+   ============================================================================ */
+
+/* Parent containers elevate cleanly above neighbors whenever ANY child is hovered */
+.mt-school-pick-box.has-hovered-child,
+.mt-school-pick-box:hover,
+.school-showcase-card.has-hovered-child,
+.school-showcase-card:hover {
+  z-index: 18;
+  border-color: #D4A634;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 214, 0.9),
+    0 14px 30px rgba(12, 22, 40, 0.16),
+    0 0 22px rgba(232, 197, 91, 0.26);
+}
+
+/* Portal Tile inner child pop on both :hover and .is-hovered */
+.portal-tile.is-hovered .portal-tile-icon,
+.portal-tile:hover .portal-tile-icon,
+.portal-tile:focus-visible .portal-tile-icon {
+  transform: translate3d(0, -4px, 0) scale3d(1.18, 1.18, 1);
+  border-color: #FFF7D6;
+  box-shadow:
+    0 12px 26px rgba(2, 7, 18, 0.54),
+    0 0 28px rgba(248, 224, 138, 0.58);
+}
+
+.portal-tile.is-hovered .portal-tile-title,
+.portal-tile:hover .portal-tile-title,
+.portal-tile:focus-visible .portal-tile-title {
+  color: #FFFCE6;
+  transform: translate3d(0, -2px, 0) scale3d(1.06, 1.06, 1);
+}
+
+.portal-tile.is-hovered .portal-tile-meta,
+.portal-tile:hover .portal-tile-meta,
+.portal-tile:focus-visible .portal-tile-meta {
+  background: #F4D87B;
+  border-color: #FFF7D6;
+  color: #101928;
+  transform: scale3d(1.08, 1.08, 1);
+}
+
+.portal-sub-btn.is-hovered,
+.portal-sub-btn:hover,
+.portal-sub-btn:focus-visible {
+  outline: none;
+  transform: translate3d(0, -5px, 0) scale3d(1.08, 1.08, 1);
+  border-color: #FFF7D6;
+  color: #FFFCE6;
+  background: rgba(24, 52, 98, 0.94);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 248, 214, 0.42),
+    0 16px 32px rgba(2, 7, 18, 0.62),
+    0 0 26px rgba(248, 224, 138, 0.42);
+}
+
+.portal-crest-wrap.is-hovered .portal-crest {
+  transform: translate3d(0, -4px, 0) scale3d(1.12, 1.12, 1) rotate(-3deg);
+}
+
+/* 16-Team Selector Cards in ¿Cómo va tu equipo? (UNMISTAKABLE 1.10x SPRING POP!) */
+.mt-team-pick-card.is-hovered,
+.mt-team-pick-card:hover,
+.mt-team-pick-card:focus-visible {
+  outline: none;
+  z-index: 22;
+  transform: translate3d(0, -10px, 0) scale3d(1.1, 1.1, 1);
+  border-color: #D4A634;
+  background: linear-gradient(160deg, #FFFDF6 0%, #FDF0C4 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.85),
+    0 20px 40px rgba(7, 20, 41, 0.28),
+    0 0 30px rgba(232, 197, 91, 0.56);
+}
+
+.mt-team-pick-card.is-hovered .team-badge-circle,
+.mt-team-pick-card:hover .team-badge-circle,
+.mt-team-pick-card:focus-visible .team-badge-circle {
+  transform: translate3d(0, -2px, 0) scale3d(1.22, 1.22, 1);
+}
+
+.mt-team-pick-card.is-hovered .mt-team-pick-code,
+.mt-team-pick-card:hover .mt-team-pick-code,
+.mt-team-pick-card:focus-visible .mt-team-pick-code {
+  transform: scale3d(1.08, 1.08, 1);
+}
+
+.mt-team-pick-card.active.is-hovered,
+.mt-team-pick-card.active:hover,
+.mt-team-pick-card.active:focus-visible {
+  background: linear-gradient(160deg, #1F4580 0%, #0B1D3B 100%);
+  border-color: #FFF7D6;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.54),
+    0 22px 44px rgba(4, 10, 24, 0.6),
+    0 0 34px rgba(248, 224, 138, 0.56);
+}
+
+/* Equipos Mini Cards & Top 8 Showcase Cards */
+.team-mini-card.is-hovered,
+.team-mini-card:hover,
+.team-mini-card:focus-visible {
+  outline: none;
+  z-index: 20;
+  transform: translate3d(0, -9px, 0) scale3d(1.075, 1.075, 1);
+  border-color: #D4A634;
+  background: linear-gradient(160deg, #FFFDF6 0%, #FDF2CF 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.85),
+    0 20px 40px rgba(7, 20, 41, 0.26),
+    0 0 30px rgba(232, 197, 91, 0.52);
+}
+
+.team-mini-card.is-hovered .team-badge-circle,
+.team-mini-card:hover .team-badge-circle,
+.team-mini-card:focus-visible .team-badge-circle {
+  transform: translate3d(0, -2px, 0) scale3d(1.2, 1.2, 1);
+}
+
+.top8-card.is-hovered,
+.top8-card:hover,
+.top8-card:focus-visible {
+  outline: none;
+  z-index: 16;
+  transform: translate3d(0, -10px, 0) scale3d(1.07, 1.07, 1);
+  border-color: #D4A634;
+  background: linear-gradient(160deg, #FFFDF6 0%, #FDF2CF 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.85),
+    0 22px 44px rgba(7, 20, 41, 0.26),
+    0 0 32px rgba(232, 197, 91, 0.5);
+}
+
+.top8-card.is-hovered .team-badge-circle,
+.top8-card:hover .team-badge-circle,
+.top8-card:focus-visible .team-badge-circle {
+  transform: translate3d(0, -2px, 0) scale3d(1.2, 1.2, 1);
+}
+
+.top8-card.rank-1.is-hovered,
+.top8-card.rank-1:hover,
+.top8-card.rank-1:focus-visible {
+  background: linear-gradient(155deg, #1F4580 0%, #0B1D3B 76%, #281F0C 100%);
+  border-color: #FFF7D6;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.55),
+    0 26px 52px rgba(4, 10, 24, 0.6),
+    0 0 38px rgba(248, 224, 138, 0.54);
+}
+
+/* My Team KPI Cards, Coliseum Passport Stamps, Debate Cards, Splits & Comparator */
+.mt-kpi-card.is-hovered,
+.mt-kpi-card:hover,
+.mt-kpi-card:focus-visible {
+  outline: none;
+  z-index: 16;
+  transform: translate3d(0, -9px, 0) scale3d(1.065, 1.065, 1);
+  border-color: #D4A634;
+  background: linear-gradient(160deg, #FFFDF6 0%, #FDF2CF 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.85),
+    0 22px 44px rgba(7, 20, 41, 0.24),
+    0 0 30px rgba(232, 197, 91, 0.48);
+}
+
+.mt-kpi-card.is-hovered .mt-kpi-val,
+.mt-kpi-card:hover .mt-kpi-val,
+.mt-kpi-card:focus-visible .mt-kpi-val {
+  transform: translate3d(2px, -1px, 0) scale3d(1.06, 1.06, 1);
+}
+
+.mt-kpi-card.highlight-navy.is-hovered,
+.mt-kpi-card.highlight-navy:hover,
+.mt-kpi-card.highlight-navy:focus-visible {
+  background: linear-gradient(155deg, #1F4580 0%, #0B1D3B 100%);
+  border-color: #FFF7D6;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.52),
+    0 24px 48px rgba(4, 10, 24, 0.6),
+    0 0 36px rgba(248, 224, 138, 0.52);
+}
+
+.mt-coliseum-stamp.is-hovered,
+.mt-coliseum-stamp:hover {
+  z-index: 12;
+  transform: translate3d(0, -6px, 0) scale3d(1.05, 1.05, 1);
+  border-color: #D4A634;
+  background: #FFFDF6;
+  box-shadow: 0 14px 28px rgba(12, 22, 40, 0.16), 0 0 22px rgba(232, 197, 91, 0.36);
+}
+
+.mt-coliseum-stamp.visited.is-hovered,
+.mt-coliseum-stamp.visited:hover,
+.mt-coliseum-stamp.visited:focus-visible {
+  outline: none;
+  z-index: 16;
+  transform: translate3d(0, -9px, 0) scale3d(1.075, 1.075, 1);
+  border-color: #FFF7D6;
+  background: linear-gradient(155deg, #1E427C 0%, #0B1D3B 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.5),
+    0 22px 44px rgba(4, 10, 24, 0.56),
+    0 0 32px rgba(248, 224, 138, 0.5);
+}
+
+.mt-coliseum-stamp.visited.is-hovered .mt-coliseum-name,
+.mt-coliseum-stamp.visited:hover .mt-coliseum-name {
+  transform: translate3d(2px, -1px, 0) scale3d(1.05, 1.05, 1);
+}
+
+.mt-debate-card.is-hovered,
+.mt-debate-card:hover {
+  z-index: 12;
+  transform: translate3d(0, -6px, 0) scale3d(1.028, 1.028, 1);
+  border-color: #D4A634;
+  box-shadow: 0 16px 34px rgba(7, 20, 41, 0.18), 0 0 24px rgba(232, 197, 91, 0.36);
+}
+
+.mt-split-card.is-hovered,
+.mt-split-card:hover {
+  z-index: 12;
+  transform: translate3d(0, -7px, 0) scale3d(1.06, 1.06, 1);
+  border-color: #D4A634;
+  background: linear-gradient(160deg, #FFFDF6 0%, #FDF2CF 100%);
+  box-shadow: 0 16px 32px rgba(7, 20, 41, 0.2), 0 0 24px rgba(232, 197, 91, 0.42);
+}
+
+.mt-cmp-row.is-hovered,
+.mt-cmp-row:hover {
+  z-index: 12;
+  transform: translate3d(0, -5px, 0) scale3d(1.03, 1.03, 1);
+  border-color: #D4A634;
+  background: #FFFDF6;
+  box-shadow: 0 14px 28px rgba(7, 20, 41, 0.16), 0 0 22px rgba(232, 197, 91, 0.36);
+}
+
+.mt-judge-round-box.is-hovered,
+.mt-judge-round-box:hover,
+.mt-school-judge-box.is-hovered,
+.mt-school-judge-box:hover {
+  z-index: 10;
+  transform: translate3d(0, -5px, 0) scale3d(1.025, 1.025, 1);
+  border-color: #D4A634;
+  background: #FFFDF6;
+  box-shadow: 0 14px 28px rgba(7, 20, 41, 0.15), 0 0 20px rgba(232, 197, 91, 0.34);
+}
+
+.mt-school-pulse-card.is-hovered,
+.mt-school-pulse-card:hover,
+.mt-compare-banner.is-hovered,
+.mt-compare-banner:hover {
+  z-index: 10;
+  transform: translate3d(0, -5px, 0) scale3d(1.025, 1.025, 1);
+  border-color: #FFF7D6;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.46),
+    0 18px 36px rgba(4, 10, 24, 0.48),
+    0 0 28px rgba(248, 224, 138, 0.42);
+}
+
+.mt-rival-jump-btn.is-hovered,
+.mt-rival-jump-btn:hover {
+  transform: translate3d(0, -3px, 0) scale3d(1.06, 1.06, 1);
+  background: rgba(232, 197, 91, 0.16);
+  border-color: #D4A634;
+}
+
+.mt-rival-jump-btn.is-hovered .team-badge-circle,
+.mt-rival-jump-btn:hover .team-badge-circle {
+  transform: scale3d(1.16, 1.16, 1);
+}
+
+/* Telemetry Ledger, Coliseums, Bracket, Judges, Staff, Tabla de Contenido & Footer */
+.ledger-cell.is-hovered,
+.ledger-cell:hover,
+.ledger-cell:focus-visible {
+  outline: none;
+  z-index: 16;
+  border-radius: 10px;
+  transform: translate3d(0, -8px, 0) scale3d(1.055, 1.055, 1);
+  background: linear-gradient(160deg, #1B3B72 0%, #0A1D3D 100%);
+  box-shadow:
+    0 20px 40px rgba(2, 7, 18, 0.68),
+    0 0 0 1.5px #FFF7D6 inset,
+    0 0 30px rgba(248, 224, 138, 0.44);
+}
+
+.ledger-cell.is-hovered .ledger-value,
+.ledger-cell:hover .ledger-value {
+  transform: translate3d(2px, -1px, 0) scale3d(1.05, 1.05, 1);
+}
+
+.room-card.is-hovered,
+.room-card:hover {
+  z-index: 14;
+  transform: translate3d(0, -8px, 0) scale3d(1.032, 1.032, 1);
+  border-color: #D4A634;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.85),
+    0 24px 48px rgba(14, 24, 42, 0.24),
+    0 0 30px rgba(232, 197, 91, 0.44);
+}
+
+.bracket-match.is-hovered,
+.bracket-match:hover {
+  z-index: 14;
+  transform: translate3d(0, -8px, 0) scale3d(1.055, 1.055, 1);
+  border-color: #D4A634;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.82),
+    0 20px 40px rgba(14, 24, 42, 0.22),
+    0 0 26px rgba(232, 197, 91, 0.42);
+}
+
+.bracket-team-row.is-hovered:not(:disabled),
+.bracket-team-row:hover:not(:disabled) {
+  background: rgba(232, 197, 91, 0.24);
+  transform: translate3d(4px, 0, 0);
+}
+
+.bracket-team-row.is-hovered:not(:disabled) .team-badge-circle,
+.bracket-team-row:hover:not(:disabled) .team-badge-circle {
+  transform: scale3d(1.18, 1.18, 1);
+}
+
+.bracket-champion-card.is-hovered,
+.bracket-champion-card:hover {
+  z-index: 16;
+  transform: translate3d(0, -9px, 0) scale3d(1.07, 1.07, 1);
+  border-color: #FFF7D6;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.56),
+    0 26px 52px rgba(2, 7, 18, 0.62),
+    0 0 38px rgba(248, 224, 138, 0.54);
+}
+
+.judge-live-item.is-hovered,
+.judge-live-item:hover {
+  z-index: 14;
+  transform: translate3d(0, -6px, 0) scale3d(1.06, 1.06, 1);
+  border-color: #D4A634;
+  background: #FFFDF6;
+  box-shadow: 0 14px 28px rgba(12, 22, 40, 0.18), 0 0 22px rgba(232, 197, 91, 0.42);
+}
+
+.judge-live-item.is-hovered .judge-circle-badge,
+.judge-live-item:hover .judge-circle-badge {
+  transform: scale3d(1.18, 1.18, 1);
+}
+
+.staff-live-badge.is-hovered,
+.staff-live-badge:hover {
+  z-index: 14;
+  transform: translate3d(0, -5px, 0) scale3d(1.1, 1.1, 1);
+  border-color: #FFF7D6;
+  background: #1B2942;
+  box-shadow: 0 12px 24px rgba(2, 7, 18, 0.5), 0 0 20px rgba(232, 197, 91, 0.44);
+}
+
+.tocv-jump-card.is-hovered,
+.tocv-jump-card:hover,
+.tocv-jump-card:focus-visible {
+  outline: none;
+  z-index: 16;
+  transform: translate3d(0, -9px, 0) scale3d(1.07, 1.07, 1);
+  border-color: #FFF7D6;
+  background: linear-gradient(160deg, #1E427C 0%, #0B1D3B 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.5),
+    0 24px 48px rgba(2, 7, 18, 0.62),
+    0 0 34px rgba(248, 224, 138, 0.48);
+}
+
+.tocv-jump-card.is-hovered .tocv-jump-title,
+.tocv-jump-card:hover .tocv-jump-title {
+  transform: translate3d(2px, -1px, 0) scale3d(1.06, 1.06, 1);
+}
+
+.tocv-gloss-card.is-hovered,
+.tocv-gloss-card:hover,
+.tocv-gloss-card:focus-visible {
+  outline: none;
+  z-index: 16;
+  transform: translate3d(0, -8px, 0) scale3d(1.055, 1.055, 1);
+  border-color: #D4A634;
+  background: linear-gradient(160deg, #FFFDF6 0%, #FDF2CF 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.85),
+    0 20px 40px rgba(7, 20, 41, 0.22),
+    0 0 28px rgba(232, 197, 91, 0.46);
+}
+
+.tocv-coliseum-card.is-hovered,
+.tocv-coliseum-card:hover,
+.tocv-coliseum-card:focus-visible {
+  outline: none;
+  z-index: 16;
+  transform: translate3d(0, -9px, 0) scale3d(1.065, 1.065, 1);
+  border-color: #D4A634;
+  background: linear-gradient(160deg, #FFFDF6 0%, #FDF2CF 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.85),
+    0 22px 44px rgba(7, 20, 41, 0.24),
+    0 0 30px rgba(232, 197, 91, 0.48);
+}
+
+.tocv-coliseum-card.imperial.is-hovered,
+.tocv-coliseum-card.imperial:hover,
+.tocv-coliseum-card.imperial:focus-visible {
+  background: linear-gradient(155deg, #1F4580 0%, #0B1D3B 100%);
+  border-color: #FFF7D6;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.54),
+    0 24px 48px rgba(4, 10, 24, 0.6),
+    0 0 36px rgba(248, 224, 138, 0.52);
+}
+
+.elite-acronym-card.is-hovered,
+.elite-acronym-card:hover,
+.elite-acronym-card:focus-visible {
+  outline: none;
+  z-index: 10;
+  transform: translate3d(0, -9px, 0) scale3d(1.075, 1.075, 1);
+  border-color: #FFF7D6;
+  background: linear-gradient(160deg, rgba(28, 62, 114, 0.94) 0%, rgba(12, 31, 64, 0.98) 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 248, 214, 0.5),
+    0 18px 38px rgba(2, 7, 18, 0.64),
+    0 0 30px rgba(248, 224, 138, 0.44);
+}
+
+.elite-acronym-card.is-hovered .elite-letter,
+.elite-acronym-card:hover .elite-letter {
+  transform: translate3d(0, -2px, 0) scale3d(1.12, 1.12, 1);
+}
+
+/* Buttons, Tabs, Pills, Navigation, Chips, Table Rows & Modals (.is-hovered mirror) */
+.brand-letter.is-hovered {
+  transform: translate3d(0, -4px, 0) scale3d(1.16, 1.16, 1);
+  filter: drop-shadow(0 4px 10px rgba(248, 224, 138, 0.65));
+}
+
+.view-nav-btn.is-hovered {
+  z-index: 5;
+  color: #FFF9DF;
+  background: rgba(232, 197, 91, 0.22);
+  border-color: rgba(255, 244, 198, 0.72);
+  transform: translate3d(0, -3px, 0) scale3d(1.07, 1.07, 1);
+  box-shadow: 0 8px 18px rgba(2, 7, 18, 0.45), 0 0 16px rgba(232, 197, 91, 0.32);
+}
+
+.view-nav-btn.active.is-hovered {
+  color: #101928;
+  transform: translate3d(0, -3px, 0) scale3d(1.07, 1.07, 1);
+  box-shadow: 0 8px 22px rgba(232, 197, 91, 0.48);
+}
+
+.btn.is-hovered:not(:disabled) {
+  z-index: 6;
+  transform: translate3d(0, -3.5px, 0) scale3d(1.065, 1.065, 1);
+}
+
+.btn-gold.is-hovered:not(:disabled)::after {
+  transform: translate3d(135%, 0, 0);
+}
+
+.btn-outline-light.is-hovered {
+  background: rgba(232, 197, 91, 0.22);
+  border-color: #FFF4C6;
+  color: #FFF9E4;
+  box-shadow: 0 8px 20px rgba(2, 7, 18, 0.44), 0 0 16px rgba(232, 197, 91, 0.3);
+}
+
+.btn-gold-outline.is-hovered {
+  background: rgba(232, 197, 91, 0.32);
+  border-color: #FFF6CE;
+  color: #FFF9E4;
+  box-shadow: 0 8px 22px rgba(232, 197, 91, 0.4);
+}
+
+.btn-gold.is-hovered:not(:disabled) {
+  border-color: #FFF4C6;
+  box-shadow: 0 10px 26px rgba(232, 197, 91, 0.52);
+}
+
+.btn-navy.is-hovered {
+  background: linear-gradient(180deg, #1E3E70 0%, #0D2144 100%);
+  border-color: #FFF4C6;
+  box-shadow: 0 10px 22px rgba(6, 15, 32, 0.38), 0 0 16px rgba(232, 197, 91, 0.32);
+}
+
+.btn-secondary.is-hovered {
+  background: var(--gold-soft);
+  border-color: #C79628;
+  box-shadow: 0 8px 18px rgba(196, 150, 44, 0.28);
+}
+
+.live-pill.is-hovered {
+  transform: translate3d(0, -3px, 0) scale3d(1.07, 1.07, 1);
+  background: rgba(15, 110, 75, 0.48);
+  border-color: #6EE7B7;
+  box-shadow: 0 8px 20px rgba(15, 110, 75, 0.38);
+}
+
+.schedule-mini-chip.is-hovered,
+.history-back-btn.is-hovered {
+  border-color: #FFF4C6;
+  background: rgba(232, 197, 91, 0.28);
+  color: #FFF9E2;
+  transform: translate3d(0, -3px, 0) scale3d(1.07, 1.07, 1);
+  box-shadow: 0 8px 18px rgba(2, 7, 18, 0.42), 0 0 16px rgba(232, 197, 91, 0.3);
+}
+
+.round-tab.is-hovered:not(:disabled):not(.active) {
+  color: var(--bg-navy);
+  background: rgba(255, 255, 255, 0.85);
+  transform: translate3d(0, -3px, 0) scale3d(1.07, 1.07, 1);
+}
+
+.legend-chip.is-hovered {
+  z-index: 8;
+  border-color: #D4A634;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FDF2CF 100%);
+  transform: translate3d(0, -4px, 0) scale3d(1.075, 1.075, 1);
+  box-shadow: 0 10px 22px rgba(196, 150, 44, 0.32), 0 0 16px rgba(232, 197, 91, 0.32);
+}
+
+.legend-chip.selected.is-hovered {
+  background: linear-gradient(160deg, #1E427C 0%, #0C1F42 100%);
+  color: #FFF9DF;
+  border-color: #FFF4C6;
+}
+
+.mt-pin-btn.is-hovered {
+  z-index: 6;
+  transform: translate3d(0, -3px, 0) scale3d(1.07, 1.07, 1);
+  border-color: #FFF4C6;
+  background: rgba(232, 197, 91, 0.32);
+  box-shadow: 0 8px 20px rgba(232, 197, 91, 0.38);
+}
+
+.mt-subtab-btn.is-hovered:not(.active) {
+  z-index: 6;
+  color: var(--bg-navy);
+  background: #FFFDF6;
+  border-color: #D4A634;
+  transform: translate3d(0, -3.5px, 0) scale3d(1.05, 1.05, 1);
+  box-shadow: 0 10px 20px rgba(196, 150, 44, 0.28);
+}
+
+.mt-subtab-btn.active.is-hovered {
+  transform: translate3d(0, -2.5px, 0) scale3d(1.04, 1.04, 1);
+  border-color: #FFF4C6;
+}
+
+.mt-filter-pill.is-hovered,
+.mt-compare-pill.is-hovered {
+  z-index: 8;
+  transform: translate3d(0, -3.5px, 0) scale3d(1.09, 1.09, 1);
+  border-color: #D4A634;
+  background: #FFFDF6;
+  box-shadow: 0 8px 18px rgba(196, 150, 44, 0.3);
+}
+
+.mt-filter-pill.active.is-hovered,
+.mt-compare-pill.active.is-hovered {
+  background: linear-gradient(160deg, #1F4580 0%, #0B1D3B 100%);
+  color: #FFF9E4;
+  border-color: #FFF4C6;
+}
+
+.school-breakdown-chip.is-hovered {
+  z-index: 8;
+  border-color: #D4A634;
+  background: linear-gradient(180deg, #FFFDF5 0%, #FDF2CF 100%);
+  transform: translate3d(0, -4px, 0) scale3d(1.07, 1.07, 1);
+  box-shadow: 0 10px 22px rgba(196, 150, 44, 0.28);
+}
+
+.school-breakdown-chip.is-hovered .team-badge-circle {
+  transform: scale3d(1.18, 1.18, 1);
+}
+
+.dossier-btn.is-hovered {
+  transform: translate3d(0, -3px, 0) scale3d(1.08, 1.08, 1);
+  border-color: #C79628;
+  background: var(--gold-soft);
+  box-shadow: 0 8px 18px rgba(196, 150, 44, 0.26);
+}
+
+.standings-table tbody tr.is-hovered {
+  background-color: rgba(232, 197, 91, 0.22);
+}
+
+.standings-table tbody tr.is-hovered .team-badge-circle {
+  transform: scale3d(1.2, 1.2, 1);
+}
+
+.standings-table tbody tr.is-hovered .award-pill {
+  transform: translate3d(0, -1px, 0) scale3d(1.06, 1.06, 1);
+}
+
+.toc-table tbody tr {
+  transition: background-color 0.16s ease;
+}
+.toc-table tbody tr:hover,
+.toc-table tbody tr.is-hovered {
+  background-color: rgba(232, 197, 91, 0.16);
+}
+
+.audit-pill {
+  transition: transform 0.24s var(--ease-spring), box-shadow 0.2s ease;
+}
+.audit-pill:hover,
+.audit-pill.is-hovered,
+.award-pill:hover,
+.award-pill.is-hovered {
+  transform: translate3d(0, -2.5px, 0) scale3d(1.07, 1.07, 1);
+  box-shadow: 0 6px 14px rgba(12, 22, 40, 0.16);
+}
+
+.dossier-kpi.is-hovered {
+  z-index: 8;
+  transform: translate3d(0, -6px, 0) scale3d(1.07, 1.07, 1);
+  border-color: #D4A634;
+  background: #FFFDF5;
+  box-shadow: 0 12px 24px rgba(7, 20, 41, 0.18), 0 0 18px rgba(232, 197, 91, 0.38);
+}
+
+.dossier-match-card.is-hovered,
+.timeline-item.is-hovered {
+  z-index: 8;
+  opacity: 1;
+  transform: translate3d(0, -5px, 0) scale3d(1.03, 1.03, 1);
+  border-color: #D4A634;
+  box-shadow: 0 14px 28px rgba(7, 20, 41, 0.16), 0 0 20px rgba(232, 197, 91, 0.34);
+}
+
+.schedule-fab.is-hovered {
+  width: 120px;
+  padding: 0 0.92rem;
+  gap: 0.44rem;
+  transform: translate3d(0, -3px, 0) scale3d(1.06, 1.06, 1);
+  border-color: #FFF7D4;
+  box-shadow: 0 14px 32px rgba(2, 7, 18, 0.66), 0 0 24px rgba(232, 197, 91, 0.42);
+}
+
+.schedule-fab.is-hovered span {
+  max-width: 74px;
+  opacity: 1;
+}
+
+/* ============================================================================
    12. RESPONSIVE BREAKPOINTS (TABLET & MOBILE — COMFORTABLE & ZERO OVERFLOW)
    ============================================================================ */
 @media (max-width: 1120px) {
@@ -4258,6 +5252,7 @@ body.projector-mode .workspace { max-width: 1620px; padding-top: 1.35rem; }
   .workspace { gap: 1.7rem; padding: 1.25rem 0.85rem 4.6rem; }
   .portal-title { gap: 0.24rem; }
   .portal-letter { min-width: 2.3rem; padding: 0.2rem 0.24rem 0.16rem; border-radius: 8px; }
+  .portal-square-frame { outline-offset: 2px; }
   .portal-grid { padding: 10px; gap: 10px; }
   .portal-tile { min-height: 146px; padding: 0.88rem 0.5rem; }
   .portal-tile-icon { width: 40px; height: 40px; margin-bottom: 0.45rem; }
